@@ -62,7 +62,8 @@ if (typeof SIMS !== 'undefined') {
             },
             practice: [
                 { prompt: 'Raise one firm\'s Wages without changing its Value of Output. What happens to that firm\'s implied Profit?', hint: 'It falls — Profit is a residual (Value Added − Wages − Rent − Interest), so paying more to labour leaves less for profit, with total GDP unchanged.' },
-                { prompt: 'Raise the Flour Mill\'s Intermediate Consumption to match its Value of Output. What happens to its Value Added?', hint: 'It falls to zero — if a firm buys as much from other firms as it sells, it has added no new value itself.' }
+                { prompt: 'Raise the Flour Mill\'s Intermediate Consumption to match its Value of Output. What happens to its Value Added?', hint: 'It falls to zero — if a firm buys as much from other firms as it sells, it has added no new value itself.' },
+                { prompt: 'Check the app in Google Sheets or Excel: press ⬇ Download CSV and open the file (Firm in A, Value of Output in B, Intermediate Consumption in C, Wages in D, Rent in E, Interest in F). Which formula gives GDP by the Value Added Method?', hint: '=SUM(B:B)-SUM(C:C). A firm\'s implied Profit is =B2-C2-D2-E2-F2 (fill it down); then =SUM(D:F) plus the total profit gives the same GDP by the Income Method.' }
             ],
             challenge: {
                 prompt: 'Edit the data so total GDP (by either method — they always match) exceeds ₹400.',
@@ -158,7 +159,8 @@ if (typeof SIMS !== 'undefined') {
             },
             practice: [
                 { prompt: 'Edit one row so Consumption exceeds Income for that period. What does APS become?', hint: 'Negative — spending more than income means negative saving (dissaving) for that period.' },
-                { prompt: 'Make Consumption rise in exact lockstep with Income (ΔC = ΔY every period). What does MPC become?', hint: 'MPC = 1 — every extra rupee of income is spent, none saved.' }
+                { prompt: 'Make Consumption rise in exact lockstep with Income (ΔC = ΔY every period). What does MPC become?', hint: 'MPC = 1 — every extra rupee of income is spent, none saved.' },
+                { prompt: 'Check the app in Google Sheets or Excel: press ⬇ Download CSV and open the file (Period in A, Income in B, Consumption in C). Which formulas give the fitted MPC and autonomous consumption?', hint: 'MPC = =SLOPE(C:C, B:B) and autonomous consumption = =INTERCEPT(C:C, B:B) — the same straight-line fit the app uses. APC for the latest period is consumption ÷ income in the last row, e.g. =C7/B7.' }
             ],
             challenge: {
                 prompt: 'Edit the data so MPC exceeds 0.9 (people save very little of each extra rupee).',

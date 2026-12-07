@@ -89,7 +89,16 @@ Class XII — Part A: Introductory Macroeconomics (Units 1–5)
     → `{ traces, layout, readings }` rendered via Plotly, or `sim.customRender(container, values)`
     for hand-built SVG (e.g. the circular-flow animation).
   - `mode: 'datalab'` — routed to `js/datalab-engine.js`: an editable data table drives
-    `sim.dataLab.calculate(rows)` → table/stats/chart/interpretation.
+    `sim.dataLab.calculate(rows)` → table/stats/chart/interpretation. Every Data Lab
+    also has **⬆ Import CSV / ⬇ Download CSV** (no per-sim code: `dataLabToCSV`,
+    `parseCSV`, `dataLabRowsFromCSV` in the engine; header = column labels, matched
+    back by id or English/Hindi label; text cells that look like formulas are
+    written with a leading `'`). Tested in `tools/test-curriculum.js` (round-trip
+    for every lab in both languages, spreadsheet quirks, formula injection).
+  - **Save graph** (`js/graph-export.js`): the top bar's 🖼️ Save PNG / SVG buttons save
+    the graph on screen — Plotly charts via `Plotly.downloadImage`, hand-built SVG
+    (Graph Labs, circular flow) by copying the live `<svg>` with computed styles
+    inlined. Disabled on Explorers. No per-sim code needed.
   - `mode: 'explorer'` — routed to `js/explorer-engine.js`: timeline / comparison /
     scenario content, no numeric computation.
   - `mode: 'graphlab'` — routed to `js/graph-lab-engine.js`: a hand-built SVG
@@ -494,6 +503,12 @@ a framework the project never had:
   `syllabusId`, no sim mapped to a class/part/unit absent from `CURRICULUM_NODES`).
 - **Test** also runs `tools/test-life.js` (required by the file above): the Living Worlds'
   economics, expert and must-not-earn runs, determinism, and the bilingual sweep.
+- **Test** also runs `tools/test-oracle.js`: an independent checker. The committed answers
+  in `tools/oracle/fixtures/*.json` were computed by the Python libraries principle-viz,
+  utility-viz and macro-viz from each simulator's shown formulas; the app's `compute()`/`model()` must match them, and so
+  must Graph Lab scenario notes and verdicts. Python is needed only to regenerate the
+  answers after a deliberate model change (`npm run oracle:fixtures`); see
+  `tools/oracle/README.md`.
 - **Build** → there is nothing to bundle; "build" means `tools/smoke.js` (a Playwright
   headless pass) serves the static files, opens every simulation, exercises its
   controls, and asserts zero console/page errors, at both a desktop and a mobile

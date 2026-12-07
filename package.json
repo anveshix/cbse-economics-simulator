@@ -9,6 +9,7 @@
     "test": "node tools/test-curriculum.js",
     "smoke": "node tools/smoke.js",
     "build": "node tools/build-check.js",
+    "oracle:fixtures": "if [ -x .venv/bin/python ]; then .venv/bin/python tools/oracle/generate_fixtures.py; else python3 tools/oracle/generate_fixtures.py; fi",
     "vendor:3d": "esbuild js/circular-flow-3d.js --bundle --format=esm --minify --target=es2020 --define:process.env.NODE_ENV=\\\"production\\\" --legal-comments=linked --outfile=js/vendor/circular-flow-3d.bundle.js",
     "verify": "npm run typecheck && npm run lint && npm run test && npm run build && npm run smoke"
   },

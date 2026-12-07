@@ -1,0 +1,102 @@
+# External graph tools: what to use, where, and in what order
+
+Checked on 2026-12-06 against the GitHub repos and against
+`curriculum/Economics_2026-27_Content_MicroContent_Taxonomy.md`.
+
+## 1. The short answer
+
+EconSim Pro runs in the browser as plain JavaScript, with Plotly charts and hand-built SVG.
+None of the tools below can be added to it directly:
+
+- The **EconViz** packages (Python) and **econocharts** (R) make **static pictures** on a
+  developer's computer. They cannot draw a live graph that a student drags in the browser,
+  and the app already does that.
+- **IB-EconGraph-AI** is a separate React + TypeScript app under the **AGPL-3.0** licence.
+  If you copy its code, you must release the whole of EconSim Pro under AGPL.
+
+So use them in three ways:
+
+1. **As an answer checker.** Ask the tool for the correct numbers (equilibrium, shortage,
+   tangency point, multiplier) and test that the app's JavaScript gets the same numbers.
+   This is the "economic validation" level that `CLAUDE.md` requires.
+2. **As a source of ideas** for features the app is missing.
+3. **As a style guide** for the textbook look (direct curve labels, dotted guide lines to
+   the axes, the old curve drawn heavy and the new one thin). The Graph Labs already follow
+   this style.
+
+## 2. Each tool
+
+| Tool | Licence / status | Verdict |
+|---|---|---|
+| `EconViz/principle-viz` (Python) | MIT. Updated Oct 2026. | **Use it.** Covers demand/supply, shifts, price ceiling and floor, PPF, elasticity, and market demand as a horizontal sum. Best checker for Class XI micro. |
+| `EconViz/utility-viz` (Python) | MIT. 2.0 beta. | **Use it** for one chapter: indifference curves, the budget line and consumer equilibrium. |
+| `EconViz/macro-viz` (Python) | MIT. 1.0 beta. | **Use part of it:** consumption function, Keynesian cross, multiplier rounds. **Do not use** its AD–AS, IS–LM or money-market models. They are not in CBSE 030, and its AD–AS is a price-level model, not the CBSE AD = AS (45°) diagram. |
+| `R-CoderDotCom/econocharts` (R) | MIT. No updates since 2021. | **Skip.** It mostly repeats what principle-viz does. Pick one language. Python covers more. |
+| `Sukarth/IB-EconGraph-AI` | **AGPL-3.0**. Built for IB, not CBSE. | **Ideas only. Never copy its code.** Ideas worth taking: save a graph as PNG/SVG, and later a "draw your own diagram" practice. Much of its content (externalities, tax incidence, welfare loss) is outside CBSE 030. |
+| Excel / Google Sheets | — | **Use it** for Statistics and Project Work. The app should let students move data in and out of a spreadsheet (CSV). |
+
+Topics that these tools cover but CBSE 030 (2026–27) does not include: consumer and producer
+surplus, deadweight loss, tax incidence, externalities, Laffer curve, IS–LM, AD–AS with a
+price level. If one of them is ever added, it must carry `enrichment: true` with an
+`enrichmentNote` (Alignment Rule #14).
+
+## 3. Step-by-step plan, chapter by chapter
+
+Do one step at a time. Each step ends with `npm run verify` green and the economic check
+written into `docs/economics/validation/`.
+
+**Progress:** ✅ Step 0 · ✅ Step 1 · ✅ Step 2 · ✅ Step 3 · ✅ Step 6 · ✅ Step 7 · ✅ Step 8 · next suggested: Steps 4–5 (elasticity, PPC checks).
+
+### Step 0: One-time setup (the checker) — ✅ done
+See `tools/oracle/README.md`. As built: `tools/oracle/generate_fixtures.py`,
+`tools/oracle/requirements.txt` (exact pins), `tools/test-oracle.js` (run by `npm test`),
+`npm run oracle:fixtures`. Each package is pinned in the step that first uses it:
+`principle-viz` (Step 1), `utility-viz` (Step 3), `macro-viz` (Step 6).
+One Python module per chapter (`tools/oracle/xi_micro_*.py`).
+
+Original plan:
+- Add `tools/oracle/` with a small Python script and `requirements.txt` that pins
+  `principle-viz`, `utility-viz` and `macro-viz`.
+- The script writes the reference answers to JSON files in `tools/oracle/fixtures/`, and
+  those files are committed.
+- `tools/test-curriculum.js` reads the JSON and compares it with each sim's `compute()`.
+- Python is needed **only to regenerate the fixtures**. `npm run verify` still works without
+  Python, and nothing Python-based ever reaches students. The app keeps its no-build setup.
+
+### Class XI · Part B · Introductory Microeconomics
+| Step | Unit / topic | Sims involved | Tool | What to do |
+|---|---|---|---|---|
+| 1 ✅ | U7 Market equilibrium, shifts, price ceiling and floor | `micro-supply-demand`, `micro-price-controls`, `gl-market-equilibrium-shifts` | principle-viz | **Done.** 379 cases (`tools/oracle/fixtures/xi-micro-u7-market.json`): equilibrium P and Q, direction of every shift, shortage/surplus over the full control grid, and the Graph Lab's five scenario notes and verdicts. All three sims agreed with the oracle; no app change was needed. The "mark the gap on the control-price line" idea was already in the app (the purple bracket in `micro-price-controls`, the arrow in the Graph Lab). |
+| 2 ✅ | U5 Individual vs market demand (was in the syllabus, missing from the app) | new Data Lab `micro-market-demand` | principle-viz | **Done.** Students type up to three households' demand schedules; the lab adds them sideways (at the same price) into the market schedule and curve, flags a broken law of demand or a repeated price, and names each kink (the price band where another household starts buying). 49 cases (`tools/oracle/fixtures/xi-micro-u5-market-demand.json`): the market schedule, the quantities at the highest and lowest price, buyers at the top price and every kink band, from principle-viz's `market_demand` (horizontal summation of linear demands). Textbook rules checked before writing: market = sum of the households at each price, it never falls when the price falls, and it gains at least as much as any one household (flatter curve). 10 mutations tried, all caught. Hindi, quiz bank and a Sheets check (`=SUM(B2:D2)`) in Practice included. |
+| 3 ✅ | U5 Consumer equilibrium: IC and budget line | `micro-indifference-curve`, `gl-consumer-equilibrium-ic` | utility-viz | **Done.** 205 cases (`tools/oracle/fixtures/xi-micro-u5-consumer-ic.json`), solved by utility-viz's numerical optimiser (relative tolerance 1e-5). Textbook rules checked before writing: whole income spent, MRS = Px/Py at E, E beats nearby affordable bundles, MRS diminishing along the IC, both goods normal, law of demand, X* and Y* proportional to income, and each scenario note (parallel/swivel, outward/inward). Both sims agreed with the oracle. App changes to the Graph Lab: MRS is now computed from the IC (MUx/MUy = Y/X) instead of copying Px/Py; the original budget line and old E stay on the diagram after any change (E → E₁); a note says when E lies beyond the axes; the income handle now stays on the budget line when the line is clipped. Both sims already drew three ICs, so nothing was added there. |
+| 4 | U5 / U6 Price elasticity of demand and of supply | `micro-elasticity`, `micro-elasticity-supply` | principle-viz | Check the elasticity values and their signs at chosen points. |
+| 5 | U4 PPC and opportunity cost | `micro-ppf`, `gl-ppc-drag` | principle-viz | Check points on the frontier and the MRT. |
+| — | U6 Cost, revenue and producer equilibrium | `micro-producer-costs`, `micro-revenue-producer-equilibrium` | none | None of these tools model cost curves well. Keep the existing tests. |
+
+### Class XII · Part A · Introductory Macroeconomics
+| Step | Unit / topic | Sims involved | Tool | What to do |
+|---|---|---|---|---|
+| 6 ✅ | U3 Consumption function, APC/MPC, AD = AS, investment multiplier | `macro-propensity`, `gl-consumption-saving`, `macro-multiplier`, `macro-inflation-gap`, `gl-ad-as-equilibrium` | macro-viz (`keynesian` module only) | **Done.** 420 cases (`tools/oracle/fixtures/xii-macro-u3-income.json`). Textbook rules checked before writing: k − \|kt\| = 1, ΔY = k·ΔA, round 1 = ΔI + ΔG − MPC·ΔT and each round = MPC × the last, the rounds add up to ΔY, balanced budget raises Y by ΔG, gap × k = Y* − Y_F, closing the gap returns Y to Y_F, APC + APS = 1, S = 0 and C = Y at break-even, APC falls as Y rises, fitted MPC = ΔC/ΔY for straight-line data. All five sims agreed on the numbers. App changes: the multiplier sim now lists the **multiplier rounds** (first five, then the total) and the old equilibrium, and its axes grow so both equilibria stay visible at high MPC; the consumption–saving lab's saving arrow now measures the real gap between C and the 45° line, its "break-even" banner appears only when S really is 0, and points beyond the axes are hidden with a note; the AD–AS lab no longer pins an off-chart E at the edge, and labels E "unattainable" beyond Y_F. |
+| — | U1–U2 National income, U2 Money and banking, U4 Budget, U5 BoP/forex | existing labs | none | These are accounting or data topics. The tools do not help here. |
+
+### Class XI · Part A · Statistics for Economics (and Project Work, both classes)
+| Step | Topic | Sims involved | Tool | What to do |
+|---|---|---|---|---|
+| 7 ✅ | All Data Labs | all 9 Data Labs (`stats-*`, `macro-national-income-methods`, `macro-propensity`, `micro-market-demand`, `ied-comparison-neighbours`) | Excel / Sheets | **Done.** `js/datalab-engine.js` has **⬆ Import CSV** and **⬇ Download CSV** under every table. The file's header row is the column labels (with units), so it reads well in Sheets; on import, headings are matched by id or by English/Hindi label, unmatched columns are read by position, and a file without a header works too. Handles a UTF-8 BOM, CRLF, `;` or tab separators, quoted commas, `₹1,250` and a decimal comma; respects each lab's min/max rows and says what it did. Text that looks like a formula (`=`, `+`, `-`, `@`) is written with a leading `'` so it never runs in Sheets. The Practice card of seven labs now gives the matching formula: `AVERAGE`/`MEDIAN`/`MODE` (+`MODE.MULT`), `CORREL` and a rank/d² sheet for Spearman, `SUM(C:C)/SUM(B:B)*100`, `COUNTIFS` for a class, share and pie angle, `SLOPE`/`INTERCEPT` for MPC, `SUM` for GDP. While checking these, `stats-correlation` turned out to skip NCERT's repeated-ranks correction ((m³ − m)/12 added to Σd²); fixed, with a hand-worked test (rs = 0.65). |
+| 8 ✅ | Every graph (Project Work) | all modes with a graph | Plotly (already in the app) | **Done.** New `js/graph-export.js`: **🖼️ Save PNG** and **SVG** buttons in the sim screen's top bar. Simulator and Data Lab charts go through Plotly's own `Plotly.downloadImage` (PNG at 2×, or SVG), no new library. Graph Labs and the circular flow are hand-built SVG: the live diagram is copied with its CSS styles written onto each element (so the file looks the same in Word/Docs/a browser), drag handles left out, a white background added; a Graph Lab in Holo mode is saved in the plain textbook look. PNG for these is drawn from the same SVG at 2×. Files are named `<sim-id>-<date>.png/svg`. Buttons are disabled on Concept Explorers (no graph). Checked in a real headless Chromium: Plotly PNG/SVG and Graph Lab SVG/PNG all download and render correctly. Idea from IB-EconGraph-AI; no code copied. |
+
+### Class XII · Part B · Indian Economic Development
+No tool here helps. IED is timelines and data. Step 7 (CSV) lets students bring in their own
+current figures, which matches Alignment Rule #15.
+
+### Later (big, optional)
+- **Step 9 — "Draw it yourself" practice** (idea from IB-EconGraph-AI): the student sketches
+  a shift on a blank Graph Lab, and the app checks the direction against the model.
+
+## 4. Suggested order
+
+1. Step 0 → Step 1 (the checker, proved on the most-used sim).
+2. Steps 3 and 6 (more checks, on the chapters with the hardest math). ✅ Both done.
+3. Steps 7 and 8 (quick wins that help every student and the project). ✅ Both done.
+4. Step 2 (new syllabus content) ✅ done, then Steps 4–5.
+5. Step 9 only if time allows.

@@ -1,4 +1,4 @@
-// Quiz banks for the 5 sims defined in js/simulations_class11_micro.js.
+// Quiz banks for the 6 sims defined in js/simulations_class11_micro.js.
 // See js/quiz-engine.js's header for the QUIZ_BANK data contract.
 
 if (typeof QUIZ_BANK !== 'undefined') {
@@ -405,6 +405,79 @@ if (typeof QUIZ_BANK !== 'undefined') {
                         options,
                         correctIndex: 0,
                         explain: { en: `Read the "Price Elasticity of Supply (Es)" row in Live Readings: ${correct}.`, hi: `Live Readings में "Price Elasticity of Supply (Es)" पंक्ति पढ़ें: ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
+
+    QUIZ_BANK['micro-market-demand'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'The market demand schedule is obtained by…', hi: 'बाज़ार माँग अनुसूची प्राप्त की जाती है…' },
+                options: [
+                    { en: 'Adding the quantities demanded by all households at each price', hi: 'हर कीमत पर सभी परिवारों द्वारा माँगी गई मात्राओं को जोड़कर' },
+                    { en: 'Adding the prices paid by all households at each quantity', hi: 'हर मात्रा पर सभी परिवारों द्वारा दी गई कीमतों को जोड़कर' },
+                    { en: 'Taking the average of the individual demand schedules', hi: 'व्यक्तिगत माँग अनुसूचियों का औसत लेकर' },
+                    { en: 'Multiplying price by quantity for each household', hi: 'हर परिवार के लिए कीमत को मात्रा से गुणा करके' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Market demand = the sum of individual quantities demanded at the SAME price (horizontal summation). Prices are never added.', hi: 'बाज़ार माँग = एक ही कीमत पर व्यक्तिगत माँगी गई मात्राओं का योग (क्षैतिज योग)। कीमतें कभी नहीं जोड़ी जातीं।' },
+                syllabusId: 'XI-B-U5-DEMAND'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Compared with each individual demand curve, the market demand curve is…', hi: 'हर व्यक्तिगत माँग वक्र की तुलना में, बाज़ार माँग वक्र…' },
+                options: [
+                    { en: 'Further to the right and flatter', hi: 'अधिक दाईं ओर और अधिक चपटा होता है' },
+                    { en: 'Further to the left and steeper', hi: 'अधिक बाईं ओर और अधिक ढलवाँ होता है' },
+                    { en: 'Exactly the same as the largest household\'s curve', hi: 'सबसे बड़े परिवार के वक्र के बिल्कुल समान होता है' },
+                    { en: 'Upward sloping', hi: 'ऊपर की ओर ढलान वाला होता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'At every price the market buys at least as much as any one household, and a price fall adds the extra purchases of all households, so the market curve lies to the right and is flatter.', hi: 'हर कीमत पर बाज़ार किसी भी एक परिवार जितना या उससे अधिक ख़रीदता है, और कीमत गिरने पर सभी परिवारों की अतिरिक्त ख़रीद जुड़ती है, इसलिए बाज़ार वक्र दाईं ओर और अधिक चपटा होता है।' },
+                syllabusId: 'XI-B-U5-DEMAND'
+            },
+            {
+                level: 'apply',
+                question: { en: 'At ₹10, A demands 4 units, B demands 6 units and C demands 0 units. Market demand at ₹10 is…', hi: '₹10 पर, A 4 इकाई, B 6 इकाई और C 0 इकाई माँगता है। ₹10 पर बाज़ार माँग है…' },
+                options: [
+                    { en: '10 units', hi: '10 इकाई' },
+                    { en: '30 units', hi: '30 इकाई' },
+                    { en: '3.33 units', hi: '3.33 इकाई' },
+                    { en: '40 units', hi: '40 इकाई' }
+                ],
+                correctIndex: 0,
+                explain: { en: '4 + 6 + 0 = 10 units. A household that buys nothing at this price still counts as 0 in the sum.', hi: '4 + 6 + 0 = 10 इकाई। जो परिवार इस कीमत पर कुछ नहीं ख़रीदता, वह योग में 0 गिना जाता है।' },
+                syllabusId: 'XI-B-U5-DEMAND'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'One household leaves the market (everything else unchanged). The market demand curve…', hi: 'एक परिवार बाज़ार छोड़ देता है (बाक़ी सब अपरिवर्तित)। बाज़ार माँग वक्र…' },
+                options: [
+                    { en: 'Shifts to the left', hi: 'बाईं ओर खिसक जाता है' },
+                    { en: 'Shifts to the right', hi: 'दाईं ओर खिसक जाता है' },
+                    { en: 'Does not change — only a price change moves it', hi: 'नहीं बदलता — केवल कीमत में बदलाव इसे हिलाता है' },
+                    { en: 'Becomes upward sloping', hi: 'ऊपर की ओर ढलान वाला हो जाता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The number of buyers is a determinant of market demand: with fewer buyers, less is demanded at every price, so the whole curve shifts left (a decrease in demand).', hi: 'ख़रीदारों की संख्या बाज़ार माँग का एक निर्धारक है: कम ख़रीदारों के साथ हर कीमत पर कम माँग होती है, इसलिए पूरा वक्र बाईं ओर खिसकता है (माँग में कमी)।' },
+                syllabusId: 'XI-B-U5-DEMAND'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(rows, metrics) {
+                    if (!metrics || !Array.isArray(metrics.market) || typeof metrics.marketAtMin !== 'number') return null;
+                    const correct = metrics.marketAtMin;
+                    const options = quizNumericOptions(correct, [-4, 6, -8], { round: 0 });
+                    return {
+                        question: { en: 'For the schedules currently in the table, what is the market quantity demanded at the LOWEST price?', hi: 'तालिका में अभी दी गई अनुसूचियों के लिए, सबसे कम कीमत पर बाज़ार में माँगी गई मात्रा क्या है?' },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Add the three households' quantities in the lowest-price row: ${correct} units.`, hi: `सबसे कम कीमत वाली पंक्ति में तीनों परिवारों की मात्राएँ जोड़ें: ${correct} इकाई।` }
                     };
                 }
             }

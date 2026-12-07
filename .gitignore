@@ -175,3 +175,8 @@ Thumbs.db
 
 # ---- Carried over from the previous .gitignore ----
 node_modules/
+
+# Python (development-only answer checker in tools/oracle/)
+.venv/
+__pycache__/
+*.pyc

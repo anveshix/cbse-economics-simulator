@@ -9,6 +9,8 @@ The app uses the third-party code below. All of it is MIT-licensed. The project'
 | React, react-dom, react-reconciler, scheduler | 18.x (`package.json`) | `js/vendor/circular-flow-3d.bundle.js` | © Meta Platforms, Inc. and affiliates |
 | @react-three/fiber (and its dependencies such as zustand) | 8.x (`package.json`) | `js/vendor/circular-flow-3d.bundle.js` | © Poimandres (pmndrs) |
 
+**Development-only (not shipped to students, not in any served file):** `tools/oracle/` uses the Python packages [principle-viz](https://github.com/EconViz/principle-viz), [utility-viz](https://github.com/EconViz/utility-viz) and [macro-viz](https://github.com/EconViz/macro-viz) (all MIT, © EconViz) and their dependencies, pinned in `tools/oracle/requirements.txt`, to compute reference answers for the tests. Only the computed numbers (`tools/oracle/fixtures/*.json`) are committed; no EconViz code is copied into this repository.
+
 The full list of packages inside the bundle, with their licence headers, is in [`js/vendor/circular-flow-3d.bundle.js.LEGAL.txt`](js/vendor/circular-flow-3d.bundle.js.LEGAL.txt). The bundle is rebuilt from `js/circular-flow-3d.js` by `npm run vendor:3d`.
 
 Map tiles and attribution text that the app links to belong to their providers and are not copied into this repository.

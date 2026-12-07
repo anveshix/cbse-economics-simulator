@@ -660,7 +660,7 @@ const SIMS = [
     },
     {
         id: 'macro-multiplier',
-        metricLabels: { k: 'Spending Multiplier (k)', kt: 'Tax Multiplier (kt)', Y1: 'New Equilibrium Income', dySpending: 'ΔY from Spending', dyTax: 'ΔY from Tax' },
+        metricLabels: { k: 'Spending Multiplier (k)', kt: 'Tax Multiplier (kt)', Y0: 'Old Equilibrium Income', Y1: 'New Equilibrium Income', dySpending: 'ΔY from Spending', dyTax: 'ΔY from Tax' },
         // Already plots AE-before and AE-after as two explicit, named
         // curves — that IS its before/after, authored as economics rather
         // than as a transition artefact. Adding a third dotted "previous"
@@ -752,10 +752,29 @@ const SIMS = [
             const autonomous2 = I0 + dI + dG - c * dT;
             const Y0 = (a + autonomous1) / (1 - c);
             const Y1 = (a + autonomous2) / (1 - c);
-            const ys = range(41).map(i => i * 10);
+            // The axes grow with the equilibria. They were fixed at 0–400, so
+            // from MPC = 0.75 (with the default ΔI) the New Equilibrium — and
+            // from 0.8 both markers — sat off the chart, exactly at the MPC
+            // values the practice prompts and the "k ≥ 5" mission ask for.
+            const top = Math.max(400, Math.ceil(Math.max(Y0, Y1) * 1.15 / 100) * 100);
+            const ys = range(41).map(i => i * top / 40);
             const ae0 = ys.map(y => a + c * y + autonomous1);
             const ae1 = ys.map(y => a + c * y + autonomous2);
             const dySpending = k * (dI + dG), dyTax = kt * dT;
+            // Multiplier rounds, NCERT style. Round 1 is the first change in
+            // spending, ΔA = ΔI + ΔG − MPC×ΔT (a tax change reaches spending
+            // only through consumption). Each later round is MPC times the one
+            // before — the rest of that round's income is saved. Summed over
+            // all rounds: ΔY = k×ΔA. (No ΔC/ΔS columns on purpose: with a tax
+            // change, part of ΔC and ΔS happens before round 1, so column
+            // totals would not equal the change in C or S.)
+            const dA = autonomous2 - autonomous1;
+            const rounds = range(5).map(i => dA * Math.pow(c, i));
+            let soFar = 0;
+            const roundRows = rounds.map((dy, i) => {
+                soFar += dy;
+                return `<div class="reading-row"><span>Round ${i + 1}</span><b>ΔY ₹${fmt(dy, 1)}B · total so far ₹${fmt(soFar, 1)}B</b></div>`;
+            }).join('');
             return {
                 traces: [
                     { x: ys, y: ys, mode: 'lines', name: '45° Line (Y=AE)', line: { color: '#9ca3af', dash: 'dot', width: 2 } },
@@ -764,13 +783,20 @@ const SIMS = [
                     { x: [Y0], y: [Y0], mode: 'markers', name: 'Old Equilibrium', marker: { color: '#f59e0b', size: 9 } },
                     { x: [Y1], y: [Y1], mode: 'markers', name: 'New Equilibrium', marker: { color: '#ef4444', size: 9 } }
                 ],
-                layout: { xaxis: { title: 'National Income (Y)', range: [0, 400] }, yaxis: { title: 'Aggregate Expenditure (AE)', range: [0, 400] } },
-                metrics: { k, kt, dySpending, dyTax, Y1 },
+                layout: { xaxis: { title: 'National Income (Y)', range: [0, top] }, yaxis: { title: 'Aggregate Expenditure (AE)', range: [0, top] } },
+                metrics: { k, kt, dySpending, dyTax, Y0, Y1, rounds },
                 readings: `<div class="reading-row"><span>Investment Multiplier (k)</span><b>${fmt(k)}</b></div>
                            <div class="reading-row"><span>Tax Multiplier (kt, contrast)</span><b>${fmt(kt)}</b></div>
                            <div class="reading-row"><span>ΔY from Spending (I+G)</span><b>₹${fmt(dySpending)}B</b></div>
                            <div class="reading-row"><span>ΔY from Tax</span><b>₹${fmt(dyTax)}B</b></div>
+                           <div class="reading-row"><span>Old Equilibrium Y</span><b>₹${fmt(Y0)}B</b></div>
                            <div class="reading-row"><span>New Equilibrium Y</span><b>₹${fmt(Y1)}B</b></div>
+                           ${Math.abs(dA) < 1e-9
+                               ? '<div class="reading-row"><span>Multiplier rounds</span><b>No change in spending, so no rounds</b></div>'
+                               : `<div class="reading-row"><span>Multiplier rounds — Round 1 = ΔI + ΔG − MPC×ΔT</span><b>₹${fmt(dA, 1)}B</b></div>
+                           ${roundRows}
+                           <div class="reading-row"><span>All rounds (ΔY = k × ΔA)</span><b>₹${fmt(k * dA, 1)}B</b></div>
+                           <div class="reading-row insight-row">🔁 Each round is MPC × the round before: of every extra rupee of income, ${fmt(c * 100, 0)} paise is spent (and becomes someone's income in the next round) and ${fmt((1 - c) * 100, 0)} paise is saved.</div>`}
                            <div class="reading-row insight-row">💡 A higher MPC means each round of spending recycles further — a bigger multiplier. The tax multiplier is always smaller in magnitude than the spending multiplier (by exactly one unit: k − |kt| = 1), because a tax change only affects spending indirectly through disposable income.</div>`
             };
         },
@@ -792,7 +818,7 @@ const SIMS = [
         syllabusIds: ['XI-A-U3-CORRELATION'],
         mode: 'datalab',
         concept: '<p>Correlation measures the strength and direction of the relationship between two variables. <b>Karl Pearson\'s coefficient (r)</b> uses the raw values; <b>Spearman\'s Rank Correlation</b> uses only each value\'s <i>rank</i> — useful when data is ordinal or when you want a quick, outlier-resistant measure. Edit the Study Hours / Test Score table below (or switch to your own numbers entirely) and both coefficients recompute live, with ranks and rank-differences shown so you can see exactly how Spearman\'s formula uses them.</p>',
-        formulas: ['Karl Pearson\'s r = Σ(x−x̄)(y−ȳ) / √[Σ(x−x̄)² · Σ(y−ȳ)²]', "Spearman's Rank r = 1 − [6Σd² / n(n²−1)], d = rank(x) − rank(y)", '−1 ≤ r ≤ +1'],
+        formulas: ['Karl Pearson\'s r = Σ(x−x̄)(y−ȳ) / √[Σ(x−x̄)² · Σ(y−ȳ)²]', "Spearman's Rank r = 1 − [6Σd² / n(n²−1)], d = rank(x) − rank(y)", 'Repeated ranks: equal values share the average rank, and Σd² gets + (m³ − m)/12 for each group of m equal values', '−1 ≤ r ≤ +1'],
         dataLab: {
             columns: [
                 { id: 'x', label: 'Study Hours / Week', type: 'number', step: 0.5, min: 0, max: 40, default: 5 },
@@ -836,7 +862,15 @@ const SIMS = [
                 }
                 const rx = ranksOf(xs), ry = ranksOf(ys);
                 const d2sum = rx.reduce((s, r, i) => s + (r - ry[i]) ** 2, 0);
-                const spearmanR = n > 1 ? 1 - (6 * d2sum) / (n * (n * n - 1)) : 0;
+                // NCERT's repeated-ranks formula: for every group of m equal
+                // values (in x or in y) add the correction (m³ − m)/12 to Σd².
+                const tieCorrection = vals => {
+                    const counts = new Map();
+                    vals.forEach(v => counts.set(v, (counts.get(v) || 0) + 1));
+                    return [...counts.values()].reduce((s, m) => s + (m ** 3 - m) / 12, 0);
+                };
+                const cf = tieCorrection(xs) + tieCorrection(ys);
+                const spearmanR = n > 1 ? Math.max(-1, Math.min(1, 1 - (6 * (d2sum + cf)) / (n * (n * n - 1)))) : 0;
                 const hasTies = new Set(xs).size < n || new Set(ys).size < n;
 
                 const strength = r => Math.abs(r) > 0.7 ? 'Strong' : Math.abs(r) > 0.3 ? 'Moderate' : 'Weak';
@@ -870,7 +904,8 @@ const SIMS = [
         },
         practice: [
             { prompt: 'Change one Test Score to an outlier (e.g. row 1 → 95) while keeping Study Hours low. What happens to Pearson\'s r vs Spearman\'s r?', hint: "Pearson's r is sensitive to the outlier's exact distance; Spearman's r only cares about its rank, so it often moves less." },
-            { prompt: 'Make two rows share the exact same Study Hours value. Watch how Spearman handles the tie.', hint: 'The Data Lab averages ("mid-ranks") tied values before computing Spearman\'s r, per the NCERT repeated-ranks method.' }
+            { prompt: 'Make two rows share the exact same Study Hours value. Watch how Spearman handles the tie.', hint: 'The tied values share the average rank (e.g. two values in 3rd and 4th place both get 3.5), and NCERT adds a correction (m³ − m)/12 to Σd² for each group of m equal values — here (2³ − 2)/12 = 0.5.' },
+            { prompt: 'Check the app in Google Sheets or Excel: press ⬇ Download CSV and open the file (Study Hours in column A, Test Score in column B). Which formula gives Karl Pearson\'s r?', hint: '=CORREL(A:A, B:B) — it should match Pearson\'s r in Live Readings. For Spearman\'s rank r, put the ranks in C and D (=RANK.AVG(A2, A:A, 1) and =RANK.AVG(B2, B:B, 1)), d² in E (=(C2-D2)^2), fill down, then =1-6*SUM(E:E)/(COUNT(A:A)^3-COUNT(A:A)). If some values repeat, add (m³ − m)/12 for each group of m equal values to SUM(E:E), as the app does.' }
         ],
         challenge: {
             prompt: 'Edit the table so that Karl Pearson\'s r comes out negative (Study Hours and Test Score move in opposite directions).',

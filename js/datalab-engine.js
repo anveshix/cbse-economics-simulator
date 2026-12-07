@@ -16,6 +16,11 @@
 //     })
 //   }
 //
+// Every Data Lab can also take its table in and out as CSV (⬆ Import CSV /
+// ⬇ Download CSV, roadmap Step 7), so a class survey kept in Google Sheets or
+// Excel goes into the app and back. The pure parts (dataLabToCSV, parseCSV,
+// dataLabRowsFromCSV) have no DOM and are tested in tools/test-curriculum.js.
+//
 // Reuses the exact same #controls-panel / #sim-dom-overlay / #readings-body
 // surfaces the simulator engine renders into, so a Data Lab is visually and
 // structurally the same app — not a bolted-on widget. See CLAUDE.md.
@@ -23,6 +28,7 @@
 
 let dataLabRows = [];
 let dataLabPrevRows = null;
+let dataLabCsvStatus = null; // { ok: boolean, text } from the last import, shown in the toolbar
 if (typeof registerStateObserver === 'function') registerStateObserver('dataLab', () => ({ rows: dataLabRows.map(r => Object.assign({}, r)) }));
 
 function dataLabEsc(s) {
@@ -96,6 +102,158 @@ function describeRowChange(sim, prevRows, nextRows) {
     return '';
 }
 
+// ── CSV in and out ──────────────────────────────────────────────
+// Header row = the column labels (in the current language, with the unit),
+// so the file reads well in Sheets. On import a header is matched to a column
+// by its id or its English or Hindi label (case, spaces and a trailing
+// "(unit)" ignored); columns with no matching header take the unused file
+// columns left to right, and a file with no header row is read by position.
+
+// A text cell that starts with = + - @ would run as a formula when the file
+// is opened in Sheets/Excel; a leading apostrophe keeps it plain text.
+function csvCell(value, isText) {
+    let s = value == null ? '' : String(value);
+    if (isText && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function dataLabToCSV(sim, rows) {
+    const cols = sim.dataLab.columns;
+    const unit = c => (c.unit ? ` (${typeof localUnit === 'function' ? localUnit(c.unit) : c.unit})` : '');
+    const lines = [cols.map(c => csvCell(dataLabColLabel(sim, c) + unit(c), true)).join(',')];
+    dataLabValidate(sim, rows).forEach(r => lines.push(cols.map(c => csvCell(r[c.id], c.type === 'text')).join(',')));
+    return lines.join('\r\n') + '\r\n';
+}
+
+// RFC 4180 CSV, plus what spreadsheets actually export: a UTF-8 BOM, CRLF or
+// LF line ends, and a semicolon or tab separator instead of a comma (picked
+// from the first line). Returns rows of trimmed strings; blank lines dropped.
+function parseCSV(text) {
+    const src = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    const firstLine = src.split(/\r?\n/)[0] || '';
+    const count = ch => firstLine.split(ch).length - 1;
+    const sep = [',', ';', '\t'].reduce((best, ch) => (count(ch) > count(best) ? ch : best), ',');
+    const rows = [];
+    let row = [], cell = '', quoted = false;
+    for (let i = 0; i < src.length; i++) {
+        const ch = src[i];
+        if (quoted) {
+            if (ch === '"' && src[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') quoted = false; else cell += ch;
+        } else if (ch === '"' && cell.trim() === '') { quoted = true; cell = ''; } else if (ch === sep) { row.push(cell.trim()); cell = ''; } else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && src[i + 1] === '\n') i++;
+            row.push(cell.trim()); rows.push(row); row = []; cell = '';
+        } else cell += ch;
+    }
+    if (cell !== '' || row.length) { row.push(cell.trim()); rows.push(row); }
+    return { rows: rows.filter(r => r.some(c => c !== '')), sep };
+}
+
+// "₹1,250", "12.5%", " 40 " → number; anything else → NaN. With a semicolon
+// separator (European Sheets/Excel) "12,5" is a decimal comma.
+function csvNumber(cell, sep) {
+    let s = String(cell).replace(/^'/, '').replace(/[₹%\s]/g, '').replace(/^Rs\.?/i, '');
+    if (sep === ';' && /^-?\d+,\d+$/.test(s)) s = s.replace(',', '.');
+    else s = s.replace(/,/g, '');
+    return s !== '' && isFinite(Number(s)) ? Number(s) : NaN;
+}
+
+// → { rows, usedHeader, unmatched: [column labels filled by position or
+// defaults], badCells, truncatedFrom } or { error: 'empty' | 'tooFew', ... }.
+function dataLabRowsFromCSV(sim, text) {
+    const cfg = sim.dataLab, cols = cfg.columns;
+    const minRows = cfg.minRows || 2, maxRows = cfg.maxRows || 30;
+    const { rows: grid, sep } = parseCSV(text);
+    if (!grid.length) return { error: 'empty' };
+    const norm = s => String(s == null ? '' : s).toLowerCase().replace(/\s*\([^)]*\)\s*$/, '').replace(/[\s_.:'"’-]+/g, '');
+    const hiLabel = c => (typeof SIM_I18N_HI !== 'undefined' && SIM_I18N_HI[sim.id] && SIM_I18N_HI[sim.id].dataLab && SIM_I18N_HI[sim.id].dataLab.columns && SIM_I18N_HI[sim.id].dataLab.columns[c.id]) || '';
+    const names = cols.map(c => [c.id, c.label, hiLabel(c), dataLabColLabel(sim, c)].filter(Boolean).map(norm));
+    const head = grid[0].map(norm);
+    const index = cols.map((c, j) => head.findIndex(h => h && names[j].includes(h)));
+    // Second pass: a shortened heading ("Household A" for "Household A — Qd")
+    // names a column when it starts exactly one still-unmatched column's label.
+    head.forEach((h, i) => {
+        if (h.length < 3 || index.includes(i)) return;
+        const hits = cols.map((c, j) => j).filter(j => index[j] < 0 && names[j].some(n => n.startsWith(h)));
+        if (hits.length === 1) index[hits[0]] = i;
+    });
+    let usedHeader = index.some(i => i >= 0);
+    // No column named, but the first row has only words where numbers belong:
+    // a header we cannot read (e.g. "P, A, B, C"). Skip it. One stray word in
+    // an otherwise numeric row is a data row with a bad cell, not a header.
+    const numCells = cols.map((c, j) => (c.type !== 'text' ? grid[0][j] : undefined)).filter(v => v !== undefined && v !== '');
+    const unreadableHeader = !usedHeader && numCells.length > 0 && numCells.every(v => isNaN(csvNumber(v, sep)));
+    const taken = new Set(index.filter(i => i >= 0));
+    const unmatched = [];
+    let next = 0;
+    cols.forEach((c, j) => {
+        if (index[j] >= 0) return;
+        while (taken.has(next)) next++;
+        index[j] = next; taken.add(next); next++;
+        if (usedHeader) unmatched.push(dataLabColLabel(sim, c));
+    });
+    let body = usedHeader || unreadableHeader ? grid.slice(1) : grid;
+    if (!body.length) return { error: 'empty' };
+    if (body.length < minRows) return { error: 'tooFew', minRows, found: body.length };
+    const truncatedFrom = body.length > maxRows ? body.length : 0;
+    body = body.slice(0, maxRows);
+    let badCells = 0;
+    const rows = body.map(line => {
+        const out = {};
+        cols.forEach((c, j) => {
+            const raw = line[index[j]] === undefined ? '' : line[index[j]];
+            if (c.type === 'text') { out[c.id] = raw.replace(/^'(?=[=+\-@])/, ''); return; }
+            const v = csvNumber(raw, sep);
+            if (isNaN(v)) { badCells++; out[c.id] = ''; } else out[c.id] = v;
+        });
+        return out;
+    });
+    usedHeader = usedHeader || unreadableHeader;
+    return { rows, usedHeader, unmatched, badCells, truncatedFrom };
+}
+
+function dataLabImportMessage(result, fileName) {
+    const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+    if (result.error === 'empty') return { ok: false, text: tEngine('engine.csvEmpty', 'That file has no data rows — nothing was changed.') };
+    if (result.error === 'tooFew') return { ok: false, text: fill(tEngine('engine.csvTooFew', 'This lab needs at least {min} rows; the file has {found}. Nothing was changed.'), { min: result.minRows, found: result.found }) };
+    const parts = [fill(tEngine('engine.csvImported', '✅ Imported {n} rows from {file}.'), { n: result.rows.length, file: fileName || 'CSV' })];
+    if (result.truncatedFrom) parts.push(fill(tEngine('engine.csvTruncated', 'Only the first {n} of {total} rows were kept (this lab’s limit).'), { n: result.rows.length, total: result.truncatedFrom }));
+    if (result.unmatched.length) parts.push(fill(tEngine('engine.csvUnmatched', 'No heading matched {cols}, so those were read by position.'), { cols: result.unmatched.join(', ') }));
+    if (result.badCells) parts.push(fill(tEngine('engine.csvBadCells', '{n} cells were not numbers and use the default value — check them in the table.'), { n: result.badCells }));
+    return { ok: true, text: parts.join(' ') };
+}
+
+function dataLabDownloadCSV(sim) {
+    if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return;
+    // The BOM makes Excel open UTF-8 (₹, Hindi labels) correctly; Sheets ignores it.
+    const blob = new Blob(['\uFEFF' + dataLabToCSV(sim, dataLabRows)], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${sim.id}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function dataLabImportFile(sim, file) {
+    if (!file || typeof FileReader === 'undefined') return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        const result = dataLabRowsFromCSV(sim, reader.result);
+        dataLabCsvStatus = dataLabImportMessage(result, file.name);
+        if (result.error) { renderDataLabTable(sim, document.getElementById('controls-panel')); return; }
+        dataLabRows = result.rows;
+        dataLabPrevRows = null; // a whole new table, not an edit: no "What changed" line
+        recomputeDataLab(sim, true);
+    };
+    reader.onerror = () => {
+        dataLabCsvStatus = { ok: false, text: tEngine('engine.csvReadError', 'Could not read that file.') };
+        renderDataLabTable(sim, document.getElementById('controls-panel'));
+    };
+    reader.readAsText(file);
+}
+
 function renderDataLabTable(sim, container) {
     const cols = sim.dataLab.columns;
     const minRows = sim.dataLab.minRows || 2;
@@ -136,7 +294,13 @@ function renderDataLabTable(sim, container) {
         <div class="datalab-toolbar">
             <button type="button" class="datalab-btn" id="datalab-add-row" ${canAdd ? '' : 'disabled'}>${tEngine('engine.addRow', '+ Add Row')}</button>
             <span class="datalab-row-count">n = ${dataLabRows.length}</span>
-        </div>`;
+        </div>
+        <div class="datalab-toolbar datalab-csv-bar">
+            <button type="button" class="datalab-btn datalab-btn--ghost" id="datalab-csv-import" title="${tEngine('engine.csvImportHint', 'Load a .csv file — e.g. from Google Sheets: File → Download → CSV')}">${tEngine('engine.csvImport', '⬆ Import CSV')}</button>
+            <button type="button" class="datalab-btn datalab-btn--ghost" id="datalab-csv-download" title="${tEngine('engine.csvDownloadHint', 'Save this table as a .csv file — open it in Google Sheets or Excel')}">${tEngine('engine.csvDownload', '⬇ Download CSV')}</button>
+            <input type="file" id="datalab-csv-file" accept=".csv,.tsv,.txt,text/csv" hidden>
+        </div>
+        <p class="datalab-csv-status${dataLabCsvStatus && !dataLabCsvStatus.ok ? ' is-error' : ''}" id="datalab-csv-status" role="status" aria-live="polite">${dataLabCsvStatus ? dataLabEsc(dataLabCsvStatus.text) : ''}</p>`;
     container.innerHTML = html;
 
     container.querySelectorAll('.datalab-cell').forEach(input => {
@@ -153,6 +317,7 @@ function renderDataLabTable(sim, container) {
         btn.addEventListener('click', () => {
             const r = parseInt(btn.dataset.row, 10);
             dataLabRows.splice(r, 1);
+            dataLabCsvStatus = null;
             recomputeDataLab(sim, true);
         });
     });
@@ -162,8 +327,17 @@ function renderDataLabTable(sim, container) {
             ? Object.assign({}, sim.dataLab.addRowDefault)
             : Object.assign({}, dataLabRows[dataLabRows.length - 1] || {});
         dataLabRows.push(template);
+        dataLabCsvStatus = null;
         recomputeDataLab(sim, true);
     });
+    const csvFile = document.getElementById('datalab-csv-file');
+    const csvImport = document.getElementById('datalab-csv-import');
+    if (csvImport && csvFile) {
+        csvImport.addEventListener('click', () => csvFile.click());
+        csvFile.addEventListener('change', () => { if (csvFile.files && csvFile.files[0]) dataLabImportFile(sim, csvFile.files[0]); csvFile.value = ''; });
+    }
+    const csvDownload = document.getElementById('datalab-csv-download');
+    if (csvDownload) csvDownload.addEventListener('click', () => dataLabDownloadCSV(sim));
     const resetBtn = document.getElementById('datalab-reset');
     if (resetBtn) {
         // Reset sits inside the same header that toggles collapse — stop
@@ -172,6 +346,7 @@ function renderDataLabTable(sim, container) {
         resetBtn.addEventListener('click', () => {
             dataLabRows = localDefaultRows(sim);
             dataLabPrevRows = null;
+            dataLabCsvStatus = null;
             recomputeDataLab(sim, true);
         });
     }
@@ -243,6 +418,7 @@ function renderDataLab(sim) {
     if (!controlsPanel || !sim.dataLab) return;
     dataLabRows = localDefaultRows(sim);
     dataLabPrevRows = null;
+    dataLabCsvStatus = null;
     renderDataLabTable(sim, controlsPanel);
     recomputeDataLab(sim, false);
 }
