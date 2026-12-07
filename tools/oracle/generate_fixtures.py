@@ -5,6 +5,8 @@ Roadmap Step 0 (docs/EXTERNAL_TOOLS_ROADMAP.md). One module per chapter:
 
     xi_micro_u7_market.py       Step 1 — market equilibrium, price controls (principle-viz)
     xi_micro_u5_market_demand.py Step 2 — individual → market demand     (principle-viz)
+    xi_micro_u5_u6_elasticity.py Step 4 — price elasticity of demand/supply, TE method (principle-viz)
+    xi_micro_u4_ppc.py          Step 5 — PPC, MRT, on/inside/outside   (principle-viz + hand rules)
     xi_micro_u5_consumer_ic.py  Step 3 — IC + budget line equilibrium   (utility-viz)
     xii_macro_u3_income.py      Step 6 — consumption, multiplier, AD = AS, gaps (macro-viz)
 
@@ -39,8 +41,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 try:
+    import xi_micro_u4_ppc
     import xi_micro_u5_consumer_ic
     import xi_micro_u5_market_demand
+    import xi_micro_u5_u6_elasticity
     import xi_micro_u7_market
     import xii_macro_u3_income
 except ImportError as err:
@@ -54,7 +58,14 @@ except ImportError as err:
 from common import PROBLEMS, dump
 
 FIXTURE_DIR = HERE / "fixtures"
-CHAPTERS = (xi_micro_u7_market, xi_micro_u5_market_demand, xi_micro_u5_consumer_ic, xii_macro_u3_income)
+CHAPTERS = (
+    xi_micro_u7_market,
+    xi_micro_u5_market_demand,
+    xi_micro_u5_consumer_ic,
+    xi_micro_u5_u6_elasticity,
+    xi_micro_u4_ppc,
+    xii_macro_u3_income,
+)
 
 
 def main() -> int:

@@ -15,7 +15,8 @@
             equilibriumPrice: 'संतुलन कीमत', equilibriumQuantity: 'संतुलन मात्रा',
             demandShift: 'निवल माँग शिफ्ट', supplyShift: 'निवल आपूर्ति शिफ्ट (+ = आपूर्ति घटी)'
         },
-        'micro-elasticity': { substitutes: 'निकट स्थानापन्नों की संख्या' },
+        'micro-elasticity': { substitutes: 'निकट स्थानापन्नों की संख्या', Q: 'माँगी गई मात्रा', TE: 'कुल व्यय (P × Q)', choke: 'अवरोध कीमत (choke price)' },
+        'micro-elasticity-supply': { Q: 'पूर्ति की गई मात्रा' },
         'macro-gdp': {
             consumption: 'उपभोग व्यय', wages: 'कारक भुगतान', saving: 'बचत (S)', investment: 'निवेश (I)',
             g: 'सरकारी व्यय (G)', nx: 'निवल निर्यात (X − M)', taxes: 'कर (T)', exportsVal: 'निर्यात (X)',

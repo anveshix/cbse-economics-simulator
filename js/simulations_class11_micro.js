@@ -95,7 +95,9 @@ if (typeof SIMS !== 'undefined') {
                                <div class="reading-row"><span>Point (X, Y)</span><b>(${fmt(X, 1)}, ${fmt(Y, 1)})</b></div>
                                <div class="reading-row"><span>Opportunity Cost of 1 more X (in Y)</span><b>${v.pointType === 'on' ? fmt(mrt) : v.pointType === 'inefficient' ? '0 — idle resources: more X costs no Y' : 'not defined — this point cannot be produced'}</b></div>
                                ${xCapped ? `<div class="reading-row"><span>Note</span><b>X = ${v.x} is more than this economy can make — with all resources in X it makes at most ${C}, so X is taken as ${C}.</b></div>` : ''}
-                               <div class="reading-row insight-row">💡 ${note} ON the frontier at X=${X0}, giving up ${fmt(mrt)} units of Y buys one more unit of X — and that cost keeps rising as X increases, because resources are progressively less suited to producing X.</div>`
+                               <div class="reading-row insight-row">💡 ${note} ${X0 >= C
+                                   ? `ON the frontier at X=${X0}, every resource is already making X (Y = 0), so no more X can be made at all. The MRT here, ${fmt(mrt)}, is the slope at the very end of the curve — the highest opportunity cost on the whole PPF.`
+                                   : `ON the frontier at X=${X0}, giving up ${fmt(mrt)} units of Y buys one more unit of X — and that cost keeps rising as X increases, because resources are progressively less suited to producing X.`}</div>`
                 };
             },
             tlm: {
@@ -126,7 +128,7 @@ if (typeof SIMS !== 'undefined') {
                 }
             },
             practice: [
-                { prompt: 'With Point Type = "On the Frontier", raise Good X output from 5 to 25. Does the Opportunity Cost of X rise or fall?', hint: 'It rises steadily (MRT = 2X/C) — the Law of Increasing Opportunity Cost, visible directly in the readings panel.' },
+                { prompt: 'With Point Type = "On the Frontier", raise Good X output from 5 to 20. Does the Opportunity Cost of X rise or fall?', hint: 'It rises steadily (MRT = 2X/C) — the Law of Increasing Opportunity Cost, visible directly in the readings panel.' },
                 { prompt: 'Switch Point Type to "Inside (Inefficient)" at the same X. What real-world situation does this represent?', hint: 'Unemployed resources, or resources not used in their most productive way — the economy is producing less than it could of both goods.' }
             ],
             challenge: {
@@ -409,6 +411,7 @@ if (typeof SIMS !== 'undefined') {
         },
         {
             id: 'micro-elasticity-supply',
+            metricLabels: { Q: 'Quantity Supplied' },
             module: 'micro',
             title: 'Price Elasticity of Supply',
             desc: 'See how the time period a producer has to respond changes how elastic supply is.',
@@ -446,7 +449,7 @@ if (typeof SIMS !== 'undefined') {
                 const Q = c + d * P; // > 0 for every price on the slider (P ≥ ₹5)
                 const Es = d * (P / Q);
                 const ps = range(20).map(i => i * 5);
-                const label = Es > 1 ? 'Elastic' : Es < 1 ? 'Inelastic' : 'Unit Elastic';
+                const label = Math.abs(Es - 1) <= 1e-9 ? 'Unit Elastic' : Es > 1 ? 'Elastic' : 'Inelastic';
                 // The whole teaching point of this concept is a COMPARISON —
                 // "the same price change gets a bigger quantity response the
                 // more time producers have" — which a single curve that gets
@@ -465,7 +468,7 @@ if (typeof SIMS !== 'undefined') {
                 return {
                     traces,
                     layout: { xaxis: { title: 'Quantity Supplied', range: [0, 200] }, yaxis: { title: 'Price (₹)', range: [0, 100] } },
-                    metrics: { Es, period: v.period },
+                    metrics: { Es, period: v.period, Q },
                     readings: `<div class="reading-row"><span>Quantity Supplied</span><b>${fmt(Q)}</b></div>
                                <div class="reading-row"><span>Price Elasticity of Supply (Es)</span><b>${fmt(Es)}</b></div>
                                <div class="reading-row"><span>Classification</span><b>${label}</b></div>

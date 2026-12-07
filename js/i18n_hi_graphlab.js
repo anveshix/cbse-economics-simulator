@@ -537,6 +537,12 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
         ['Opportunity cost', 'अवसर लागत'],
         ['units of Y per unit of X', 'Y इकाइयाँ प्रति X इकाई'],
         ['Y sacrificed for 1 more X', 'Y त्यागी गई 1 अतिरिक्त X के लिए'],
+        ['none — this much X cannot be made', 'कोई नहीं — इतना X बन ही नहीं सकता'],
+        ['not defined — no PPC point at this X', 'परिभाषित नहीं — इस X पर PPC का कोई बिंदु नहीं'],
+        ['not defined — the PPC is vertical here', 'परिभाषित नहीं — यहाँ PPC ऊर्ध्वाधर है'],
+        ['0 — idle resources: more X costs no Y', '0 — बेकार संसाधन: अधिक X के लिए कोई Y नहीं छोड़ना पड़ता'],
+        ['not defined — this point cannot be produced', 'परिभाषित नहीं — यह बिंदु उत्पादित नहीं हो सकता'],
+        ['not defined — all resources already make X', 'परिभाषित नहीं — सारे संसाधन पहले से X बना रहे हैं'],
         ['units', 'इकाई']
     ];
 

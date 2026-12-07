@@ -506,7 +506,10 @@ a framework the project never had:
 - **Test** also runs `tools/test-oracle.js`: an independent checker. The committed answers
   in `tools/oracle/fixtures/*.json` were computed by the Python libraries principle-viz,
   utility-viz and macro-viz from each simulator's shown formulas; the app's `compute()`/`model()` must match them, and so
-  must Graph Lab scenario notes and verdicts. Python is needed only to regenerate the
+  must Graph Lab scenario notes and verdicts, the readings-panel labels (e.g. "Elastic",
+  "INSIDE the PPC") and "not defined" (null) values. Covered: market equilibrium and
+  controls, market demand, IC equilibrium, price elasticity of demand/supply, PPC/MRT, and
+  the Keynesian cross (2,696 cases). Python is needed only to regenerate the
   answers after a deliberate model change (`npm run oracle:fixtures`); see
   `tools/oracle/README.md`.
 - **Build** → there is nothing to bundle; "build" means `tools/smoke.js` (a Playwright
