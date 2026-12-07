@@ -66,7 +66,8 @@ if (typeof SIMS !== 'undefined') {
             },
             practice: [
                 { prompt: 'Add one very high outlier (e.g. 99) as a new row. Which measure moves the most — Mean, Median or Mode?', hint: 'Mean moves the most (it uses every value); Median barely moves; Mode is unaffected unless 99 repeats.' },
-                { prompt: 'Edit the data so exactly two different values are tied for most frequent.', hint: 'Give two different Marks values the same frequency (e.g. three students score 52 AND three score 60) — the readings panel will list both as the mode.' }
+                { prompt: 'Edit the data so exactly two different values are tied for most frequent.', hint: 'Give two different Marks values the same frequency (e.g. three students score 52 AND three score 60) — the readings panel will list both as the mode.' },
+                { prompt: 'Check the app in Google Sheets or Excel: press ⬇ Download CSV and open the file (Student in column A, Marks in column B). Which formulas give the Mean, Median and Mode?', hint: '=AVERAGE(B:B), =MEDIAN(B:B) and =MODE(B:B). They should match Live Readings. If two values tie for the mode, MODE shows only the first; =MODE.MULT(B:B) lists them all. If every value is different, MODE gives #N/A — the app says No mode.' }
             ],
             challenge: {
                 prompt: 'Edit the marks so Mean, Median and Mode are all different from one another.',
@@ -184,7 +185,8 @@ if (typeof SIMS !== 'undefined') {
             },
             practice: [
                 { prompt: 'Add several new observations all just above the current maximum. What happens to the Modal Class?', hint: 'New class intervals stretch to cover the new max — watch whether enough of them land in the top class to make it the new mode.' },
-                { prompt: 'Make all your observations identical. What happens to the Histogram?', hint: 'Class Width collapses toward a single point and every observation lands in one class — a reminder that Range=0 is a degenerate case the lab guards against crashing on.' }
+                { prompt: 'Make all your observations identical. What happens to the Histogram?', hint: 'Class Width collapses toward a single point and every observation lands in one class — a reminder that Range=0 is a degenerate case the lab guards against crashing on.' },
+                { prompt: 'Check the frequency table in Google Sheets or Excel: press ⬇ Download CSV and open the file (observations in column A). How do you count the observations in one class, say 20–30?', hint: '=COUNTIFS(A:A, ">=20", A:A, "<30") — the lower limit is included and the upper limit is not (exclusive method), as in the app. For the last class include the upper limit too: "<=". =MIN(A:A) and =MAX(A:A) give the range the app splits into equal classes.' }
             ],
             challenge: {
                 prompt: 'Edit the data so the highest class interval (not the lowest or middle) becomes the Modal Class.',
@@ -236,7 +238,8 @@ if (typeof SIMS !== 'undefined') {
                 }
             },
             practice: [
-                { prompt: 'Increase one category until it is more than half the total. Watch both diagrams update from the same table.', hint: 'The bar for that category grows tallest, and its pie slice passes the halfway point of the circle — both driven by the same edit.' }
+                { prompt: 'Increase one category until it is more than half the total. Watch both diagrams update from the same table.', hint: 'The bar for that category grows tallest, and its pie slice passes the halfway point of the circle — both driven by the same edit.' },
+                { prompt: 'Check the pie diagram in Google Sheets or Excel: press ⬇ Download CSV and open the file (Category in A, Value in B). Which formulas give each category\'s share and its pie angle?', hint: 'Share: =B2/SUM(B:B)*100 (%). Angle: =B2/SUM(B:B)*360 (degrees). Fill both down — the shares add to 100% and the angles to 360°.' }
             ],
             challenge: {
                 prompt: 'Make the largest category account for more than 50% of the total.',

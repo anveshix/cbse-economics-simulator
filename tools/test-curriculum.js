@@ -48,6 +48,7 @@ const FILES = [
     'js/explorer-engine.js',
     'js/graph-lab-engine.js',
     'js/story-mode.js',
+    'js/graph-export.js',
     'js/simulations.js',
     'js/simulations_extended.js',
     'js/simulations_class11_micro.js',
@@ -1298,6 +1299,100 @@ function extractNodePos(html, label) {
     delete context.__qsim;
 })();
 
+// ── Data Lab CSV in and out (js/datalab-engine.js, roadmap Step 7) ─────
+// A table must survive Download → Sheets → Import unchanged, in both
+// languages; real spreadsheet exports (BOM, CRLF, semicolons, tabs, quoted
+// commas, "₹1,250") must read correctly; and a text cell must never reach a
+// spreadsheet as a live formula.
+(function testDataLabCsv() {
+    const toCSV = context.dataLabToCSV, fromCSV = context.dataLabRowsFromCSV, parse = context.parseCSV;
+    const labs = SIMS.filter(s => s.mode === 'datalab' && s.dataLab);
+    ok(labs.length >= 9, `CSV: found ${labs.length} Data Labs`);
+    ['en', 'hi'].forEach(lang => {
+        vm.runInContext(`mergeSimTranslations(); currentLang = "${lang}";`, context);
+        try {
+            labs.forEach(sim => {
+                const rows = vm.runInContext('localDefaultRows', context)(sim);
+                const want = JSON.stringify(dataLabValidate(sim, rows));
+                const csv = toCSV(sim, rows);
+                ok(parse(csv).rows[0].length === sim.dataLab.columns.length, `CSV ${lang}: ${sim.id} header names every column`);
+                const back = fromCSV(sim, csv);
+                ok(!back.error && back.usedHeader && back.unmatched.length === 0 && back.badCells === 0, `CSV ${lang}: ${sim.id} reads its own file by header (${JSON.stringify(back.error || back.unmatched)})`);
+                ok(!back.error && JSON.stringify(dataLabValidate(sim, back.rows)) === want, `CSV ${lang}: ${sim.id} round-trips Download → Import unchanged`);
+                // The same table with its columns in reverse order still lands in the right columns.
+                const q = c => (/[",]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c);
+                const reversed = parse(csv).rows.map(r => r.slice().reverse().map(q).join(',')).join('\n');
+                const rev = fromCSV(sim, reversed);
+                ok(!rev.error && JSON.stringify(dataLabValidate(sim, rev.rows)) === want, `CSV ${lang}: ${sim.id} matches columns by heading, not position`);
+            });
+        } finally { vm.runInContext('currentLang = "en";', context); }
+    });
+
+    const md = findSim('micro-market-demand'), ct = findSim('stats-central-tendency'), idx = findSim('stats-index-numbers');
+    // Spreadsheet quirks.
+    const p1 = parse('\uFEFFa;b\r\n"1;5";"he said ""hi"""\r\n\r\n');
+    ok(p1.sep === ';' && JSON.stringify(p1.rows) === JSON.stringify([['a', 'b'], ['1;5', 'he said "hi"']]), 'CSV: BOM, CRLF, semicolons, quotes and blank lines parse');
+    ok(parse('x\ty\n1\t2\n').sep === '\t', 'CSV: a tab-separated paste is detected');
+    const money = fromCSV(idx, 'Commodity,Base Year Price,Current Year Price\nRice,"₹1,250",₹1300\nOil,40,44\nDal,90,99\n');
+    ok(!money.error && money.rows[0].p0 === 1250 && money.rows[0].p1 === 1300 && money.badCells === 0, 'CSV: "₹1,250" reads as 1250');
+    const euro = fromCSV(idx, 'Commodity;Base Year Price;Current Year Price\nRice;12,5;13,5\nOil;40;44\nDal;90;99\n');
+    ok(!euro.error && euro.rows[0].p0 === 12.5, 'CSV: a decimal comma reads correctly in a semicolon file');
+    // No header: read by position. A header in words we cannot match: skipped, read by position.
+    const bare = fromCSV(md, '12,0,0,0\n10,2,0,0\n8,4,3,0\n');
+    ok(!bare.error && !bare.usedHeader && bare.rows.length === 3 && bare.rows[2].qb === 3, 'CSV: a file with no header row is read by position');
+    const foreign = fromCSV(md, 'P,A,B,C\n12,0,0,0\n10,2,0,0\n8,4,3,0\n');
+    ok(!foreign.error && foreign.rows.length === 3 && foreign.rows[0].price === 12, 'CSV: an unreadable header row is skipped, columns read by position');
+    // Partial header: "Name, Marks" — Marks is matched, the name column takes what is left.
+    const partial = fromCSV(ct, 'Name,Marks\nAsha,52\nRavi,61\nMeena,47\nSoham,70\n');
+    ok(!partial.error && partial.rows[1].label === 'Ravi' && partial.rows[1].value === 61 && partial.unmatched.length === 1, `CSV: a matched heading wins; the unmatched column is read from the column left over (${JSON.stringify(partial)})`);
+    // Shortened headings, as a student types them in Sheets.
+    const short = fromCSV(md, 'Household C,Price,Household A,Household B\n0,12,0,0\n0,10,2,0\n2,6,6,6\n');
+    ok(!short.error && short.unmatched.length === 0 && short.rows[2].qc === 2 && short.rows[2].price === 6 && short.rows[1].qa === 2, 'CSV: shortened headings ("Household A") still find their columns');
+    // Limits and bad cells.
+    ok(fromCSV(md, '').error === 'empty' && fromCSV(md, 'Price (₹ per unit)\n').error === 'empty', 'CSV: an empty file or a header alone changes nothing');
+    ok(fromCSV(md, '10,1,1,1\n8,2,2,2\n').error === 'tooFew', 'CSV: fewer rows than the lab needs changes nothing');
+    const many = fromCSV(md, Array.from({ length: 20 }, (_, i) => `${20 - i},${i},0,0`).join('\n'));
+    ok(!many.error && many.rows.length === md.dataLab.maxRows && many.truncatedFrom === 20, 'CSV: rows beyond the lab limit are cut, and the student is told');
+    const bad = fromCSV(md, '12,0,0,abc\n10,2,0,0\n8,4,3,0\n');
+    ok(!bad.error && bad.badCells === 1 && dataLabValidate(md, bad.rows)[0].qc === 0, 'CSV: a non-number cell is counted and falls back to the column default');
+    // Formula injection: a text cell starting with = or + must not reach Sheets as a formula, and comes back as typed.
+    const evil = [{ label: '=HYPERLINK("http://x","y")', value: 50 }, { label: '+1', value: 60 }, { label: 'Ravi, Jr.', value: 70 }, { label: 'Asha', value: 80 }];
+    const evilCsv = toCSV(ct, evil);
+    ok(!/(^|,)[=+]/m.test(evilCsv) && evilCsv.includes('"\'=HYPERLINK(""http://x"",""y"")"') && evilCsv.includes('"Ravi, Jr."'), 'CSV: text that looks like a formula is written as plain text; commas are quoted');
+    const evilBack = fromCSV(ct, evilCsv);
+    ok(!evilBack.error && evilBack.rows[0].label === '=HYPERLINK("http://x","y")' && evilBack.rows[1].label === '+1' && evilBack.rows[2].label === 'Ravi, Jr.', 'CSV: those cells come back exactly as typed');
+    // Messages exist in both languages.
+    const I18N = vm.runInContext('I18N_HI', context);
+    ['csvImport', 'csvDownload', 'csvImported', 'csvTruncated', 'csvUnmatched', 'csvBadCells', 'csvEmpty', 'csvTooFew', 'csvReadError', 'csvImportHint', 'csvDownloadHint'].forEach(k => {
+        ok(/[\u0900-\u097F]/.test(I18N[`engine.${k}`] || ''), `CSV: engine.${k} has Hindi text`);
+    });
+    const msg = context.dataLabImportMessage({ rows: [1, 2, 3], unmatched: [], badCells: 2, truncatedFrom: 0 }, 'survey.csv');
+    ok(msg.ok && msg.text.includes('3') && msg.text.includes('survey.csv') && msg.text.includes('2') && !/\{\w+\}/.test(msg.text), 'CSV: the import message fills in its numbers');
+})();
+
+// ── Save graph as PNG / SVG (js/graph-export.js, roadmap Step 8) ──────
+(function testGraphExport() {
+    const kind = context.graphExportKind, name = context.graphExportFileName, urls = context.svgLocalUrlRefs;
+    const el = (cls, data, inner) => ({
+        classList: { contains: c => (cls || []).includes(c) }, data,
+        querySelector: sel => (sel.split(',').map(x => x.trim()).some(x => inner.includes(x)) ? {} : null)
+    });
+    ok(kind(el(['js-plotly-plot'], [{}], [])) === 'plotly', 'Graph export: a Plotly chart (Simulator / Data Lab) is saved through Plotly');
+    ok(kind(el([], undefined, ['svg.gl-svg'])) === 'svg', 'Graph export: a Graph Lab diagram is saved as SVG');
+    ok(kind(el([], undefined, ['svg.flow-diagram'])) === 'svg', 'Graph export: the circular-flow diagram is saved as SVG');
+    ok(kind(el([], undefined, ['svg'])) === null, 'Graph export: an icon SVG (Concept Explorer card) is not a graph');
+    ok(kind(el(['js-plotly-plot'], [{}], []), { mode: 'explorer' }) === null && kind(null) === null, 'Graph export: nothing to save on an Explorer or an empty screen');
+    ok(name({ id: 'micro-market-demand' }, 'png', new Date(2026, 11, 6)) === 'micro-market-demand-2026-12-06.png', 'Graph export: the file is named after the sim and the date');
+    ok(name(null, 'svg', new Date(2026, 0, 2)) === 'graph-2026-01-02.svg', 'Graph export: a safe name when no sim is open');
+    ok(urls('url("https://x.e2b.app/index.html#gl-axis-arrow")') === 'url(#gl-axis-arrow)' && urls('url(#a)') === 'url(#a)' && urls('none') === 'none', 'Graph export: marker references point inside the saved file');
+    const I18N = vm.runInContext('I18N_HI', context);
+    ['common.savePng', 'common.savePngHint', 'common.saveSvgHint', 'engine.graphSaved', 'engine.graphSaveFailed', 'engine.graphNone'].forEach(k => {
+        ok(/[\u0900-\u097F]/.test(I18N[k] || ''), `Graph export: ${k} has Hindi text`);
+    });
+    const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    ok(/data-graph-export="png"/.test(html) && /data-graph-export="svg"/.test(html) && /js\/graph-export\.js\?v=\d+/.test(html), 'Graph export: index.html has both buttons and loads js/graph-export.js');
+})();
+
 // ── Economic-correctness audit regressions ──────────────────────────
 // Each block states the economic RULE (not the current number) behind one
 // of the 14 audit findings, so the error cannot quietly come back. See
@@ -1583,6 +1678,13 @@ function extractNodePos(html, label) {
     const r = sim.dataLab.calculate(perfect);
     approx(r.metrics.pearsonR, 1, 1e-6, "Correlation: perfectly linear data gives Pearson r = 1");
     approx(r.metrics.spearmanR, 1, 1e-6, "Correlation: perfectly monotonic data gives Spearman r = 1");
+    // NCERT repeated ranks: x = 1, 2, 2, 3, 4 → ranks 1, 2.5, 2.5, 4, 5; y = 2, 1, 4, 3, 5 → ranks 2, 1, 4, 3, 5.
+    // Σd² = 1 + 2.25 + 2.25 + 1 + 0 = 6.5; one pair of equal x adds (2³ − 2)/12 = 0.5 → rs = 1 − 6·7/(125 − 5) = 0.65.
+    {
+        const corrSim = findSim('stats-correlation');
+        const tied = corrSim.dataLab.calculate(dataLabValidate(corrSim, [1, 2, 2, 3, 4].map((x, i) => ({ x, y: [2, 1, 4, 3, 5][i] }))));
+        approx(tied.metrics.spearmanR, 0.65, 1e-9, 'Correlation: repeated ranks use NCERT\'s correction (m³ − m)/12 (rs = 0.65)');
+    }
     // y = 2x exactly ⇒ the least-squares best-fit line drawn on the scatter
     // must recover slope=2, intercept=0 exactly, not merely "close to r=1".
     approx(r.metrics.slope, 2, 1e-9, 'Correlation: best-fit line slope matches y=2x exactly');
@@ -2106,6 +2208,8 @@ console.log(`Dynamic readings translation coverage: ${readingsDictCoverage} sims
 // ── The Living Economy (js/life-engine.js + js/life-worlds-*.js) ──
 require('./test-life.js')({ context, ok, SIMS, CURRICULUM_NODES });
 require('./test-circular-flow-3d.js')({ context, ok, SIMS });
+// Independent oracle (principle-viz) answers — see tools/oracle/ and docs/EXTERNAL_TOOLS_ROADMAP.md.
+require('./test-oracle.js')({ ok, SIMS });
 
 console.log(`\n${checks} assertions run, ${failures} failed, ${warnings} warnings.`);
 if (failures > 0) {

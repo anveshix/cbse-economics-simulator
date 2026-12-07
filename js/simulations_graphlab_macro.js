@@ -140,7 +140,17 @@ SIMS.push({
                 curves.push({ id: 'adf', label: 'AD needed for Y_F', color: '#94a3b8', width: 2, dash: '5 5', pts: line(y => need + v.mpc * y), labelAt: 'end', labelDx: -128, labelDy: -8 });
             }
 
-            const points = [{ id: 'e', x: Math.min(yStar, 990), y: Math.min(yStar, 990), label: 'E (AD = AS)', color: '#7c3aed', xTick: `Y*=${fmt(Math.min(yStar, 9999), 0)}`, yTick: `${fmt(Math.min(yStar, 9999), 0)}` }];
+            // E is drawn only where it really is. It used to be pinned at
+            // (990, 990) whenever Y* passed the axes (e.g. C̄ + I = 400 with
+            // MPC = 0.9 gives Y* = 4000), so the dot sat at the wrong income
+            // while its tick said 4000. Beyond Y_F, E is the income AD WOULD
+            // reach, which output cannot: say so on the label.
+            const eOnChart = yStar <= 1000;
+            const points = eOnChart
+                ? [{ id: 'e', x: yStar, y: yStar, label: isInfl ? 'E (unattainable)' : 'E (AD = AS)', labelDx: -118, labelDy: -12, color: '#7c3aed', xTick: `Y*=${fmt(yStar, 0)}`, yTick: `${fmt(yStar, 0)}` }]
+                : [];
+            const offChart = eOnChart ? '' : ` E itself, at Y* = ₹${fmt(yStar, 0)} cr, lies beyond the drawn axes (0–1000), so it is not shown.`;
+            const offChartHi = eOnChart ? '' : ` स्वयं E, Y* = ₹${fmt(yStar, 0)} करोड़ पर, खींचे गए अक्षों (0–1000) से बाहर है, इसलिए दिखाया नहीं गया।`;
             if (isInfl || isDefl) points.push({ id: 'f', x: v.yf, y: v.yf, label: 'F', color: '#16a34a', drop: false });
 
             const arrows = [];
@@ -183,7 +193,7 @@ SIMS.push({
                             ? 'DEFICIENT DEMAND → <b>Deflationary Gap</b> of ₹' + fmt(-gap, 0) + ' crore'
                             : '✔ Equilibrium is AT full employment — <b>no gap</b>',
                     detail: isInfl
-                        ? `At Y<sub>F</sub> = ₹${fmt(v.yf, 0)} cr, AD is ₹${fmt(adAtYf, 0)} cr — <b>above</b> what the economy can actually produce. Output cannot rise past Y<sub>F</sub>, so the excess demand spends itself on <b>rising prices</b>, not more goods. The gap is the <b>vertical</b> distance at Y<sub>F</sub>, and it is ₹${fmt(gap, 0)} cr. Correction: <b>contractionary</b> policy — cut government spending, raise taxes, raise repo/CRR/SLR. To close it, autonomous expenditure must fall by ₹${fmt(gap, 0)} cr (which cuts income by gap × multiplier = ₹${fmt(gap * k, 0)} cr).`
+                        ? `At Y<sub>F</sub> = ₹${fmt(v.yf, 0)} cr, AD is ₹${fmt(adAtYf, 0)} cr — <b>above</b> what the economy can actually produce. Output cannot rise past Y<sub>F</sub>, so the excess demand spends itself on <b>rising prices</b>, not more goods. The gap is the <b>vertical</b> distance at Y<sub>F</sub>, and it is ₹${fmt(gap, 0)} cr. Correction: <b>contractionary</b> policy — cut government spending, raise taxes, raise repo/CRR/SLR. To close it, autonomous expenditure must fall by ₹${fmt(gap, 0)} cr (which cuts income by gap × multiplier = ₹${fmt(gap * k, 0)} cr).${offChart}`
                         : isDefl
                             ? `At Y<sub>F</sub> = ₹${fmt(v.yf, 0)} cr, AD is only ₹${fmt(adAtYf, 0)} cr — <b>short</b> of what would buy full-employment output. Firms find stocks piling up, cut production, and equilibrium settles at Y* = ₹${fmt(yStar, 0)} cr, <b>below</b> Y<sub>F</sub>, leaving <b>involuntary unemployment</b>. The gap is the <b>vertical</b> shortfall at Y<sub>F</sub>: ₹${fmt(-gap, 0)} cr. Correction: <b>expansionary</b> policy — raise government spending, cut taxes, cut repo/CRR/SLR. Autonomous expenditure must rise by ₹${fmt(-gap, 0)} cr, which raises income by ₹${fmt(-gap * k, 0)} cr through the multiplier of ${fmt(k, 2)}.`
                             : `AD cuts the 45° line exactly at Y<sub>F</sub> = ₹${fmt(v.yf, 0)} cr, so aggregate demand is precisely enough to buy full-employment output — neither gap exists. Drag the AD line up to create excess demand, or down to create deficient demand, and watch the gap appear as a vertical segment at Y<sub>F</sub>.`,
@@ -194,7 +204,7 @@ SIMS.push({
                                 ? 'अभावी माँग → ₹' + fmt(-gap, 0) + ' करोड़ का <b>अवस्फीतिक अंतराल</b>'
                                 : '✔ संतुलन पूर्ण रोज़गार पर है — <b>कोई अंतराल नहीं</b>',
                         detail: isInfl
-                            ? `Y<sub>F</sub> = ₹${fmt(v.yf, 0)} करोड़ पर AD ₹${fmt(adAtYf, 0)} करोड़ है — अर्थव्यवस्था वास्तव में जितना उत्पादन कर सकती है उससे <b>अधिक</b>। उत्पादन Y<sub>F</sub> से आगे नहीं बढ़ सकता, इसलिए अधिमाँग अधिक वस्तुओं में नहीं, <b>बढ़ती कीमतों</b> में खप जाती है। अंतराल Y<sub>F</sub> पर <b>ऊर्ध्वाधर</b> दूरी है, और यह ₹${fmt(gap, 0)} करोड़ है। सुधार: <b>संकुचनकारी</b> नीति — सरकारी व्यय घटाएँ, कर बढ़ाएँ, रेपो/CRR/SLR बढ़ाएँ। इसे पाटने के लिए स्वायत्त व्यय ₹${fmt(gap, 0)} करोड़ घटना चाहिए (जिससे आय अंतराल × गुणक = ₹${fmt(gap * k, 0)} करोड़ घटती है)।`
+                            ? `Y<sub>F</sub> = ₹${fmt(v.yf, 0)} करोड़ पर AD ₹${fmt(adAtYf, 0)} करोड़ है — अर्थव्यवस्था वास्तव में जितना उत्पादन कर सकती है उससे <b>अधिक</b>। उत्पादन Y<sub>F</sub> से आगे नहीं बढ़ सकता, इसलिए अधिमाँग अधिक वस्तुओं में नहीं, <b>बढ़ती कीमतों</b> में खप जाती है। अंतराल Y<sub>F</sub> पर <b>ऊर्ध्वाधर</b> दूरी है, और यह ₹${fmt(gap, 0)} करोड़ है। सुधार: <b>संकुचनकारी</b> नीति — सरकारी व्यय घटाएँ, कर बढ़ाएँ, रेपो/CRR/SLR बढ़ाएँ। इसे पाटने के लिए स्वायत्त व्यय ₹${fmt(gap, 0)} करोड़ घटना चाहिए (जिससे आय अंतराल × गुणक = ₹${fmt(gap * k, 0)} करोड़ घटती है)।${offChartHi}`
                             : isDefl
                                 ? `Y<sub>F</sub> = ₹${fmt(v.yf, 0)} करोड़ पर AD केवल ₹${fmt(adAtYf, 0)} करोड़ है — पूर्ण-रोज़गार उत्पादन को खरीदने के लिए <b>कम</b>। फ़र्मों के पास बिना बिका स्टॉक जमा होता है, वे उत्पादन घटाती हैं, और संतुलन Y* = ₹${fmt(yStar, 0)} करोड़ पर, Y<sub>F</sub> से <b>नीचे</b> टिकता है — जिससे <b>अनैच्छिक बेरोज़गारी</b> बनी रहती है। अंतराल Y<sub>F</sub> पर <b>ऊर्ध्वाधर</b> कमी है: ₹${fmt(-gap, 0)} करोड़। सुधार: <b>विस्तारकारी</b> नीति — सरकारी व्यय बढ़ाएँ, कर घटाएँ, रेपो/CRR/SLR घटाएँ। स्वायत्त व्यय ₹${fmt(-gap, 0)} करोड़ बढ़ना चाहिए, जो ${fmt(k, 2)} के गुणक से आय को ₹${fmt(-gap * k, 0)} करोड़ बढ़ाता है।`
                                 : `AD, 45° रेखा को ठीक Y<sub>F</sub> = ₹${fmt(v.yf, 0)} करोड़ पर काटती है, इसलिए समग्र माँग पूर्ण-रोज़गार उत्पादन खरीदने के लिए बिल्कुल पर्याप्त है — कोई अंतराल नहीं। अधिमाँग बनाने के लिए AD रेखा ऊपर, या अभावी माँग के लिए नीचे खींचें, और Y<sub>F</sub> पर अंतराल को ऊर्ध्वाधर खंड के रूप में उभरते देखें।`
@@ -322,6 +332,16 @@ SIMS.push({
             const be = v.cbar / (1 - v.mpc);
             const c = C(v.y), s = S(v.y);
             const apc = c / v.y, aps = s / v.y;
+            // "At break-even" only when S really is 0 (to the ₹ cr shown). It
+            // used to be any income within ₹12 cr of break-even, so with the
+            // ₹10 cr slider step the banner said "S = 0, APC = 1" at Y = 190
+            // and 210 while the readings showed S = −3 and +3.
+            const atBE = Math.abs(s) < 0.5;
+            const onChart = val => val >= -100 && val <= 600;
+            const hidden = [!onChart(be) && `break-even (₹${fmt(be, 0)} cr)`, !onChart(c) && `C (₹${fmt(c, 0)} cr)`, !onChart(s) && `S (−₹${fmt(-s, 0)} cr)`].filter(Boolean);
+            const hiddenHi = [!onChart(be) && `सम-विच्छेद (₹${fmt(be, 0)} करोड़)`, !onChart(c) && `C (₹${fmt(c, 0)} करोड़)`, !onChart(s) && `S (−₹${fmt(-s, 0)} करोड़)`].filter(Boolean);
+            const offChart = hidden.length ? ` Not shown because it lies beyond the drawn axes: ${hidden.join(', ')}.` : '';
+            const offChartHi = hiddenHi.length ? ` खींचे गए अक्षों से बाहर होने के कारण नहीं दिखाया गया: ${hiddenHi.join(', ')}।` : '';
 
             const line = f => { const o = []; for (let y = 0; y <= 600; y += 20) { const val = f(y); if (val >= -100 && val <= 600) o.push([y, val]); } return o; };
 
@@ -332,13 +352,19 @@ SIMS.push({
                     { id: 's', label: 'S = −C̄ + (1−b)Y', color: '#16a34a', width: 3, pts: line(S) },
                     { id: 'zero', label: '', color: '#cbd5e1', width: 1.6, pts: [[0, 0], [600, 0]] }
                 ],
+                // A point is drawn only if it lies inside the axes; otherwise
+                // it would be painted in the margin with stray drop lines.
                 points: [
                     { id: 'be', x: be, y: be, label: 'Break-even (S = 0, APC = 1)', color: '#dc2626', xTick: `${fmt(be, 0)}`, yTick: `${fmt(be, 0)}` },
                     { id: 'c', x: v.y, y: c, label: 'C', color: '#2563eb', drop: false },
                     { id: 's', x: v.y, y: s, label: 'S', color: '#16a34a', drop: false }
-                ],
-                arrows: [{
-                    from: [v.y, s], to: [v.y, c], color: s < 0 ? '#ea580c' : '#7c3aed', bend: 0, labelDy: -10,
+                ].filter(p => onChart(p.y)),
+                // Saving (or dissaving) is the VERTICAL gap between the 45° line
+                // and C at this income: |Y − C| = |S|. The arrow used to run from
+                // the S point up to the C point — a length of C − S, which is
+                // not S (at the defaults a ₹240 cr arrow labelled "Saving ₹30 cr").
+                arrows: atBE || !onChart(c) || !onChart(v.y) ? [] : [{
+                    from: [v.y, v.y], to: [v.y, c], color: s < 0 ? '#ea580c' : '#7c3aed', bend: 0, labelDy: -10,
                     label: s < 0 ? `Dissaving ₹${fmt(-s, 0)} cr` : `Saving ₹${fmt(s, 0)} cr`
                 }],
                 handles: [
@@ -359,20 +385,20 @@ SIMS.push({
                     { label: 'Multiplier k = 1/MPS', value: fmt(1 / (1 - v.mpc), 2) }
                 ],
                 verdict: {
-                    kind: Math.abs(v.y - be) < 12 ? 'none' : (s < 0 ? 'shift' : 'movement'),
-                    title: Math.abs(v.y - be) < 12
+                    kind: atBE ? 'none' : (s < 0 ? 'shift' : 'movement'),
+                    title: atBE
                         ? `At the <b>break-even point</b> — C = Y, so <b>S = 0</b> and <b>APC = 1</b>`
                         : s < 0
                             ? `Below break-even → <b>dissaving</b>: S = −₹${fmt(-s, 0)} cr and <b>APC = ${fmt(apc, 2)} &gt; 1</b>`
                             : `Above break-even → <b>saving</b>: S = ₹${fmt(s, 0)} cr and <b>APC = ${fmt(apc, 2)} &lt; 1</b>`,
-                    detail: `${s < 0 ? `Income of ₹${fmt(v.y, 0)} cr is not enough to cover consumption of ₹${fmt(c, 1)} cr, so the gap of ₹${fmt(-s, 0)} cr is met out of <b>past savings or borrowing</b> — this is why the saving line lies <i>below</i> the X-axis here, and why APC can exceed 1 while MPC cannot.` : `Consumption of ₹${fmt(c, 1)} cr leaves ₹${fmt(s, 1)} cr saved. As income rises, APC keeps <b>falling</b> and APS keeps <b>rising</b>, but they always sum to exactly 1.`} MPC = ${fmt(v.mpc, 2)} means ${fmt(v.mpc * 100, 0)} paise of every extra rupee is spent and ${fmt((1 - v.mpc) * 100, 0)} paise saved — that leakage is what sets the multiplier at ${fmt(1 / (1 - v.mpc), 2)}. Note the C line and the S line always cross the 45° line and the X-axis <b>at the same income</b> — that is the break-even point at ₹${fmt(be, 0)} cr.`,
+                    detail: `${s < 0 ? `Income of ₹${fmt(v.y, 0)} cr is not enough to cover consumption of ₹${fmt(c, 1)} cr, so the gap of ₹${fmt(-s, 0)} cr is met out of <b>past savings or borrowing</b> — this is why the saving line lies <i>below</i> the X-axis here, and why APC can exceed 1 while MPC cannot.` : `Consumption of ₹${fmt(c, 1)} cr leaves ₹${fmt(s, 1)} cr saved. As income rises, APC keeps <b>falling</b> and APS keeps <b>rising</b>, but they always sum to exactly 1.`} MPC = ${fmt(v.mpc, 2)} means ${fmt(v.mpc * 100, 0)} paise of every extra rupee is spent and ${fmt((1 - v.mpc) * 100, 0)} paise saved — that leakage is what sets the multiplier at ${fmt(1 / (1 - v.mpc), 2)}. Note the C line and the S line always cross the 45° line and the X-axis <b>at the same income</b> — that is the break-even point at ₹${fmt(be, 0)} cr.${offChart}`,
                     hi: {
-                        title: Math.abs(v.y - be) < 12
+                        title: atBE
                             ? `<b>सम-विच्छेद बिंदु</b> पर — C = Y, इसलिए <b>S = 0</b> और <b>APC = 1</b>`
                             : s < 0
                                 ? `सम-विच्छेद से नीचे → <b>अबचत</b>: S = −₹${fmt(-s, 0)} करोड़ और <b>APC = ${fmt(apc, 2)} &gt; 1</b>`
                                 : `सम-विच्छेद से ऊपर → <b>बचत</b>: S = ₹${fmt(s, 0)} करोड़ और <b>APC = ${fmt(apc, 2)} &lt; 1</b>`,
-                        detail: `${s < 0 ? `₹${fmt(v.y, 0)} करोड़ की आय ₹${fmt(c, 1)} करोड़ के उपभोग के लिए पर्याप्त नहीं है, इसलिए ₹${fmt(-s, 0)} करोड़ का अंतर <b>पिछली बचत या उधार</b> से पूरा होता है — इसीलिए यहाँ बचत रेखा X-अक्ष के <i>नीचे</i> है, और इसीलिए APC 1 से अधिक हो सकती है पर MPC नहीं।` : `₹${fmt(c, 1)} करोड़ के उपभोग के बाद ₹${fmt(s, 1)} करोड़ बचते हैं। आय बढ़ने पर APC <b>घटती</b> और APS <b>बढ़ती</b> रहती है, पर दोनों का योग सदा ठीक 1 रहता है।`} MPC = ${fmt(v.mpc, 2)} का अर्थ है कि हर अतिरिक्त रुपये में से ${fmt(v.mpc * 100, 0)} पैसे खर्च होते हैं और ${fmt((1 - v.mpc) * 100, 0)} पैसे बचते हैं — यही रिसाव गुणक को ${fmt(1 / (1 - v.mpc), 2)} पर तय करता है। ध्यान दें, C रेखा 45° रेखा को और S रेखा X-अक्ष को सदा <b>एक ही आय पर</b> काटती हैं — यही ₹${fmt(be, 0)} करोड़ पर सम-विच्छेद बिंदु है।`
+                        detail: `${s < 0 ? `₹${fmt(v.y, 0)} करोड़ की आय ₹${fmt(c, 1)} करोड़ के उपभोग के लिए पर्याप्त नहीं है, इसलिए ₹${fmt(-s, 0)} करोड़ का अंतर <b>पिछली बचत या उधार</b> से पूरा होता है — इसीलिए यहाँ बचत रेखा X-अक्ष के <i>नीचे</i> है, और इसीलिए APC 1 से अधिक हो सकती है पर MPC नहीं।` : `₹${fmt(c, 1)} करोड़ के उपभोग के बाद ₹${fmt(s, 1)} करोड़ बचते हैं। आय बढ़ने पर APC <b>घटती</b> और APS <b>बढ़ती</b> रहती है, पर दोनों का योग सदा ठीक 1 रहता है।`} MPC = ${fmt(v.mpc, 2)} का अर्थ है कि हर अतिरिक्त रुपये में से ${fmt(v.mpc * 100, 0)} पैसे खर्च होते हैं और ${fmt((1 - v.mpc) * 100, 0)} पैसे बचते हैं — यही रिसाव गुणक को ${fmt(1 / (1 - v.mpc), 2)} पर तय करता है। ध्यान दें, C रेखा 45° रेखा को और S रेखा X-अक्ष को सदा <b>एक ही आय पर</b> काटती हैं — यही ₹${fmt(be, 0)} करोड़ पर सम-विच्छेद बिंदु है।${offChartHi}`
                     }
                 },
                 metrics: { apc, aps, s, be, y: v.y }

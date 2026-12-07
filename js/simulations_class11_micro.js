@@ -225,6 +225,113 @@ if (typeof SIMS !== 'undefined') {
             }
         },
         {
+            // Roadmap Step 2: "Individual/market demand representation" is a
+            // named micro-content of XI-B-U5-DEMAND (taxonomy §C.3) that no lab
+            // showed. Checked against principle-viz's horizontal summation by
+            // tools/test-oracle.js (fixture xi-micro-u5-market-demand.json).
+            id: 'micro-market-demand',
+            module: 'micro',
+            title: 'Individual and Market Demand Schedules',
+            desc: "Type each household's demand schedule — the lab adds them sideways into the market demand schedule and curve.",
+            class: 'XI', part: 'B', unit: 5, unitTitle: "Consumer's Equilibrium and Demand", topicLabel: 'Individual & Market Demand',
+            syllabusIds: ['XI-B-U5-DEMAND'],
+            mode: 'datalab',
+            concept: '<p>An <b>individual demand schedule</b> lists how much ONE household would buy at each price. The <b>market demand schedule</b> lists how much ALL the households together would buy at each price, so it is found by adding the households\' quantities <b>at the same price</b>.</p><p>On a graph this is a <b>horizontal summation</b>: at each price, go across and add the quantities. Never add the prices at a given quantity. The market demand curve lies to the right of every individual curve and is flatter, and it bends (kinks) at each price where another household starts buying. Because it adds up households, the <b>number of buyers</b> is a determinant of market demand — fewer buyers shift the market curve to the left.</p>',
+            formulas: ['Market demand at a price: Qd(market) = QdA + QdB + QdC', 'Add quantities at the SAME price (horizontal summation) — never add prices', 'Law of demand: as the price rises, quantity demanded falls (other things remaining constant)'],
+            dataLab: {
+                columns: [
+                    { id: 'price', label: 'Price (₹ per unit)', type: 'number', step: 1, min: 0, default: 5 },
+                    { id: 'qa', label: 'Household A — Qd (units)', type: 'number', step: 1, min: 0, default: 0 },
+                    { id: 'qb', label: 'Household B — Qd (units)', type: 'number', step: 1, min: 0, default: 0 },
+                    { id: 'qc', label: 'Household C — Qd (units)', type: 'number', step: 1, min: 0, default: 0 }
+                ],
+                minRows: 3,
+                maxRows: 12,
+                // A: Qd = 12 − P, B: Qd = 15 − 1.5P, C: Qd = 8 − P. Each buys
+                // nothing at or above its own highest price (₹12, ₹10, ₹8), so
+                // the market curve starts at ₹12 and kinks at ₹10 and ₹8.
+                defaultRows: [
+                    { price: 12, qa: 0, qb: 0, qc: 0 },
+                    { price: 10, qa: 2, qb: 0, qc: 0 },
+                    { price: 8, qa: 4, qb: 3, qc: 0 },
+                    { price: 6, qa: 6, qb: 6, qc: 2 },
+                    { price: 4, qa: 8, qb: 9, qc: 4 },
+                    { price: 2, qa: 10, qb: 12, qc: 6 }
+                ],
+                calculate(rows) {
+                    const HH = [{ id: 'qa', name: 'Household A', color: '#2563eb' }, { id: 'qb', name: 'Household B', color: '#16a34a' }, { id: 'qc', name: 'Household C', color: '#f59e0b' }];
+                    const num = n => (Number.isInteger(n) ? String(n) : fmt(n, 1));
+                    const market = rows.map(r => r.qa + r.qb + r.qc);
+                    // The schedule read from the highest price down, as in the textbook.
+                    const order = rows.map((r, i) => i).sort((i, j) => rows[j].price - rows[i].price);
+                    const prices = order.map(i => rows[i].price);
+                    const dupPrices = prices.filter((p, k) => k > 0 && p === prices[k - 1]);
+                    // Law of demand, household by household: across two different
+                    // prices, the higher price must not bring a higher quantity.
+                    const breaks = HH.filter(h => order.some((i, k) => k > 0 && rows[i].price < rows[order[k - 1]].price && rows[i][h.id] < rows[order[k - 1]][h.id]));
+                    const lawOfDemand = breaks.length === 0;
+                    const active = i => HH.filter(h => rows[i][h.id] > 0).length;
+                    // A kink is where ANOTHER household joins a market that is
+                    // already buying: it buys 0 at the higher price and > 0 at the
+                    // next lower one, while the others already buy at the higher
+                    // price. Its true starting price lies in that band (low, high].
+                    // (A household joining an empty market is where the market
+                    // curve starts, not a kink.)
+                    const kinks = [];
+                    for (let k = 1; k < order.length; k++) {
+                        const hiRow = rows[order[k - 1]], loRow = rows[order[k]];
+                        if (hiRow.price === loRow.price || market[order[k - 1]] <= 0) continue;
+                        const joiners = HH.filter(h => hiRow[h.id] <= 0 && loRow[h.id] > 0);
+                        if (joiners.length) kinks.push({ high: hiRow.price, low: loRow.price, who: joiners.map(h => h.name) });
+                    }
+                    const top = order[0], bottom = order[order.length - 1];
+                    const mid = order[Math.floor(order.length / 2)];
+                    const midSum = `${HH.map(h => num(rows[mid][h.id])).join(' + ')} = ${num(market[mid])}`;
+
+                    const traces = HH.filter(h => rows.some(r => r[h.id] > 0)).map(h => ({
+                        x: order.map(i => rows[i][h.id]), y: prices, mode: 'lines+markers', name: `${h.name} (DD)`,
+                        line: { color: h.color, width: 2 }, marker: { color: h.color, size: 7 }
+                    }));
+                    traces.push({
+                        x: order.map(i => market[i]), y: prices, mode: 'lines+markers', name: 'Market demand (sum)',
+                        line: { color: '#7c3aed', width: 4 }, marker: { color: '#7c3aed', size: 9 }
+                    });
+                    // One price, read across: the horizontal summation itself.
+                    traces.push({
+                        x: [0, market[mid]], y: [rows[mid].price, rows[mid].price], mode: 'lines', name: `Price ₹${num(rows[mid].price)}: ${midSum} units`,
+                        line: { color: '#94a3b8', width: 2, dash: 'dot' }
+                    });
+
+                    const stats = order.map(i => ({ label: `Market Qd at ₹${num(rows[i].price)}`, value: `${HH.map(h => num(rows[i][h.id])).join(' + ')} = ${num(market[i])}` }));
+                    stats.push({ label: 'Law of demand', value: lawOfDemand ? 'Holds for every household' : `Broken by ${breaks.map(h => h.name).join(', ')}` });
+
+                    let interpretation = `Market demand adds what every household buys at the SAME price — a horizontal summation. Price ₹${num(rows[mid].price)} → ${midSum} units. `;
+                    interpretation += 'The market curve lies to the right of every household\'s curve and is flatter, because a fall in price adds the extra purchases of all the households together.';
+                    kinks.forEach(b => { interpretation += ` Kink between ₹${num(b.high)} and ₹${num(b.low)} (${b.who.join(', ')} ${b.who.length > 1 ? 'start' : 'starts'} buying).`; });
+                    if (!lawOfDemand) interpretation += ` Check ${breaks.map(h => h.name).join(', ')}: a higher price brings a higher quantity in that schedule, which breaks the law of demand.`;
+                    if (dupPrices.length) interpretation += ` The price ₹${num(dupPrices[0])} appears twice — each price should appear only once in a demand schedule.`;
+
+                    return {
+                        traces,
+                        layout: { xaxis: { title: 'Quantity demanded (units)', rangemode: 'tozero' }, yaxis: { title: 'Price (₹ per unit)', rangemode: 'tozero' } },
+                        stats,
+                        interpretation,
+                        metrics: { market, lawOfDemand, marketAtMax: market[top], marketAtMin: market[bottom], buyersAtMax: active(top), kinkBands: kinks.flatMap(b => [b.high, b.low]) }
+                    };
+                }
+            },
+            practice: [
+                { prompt: 'At ₹4, read each household\'s quantity and add them. Does your total match the market schedule?', hint: '8 + 9 + 4 = 21 units. Market demand adds quantities at the same price — a horizontal summation.' },
+                { prompt: 'Set every quantity of Household C to 0 (C leaves the market). What happens to the market demand curve?', hint: 'It shifts LEFT: at every price the market buys less. The number of buyers is a determinant of market demand, not of any one household\'s demand.' },
+                { prompt: 'Why does the market curve bend between ₹8 and ₹6 in the sample data?', hint: 'Household C buys nothing at ₹8 or more and starts buying below ₹8. From there on, a price fall adds C\'s purchases too, so the market curve becomes flatter.' },
+                { prompt: 'Check the app by hand in Google Sheets or Excel: prices in column A, the three households in B to D. What formula gives the market quantity in E2?', hint: '=SUM(B2:D2) (or =B2+C2+D2), then fill it down. Column E should match "Market Qd" for every price. Use ⬆ Import CSV to bring a class survey in from the sheet.' }
+            ],
+            challenge: {
+                prompt: 'Edit the schedules so the market buys at least 40 units at the lowest price, while the law of demand still holds for every household.',
+                check(state, metrics) { return !!metrics && metrics.marketAtMin >= 40 && metrics.lawOfDemand === true; }
+            }
+        },
+        {
             id: 'micro-revenue-producer-equilibrium',
             metricLabels: { Qstar: 'Equilibrium Output (Q*)', profit: 'Profit', MRatQstar: 'MR at Q*', MCatQstar: 'MC at Q*' },
             module: 'micro',

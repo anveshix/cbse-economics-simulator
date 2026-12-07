@@ -814,7 +814,8 @@ if (typeof SIMS !== 'undefined') {
             },
             practice: [
                 { prompt: 'Double the Current Year Price of one commodity only. How much does the overall Index move?', hint: 'A single commodity moves the index by (that commodity\'s ΔP)/(ΣP₀) × 100 — a bigger-priced item swings the index more.' },
-                { prompt: 'Set every Current Year Price equal to its Base Year Price. What is the Index?', hint: 'Exactly 100 — ΣP₁ = ΣP₀, so the ratio is 1 and the index is unchanged from the base year.' }
+                { prompt: 'Set every Current Year Price equal to its Base Year Price. What is the Index?', hint: 'Exactly 100 — ΣP₁ = ΣP₀, so the ratio is 1 and the index is unchanged from the base year.' },
+                { prompt: 'Check the app in Google Sheets or Excel: press ⬇ Download CSV and open the file (Commodity in A, Base Year Price in B, Current Year Price in C). Which formula gives the Simple Aggregative Price Index?', hint: '=SUM(C:C)/SUM(B:B)*100 — that is (ΣP₁ / ΣP₀) × 100. Subtract 100 for the Inflation Rate. Both should match Live Readings.' }
             ],
             challenge: {
                 prompt: 'Edit the table so the Inflation Rate is between 8% and 12%.',

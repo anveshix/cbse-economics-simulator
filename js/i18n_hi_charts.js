@@ -114,6 +114,10 @@ const CHART_I18N_HI = {
         ['Lower IC (attainable, not chosen)', 'निचला IC (प्राप्य, पर चुना नहीं गया)'], ['IC through Equilibrium', 'संतुलन से गुज़रता IC'],
         ['Higher IC (unattainable)', 'ऊँचा IC (अप्राप्य)'], ['Budget Line', 'बजट रेखा'], ['Consumer Equilibrium', 'उपभोक्ता संतुलन']
     ],
+    'micro-market-demand': [
+        ['Household A (DD)', 'परिवार A (DD)'], ['Household B (DD)', 'परिवार B (DD)'], ['Household C (DD)', 'परिवार C (DD)'],
+        ['Market demand (sum)', 'बाज़ार माँग (योग)'], ['Quantity demanded', 'माँगी गई मात्रा'], ['₹ per unit', '₹ प्रति इकाई']
+    ],
     'micro-revenue-producer-equilibrium': [
         ['Producer Equilibrium', 'उत्पादक संतुलन'], ['₹ per unit', '₹ प्रति इकाई'],
         ['No output (MC > MR from the first unit)', 'कोई उत्पादन नहीं (पहली इकाई से ही MC > MR)']

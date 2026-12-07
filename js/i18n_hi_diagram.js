@@ -50,7 +50,8 @@ const GL_DIAGRAM_HI = (function () {
         ],
         'gl-consumer-equilibrium-ic': [
             GOOD_X, GOOD_Y,
-            ['(unattainable)', '(अप्राप्य)'], ['Budget Line', 'बजट रेखा'], ['(equilibrium)', '(संतुलन)'],
+            ['(unattainable)', '(अप्राप्य)'], ['Original budget line', 'मूल बजट रेखा'], ['Budget Line', 'बजट रेखा'],
+            ['(new equilibrium)', '(नया संतुलन)'], ['(equilibrium)', '(संतुलन)'],
             ['Drag out/in — an INCOME change shifts the line parallel', 'बाहर/अंदर खींचें — आय का परिवर्तन रेखा को समानांतर खिसकाता है'],
             ['Drag the X-intercept — a PRICE OF X change swivels the line', 'X-अंतःखंड खींचें — X की कीमत का परिवर्तन रेखा को घुमाता है']
         ],
@@ -78,6 +79,7 @@ const GL_DIAGRAM_HI = (function () {
             ['Income / Output (Y) ₹ crore →', 'आय / उत्पादन (Y) ₹ करोड़ →'],
             ['Aggregate Demand (AD) ₹ crore →', 'समग्र माँग (AD) ₹ करोड़ →'],
             ['AD needed for Y_F', 'Y_F के लिए आवश्यक AD'],
+            ['(unattainable)', '(अप्राप्य)'],
             ['Deflationary Gap', 'अवस्फीतिक अंतराल'], ['Inflationary Gap', 'स्फीतिक अंतराल'], CR,
             ['Drag AD up/down (autonomous expenditure)', 'AD को ऊपर/नीचे खींचें (स्वायत्त व्यय)'],
             ['Drag the far end of AD — changes MPC (the slope)', 'AD का दूर वाला सिरा खींचें — MPC (ढलान) बदलता है'],

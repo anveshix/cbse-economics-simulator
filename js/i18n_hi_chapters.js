@@ -53,6 +53,7 @@ const TOPIC_LABELS_HI = {
     'PPF, Opportunity Cost & the Central Problems': 'उत्पादन संभावना वक्र, अवसर लागत और केंद्रीय समस्याएँ',
     'Positive vs Normative Economics; Micro vs Macro': 'वास्तविक बनाम आदर्शक अर्थशास्त्र; व्यष्टि बनाम समष्टि',
     'Indifference Curve Analysis': 'अनधिमान वक्र विश्लेषण',
+    'Individual & Market Demand': 'व्यक्तिगत और बाज़ार माँग',
     'Revenue (TR/AR/MR) & Producer Equilibrium (MR=MC)': 'आगम (TR/AR/MR) और उत्पादक संतुलन (MR=MC)',
     'Price Elasticity of Supply': 'पूर्ति की कीमत लोच',
     'Mean, Median, Mode': 'माध्य, माध्यिका, बहुलक',

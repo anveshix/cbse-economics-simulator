@@ -28,6 +28,46 @@ equality, elasticity signs, curriculum-registry integrity (no duplicate `syllabu
 no sim mapped to a class/part/unit absent from `CURRICULUM_NODES`), i18n structural
 checks (Hindi array lengths match English, Devanagari actually present).
 
+### Independent answer checker (`tools/test-oracle.js`)
+
+For the sims listed in `tools/oracle/README.md`, a second, independent library
+(principle-viz, Python, MIT) computes the correct answers from the formulas each sim
+shows, after first checking them against the textbook rules. The answers are committed as
+JSON, and `npm test` fails if the app's `compute()`/`model()`, its shown formula text, or a
+Graph Lab scenario note or verdict disagrees. Python is not needed to run the check, only
+to regenerate the answers after a deliberate model change.
+
+Coverage so far: Step 1 (principle-viz) `micro-supply-demand`, `micro-price-controls`,
+`gl-market-equilibrium-shifts`, 379 cases; Step 2 (principle-viz `market_demand`) `micro-market-demand`, 49 cases; Step 3 (utility-viz) `micro-indifference-curve`,
+`gl-consumer-equilibrium-ic`, 205 cases; Step 6 (macro-viz) `macro-multiplier`,
+`macro-inflation-gap`, `gl-ad-as-equilibrium`, `gl-consumption-saving`, `macro-propensity`,
+420 cases. Each of these planted errors was caught when
+the check was added: a flipped complement sign (20 failures), a supply slope changed
+without its formula text (43), negative quantity demanded allowed above the choke price
+(10), and a wrong scenario note "P↑" for an increase in supply (1). The ordinary sweep
+caught none of them. Step 3's planted errors were caught the same way: preference
+weights swapped (198 failures; old tests 0), MRS inverted in the simulator (132; old
+tests 1), MRS inverted in the Graph Lab (38; 0), E pushed off the budget line (104; old
+story checks 2), a wrong scenario note (2; 0), the X-intercept computed with Py (38; 0).
+Step 6: tax multiplier sign flipped (195; old tests 2), a tax change hitting spending in
+full instead of MPC × ΔT (150; 0), multiplier rounds shrinking by MPS instead of MPC (96;
+0), the gap measured horizontally (70; 4), k = 1/MPC in the AD–AS lab (94; 3), the old
+"within ₹12 cr = break-even" banner (3; 0), break-even = C̄/MPC (66; 3), APC read from
+the first period instead of the latest (60; 0), a wrong scenario note (1; 0).
+Step 2 (`micro-market-demand`): market = average of the households (107; old tests 0),
+household C left out (25; 0), market = the biggest household (81; 0), the start of the
+market curve reported as a kink (25; 0), the kink band one row too low (21; 0), the lowest
+price taken as the last typed row (1; 0), buyers counted at the lowest price (33; 0), a
+constant quantity flagged as breaking the law of demand (45; 0), the law of demand checked
+in typed row order (1; 0) or never checked (2; 0).
+
+Step 7 found and fixed a statistics error: `stats-correlation` averaged tied ranks but
+left out NCERT's repeated-ranks correction ((m³ − m)/12 added to Σd² for each group of m
+equal values). A hand-worked case (x = 1, 2, 2, 3, 4; y = 2, 1, 4, 3, 5 → rs = 0.65) is now
+in `tools/test-curriculum.js`. The CSV import/export and the Sheets formulas in the Practice
+cards were checked against the app's own numbers (CORREL, SLOPE/INTERCEPT, ΣP₁/ΣP₀ × 100,
+ΣVA all match on the default tables).
+
 **This list is not exhaustive of the economics the app teaches** — it's exhaustive of
 what has an automated assertion. Level 2 below is where everything else gets checked.
 

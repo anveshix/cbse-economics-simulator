@@ -213,7 +213,8 @@ if (typeof SIM_I18N_HI !== 'undefined') {
             'MRS(xy) = ΔY / ΔX  (एक अतिरिक्त X के लिए त्यागी गई Y इकाइयाँ)',
             'उपभोक्ता संतुलन: MRS = Px / Py, और MRS घटती हुई',
             'आय ↑ ⇒ बजट रेखा समांतर बाहर खिसकती है',
-            'Px ↓ ⇒ बजट रेखा X-अंतःखंड पर बाहर घूमती है'
+            'Px ↓ ⇒ बजट रेखा X-अंतःखंड पर बाहर घूमती है',
+            'यहाँ प्रयुक्त उपयोगिता: U = X^0.5 · Y^0.5, इसलिए MRS = MUx / MUy = Y / X'
         ],
         graphLab: {
             groupLabels: { price: 'कीमतें — ये बजट रेखा को घुमाती हैं', other: 'आय — यह बजट रेखा को समांतर खिसकाती है' },
@@ -497,6 +498,8 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
         ['Equilibrium bundle E', 'संतुलन संयोजन E'],
         ['Spending check', 'व्यय जाँच'],
         ['equals Px/Py', 'Px/Py के बराबर'],
+        ['differs from Px/Py', 'Px/Py से भिन्न'],
+        ['Change from original E', 'मूल E से परिवर्तन'],
         ['units of X', 'X की इकाइयाँ'],
         ['units of Y', 'Y की इकाइयाँ']
     ];

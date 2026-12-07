@@ -822,6 +822,10 @@ SIMS.push({
     }
 });
 
+// The lab's starting income and prices. The dashed "original" budget line and
+// point E are drawn here, so the vars' defaults and the ghost can never differ.
+const GL_IC_BASE = { M: 160, Px: 5, Py: 5 };
+
 SIMS.push({
     id: 'gl-consumer-equilibrium-ic',
     module: 'micro',
@@ -837,16 +841,17 @@ SIMS.push({
         'MRS(xy) = ΔY / ΔX  (units of Y given up for one more X)',
         "Consumer's equilibrium: MRS = Px / Py, with MRS falling",
         'Income ↑ ⇒ budget line shifts parallel outward',
-        'Px ↓ ⇒ budget line swivels outward on the X-intercept'
+        'Px ↓ ⇒ budget line swivels outward on the X-intercept',
+        'Utility used here: U = X^0.5 · Y^0.5, so MRS = MUx / MUy = Y / X'
     ],
     graphLab: {
         groupLabels: { price: 'Prices — these SWIVEL the budget line', other: 'Income — this SHIFTS the budget line parallel' },
         x: { label: 'Good X (units) →', min: 0, max: 50 },
         y: { label: 'Good Y (units) →', min: 0, max: 50 },
         vars: [
-            { id: 'M', label: 'Income (M)', min: 60, max: 260, step: 5, value: 160, unit: '₹', hint: 'Shifts the budget line PARALLEL' },
-            { id: 'Px', label: 'Price of X (Px)', min: 2, max: 16, step: 0.5, value: 5, unit: '₹', group: 'price', hint: 'Swivels the budget line' },
-            { id: 'Py', label: 'Price of Y (Py)', min: 2, max: 16, step: 0.5, value: 5, unit: '₹', group: 'price' }
+            { id: 'M', label: 'Income (M)', min: 60, max: 260, step: 5, value: GL_IC_BASE.M, unit: '₹', hint: 'Shifts the budget line PARALLEL' },
+            { id: 'Px', label: 'Price of X (Px)', min: 2, max: 16, step: 0.5, value: GL_IC_BASE.Px, unit: '₹', group: 'price', hint: 'Swivels the budget line' },
+            { id: 'Py', label: 'Price of Y (Py)', min: 2, max: 16, step: 0.5, value: GL_IC_BASE.Py, unit: '₹', group: 'price' }
         ],
         scenarios: [
             { label: 'Income rises', note: 'Parallel outward shift', set: { M: 220 } },
@@ -925,6 +930,18 @@ SIMS.push({
             // the tidy equilibrium the textbook uses: spend M/2 on each good.
             const xStar = v.M / (2 * v.Px), yStar = v.M / (2 * v.Py);
             const U = Math.sqrt(Math.max(xStar, 0.01) * Math.max(yStar, 0.01));
+            // MRS read off the indifference curve at E, not copied from the
+            // price ratio: for U = X^0.5·Y^0.5, MUx = 0.5·U/X and MUy = 0.5·U/Y,
+            // so MRS = MUx/MUy = Y/X. The reading used to print Px/Py and label
+            // it MRS — true here, but the model never computed it.
+            const mrs = yStar / xStar;
+            const tangent = Math.abs(mrs - ratio) < 0.005;
+
+            // Where the consumer started (the lab's default income and prices).
+            const b0 = GL_IC_BASE;
+            const moved = Math.abs(v.M - b0.M) > 1e-9 || Math.abs(v.Px - b0.Px) > 1e-9 || Math.abs(v.Py - b0.Py) > 1e-9;
+            const x0Int = b0.M / b0.Px, y0Int = b0.M / b0.Py;
+            const x0Star = b0.M / (2 * b0.Px), y0Star = b0.M / (2 * b0.Py);
 
             // IC through the equilibrium: Y = U²/X.
             const icPts = (u, n) => {
@@ -937,45 +954,69 @@ SIMS.push({
                 return out;
             };
 
-            const curves = [
+            const blPts = glLineSeg(yInt, -yInt / (xInt || 1), 0, Math.min(50, xInt), 0, Math.min(50, yInt));
+            // The income handle sits at the middle of the VISIBLE budget line, so
+            // it is always on the line. It used to sit at (½·min(xInt, 49),
+            // ½·min(yInt, 49)), which floats off the line once either intercept
+            // passes the axis (e.g. M = ₹260, Px = ₹2). With the whole line on the
+            // chart the two positions are the same point.
+            const blMid = blPts.length === 2
+                ? [(blPts[0][0] + blPts[1][0]) / 2, (blPts[0][1] + blPts[1][1]) / 2]
+                : [Math.min(xInt, 49) * 0.5, Math.min(yInt, 49) * 0.5];
+            const curves = [];
+            // The budget line the consumer started with, dashed, so a change in
+            // income (parallel shift) or in Px (swivel) is seen against it.
+            if (glShowGhost && moved) {
+                curves.push({ id: 'bl0', label: 'Original budget line', color: '#94a3b8', width: 2.2, dash: '7 5', labelAt: 'end', labelDx: 8, labelDy: -8,
+                    pts: glLineSeg(y0Int, -y0Int / x0Int, 0, Math.min(50, x0Int), 0, Math.min(50, y0Int)) });
+            }
+            curves.push(
                 { id: 'ic-lo', label: 'IC₁', color: '#cbd5e1', width: 2, pts: icPts(U * 0.72, 60), labelAt: 'end' },
                 { id: 'ic', label: 'IC₂', color: '#7c3aed', width: 3, pts: icPts(U, 60), labelAt: 'end' },
                 { id: 'ic-hi', label: 'IC₃ (unattainable)', color: '#cbd5e1', width: 2, dash: '5 5', pts: icPts(U * 1.3, 60), labelAt: 'end', labelDx: -110, labelDy: -8 },
                 { id: 'bl', label: 'Budget Line', color: '#dc2626', width: 3, labelAt: 'start', labelDx: 6, labelDy: -12,
-                  pts: glLineSeg(yInt, -yInt / (xInt || 1), 0, Math.min(50, xInt), 0, Math.min(50, yInt)) }
-            ];
+                  pts: blPts }
+            );
 
             const inRange = xStar <= 50 && yStar <= 50;
             const points = inRange ? [{
-                id: 'eq', x: xStar, y: yStar, label: 'E (equilibrium)', color: '#1e1b3a',
+                id: 'eq', x: xStar, y: yStar, label: moved ? 'E₁ (new equilibrium)' : 'E (equilibrium)', color: '#1e1b3a',
                 xTick: `${fmt(xStar, 1)}`, yTick: `${fmt(yStar, 1)}`
             }] : [];
+            // The old equilibrium E stays visible, so "Px ↓ ⇒ X* ↑" (the law of
+            // demand, derived from ICs) is a move the student can see.
+            if (glShowGhost && moved) {
+                points.push({ id: 'eq0', x: x0Star, y: y0Star, label: 'E', color: '#64748b', xTick: `${fmt(x0Star, 1)}`, yTick: `${fmt(y0Star, 1)}` });
+            }
+            const offChart = inRange ? '' : ` E is at X = ${fmt(xStar, 1)}, Y = ${fmt(yStar, 1)}, beyond the drawn axes (0–50), so it is not shown — lower the income or raise a price to bring it back.`;
+            const offChartHi = inRange ? '' : ` E, X = ${fmt(xStar, 1)}, Y = ${fmt(yStar, 1)} पर है, जो खींचे गए अक्षों (0–50) से बाहर है, इसलिए दिखाई नहीं देता — इसे वापस लाने के लिए आय घटाएँ या कोई कीमत बढ़ाएँ।`;
 
             return {
                 curves, points,
                 arrows: [],
                 handles: [
-                    { id: 'h-income', x: Math.min(xInt, 49) * 0.5, y: Math.min(yInt, 49) * 0.5, bind: 'M', axis: 'x', k: 1 / v.Px, color: '#dc2626', hint: 'Drag out/in — an INCOME change shifts the line parallel' },
+                    { id: 'h-income', x: blMid[0], y: blMid[1], bind: 'M', axis: 'x', k: 1 / v.Px, color: '#dc2626', hint: 'Drag out/in — an INCOME change shifts the line parallel' },
                     { id: 'h-px', x: Math.min(xInt, 49.5), y: 0, bind: 'Px', axis: 'x', k: -v.M / (v.Px * v.Px), color: '#ea580c', hint: 'Drag the X-intercept — a PRICE OF X change swivels the line' }
                 ],
                 readings: [
                     { label: 'X-intercept (M/Px)', value: `${fmt(xInt, 1)} units of X` },
                     { label: 'Y-intercept (M/Py)', value: `${fmt(yInt, 1)} units of Y` },
                     { label: 'Price ratio Px/Py', value: fmt(ratio, 2) },
-                    { label: 'MRS at equilibrium', value: `${fmt(ratio, 2)} ✔ equals Px/Py` },
+                    { label: 'MRS at equilibrium', value: `${fmt(mrs, 2)} ${tangent ? '✔ equals Px/Py' : '✘ differs from Px/Py'}` },
                     { label: 'Equilibrium bundle E', value: `X = ${fmt(xStar, 1)}, Y = ${fmt(yStar, 1)}` },
-                    { label: 'Spending check', value: `₹${fmt(v.Px * xStar, 0)} + ₹${fmt(v.Py * yStar, 0)} = ₹${fmt(v.M, 0)}` }
+                    { label: 'Spending check', value: `₹${fmt(v.Px * xStar, 0)} + ₹${fmt(v.Py * yStar, 0)} = ₹${fmt(v.M, 0)}` },
+                    ...(moved ? [{ label: 'Change from original E', value: `X ${fmt(x0Star, 1)} → ${fmt(xStar, 1)}, Y ${fmt(y0Star, 1)} → ${fmt(yStar, 1)}` }] : [])
                 ],
                 verdict: {
                     kind: 'movement',
-                    title: `Equilibrium at E: <b>MRS = Px/Py = ${fmt(ratio, 2)}</b>, on the highest attainable IC₂`,
-                    detail: `The consumer cannot reach IC₃ — it lies entirely beyond the budget line. Any point on IC₁ is affordable but gives less satisfaction than E. Only at E is the budget line <b>tangent</b>, so both conditions hold: MRS equals the price ratio, and MRS is diminishing (the IC is convex to the origin). Drag the <span style="color:#dc2626">red</span> handle to change income — notice the line stays <b>parallel</b>. Drag the <span style="color:#ea580c">orange</span> X-intercept to change Px — notice the line <b>swivels</b> instead. That difference is why a price change, not an income change, traces out the demand curve.`,
+                    title: `Equilibrium at E: <b>MRS = Px/Py = ${fmt(mrs, 2)}</b>, on the highest attainable IC₂`,
+                    detail: `The consumer cannot reach IC₃ — it lies entirely beyond the budget line. Any point on IC₁ is affordable but gives less satisfaction than E. Only at E is the budget line <b>tangent</b>, so both conditions hold: MRS equals the price ratio, and MRS is diminishing (the IC is convex to the origin). Drag the <span style="color:#dc2626">red</span> handle to change income — notice the line stays <b>parallel</b>. Drag the <span style="color:#ea580c">orange</span> X-intercept to change Px — notice the line <b>swivels</b> instead. That difference is why a price change, not an income change, traces out the demand curve.${offChart}`,
                     hi: {
-                        title: `E पर संतुलन: <b>MRS = Px/Py = ${fmt(ratio, 2)}</b>, सबसे ऊँचे प्राप्य IC₂ पर`,
-                        detail: `उपभोक्ता IC₃ तक नहीं पहुँच सकता — वह पूरी तरह बजट रेखा के बाहर है। IC₁ का कोई भी बिंदु खरीदा जा सकता है पर E से कम संतुष्टि देता है। केवल E पर बजट रेखा IC को <b>स्पर्श</b> करती है, इसलिए दोनों शर्तें पूरी होती हैं: MRS कीमत-अनुपात के बराबर है, और MRS घटती है (IC मूल बिंदु की ओर उन्नतोदर है)। आय बदलने के लिए <span style="color:#dc2626">लाल</span> हैंडल खींचें — रेखा <b>समानांतर</b> खिसकती है। Px बदलने के लिए <span style="color:#ea580c">नारंगी</span> X-अंतःखंड खींचें — रेखा <b>घूमती</b> है। यही अंतर बताता है कि माँग वक्र आय के परिवर्तन से नहीं, कीमत के परिवर्तन से बनता है।`
+                        title: `E पर संतुलन: <b>MRS = Px/Py = ${fmt(mrs, 2)}</b>, सबसे ऊँचे प्राप्य IC₂ पर`,
+                        detail: `उपभोक्ता IC₃ तक नहीं पहुँच सकता — वह पूरी तरह बजट रेखा के बाहर है। IC₁ का कोई भी बिंदु खरीदा जा सकता है पर E से कम संतुष्टि देता है। केवल E पर बजट रेखा IC को <b>स्पर्श</b> करती है, इसलिए दोनों शर्तें पूरी होती हैं: MRS कीमत-अनुपात के बराबर है, और MRS घटती है (IC मूल बिंदु की ओर उन्नतोदर है)। आय बदलने के लिए <span style="color:#dc2626">लाल</span> हैंडल खींचें — रेखा <b>समानांतर</b> खिसकती है। Px बदलने के लिए <span style="color:#ea580c">नारंगी</span> X-अंतःखंड खींचें — रेखा <b>घूमती</b> है। यही अंतर बताता है कि माँग वक्र आय के परिवर्तन से नहीं, कीमत के परिवर्तन से बनता है।${offChartHi}`
                     }
                 },
-                metrics: { xStar, yStar, ratio, M: v.M, xInt, yInt }
+                metrics: { xStar, yStar, ratio, mrs, M: v.M, xInt, yInt }
             };
         }
     },

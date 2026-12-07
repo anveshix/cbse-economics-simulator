@@ -1,4 +1,4 @@
-// Hindi translations for the 5 sims in js/simulations_class11_micro.js. See
+// Hindi translations for the 6 sims in js/simulations_class11_micro.js. See
 // js/i18n_hi.js's header comment for the SIM_I18N_HI contract this file
 // follows.
 if (typeof SIM_I18N_HI !== 'undefined') {
@@ -88,6 +88,22 @@ if (typeof SIM_I18N_HI !== 'undefined') {
             challenge: { prompt: 'Px और Py को इस तरह समायोजित करें कि संतुलन पर MRS ठीक 1 (±0.05) के बराबर हो।' }
         },
 
+        'micro-market-demand': {
+            title: 'व्यक्तिगत और बाज़ार माँग अनुसूचियाँ',
+            desc: 'हर परिवार की माँग अनुसूची लिखें — लैब उन्हें क्षैतिज रूप से जोड़कर बाज़ार माँग अनुसूची और वक्र बनाती है।',
+            concept: '<p><b>व्यक्तिगत माँग अनुसूची</b> बताती है कि एक परिवार हर कीमत पर कितना ख़रीदेगा। <b>बाज़ार माँग अनुसूची</b> बताती है कि सभी परिवार मिलकर हर कीमत पर कितना ख़रीदेंगे, इसलिए यह परिवारों की मात्राओं को <b>एक ही कीमत पर</b> जोड़कर मिलती है।</p><p>ग्राफ़ पर यह <b>क्षैतिज योग</b> है: हर कीमत पर आड़े चलकर मात्राएँ जोड़ें। किसी मात्रा पर कीमतें कभी न जोड़ें। बाज़ार माँग वक्र हर व्यक्तिगत वक्र के दाईं ओर और अधिक चपटा होता है, और जिस भी कीमत पर कोई और परिवार ख़रीदना शुरू करता है वहाँ यह मुड़ता (विकुंचित होता) है। क्योंकि यह परिवारों को जोड़ता है, <b>ख़रीदारों की संख्या</b> बाज़ार माँग का एक निर्धारक है — कम ख़रीदार बाज़ार वक्र को बाईं ओर खिसका देते हैं।</p>',
+            formulas: ['किसी कीमत पर बाज़ार माँग: Qd(बाज़ार) = QdA + QdB + QdC', 'मात्राएँ एक ही कीमत पर जोड़ें (क्षैतिज योग) — कीमतें कभी न जोड़ें', 'माँग का नियम: कीमत बढ़ने पर माँगी गई मात्रा घटती है (अन्य बातें समान रहने पर)'],
+            dataLab: {
+                columns: { price: 'कीमत (₹ प्रति इकाई)', qa: 'परिवार A — Qd (इकाई)', qb: 'परिवार B — Qd (इकाई)', qc: 'परिवार C — Qd (इकाई)' }
+            },
+            practice: [
+                { prompt: '₹4 पर हर परिवार की मात्रा पढ़ें और उन्हें जोड़ें। क्या आपका योग बाज़ार अनुसूची से मेल खाता है?', hint: '8 + 9 + 4 = 21 इकाई। बाज़ार माँग एक ही कीमत पर मात्राएँ जोड़ती है — क्षैतिज योग।' },
+                { prompt: 'परिवार C की हर मात्रा 0 कर दें (C बाज़ार छोड़ देता है)। बाज़ार माँग वक्र का क्या होता है?', hint: 'यह बाईं ओर खिसकता है: हर कीमत पर बाज़ार कम ख़रीदता है। ख़रीदारों की संख्या बाज़ार माँग का निर्धारक है, किसी एक परिवार की माँग का नहीं।' },
+                { prompt: 'नमूना आँकड़ों में बाज़ार वक्र ₹8 और ₹6 के बीच क्यों मुड़ता है?', hint: 'परिवार C ₹8 या उससे अधिक पर कुछ नहीं ख़रीदता और ₹8 से नीचे ख़रीदना शुरू करता है। वहाँ से कीमत गिरने पर C की ख़रीद भी जुड़ती है, इसलिए बाज़ार वक्र अधिक चपटा हो जाता है।' },
+                { prompt: 'Google Sheets या Excel में ऐप को हाथ से जाँचें: कॉलम A में कीमतें, B से D में तीन परिवार। E2 में बाज़ार मात्रा के लिए कौन-सा सूत्र होगा?', hint: '=SUM(B2:D2) (या =B2+C2+D2), फिर उसे नीचे तक भरें। कॉलम E हर कीमत के लिए "बाज़ार Qd" से मेल खाना चाहिए। शीट से कक्षा सर्वेक्षण लाने के लिए ⬆ CSV आयात करें का उपयोग करें।' }
+            ],
+            challenge: { prompt: 'अनुसूचियों को इस तरह बदलें कि सबसे कम कीमत पर बाज़ार कम से कम 40 इकाई ख़रीदे, और हर परिवार के लिए माँग का नियम फिर भी लागू रहे।' }
+        },
         'micro-revenue-producer-equilibrium': {
             title: 'आगम वक्र (TR/AR/MR) और उत्पादक संतुलन',
             desc: 'देखें कि कुल/औसत/सीमांत आगम कैसे संबंधित हैं, और वह लाभ-अधिकतमकारी उत्पादन खोजें जहाँ MR = MC।',
@@ -165,6 +181,26 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['Price Ratio (Px/Py)', 'कीमत अनुपात (Px/Py)'],
             ['The budget line just touches (is tangent to) the middle indifference curve exactly at the red point — that\'s why MRS ≈ Price Ratio there (', 'बजट रेखा ठीक लाल बिंदु पर मध्य तटस्थता वक्र को स्पर्श करती है (उसकी स्पर्शरेखा है) — यही कारण है कि वहाँ MRS ≈ कीमत अनुपात है ('],
             ['). The lower curve is attainable but gives less satisfaction; the higher curve would be preferred but costs more than the budget allows.', ')। निचला वक्र प्राप्य है लेकिन कम संतुष्टि देता है; ऊँचे वक्र को प्राथमिकता दी जाती लेकिन इसकी लागत बजट की अनुमति से अधिक है।']
+        ],
+        'micro-market-demand': [
+            ['Market demand adds what every household buys at the SAME price — a horizontal summation. ', 'बाज़ार माँग वह जोड़ती है जो हर परिवार एक ही कीमत पर ख़रीदता है — क्षैतिज योग। '],
+            ["The market curve lies to the right of every household's curve and is flatter, because a fall in price adds the extra purchases of all the households together.", 'बाज़ार वक्र हर परिवार के वक्र के दाईं ओर और अधिक चपटा होता है, क्योंकि कीमत गिरने पर सभी परिवारों की अतिरिक्त ख़रीद एक साथ जुड़ती है।'],
+            [' Kink between ₹', ' विकुंचन (मोड़) ₹'],
+            [' and ₹', ' और ₹'],
+            [' starts buying).', ' ख़रीदना शुरू करता है)।'],
+            [' start buying).', ' ख़रीदना शुरू करते हैं)।'],
+            [' (Household', ' के बीच (Household'],
+            [': a higher price brings a higher quantity in that schedule, which breaks the law of demand.', ' की अनुसूची में ऊँची कीमत पर अधिक मात्रा है, जो माँग के नियम को तोड़ती है।'],
+            [' Check ', ' जाँचें — '],
+            [' appears twice — each price should appear only once in a demand schedule.', ' दो बार आई है — माँग अनुसूची में हर कीमत केवल एक बार आनी चाहिए।'],
+            [' The price ₹', ' कीमत ₹'],
+            ['Market Qd at ₹', 'बाज़ार Qd, ₹'],
+            ['Law of demand', 'माँग का नियम'],
+            ['Holds for every household', 'हर परिवार के लिए लागू है'],
+            ['Broken by ', 'टूटा — '],
+            ['Price ₹', 'कीमत ₹'],
+            [' units. ', ' इकाई। '],
+            ['Household A', 'परिवार A'], ['Household B', 'परिवार B'], ['Household C', 'परिवार C']
         ],
         'micro-revenue-producer-equilibrium': [
             ["Producer's Equilibrium Output (Q*)", 'उत्पादक के संतुलन का उत्पादन (Q*)'],

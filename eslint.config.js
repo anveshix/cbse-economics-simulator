@@ -98,6 +98,7 @@ module.exports = [
                 window: 'readonly', document: 'readonly', console: 'readonly',
                 localStorage: 'readonly', sessionStorage: 'readonly', fetch: 'readonly', setTimeout: 'readonly',
                 performance: 'readonly', requestAnimationFrame: 'readonly', cancelAnimationFrame: 'readonly', DOMParser: 'readonly',
+                Blob: 'readonly', URL: 'readonly', FileReader: 'readonly', XMLSerializer: 'readonly', Image: 'readonly', MutationObserver: 'readonly', clearTimeout: 'readonly',
                 module: 'writable', require: 'readonly',
                 ...appGlobals
             }

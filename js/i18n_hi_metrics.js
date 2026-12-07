@@ -22,7 +22,7 @@
             imports: 'आयात (M)', totalInjections: 'कुल इंजेक्शन', totalLeakages: 'कुल लीकेज', gdpExp: 'GDP (व्यय विधि)'
         },
         'macro-multiplier': {
-            k: 'व्यय गुणक (k)', kt: 'कर गुणक (kt)', dySpending: 'व्यय से ΔY', dyTax: 'कर से ΔY', Y1: 'नई संतुलन आय'
+            k: 'व्यय गुणक (k)', kt: 'कर गुणक (kt)', dySpending: 'व्यय से ΔY', dyTax: 'कर से ΔY', Y0: 'पुरानी संतुलन आय', Y1: 'नई संतुलन आय'
         },
         'micro-consumer-equilibrium': {
             muPerRupee: 'प्रति रुपया MU', Qstar: 'संतुलन Q* (MU = कीमत)', Qx: 'X की मात्रा (Qx)', Qy: 'Y की मात्रा (Qy)',
