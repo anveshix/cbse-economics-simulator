@@ -44,7 +44,7 @@ if (typeof SIM_I18N_HI !== 'undefined') {
                 }
             },
             practice: [
-                { prompt: 'बिंदु प्रकार = "सीमा पर" के साथ, वस्तु X का उत्पादन 5 से 25 तक बढ़ाएँ। क्या X की अवसर लागत बढ़ती है या घटती है?', hint: 'यह लगातार बढ़ती है (MRT = 2X/C) — बढ़ती अवसर लागत का नियम, रीडिंग्स पैनल में सीधे दिखाई देता है।' },
+                { prompt: 'बिंदु प्रकार = "सीमा पर" के साथ, वस्तु X का उत्पादन 5 से 20 तक बढ़ाएँ। क्या X की अवसर लागत बढ़ती है या घटती है?', hint: 'यह लगातार बढ़ती है (MRT = 2X/C) — बढ़ती अवसर लागत का नियम, रीडिंग्स पैनल में सीधे दिखाई देता है।' },
                 { prompt: 'उसी X पर बिंदु प्रकार को "भीतर (अकुशल)" पर स्विच करें। यह किस वास्तविक-जगत स्थिति को दर्शाता है?', hint: 'बेरोजगार संसाधन, या संसाधन जो अपने सबसे उत्पादक तरीके से उपयोग नहीं हो रहे — अर्थव्यवस्था दोनों वस्तुओं का उससे कम उत्पादन कर रही है जितना वह कर सकती है।' }
             ],
             challenge: { prompt: 'सीमा पर, ऐसा X खोजें जहाँ X की एक और इकाई की अवसर लागत Y की 1.5 इकाइयों से अधिक हो।' }
@@ -163,6 +163,8 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             [' is more than this economy can make — with all resources in X it makes at most ', ' इस अर्थव्यवस्था की क्षमता से अधिक है — सारे संसाधन X में लगाने पर भी अधिकतम '],
             [', so X is taken as ', ' बनता है, इसलिए X को यह माना गया: '],
             [' ON the frontier at X=', ' सीमा पर X='],
+            [', every resource is already making X (Y = 0), so no more X can be made at all. The MRT here, ', ' पर हर संसाधन पहले से X बना रहा है (Y = 0), इसलिए X और बिल्कुल नहीं बन सकता। यहाँ MRT, '],
+            [', is the slope at the very end of the curve — the highest opportunity cost on the whole PPF.', ', वक्र के ठीक अंतिम छोर का ढलान है — पूरे PPF पर सबसे ऊँची अवसर लागत।'],
             ['Opportunity Cost of 1 more X (in Y)', '1 अधिक X की अवसर लागत (Y में)'],
             ['Inside the PPF — Inefficient', 'PPF के भीतर — अकुशल'],
             ['Outside the PPF — Unattainable', 'PPF के बाहर — अप्राप्य'],

@@ -20,6 +20,13 @@
 // `expectVerdictWords`, phrases the Graph Lab's verdict line must contain
 // ("deflationary gap", "below break-even"). Data Labs (kind "datalab") get
 // their rows through dataLab.calculate().
+// `expectNull` lists metrics that must be null — where the oracle says the
+// value is not defined (point Ed at Q = 0, the opportunity cost of an
+// unattainable point). `expectReadings` maps a readings-panel label to the
+// exact text it must show ("Classification" → "Elastic"); it reads the
+// <span>label</span><b>value</b> rows of a simulator or the {label, value}
+// rows of a Graph Lab. A sim may list `practiceWords`, phrases its Practice
+// card must contain (e.g. the oracle's unit-elastic price).
 // No Python is needed here — only the committed JSON.
 // ══════════════════════════════════════════════════════════════
 const fs = require('fs');
@@ -27,6 +34,24 @@ const path = require('path');
 
 const FIXTURE_DIR = path.join(__dirname, 'oracle', 'fixtures');
 const ARROW = { up: '↑', down: '↓' };
+
+function plainText(html) {
+    return String(html).replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<')
+        .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+}
+
+// Readings panel as { label: value }: simulator HTML rows or Graph Lab rows.
+function readingsMap(readings) {
+    const map = {};
+    if (Array.isArray(readings)) {
+        readings.forEach(r => { if (r && r.label) map[plainText(r.label)] = plainText(r.value); });
+    } else if (typeof readings === 'string') {
+        const re = /<span>([\s\S]*?)<\/span>\s*<b>([\s\S]*?)<\/b>/g;
+        let m;
+        while ((m = re.exec(readings))) map[plainText(m[1])] = plainText(m[2]);
+    }
+    return map;
+}
 
 function directionOf(delta) {
     return delta > 1e-9 ? 'up' : delta < -1e-9 ? 'down' : 'none';
@@ -76,6 +101,13 @@ module.exports = function runOracleTests({ ok, SIMS }) {
                 ok(shown.includes(text), `${where}: ${simId} still shows the formula "${text}" the oracle was built from (if you changed the model on purpose, regenerate the fixture)`);
             });
 
+            if (Array.isArray(spec.practiceWords)) {
+                const practice = (sim.practice || []).map(p => `${p.prompt} ${p.hint}`).join(' ');
+                spec.practiceWords.forEach(word => {
+                    ok(practice.includes(word), `${where}: ${simId} Practice card says "${word}" (oracle)`);
+                });
+            }
+
             const baseResult = run({});
             spec.cases.forEach(c => {
                 caseCount++;
@@ -99,6 +131,17 @@ module.exports = function runOracleTests({ ok, SIMS }) {
                             `${label}: ${key} = ${got}, oracle (${fixture.oracle.package}) says ${want}`);
                     }
                 });
+
+                (c.expectNull || []).forEach(key => {
+                    ok(m[key] === null, `${label}: ${key} = ${m[key]}, oracle says it is not defined here (null)`);
+                });
+
+                if (c.expectReadings) {
+                    const shown = readingsMap(result.readings);
+                    Object.entries(c.expectReadings).forEach(([key, want]) => {
+                        ok(shown[key] === want, `${label}: readings "${key}" shows "${shown[key]}", oracle says "${want}"`);
+                    });
+                }
 
                 if (c.expectDirection && spec.directionMetrics) {
                     Object.entries(spec.directionMetrics).forEach(([dim, key]) => {

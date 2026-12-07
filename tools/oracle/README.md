@@ -28,7 +28,10 @@ simulator formulas ──► generate_fixtures.py ──► fixtures/*.json ─�
    - the numbers (equilibrium price and quantity, shortage or surplus);
    - the direction of change (P up, down or unchanged);
    - the formula text the simulator shows;
-   - for Graph Labs, the scenario-button notes ("P↓ and Q↑") and the verdict line.
+   - for Graph Labs, the scenario-button notes ("P↓ and Q↑") and the verdict line;
+   - values the oracle says are not defined (`null`: point Ed at Q = 0, the opportunity
+     cost of an unattainable point), labels in the readings panel ("Classification" →
+     "Elastic", "Position" → "INSIDE the PPC"), and answers quoted in a Practice card.
 
 ## What is covered now
 
@@ -37,6 +40,8 @@ simulator formulas ──► generate_fixtures.py ──► fixtures/*.json ─�
 | `xi-micro-u7-market.json` | `xi_micro_u7_market.py` | principle-viz | Class XI · Part B · Units 5–7: market equilibrium, shifts, price ceiling and floor | `micro-supply-demand`, `micro-price-controls`, `gl-market-equilibrium-shifts` | 379 |
 | `xi-micro-u5-market-demand.json` | `xi_micro_u5_market_demand.py` | principle-viz (`market_demand`) | Class XI · Part B · Unit 5: individual and market demand schedules (horizontal summation) | `micro-market-demand` (Data Lab) | 49 |
 | `xi-micro-u5-consumer-ic.json` | `xi_micro_u5_consumer_ic.py` | utility-viz | Class XI · Part B · Unit 5: consumer's equilibrium by IC and budget line | `micro-indifference-curve`, `gl-consumer-equilibrium-ic` | 205 |
+| `xi-micro-u5-u6-elasticity.json` | `xi_micro_u5_u6_elasticity.py` | principle-viz (`point_price_elasticity`, `classify_elasticity`, `elasticity_revenue_schedule`) | Class XI · Part B · Units 5–6: price elasticity of demand (percentage and total-expenditure methods), income/cross contrast, price elasticity of supply | `micro-elasticity`, `micro-elasticity-supply` | 641 |
+| `xi-micro-u4-ppc.json` | `xi_micro_u4_ppc.py` | principle-viz (`ProductionPossibilitiesFrontier`) for `micro-ppf`; hand-derived rules for the Graph Lab's quarter circle | Class XI · Part B · Unit 4: PPC, opportunity cost (MRT), efficient / inefficient / unattainable points, growth | `micro-ppf`, `gl-ppc-drag` | 1,002 |
 | `xii-macro-u3-income.json` | `xii_macro_u3_income.py` | macro-viz | Class XII · Part A · Unit 3: consumption and saving, APC/MPC, AD = AS, multiplier, excess and deficient demand | `macro-multiplier`, `macro-inflation-gap`, `gl-ad-as-equilibrium`, `gl-consumption-saving`, `macro-propensity` (Data Lab) | 420 |
 
 **Tolerances.** principle-viz solves straight lines exactly, so its fixture uses an
@@ -77,7 +82,9 @@ Add a module next to the others (e.g. `xii_macro_u5_bop.py`) with a `FILENAME` a
 3. return `{kind, model, formulaText, directionMetrics?, checkScenarioNotes?, cases}`,
    where `kind` is `simulator`, `graphlab` or `datalab` (inputs go in as `{rows: [...]}`).
    A case may carry `expectMetrics` (numbers, booleans, strings or number arrays),
-   `expectDirection`, `scenario`, `expectNoteWords` and `expectVerdictWords`.
+   `expectDirection`, `scenario`, `expectNoteWords`, `expectVerdictWords`, `expectNull`
+   (metrics that must be null) and `expectReadings` ({readings label: exact text}); a sim
+   may carry `practiceWords` (phrases its Practice card must contain).
 
 Add the module to `CHAPTERS` in `generate_fixtures.py` and its package to
 `requirements.txt`. `test-oracle.js` reads every `fixtures/*.json`, so it needs no change.

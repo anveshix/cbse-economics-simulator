@@ -11,7 +11,7 @@ if (typeof QUIZ_BANK !== 'undefined') {
                     { en: 'An inefficient use of resources (unemployed/underused)', hi: 'संसाधनों का अकुशल उपयोग (बेरोज़गार/कम उपयोग)' },
                     { en: 'The most efficient point possible', hi: 'सबसे कुशल संभव बिंदु' },
                     { en: 'An unattainable combination', hi: 'एक अप्राप्य संयोजन' },
-                    { en: 'A point with zero opportunity cost', hi: 'शून्य अवसर लागत वाला बिंदु' }
+                    { en: 'A point where more X can be had only by giving up some Y', hi: 'एक बिंदु जहाँ अधिक X केवल कुछ Y छोड़कर ही मिल सकता है' }
                 ],
                 correctIndex: 0,
                 explain: { en: 'A point inside the frontier means resources are unemployed or badly allocated — the economy could produce more of both goods.', hi: 'सीमा के अंदर एक बिंदु का अर्थ है संसाधन बेरोज़गार हैं या ख़राब ढंग से आबंटित हैं — अर्थव्यवस्था दोनों वस्तुओं का अधिक उत्पादन कर सकती है।' },
@@ -67,7 +67,12 @@ if (typeof QUIZ_BANK !== 'undefined') {
                 level: 'apply',
                 build(state, metrics) {
                     // x above C is capped by the model, so 2×x/C would print false arithmetic.
-                    if (!metrics || state.pointType !== 'on' || typeof metrics.mrt !== 'number' || state.x > state.resources) return null;
+                    // The question itself puts the point on the frontier, and
+                    // metrics.mrt is the frontier MRT at X whatever the Point
+                    // Type control says, so any Point Type works. (Requiring
+                    // 'on' as well left so few usable random states that the
+                    // quiz sometimes came out one question short.)
+                    if (!metrics || typeof metrics.mrt !== 'number' || state.x > state.resources) return null;
                     const correct = Math.round(metrics.mrt * 100) / 100;
                     const options = quizNumericOptions(correct, [0.4, -0.4, 0.8], { round: 2 });
                     return {
@@ -75,6 +80,22 @@ if (typeof QUIZ_BANK !== 'undefined') {
                         options,
                         correctIndex: 0,
                         explain: { en: `Opportunity Cost = MRT = 2X/C = 2×${state.x}/${state.resources} = ${correct}.`, hi: `अवसर लागत = MRT = 2X/C = 2×${state.x}/${state.resources} = ${correct}।` }
+                    };
+                }
+            },
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.Yfrontier !== 'number') return null;
+                    const C = state.resources, X = Math.min(state.x, C); // the model caps X at C
+                    const correct = Math.round(metrics.Yfrontier * 10) / 10;
+                    const options = quizNumericOptions(correct, correct >= 4 ? [2, -2, 4] : [2, 4, 6], { round: 1, suffix: ' units' });
+                    return {
+                        question: { en: `The PPF is Y = C − X²/C with Resources & Technology (C)=${C}. If the economy makes ${X} units of Good X, what is the MOST Good Y it can make?`, hi: `PPF है Y = C − X²/C, जहाँ संसाधन व तकनीक (C)=${C}। यदि अर्थव्यवस्था वस्तु X की ${X} इकाइयाँ बनाती है, तो वह अधिकतम कितनी वस्तु Y बना सकती है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `The most Y is the point ON the frontier: Y = C − X²/C = ${C} − ${X}²/${C} = ${correct} units. Any less is inside (inefficient); any more is outside (unattainable).`, hi: `अधिकतम Y सीमा पर स्थित बिंदु है: Y = C − X²/C = ${C} − ${X}²/${C} = ${correct} इकाई। इससे कम अंदर (अकुशल) है; इससे अधिक बाहर (अप्राप्य)।` },
+                        syllabusId: 'XI-B-U4-PPF-OC'
                     };
                 }
             }

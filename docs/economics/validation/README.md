@@ -39,9 +39,12 @@ to regenerate the answers after a deliberate model change.
 
 Coverage so far: Step 1 (principle-viz) `micro-supply-demand`, `micro-price-controls`,
 `gl-market-equilibrium-shifts`, 379 cases; Step 2 (principle-viz `market_demand`) `micro-market-demand`, 49 cases; Step 3 (utility-viz) `micro-indifference-curve`,
-`gl-consumer-equilibrium-ic`, 205 cases; Step 6 (macro-viz) `macro-multiplier`,
+`gl-consumer-equilibrium-ic`, 205 cases; Step 4 (principle-viz elasticity and revenue)
+`micro-elasticity`, `micro-elasticity-supply`, 641 cases; Step 5 (principle-viz PPF, plus
+hand-derived rules for the Graph Lab's quarter-circle PPC) `micro-ppf`, `gl-ppc-drag`,
+1,002 cases; Step 6 (macro-viz) `macro-multiplier`,
 `macro-inflation-gap`, `gl-ad-as-equilibrium`, `gl-consumption-saving`, `macro-propensity`,
-420 cases. Each of these planted errors was caught when
+420 cases. In all, 2,696 cases. Each of these planted errors was caught when
 the check was added: a flipped complement sign (20 failures), a supply slope changed
 without its formula text (43), negative quantity demanded allowed above the choke price
 (10), and a wrong scenario note "P↑" for an increase in supply (1). The ordinary sweep
@@ -60,6 +63,24 @@ market curve reported as a kink (25; 0), the kink band one row too low (21; 0), 
 price taken as the last typed row (1; 0), buyers counted at the lowest price (33; 0), a
 constant quantity flagged as breaking the law of demand (45; 0), the law of demand checked
 in typed row order (1; 0) or never checked (2; 0).
+Steps 4–5 (failures; old tests): Ed sign flipped (477; 0), the substitutes slope changed
+without its formula (2132; 0), the total-expenditure verdicts swapped (476; 0), "unit
+elastic" never shown (2; 0), the old wrong Practice price (1; 0), Q clamped to 0.01 above
+the choke price (138; 0), Ey inverted (19; 0), the long-run supply line cutting the
+quantity axis again (77; 20), Es = (P/Q)/d (152; 39), MRT = X/C (585; 1), the inside point
+scaled on Y only (147; 1), a non-zero opportunity cost inside the PPF (147; 1), the Graph
+Lab's old "on the PPC" beyond the curve's end (20; 0), its opportunity cost shown
+everywhere (365; 0), MRT inverted (554; 1), the "on" allowance widened to 3 units (446; 0),
+growth shifting the curve by half (928; 1).
+Also fixed while doing Steps 4–5: a rare one-assertion failure of `npm test`
+("micro-ppf: generateQuiz() produces >=10 questions … (got 9)", about 1 run in 20). The
+quiz builds its apply questions from random slider states, and the only `micro-ppf`
+template (and the only `micro-elasticity` one) accepted too few of them. Each sim now has a
+second template that works at any state (the most Y on the frontier; the
+total-expenditure method), and 500 quizzes per sim all reach 10 questions. A static
+`micro-ppf` question also listed "a point with zero opportunity cost" as a WRONG answer
+for an inside point, while both PPC sims (correctly) say the opportunity cost there is 0;
+that distractor now describes a point on the frontier instead.
 
 Step 7 found and fixed a statistics error: `stats-correlation` averaged tied ranks but
 left out NCERT's repeated-ranks correction ((m³ − m)/12 added to Σd² for each group of m

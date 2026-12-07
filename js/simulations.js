@@ -187,7 +187,7 @@ const SIMS = [
     },
     {
         id: 'micro-elasticity',
-        metricLabels: { substitutes: 'Number of Close Substitutes' },
+        metricLabels: { substitutes: 'Number of Close Substitutes', Q: 'Quantity Demanded', TE: 'Total Expenditure (P × Q)', choke: 'Choke Price (Q = 0)' },
         module: 'micro',
         title: 'Elasticity of Demand (Price / Income / Cross)',
         desc: 'The CBSE-named Price Elasticity of Demand, plus Income and Cross elasticity as extra contrast.',
@@ -195,7 +195,7 @@ const SIMS = [
         syllabusIds: ['XI-B-U5-ELASTICITY'],
         mode: 'simulator',
         concept: '<p>The 2026–27 Class XI Microeconomics unit names <b>Price elasticity of demand (Ed)</b> — responsiveness to the good\'s own price — with its determinants (substitutes, necessity vs luxury, share of income, time) and its two measurement methods (percentage-change, total-expenditure). This lab also lets you explore <b>Income elasticity (Ey)</b> and <b>Cross elasticity (Exy)</b> as useful contrast — they sharpen what "elasticity" means in general, even though the supplied 2026–27 topic list names price elasticity specifically, not these two by name.</p>',
-        formulas: ['Ed = (%ΔQ) / (%ΔP)', 'Point elasticity: Ed = (dQ/dP) × (P/Q)', 'Demand: Q = 50 − 0.5P'],
+        formulas: ['Ed = (%ΔQ) / (%ΔP)', 'Point elasticity: Ed = (dQ/dP) × (P/Q)', 'Demand: Q = 50 − b·P, where b = 0.3 + 0.1 × (number of close substitutes)', 'Total-expenditure method: TE = P × Q'],
         // Generic simulator-mode PREDICT card (see js/sim-engine.js's
         // resetPredictCard/checkPredictReveal): the student guesses BEFORE
         // dragging Substitutes, and the guess is graded the first time
@@ -280,16 +280,28 @@ const SIMS = [
             const aboveChoke = P >= choke;
             const Q = aboveChoke ? 0 : 50 - bEff * P;
             const Ed = aboveChoke ? null : -bEff * (P / Q);
-            const ps = range(20).map(i => i * 5);
-            const qs = ps.map(p => 50 - bEff * p);
-            const label = aboveChoke ? 'Not defined (Q = 0)' : Math.abs(Ed) > 1 ? 'Elastic' : Math.abs(Ed) < 1 ? 'Inelastic' : 'Unit Elastic';
+            // The straight line stops where it meets the price axis (the
+            // choke price); it used to run on to negative quantities.
+            const ps = range(20).map(i => i * 5).filter(p => p < choke).concat([choke]);
+            const qs = ps.map(p => Math.max(0, 50 - bEff * p));
+            // |Ed| = 1 is tested with a tiny tolerance (as principle-viz's
+            // classify_elasticity does), so a value like 0.9999999999 from
+            // floating-point arithmetic is still called unit elastic.
+            const edClass = aboveChoke ? 'undefined' : Math.abs(Math.abs(Ed) - 1) <= 1e-9 ? 'unit' : Math.abs(Ed) > 1 ? 'elastic' : 'inelastic';
+            const label = { undefined: 'Not defined (Q = 0)', unit: 'Unit Elastic', elastic: 'Elastic', inelastic: 'Inelastic' }[edClass];
+            // Total-expenditure method (named in the CBSE unit): on a
+            // straight-line demand curve TE = P × Q is largest at the midpoint
+            // (P = half the choke price), where |Ed| = 1. Below it a small
+            // price rise raises TE (inelastic); above it TE falls (elastic).
+            const TE = P * Q;
+            const teTest = { undefined: '—', unit: 'TE stays the same ⇒ unit elastic', elastic: 'TE falls ⇒ elastic', inelastic: 'TE rises ⇒ inelastic' }[edClass];
             const insight = aboveChoke
                 ? `At ₹${P} the price is at or above the choke price (₹${fmt(choke, 1)}), so quantity demanded is zero and point elasticity is not defined — |Ed| grows without limit as the point approaches the price axis. Lower the price, or remove substitutes, to bring buyers back.`
-                : Math.abs(Ed) > 1
+                : edClass === 'elastic'
                 ? 'Demand is elastic here — a price change causes a proportionally larger change in quantity demanded, so total revenue moves opposite to price.'
-                : Math.abs(Ed) < 1
+                : edClass === 'inelastic'
                     ? 'Demand is inelastic here — quantity barely responds to the price change, so total revenue moves with price.'
-                    : 'Demand is unit elastic here — %ΔQ exactly equals %ΔP.';
+                    : 'Demand is unit elastic here — %ΔQ exactly equals %ΔP, so total expenditure is at its highest and a small price change leaves it unchanged.';
             return {
                 traces: [
                     { x: qs, y: ps, mode: 'lines', name: 'Demand', line: { color: '#2563eb', width: 3 } },
@@ -297,10 +309,12 @@ const SIMS = [
                 ],
                 layout: { xaxis: { title: 'Quantity', range: [0, 55] }, yaxis: { title: 'Price (₹)', range: [0, 100] } },
                 formulas: ['Ed = (%ΔQ) / (%ΔP)', 'Point elasticity: Ed = (dQ/dP) × (P/Q)', `Demand: Q = 50 − ${fmt(bEff, 1)}P (more substitutes ⇒ quantity reacts more ⇒ a FLATTER curve with price on the vertical axis)`, 'Determinants of Ed: substitutes, necessity vs luxury, share of income, time period'],
-                metrics: { Ed, mode: 'price', substitutes: subs },
+                metrics: { Ed, mode: 'price', substitutes: subs, Q, TE, choke },
                 readings: `<div class="reading-row"><span>Quantity Demanded</span><b>${fmt(Q)}</b></div>
                            <div class="reading-row"><span>Point Elasticity (Ed)</span><b>${aboveChoke ? 'not defined (|Ed| → ∞)' : fmt(Ed)}</b></div>
                            <div class="reading-row"><span>Classification</span><b>${label}</b></div>
+                           <div class="reading-row"><span>Total Expenditure (P × Q)</span><b>₹${fmt(TE)}</b></div>
+                           <div class="reading-row"><span>If the price rises a little</span><b>${teTest}</b></div>
                            <div class="reading-row insight-row">💡 ${insight}</div>`
             };
         },
@@ -333,7 +347,7 @@ const SIMS = [
         },
         practice: [
             { prompt: 'With Elasticity Type = Price, push Substitutes from 0 to 5 at a fixed price. What happens to |Ed|?', hint: 'More close substitutes make demand more elastic — |Ed| rises as the slider increases.' },
-            { prompt: 'Find a price where demand is exactly unit elastic (Ed = −1) with 1 substitute.', hint: 'With bEff = 0.4, Ed = −1 when P/Q = 2.5 — try prices around ₹36–38 and watch the readings panel.' }
+            { prompt: 'Set 2 substitutes and find the price where demand is exactly unit elastic (Ed = −1).', hint: 'On a straight-line demand curve Ed = −1 at the midpoint: half the choke price. With 2 substitutes b = 0.5, so Q = 50 − 0.5P reaches zero at ₹100, and Ed = −1 at ₹50 (Q = 25). Total expenditure is highest there: ₹1250.' }
         ],
         challenge: {
             prompt: 'Using Price Elasticity mode, find a price/substitutes combination where demand is Elastic (|Ed| > 1.5).',

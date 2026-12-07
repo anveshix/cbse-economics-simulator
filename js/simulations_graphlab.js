@@ -1578,11 +1578,24 @@ SIMS.push({
             for (let x = 0; x <= Math.min(R, 50); x += 0.5) { const y = yOf(x); if (y <= 50) pts.push([x, y]); }
 
             const onY = yOf(v.px);
+            // Where is the point? "On" means within 1.2 units (vertically) of
+            // the curve, the same test principle-viz's PPF assess() uses (with
+            // a drag-friendly tolerance). Beyond the curve's X-intercept
+            // (X > R) nothing can be produced, so that is always OUTSIDE — the
+            // old rule compared Y with yOf(X), which is 0 there, and called a
+            // point on the X-axis beyond the curve's end "ON the PPC".
             const dist = v.py - onY;
-            const zone = Math.abs(dist) < 1.2 ? 'on' : (dist < 0 ? 'inside' : 'outside');
+            const zone = v.px > R ? 'outside' : Math.abs(dist) < 1.2 ? 'on' : dist < 0 ? 'inside' : 'outside';
             // MRT = |dy/dx| on the curve at this X — rises as X rises, which
-            // IS the concavity the syllabus asks students to explain.
-            const mrt = v.px >= R ? Infinity : (v.px / Math.max(0.01, yOf(v.px)));
+            // IS the concavity the syllabus asks students to explain. At
+            // X = R the curve is vertical and past it there is no curve, so
+            // MRT is not defined there (null).
+            const mrt = v.px >= R ? null : v.px / yOf(v.px);
+            const allInX = v.px >= R;
+            // Opportunity cost of one more X depends on where the point is:
+            // on the curve it is the MRT; inside, idle resources make more X
+            // free (0); outside the point cannot be produced (not defined).
+            const oppCost = zone === 'on' ? mrt : zone === 'inside' ? 0 : null;
 
             const curves = [];
             if (glShowGhost && v.growth !== 0) {
@@ -1603,10 +1616,10 @@ SIMS.push({
                 ],
                 readings: [
                     { label: 'Your point', value: `X = ${v.px}, Y = ${v.py}` },
-                    { label: 'Maximum Y at this X', value: `${fmt(onY, 1)} units` },
+                    { label: 'Maximum Y at this X', value: v.px > R ? 'none — this much X cannot be made' : `${fmt(onY, 1)} units` },
                     { label: 'Position', value: zone === 'on' ? 'ON the PPC' : zone === 'inside' ? 'INSIDE the PPC' : 'OUTSIDE the PPC' },
-                    { label: 'MRT at this X', value: isFinite(mrt) ? `${fmt(mrt, 2)} units of Y per unit of X` : '∞' },
-                    { label: 'Opportunity cost', value: isFinite(mrt) ? `${fmt(mrt, 2)} Y sacrificed for 1 more X` : '—' }
+                    { label: 'MRT at this X', value: mrt !== null ? `${fmt(mrt, 2)} units of Y per unit of X` : v.px > R ? 'not defined — no PPC point at this X' : 'not defined — the PPC is vertical here' },
+                    { label: 'Opportunity cost', value: zone === 'inside' ? '0 — idle resources: more X costs no Y' : zone === 'outside' ? 'not defined — this point cannot be produced' : oppCost !== null ? `${fmt(oppCost, 2)} Y sacrificed for 1 more X` : 'not defined — all resources already make X' }
                 ],
                 verdict: {
                     kind: zone === 'on' ? 'movement' : 'shift',
@@ -1615,17 +1628,17 @@ SIMS.push({
                         : zone === 'inside'
                             ? '⚠ INSIDE the PPC — <b>unemployment or inefficient use</b> of resources'
                             : '✖ OUTSIDE the PPC — this combination is <b>unattainable</b>',
-                    detail: `${zone === 'on' ? `Producing more X now <b>requires</b> giving up Y — that sacrifice is the opportunity cost. Here MRT = ${fmt(mrt, 2)}, so one more unit of X costs ${fmt(mrt, 2)} units of Y.` : zone === 'inside' ? `The economy could produce ${fmt(onY - v.py, 1)} more units of Y <b>without giving up any X at all</b> — so nothing is being sacrificed, which is exactly why an interior point means idle or misallocated resources.` : `No reallocation of existing resources can reach this point. Only <b>economic growth</b> — more resources or better technology — can, and that shifts the whole PPC outward. Drag the growth chip and watch this point come within reach.`} Notice the MRT <b>rises</b> as you move right along the curve: the first units of X are made with resources well suited to X, but each further unit pulls in resources better suited to Y. Rising MRT is exactly what makes the PPC <b>concave to the origin</b>.`,
+                    detail: `${zone === 'on' ? (allInX ? `Every resource is already making X, so no more X can be made at all — the PPC is vertical here and MRT is not defined.` : `Producing more X now <b>requires</b> giving up Y — that sacrifice is the opportunity cost. Here MRT = ${fmt(mrt, 2)}, so one more unit of X costs ${fmt(mrt, 2)} units of Y.`) : zone === 'inside' ? `The economy could produce ${fmt(onY - v.py, 1)} more units of Y <b>without giving up any X at all</b> — so nothing is being sacrificed, which is exactly why an interior point means idle or misallocated resources.` : `No reallocation of existing resources can reach this point. Only <b>economic growth</b> — more resources or better technology — can, and that shifts the whole PPC outward. Drag the growth chip and watch this point come within reach.`} Notice the MRT <b>rises</b> as you move right along the curve: the first units of X are made with resources well suited to X, but each further unit pulls in resources better suited to Y. Rising MRT is exactly what makes the PPC <b>concave to the origin</b>.`,
                     hi: {
                         title: zone === 'on'
                             ? '✔ PPC <b>पर</b> — संसाधनों का <b>पूर्ण और कुशल उपयोग</b>'
                             : zone === 'inside'
                                 ? '⚠ PPC के <b>अंदर</b> — संसाधनों की <b>बेरोज़गारी या अकुशल उपयोग</b>'
                                 : '✖ PPC के <b>बाहर</b> — यह संयोजन <b>अप्राप्य</b> है',
-                        detail: `${zone === 'on' ? `अब अधिक X बनाने के लिए Y छोड़ना <b>ज़रूरी</b> है — यही त्याग अवसर लागत है। यहाँ MRT = ${fmt(mrt, 2)}, अर्थात X की एक और इकाई की लागत Y की ${fmt(mrt, 2)} इकाइयाँ है।` : zone === 'inside' ? `अर्थव्यवस्था <b>X की एक भी इकाई छोड़े बिना</b> Y की ${fmt(onY - v.py, 1)} इकाइयाँ और बना सकती है — कुछ भी त्यागना नहीं पड़ता, और ठीक इसीलिए अंदर का बिंदु निष्क्रिय या गलत ढंग से बँटे संसाधनों का संकेत है।` : `मौजूदा संसाधनों के किसी भी पुनर्बंटन से यह बिंदु नहीं मिल सकता। केवल <b>आर्थिक संवृद्धि</b> — अधिक संसाधन या बेहतर तकनीक — इसे संभव बनाती है, और वह पूरे PPC को बाहर की ओर खिसकाती है। संवृद्धि वाला चिप खींचें और इस बिंदु को पहुँच में आते देखें।`} ध्यान दें, वक्र पर दाईं ओर बढ़ने पर MRT <b>बढ़ता</b> है: X की पहली इकाइयाँ X के लिए उपयुक्त संसाधनों से बनती हैं, पर हर अगली इकाई Y के लिए बेहतर संसाधनों को खींच लाती है। बढ़ता MRT ही PPC को <b>मूल बिंदु की ओर नतोदर</b> बनाता है।`
+                        detail: `${zone === 'on' ? (allInX ? `हर संसाधन पहले से X बना रहा है, इसलिए X और बिल्कुल नहीं बन सकता — यहाँ PPC ऊर्ध्वाधर है और MRT परिभाषित नहीं है।` : `अब अधिक X बनाने के लिए Y छोड़ना <b>ज़रूरी</b> है — यही त्याग अवसर लागत है। यहाँ MRT = ${fmt(mrt, 2)}, अर्थात X की एक और इकाई की लागत Y की ${fmt(mrt, 2)} इकाइयाँ है।`) : zone === 'inside' ? `अर्थव्यवस्था <b>X की एक भी इकाई छोड़े बिना</b> Y की ${fmt(onY - v.py, 1)} इकाइयाँ और बना सकती है — कुछ भी त्यागना नहीं पड़ता, और ठीक इसीलिए अंदर का बिंदु निष्क्रिय या गलत ढंग से बँटे संसाधनों का संकेत है।` : `मौजूदा संसाधनों के किसी भी पुनर्बंटन से यह बिंदु नहीं मिल सकता। केवल <b>आर्थिक संवृद्धि</b> — अधिक संसाधन या बेहतर तकनीक — इसे संभव बनाती है, और वह पूरे PPC को बाहर की ओर खिसकाती है। संवृद्धि वाला चिप खींचें और इस बिंदु को पहुँच में आते देखें।`} ध्यान दें, वक्र पर दाईं ओर बढ़ने पर MRT <b>बढ़ता</b> है: X की पहली इकाइयाँ X के लिए उपयुक्त संसाधनों से बनती हैं, पर हर अगली इकाई Y के लिए बेहतर संसाधनों को खींच लाती है। बढ़ता MRT ही PPC को <b>मूल बिंदु की ओर नतोदर</b> बनाता है।`
                     }
                 },
-                metrics: { zone, mrt, px: v.px, py: v.py, growth: v.growth }
+                metrics: { zone, mrt, oppCost, onY: v.px > R ? null : onY, px: v.px, py: v.py, growth: v.growth }
             };
         }
     },

@@ -146,6 +146,37 @@ if (typeof QUIZ_BANK !== 'undefined') {
                         explain: { en: `Ed = (dQ/dP) × (P/Q), read directly off the Live Readings panel at these settings: ${correct}.`, hi: `Ed = (dQ/dP) × (P/Q), इन सेटिंग्स पर Live Readings पैनल से सीधे पढ़ा गया: ${correct}।` }
                     };
                 }
+            },
+            {
+                // Total-expenditure method. Works from the shown demand line
+                // (Q = 50 − b·P, b = 0.3 + 0.1 × substitutes) at the random
+                // price/substitutes, whatever Elasticity Type the random state
+                // picked — the template above needs Price mode, and on its own
+                // it left the quiz short of 10 questions now and then.
+                level: 'apply',
+                build(state) {
+                    const P = state.price, subs = state.substitutes;
+                    if (typeof P !== 'number' || typeof subs !== 'number') return null;
+                    const b = 0.3 + 0.1 * subs, Q = 50 - b * P;
+                    if (Q <= 0) return null;
+                    const mag = b * P / Q;
+                    const cls = Math.abs(mag - 1) <= 1e-9 ? 2 : mag > 1 ? 0 : 1;
+                    const all = [
+                        { en: 'Elastic — total expenditure FALLS', hi: 'लोचदार — कुल व्यय घटता है' },
+                        { en: 'Inelastic — total expenditure RISES', hi: 'बेलोचदार — कुल व्यय बढ़ता है' },
+                        { en: 'Unit elastic — total expenditure stays the SAME', hi: 'इकाई लोचदार — कुल व्यय वही रहता है' },
+                        { en: 'Elastic — total expenditure RISES', hi: 'लोचदार — कुल व्यय बढ़ता है' }
+                    ];
+                    const options = [all[cls]].concat(all.filter((_, i) => i !== cls));
+                    const edTxt = '−' + (Math.round(mag * 100) / 100).toFixed(2);
+                    return {
+                        question: { en: `Price Elasticity mode, Price = ₹${P}, ${subs} close substitute(s): demand is Q = 50 − ${b.toFixed(1)}P. If the price rises a little, how is demand classified and what happens to total expenditure (P × Q)?`, hi: `कीमत लोच मोड, कीमत = ₹${P}, ${subs} निकट स्थानापन्न: माँग Q = 50 − ${b.toFixed(1)}P है। यदि कीमत थोड़ी बढ़े, तो माँग किस प्रकार की है और कुल व्यय (P × Q) का क्या होता है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Q = ${Q.toFixed(2)}, so Ed = −${b.toFixed(1)} × ${P}/${Q.toFixed(2)} = ${edTxt}. Total-expenditure method: when |Ed| > 1 a price rise lowers TE, when |Ed| < 1 it raises TE, and at |Ed| = 1 (half the choke price, ₹${(25 / b).toFixed(1)}) TE is at its highest and does not change.`, hi: `Q = ${Q.toFixed(2)}, इसलिए Ed = −${b.toFixed(1)} × ${P}/${Q.toFixed(2)} = ${edTxt}। कुल व्यय विधि: |Ed| > 1 होने पर कीमत बढ़ने से TE घटता है, |Ed| < 1 होने पर TE बढ़ता है, और |Ed| = 1 पर (अवरोध कीमत का आधा, ₹${(25 / b).toFixed(1)}) TE सबसे अधिक होता है और नहीं बदलता।` },
+                        syllabusId: 'XI-B-U5-ELASTICITY'
+                    };
+                }
             }
         ]
     };

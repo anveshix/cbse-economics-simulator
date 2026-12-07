@@ -52,7 +52,7 @@ if (typeof SIM_I18N_HI !== 'undefined') {
             title: 'माँग की लोच (कीमत / आय / क्रॉस)',
             desc: 'सीबीएसई-नामित मूल्य माँग लोच, साथ ही अतिरिक्त तुलना के लिए आय और क्रॉस लोच।',
             concept: '<p>2026–27 कक्षा XI सूक्ष्मअर्थशास्त्र इकाई <b>मूल्य माँग लोच (Ed)</b> — वस्तु की अपनी कीमत के प्रति अनुक्रियाशीलता — को उसके निर्धारकों (स्थानापन्न, आवश्यकता बनाम विलासिता, आय का हिस्सा, समय) और उसकी दो मापन विधियों (प्रतिशत-परिवर्तन, कुल-व्यय) के साथ नामित करती है। यह लैब आपको उपयोगी तुलना के रूप में <b>आय लोच (Ey)</b> और <b>क्रॉस लोच (Exy)</b> का भी अन्वेषण करने देता है — वे सामान्य रूप से "लोच" का अर्थ स्पष्ट करते हैं, भले ही प्रदत्त 2026–27 विषय सूची विशेष रूप से मूल्य लोच को नाम देती है, इन दोनों को नाम से नहीं।</p>',
-            formulas: ['Ed = (%ΔQ) / (%ΔP)', 'बिंदु लोच: Ed = (dQ/dP) × (P/Q)', 'माँग: Q = 50 − 0.5P'],
+            formulas: ['Ed = (%ΔQ) / (%ΔP)', 'बिंदु लोच: Ed = (dQ/dP) × (P/Q)', 'माँग: Q = 50 − b·P, जहाँ b = 0.3 + 0.1 × (निकट स्थानापन्नों की संख्या)', 'कुल व्यय विधि: TE = P × Q'],
             controls: {
                 type: {
                     label: 'लोच प्रकार',
@@ -91,7 +91,7 @@ if (typeof SIM_I18N_HI !== 'undefined') {
             },
             practice: [
                 { prompt: 'लोच प्रकार = कीमत के साथ, निश्चित कीमत पर स्थानापन्न को 0 से 5 तक बढ़ाएँ। |Ed| का क्या होता है?', hint: 'अधिक निकट स्थानापन्न माँग को अधिक लोचदार बनाते हैं — स्लाइडर बढ़ने पर |Ed| बढ़ता है।' },
-                { prompt: '1 स्थानापन्न के साथ ऐसी कीमत खोजें जहाँ माँग बिल्कुल इकाई लोचदार हो (Ed = −1)।', hint: 'bEff = 0.4 के साथ, Ed = −1 जब P/Q = 2.5 — लगभग ₹36–38 की कीमतें आज़माएँ और रीडिंग्स पैनल देखें।' }
+                { prompt: '2 स्थानापन्न रखिए और वह कीमत खोजिए जहाँ माँग बिल्कुल इकाई लोचदार हो (Ed = −1)।', hint: 'सीधी रेखा वाले माँग वक्र पर Ed = −1 मध्य-बिंदु पर होता है: अवरोध कीमत (choke price) का आधा। 2 स्थानापन्नों पर b = 0.5, इसलिए Q = 50 − 0.5P ₹100 पर शून्य हो जाता है, और Ed = −1 ₹50 पर (Q = 25) होता है। वहीं कुल व्यय सबसे अधिक है: ₹1250।' }
             ],
             challenge: { prompt: 'मूल्य लोच मोड का उपयोग करते हुए, ऐसा कीमत/स्थानापन्न संयोजन खोजें जहाँ माँग लोचदार हो (|Ed| > 1.5)।' }
         },
@@ -270,7 +270,12 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['Exy &gt; 0 (e.g. tea &amp; coffee) means a price rise in Y pushes buyers toward X — they\'re substitutes. Complements (e.g. car &amp; petrol) would show Exy &lt; 0 instead.', 'Exy &gt; 0 (जैसे चाय और कॉफ़ी) का अर्थ है Y में कीमत वृद्धि खरीदारों को X की ओर धकेलती है — वे स्थानापन्न हैं। पूरक (जैसे कार और पेट्रोल) इसके बजाय Exy &lt; 0 दिखाएँगे।'],
             ['Demand is elastic here — a price change causes a proportionally larger change in quantity demanded, so total revenue moves opposite to price.', 'यहाँ माँग लोचदार है — एक कीमत परिवर्तन माँगी गई मात्रा में आनुपातिक रूप से बड़ा परिवर्तन करता है, इसलिए कुल आगम कीमत के विपरीत चलता है।'],
             ['Demand is inelastic here — quantity barely responds to the price change, so total revenue moves with price.', 'यहाँ माँग बेलोचदार है — मात्रा कीमत परिवर्तन पर मुश्किल से प्रतिक्रिया करती है, इसलिए कुल आगम कीमत के साथ चलता है।'],
-            ['Demand is unit elastic here — %ΔQ exactly equals %ΔP.', 'यहाँ माँग इकाई-लोचदार है — %ΔQ बिल्कुल %ΔP के बराबर है।']
+            ['Demand is unit elastic here — %ΔQ exactly equals %ΔP, so total expenditure is at its highest and a small price change leaves it unchanged.', 'यहाँ माँग इकाई-लोचदार है — %ΔQ बिल्कुल %ΔP के बराबर है, इसलिए कुल व्यय अपने उच्चतम स्तर पर है और कीमत में छोटा परिवर्तन उसे नहीं बदलता।'],
+            ['Total Expenditure (P × Q)', 'कुल व्यय (P × Q)'],
+            ['If the price rises a little', 'यदि कीमत थोड़ी बढ़े'],
+            ['TE stays the same ⇒ unit elastic', 'TE वही रहता है ⇒ इकाई लोचदार'],
+            ['TE falls ⇒ elastic', 'TE घटता है ⇒ लोचदार'],
+            ['TE rises ⇒ inelastic', 'TE बढ़ता है ⇒ बेलोचदार']
         ],
         'macro-gdp': [
             // NOTE ON ORDER: translateReadings() does sequential whole-string
