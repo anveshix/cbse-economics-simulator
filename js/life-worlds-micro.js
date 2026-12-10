@@ -361,7 +361,19 @@ const MANDI = {
         if (m.surplus > 0) return MANDI.STOCK * m.qd / m.qs; // more tomatoes than buyers: each seller sells a share
         return MANDI.STOCK;
     },
-    bestRevenue(reg) { const m = MANDI.market(reg); return m.price * MANDI.sell(m.price, reg); }
+    bestRevenue(reg) { const m = MANDI.market(reg); return m.price * MANDI.sell(m.price, reg); },
+    // What the scene draws for a day's outcome: 1 figure = FIG_KG kg. Built from
+    // traded, shortage and surplus directly (never by rounding Qd and Qs
+    // separately), so rounding can never hide a shortage or a surplus or turn
+    // one into the other.
+    FIG_KG: 10,
+    figures(o) {
+        const U = MANDI.FIG_KG;
+        const pairs = Math.round(o.traded / U);
+        const queue = o.shortage > 1e-9 ? Math.max(1, Math.round(o.shortage / U)) : 0;
+        const pile = o.surplus > 1e-9 ? Math.max(1, Math.round(o.surplus / U)) : 0;
+        return { unit: U, pairs, queue, pile, buyers: pairs + queue, crates: pairs + pile };
+    }
 };
 // 6.25 → "6.25", 10 → "10"
 const kgNum = v => String(Math.round(v * 100) / 100);
@@ -438,31 +450,83 @@ LIFE_WORLDS.push({
         };
     },
     scene(state, o, day) {
+        // The mandi as people and crates (docs/economics/models/living-worlds.md,
+        // "The Mandi scene"). Every count comes from MANDI.figures(o), i.e. from
+        // step()'s own traded / shortage / surplus. Things are drawn where they
+        // END; the walk only plays from the gate to there (rule R2 in
+        // docs/CLASS_XI_ALIVE_PLAN.md), so a still frame tells the truth.
         const reg = MANDI.regime(day);
-        const stalls = [0, 1, 2, 3, 4, 5, 6].map(i => {
-            const mine = i === 3, x = 22 + i * 70;
-            const tag = mine ? (o ? rupee(o.ask) : '₹ ?') : (o ? rupee(o.market) : '···');
-            const mark = !o ? '' : (mine ? (o.sold >= MANDI.STOCK ? '✅' : (o.sold > 0 ? '➗' : '❌')) : '');
-            return `<g transform="translate(${x},70)">
-                <rect x="0" y="18" width="56" height="50" rx="6" fill="${mine ? '#fee2e2' : '#f1f5f9'}" stroke="${mine ? '#dc2626' : '#cbd5e1'}" stroke-width="${mine ? 2.5 : 1.2}"></rect>
-                <text x="28" y="40" text-anchor="middle" font-size="16">🍅</text>
-                <text x="28" y="60" text-anchor="middle" font-size="11.5" font-weight="800" fill="${LIFE_INK}">${tag}</text>
-                ${mine ? `<text x="28" y="10" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">${lifeT(B2('YOU', 'आप'))} ${mark}</text>` : ''}
+        const BUY = '#6366f1', CRATE = '#a16207';
+        const person = (fill, extra) => `<circle cx="0" cy="-11" r="4.2" fill="${fill}"></circle><rect x="-4.6" y="-6" width="9.2" height="12" rx="4" fill="${fill}"></rect>${extra || ''}`;
+        const crate = (fill, w) => `<rect x="-6" y="-3" width="12" height="9" rx="1.5" fill="${CRATE}"></rect><rect x="-6" y="-3" width="${12 * (w === undefined ? 1 : w)}" height="4" rx="1.5" fill="${fill || '#dc2626'}"></rect>`;
+        // One walker: drawn at (x, y); arrives from (x + dx, y + dy) after delay d.
+        const walker = (x, y, dx, dy, d, inner, kind, past) => `<g transform="translate(${x},${y})"><g class="${past ? 'mw-past' : 'mw'}" data-fig="${kind}" style="--dx:${dx}px;--dy:${dy}px;--d:${d}ms${past ? `;--sx:${past.x}px;--sy:${past.y}px` : ''}"><g transform="scale(1.2)">${inner}</g></g></g>`;
+        const STALL = { x: 448, y: 132 };
+        const boardLabel = !o ? lifeT(B2('rate', 'भाव'))
+            : (o.control === 'ceiling' ? lifeT(B2('max by law', 'क़ानूनी अधिकतम')) : (o.control === 'floor' ? lifeT(B2('min by law', 'क़ानूनी न्यूनतम')) : lifeT(B2('rate today', 'आज का भाव'))));
+        const board = `<g transform="translate(392,12)">
+                <rect x="0" y="0" width="112" height="42" rx="8" fill="#1e293b"></rect>
+                <text x="56" y="15" text-anchor="middle" font-size="11" fill="#cbd5e1">${boardLabel}</text>
+                <text x="56" y="35" text-anchor="middle" font-size="19" font-weight="800" fill="#fef3c7" class="${o ? 'life-pop' : ''}">${o ? rupee(o.market) : '₹ ?'}</text>
             </g>`;
-        }).join('');
-        let foot = lifeT(B2('Buyers walk the row and stop at the cheapest stall.', 'ख़रीदार क़तार में घूमते हैं और सबसे सस्ती दुकान पर रुकते हैं।'));
-        let extra = '';
-        if (o) {
-            foot = lifeT(B2(`The mandi wanted ${o.qd} kg and brought ${o.qs} kg at ${rupee(o.market)}.`, `${rupee(o.market)} पर मंडी ने ${o.qd} किलो चाहा और ${o.qs} किलो आया।`));
-            if (o.shortage > 0) extra = `<text x="260" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">😟 ${lifeT(B2(`${o.shortage} kg of buyers went home empty-handed`, `${o.shortage} किलो के ख़रीदार ख़ाली हाथ लौटे`))}</text>`;
-            else if (o.surplus > 0) extra = `<text x="260" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">📦 ${lifeT(B2(`${o.surplus} kg of tomatoes found no buyer`, `${o.surplus} किलो टमाटर को ख़रीदार नहीं मिला`))}</text>`;
+        let people = '', notes = '', stall;
+        if (!o) {
+            // Before the day: buyers wait at the gate, trucks at the far side. No
+            // counts yet: today's numbers would give the gut call away.
+            for (let i = 0; i < 8; i++) people += `<g transform="translate(${26 + (i % 2) * 14},${92 + Math.floor(i / 2) * 26})">${person('#a5a1c9')}</g>`;
+            for (let i = 0; i < 8; i++) people += `<g transform="translate(${336 + (i % 2) * 16},${92 + Math.floor(i / 2) * 26})">${crate('#f87171')}</g>`;
+            notes = `<text x="40" y="214" text-anchor="middle" font-size="12" fill="${LIFE_MUTE}">${lifeT(B2('buyers', 'ख़रीदार'))}</text>
+                <text x="344" y="214" text-anchor="middle" font-size="12" fill="${LIFE_MUTE}">${lifeT(B2('crates', 'टोकरे'))}</text>`;
+            stall = { crate: crate('#f87171'), tag: '₹ ?', buyer: '' };
+        } else {
+            const f = MANDI.figures(o);
+            const mine = o.sold >= MANDI.STOCK - 1e-9 ? 'sold' : (o.sold > 1e-9 ? 'part' : 'none');
+            // Matched pairs: a buyer from the left gate meets a crate from the right.
+            for (let k = 0; k < f.pairs; k++) {
+                const x = 74 + (k % 10) * 29, y = 104 + Math.floor(k / 10) * 44, d = 60 + k * 55;
+                const past = (mine === 'none' && k < 2) ? { x: STALL.x - 16 - x, y: STALL.y - y } : null;
+                people += walker(x, y, -x - 20, 6, d + (past ? 120 : 0), person(BUY), 'buyer', past);
+                people += walker(x + 14, y + 2, 540 - x, -4, d, crate(), 'crate');
+            }
+            // Under a ceiling: buyers who came and found nothing left.
+            for (let k = 0; k < f.queue; k++) {
+                const x = 32 + k * 17, y = 218;
+                people += walker(x, y, -x - 20, -40, 400 + k * 70, person('#94a3b8'), 'queue');
+            }
+            // Under a support price: crates nobody bought.
+            for (let k = 0; k < f.pile; k++) {
+                const x = 222 + (k % 8) * 17, y = 220 - Math.floor(k / 8) * 13;
+                people += walker(x, y, 540 - x, -50, 400 + k * 70, crate('#9ca3af'), 'pile');
+            }
+            if (f.queue) notes += `<text x="24" y="192" font-size="12.5" font-weight="700" fill="#b91c1c">😟 ${lifeT(B2(`${o.shortage} kg wanted, none left`, `${o.shortage} किलो की माँग, टमाटर ख़त्म`))}</text>`;
+            if (f.pile) notes += `<text x="212" y="192" font-size="12.5" font-weight="700" fill="#b45309">📦 ${lifeT(B2(`${o.surplus} kg found no buyer`, `${o.surplus} किलो को ख़रीदार नहीं मिला`))}</text>`;
+            const share = Math.max(0, Math.min(1, o.sold / MANDI.STOCK));
+            stall = {
+                crate: crate(mine === 'none' ? '#9ca3af' : '#dc2626', mine === 'part' ? share : 1),
+                tag: rupee(o.ask),
+                buyer: mine === 'none' ? '' : walker(-48, 8, -STALL.x + 30, 6, 700, person(BUY), 'mine')
+            };
+            if (mine === 'none') notes += `<text x="${STALL.x}" y="${STALL.y + 38}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">${lifeT(B2('buyers walked past', 'ख़रीदार आगे बढ़ गए'))}</text>`;
+            notes += `<text x="22" y="252" font-size="11" fill="${LIFE_MUTE}">${lifeT(B2(`1 figure = ${f.unit} kg (rounded) · your 10 kg: the crate at your stall`, `1 आकृति = ${f.unit} किलो (लगभग) · आपके 10 किलो: आपकी दुकान का टोकरा`))}</text>`;
         }
-        return lifeSvg(lifeT(B2('A row of tomato stalls; yours is highlighted', 'टमाटर की दुकानों की क़तार; आपकी दुकान उभरी हुई है')), `
-            <rect x="0" y="0" width="520" height="240" rx="14" fill="#fef2f2"></rect>
-            <text x="22" y="30" font-size="13" font-weight="700" fill="${LIFE_INK}">🏪 ${lifeT(MANDI_REG[reg])}</text>
-            <text x="22" y="50" font-size="10.5" fill="${LIFE_MUTE}">${foot}</text>
-            ${stalls}${extra}
-            <text x="260" y="222" text-anchor="middle" font-size="10.5" fill="${LIFE_MUTE}">${o ? lifeT(B2(`You sold ${kgNum(o.sold)} of ${MANDI.STOCK} kg`, `आपने ${MANDI.STOCK} में से ${kgNum(o.sold)} किलो बेचा`)) : ''}</text>`);
+        const stallSvg = `<g transform="translate(${STALL.x},${STALL.y})">
+                <path d="M-40 -34 L40 -34 L34 -22 L-34 -22 Z" fill="#dc2626"></path>
+                <rect x="-34" y="-22" width="68" height="40" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"></rect>
+                <text x="0" y="-40" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">${lifeT(B2('YOU', 'आप'))}</text>
+                <text x="0" y="-5" text-anchor="middle" font-size="14" font-weight="800" fill="${LIFE_INK}">${stall.tag}</text>
+                <g transform="translate(12,6)">${stall.crate}</g>
+                ${stall.buyer}
+            </g>`;
+        const foot = o
+            ? lifeT(B2(`Buyers wanted ${o.qd} kg; sellers brought ${o.qs} kg at ${rupee(o.market)}.`, `${rupee(o.market)} पर ख़रीदार ${o.qd} किलो चाहते थे; विक्रेता ${o.qs} किलो लाए।`))
+            : lifeT(B2('Buyers walk the row and stop at the cheapest stall.', 'ख़रीदार क़तार में घूमते हैं और सबसे सस्ती दुकान पर रुकते हैं।'));
+        return lifeSvg(lifeT(B2('The mandi: buyers meet sellers’ crates; your stall is on the right', 'मंडी: ख़रीदार विक्रेताओं के टोकरों से मिलते हैं; आपकी दुकान दायीं ओर')), `
+            <rect x="0" y="0" width="520" height="262" rx="14" fill="#fef2f2"></rect>
+            <rect x="60" y="72" width="300" height="100" rx="10" fill="#fff" opacity="0.7"></rect>
+            <text x="22" y="30" font-size="15" font-weight="700" fill="${LIFE_INK}">🏪 ${lifeT(MANDI_REG[reg])}</text>
+            <text x="22" y="50" font-size="11.5" fill="${LIFE_MUTE}">${foot}</text>
+            ${board}${stallSvg}${people}${notes}
+            ${o ? `<text x="${STALL.x}" y="${STALL.y + 56}" text-anchor="middle" font-size="12" font-weight="700" fill="${LIFE_INK}">${lifeT(B2(`sold ${kgNum(o.sold)}/${MANDI.STOCK} kg`, `बिका ${kgNum(o.sold)}/${MANDI.STOCK} किलो`))}</text>` : ''}`, 262);
     },
     stats(o) {
         return [

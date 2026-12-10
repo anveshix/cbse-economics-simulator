@@ -580,14 +580,14 @@ header, .sim-topbar {
 .controls-panel.collapsed .panel-chevron { transform: rotate(-90deg); }
 
 /* ── Controls panel (sliders + numeric inputs) ───────────────── */
+/* Same light glass surface as the other cards (see "Glass surface helper").
+   Everything inside uses the light-theme text colours (--text1/2/3), so the
+   panel must stay light: a dark slate background here once made the header,
+   hint, table headings and "n = …" unreadable. tools/smoke.js checks the
+   contrast of that text in every mode. */
 .controls-panel {
   border-radius: 16px;
   padding: 16px 18px 20px;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .controls-panel-header {
@@ -2325,6 +2325,10 @@ header, .sim-topbar {
 .mima-voice-btn--active { background: var(--micro-grad); color: #fff; border-color: transparent; }
 
 @media (max-width: 720px) {
+  /* Room under the page for the bubble (14px + 46px + a gap), so at the very
+     bottom it never sits on a button — it used to cover "Take the Quiz".
+     tools/smoke.js checks this on a phone-sized screen. */
+  body { padding-bottom: 72px; }
   .mima-bubble { right: 14px; bottom: 14px; width: 46px; height: 46px; font-size: 20px; }
   .mima-panel { right: 12px; left: 12px; width: auto; bottom: 74px; }
 }
@@ -2922,7 +2926,21 @@ header, .sim-topbar {
 
 @keyframes life-pop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .life-scene--result .life-pop { animation: life-pop 0.45s var(--ease-spring) both; transform-box: fill-box; transform-origin: center; }
-@media (prefers-reduced-motion: reduce) { .life-scene--result .life-pop { animation: none; } .life-progress { transition: none; } }
+/* Walkers (Mandi scene): drawn where they END, animated FROM the gate
+   (--dx/--dy) to there, so a still frame, Save PNG or reduced motion all
+   show the true outcome. .mw-past calls at your stall (--sx/--sy) on the
+   way: a buyer who looked at your price and went to another stall.
+   Only transform is animated (docs/CLASS_XI_ALIVE_PLAN.md, R2 and R11). */
+@keyframes life-walk { from { transform: translate(var(--dx), var(--dy)); opacity: 0.2; } 15% { opacity: 1; } to { transform: translate(0, 0); } }
+@keyframes life-walk-past {
+  from { transform: translate(var(--dx), var(--dy)); opacity: 0.2; }
+  10% { opacity: 1; }
+  45%, 62% { transform: translate(var(--sx), var(--sy)); }
+  to { transform: translate(0, 0); }
+}
+.life-scene--result .mw { animation: life-walk 1.1s var(--ease-out) both; animation-delay: var(--d, 0ms); }
+.life-scene--result .mw-past { animation: life-walk-past 2.4s ease-in-out both; animation-delay: var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) { .life-scene--result .life-pop, .life-scene--result .mw, .life-scene--result .mw-past { animation: none; } .life-progress { transition: none; } }
 
 @media (max-width: 860px) {
   .life-layout { grid-template-columns: minmax(0, 1fr); }
@@ -3128,6 +3146,10 @@ body.projector-mode .canvas-shell {
     column-gap: 16px;
     row-gap: 8px;
     align-content: start;
+    /* Rows keep their natural height and the panel scrolls (overflow-y: auto
+       above). With the default "auto" rows the capped panel height squeezed
+       the Data Lab table, a scroll box, down to a single visible row. */
+    grid-auto-rows: max-content;
   }
 
   #screen-sim #controls-panel .controls-panel-header,

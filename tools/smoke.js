@@ -271,6 +271,64 @@ function ok(cond, label) {
         ok(errors.length === before, `${id}: no console/page errors during open + interact + reset${errors.length > before ? ' — ' + errors.slice(before).join('; ') : ''}`);
     }
 
+    // ── Controls panel text is readable, in every mode ───────────
+    // The panel's text uses the light-theme colours (--text1/2/3); a dark
+    // panel background once made the header, hint, table headings and
+    // "n = …" invisible. Composite every ancestor's background onto white
+    // (the page) and require WCAG AA contrast (4.5:1) for each text element.
+    for (const id of ['stats-central-tendency', 'micro-ppf', 'gl-cost-curves', 'micro-positive-normative']) {
+        await page.evaluate((simId) => window.openSim(simId), id);
+        await page.waitForTimeout(150);
+        const worst = await page.evaluate(() => {
+            const rgba = c => { const m = c.match(/[\d.]+/g) || [0, 0, 0, 0]; return { r: +m[0], g: +m[1], b: +m[2], a: m[3] === undefined ? 1 : +m[3] }; };
+            const lum = ({ r, g, b }) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+            const over = (top, bot) => ({ r: top.r * top.a + bot.r * (1 - top.a), g: top.g * top.a + bot.g * (1 - top.a), b: top.b * top.a + bot.b * (1 - top.a), a: 1 });
+            const bgOf = el => { const chain = []; for (let e = el; e; e = e.parentElement) chain.unshift(e); return chain.reduce((acc, e) => over(rgba(getComputedStyle(e).backgroundColor), acc), { r: 255, g: 255, b: 255, a: 1 }); };
+            const sel = '.controls-panel-header > span:first-child, .controls-panel-hint, .datalab-table th, .datalab-row-count, .control-label';
+            let w = { ratio: 99, what: 'none' };
+            document.querySelectorAll('#controls-panel ' + sel).forEach(el => {
+                if (!el.getClientRects().length || !el.textContent.trim()) return;
+                const fg = over(rgba(getComputedStyle(el).color), bgOf(el)), bg = bgOf(el);
+                const L1 = lum(fg), L2 = lum(bg), ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+                if (ratio < w.ratio) w = { ratio, what: el.className || el.tagName };
+            });
+            return w;
+        });
+        ok(worst.ratio >= 4.5, `${id}: controls panel text is readable (lowest contrast ${worst.ratio.toFixed(2)}:1 on "${worst.what}", needs 4.5:1)`);
+    }
+    // ...and the Data Lab table is not squeezed: every row can be reached
+    // (it used to collapse to one visible row inside the capped panel).
+    await page.evaluate(() => window.openSim('stats-central-tendency'));
+    await page.waitForTimeout(150);
+    const tableFits = await page.evaluate(() => { const w = document.querySelector('#controls-panel .datalab-table-wrap'); return w.clientHeight + 2 >= w.scrollHeight; });
+    ok(tableFits, 'Data Lab: the table shows all its rows (the panel scrolls, the table is not squeezed to one row)');
+
+    // ── On a phone, Mima's round button never covers a control ────
+    // Scrolled to the very bottom, nothing clickable may sit under it (it
+    // used to cover "Take the Quiz").
+    {
+        const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
+        await phone.emulateMedia({ reducedMotion: 'reduce' });
+        await phone.goto(`http://localhost:${PORT}/index.html`, { waitUntil: 'load' });
+        await phone.waitForTimeout(400);
+        for (const id of ['stats-central-tendency', 'micro-ppf', 'gl-cost-curves']) {
+            await phone.evaluate((simId) => window.openSim(simId), id);
+            await phone.waitForTimeout(300);
+            const covered = await phone.evaluate(() => {
+                window.scrollTo(0, document.documentElement.scrollHeight);
+                const f = document.getElementById('mima-bubble');
+                if (!f || !f.getClientRects().length) return ['(no bubble)'];
+                const fr = f.getBoundingClientRect();
+                return [...document.querySelectorAll('#screen-sim button, #screen-sim input, #screen-sim select, #screen-sim a')]
+                    .filter(e => e.getClientRects().length && !f.contains(e))
+                    .filter(e => { const r = e.getBoundingClientRect(); return r.left < fr.right && r.right > fr.left && r.top < fr.bottom && r.bottom > fr.top; })
+                    .map(e => e.id || e.textContent.trim().slice(0, 30));
+            });
+            ok(covered.length === 0, `${id} (phone): Mima's button covers no control at the bottom of the page${covered.length ? ' — covers ' + covered.join(', ') : ''}`);
+        }
+        await phone.close();
+    }
+
     // ── Invalid input cannot crash the app ───────────────────────
     await page.evaluate(() => window.openSim('stats-central-tendency'));
     await page.waitForTimeout(60);

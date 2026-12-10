@@ -182,6 +182,16 @@ on purpose); the home screen lists them first. Worked models: `docs/economics/mo
 - The journal (`localStorage` `econsim-life-journal`) keeps a best score per world on the
   student's own device. It is not the Profile/XP system, which is still a placeholder.
 
+**Making Class XI feel alive — `docs/CLASS_XI_ALIVE_PLAN.md`.** An audit, research notes
+(agent-based and educational simulation projects; Three.js/R3F, Framer Motion, shadcn/ui
+judged against the no-framework rule), **rules R1–R12** and an ordered plan. Read the rules
+before changing a Living World scene or adding motion or 3D. In short: the model draws the
+picture; the still frame is the truth (draw at the final position, animate only from an
+offset); text and background are chosen together (contrast ≥ 4.5 : 1, checked in smoke); no
+React-only libraries; 3D only when the third axis is economics; agents must reproduce the
+textbook; phones first. The Mandi scene is the first world built this way (people and crates
+from `MANDI.figures()`; see `docs/economics/models/living-worlds.md`).
+
 **Circular Flow 3D view (`js/circular-flow-3d.js`).** An opt-in second *view* of
 `macro-gdp`, behind a `🧊 3D view` button. It is handed the same `nodes`/`flows` arrays the
 SVG is drawn from, so it cannot show a sector or a direction the model lacks. three.js +
