@@ -1572,7 +1572,7 @@ SIMS.push({
             ]
         }],
         model(v) {
-            const R = 40 + v.growth;           // "radius": a quarter-ellipse PPC is concave to the origin
+            const R = 40 + v.growth;           // radius: the PPC is a quarter circle, y = √(R² − x²), concave to the origin
             const yOf = x => R * Math.sqrt(Math.max(0, 1 - (x / R) * (x / R)));
             const pts = [];
             for (let x = 0; x <= Math.min(R, 50); x += 0.5) { const y = yOf(x); if (y <= 50) pts.push([x, y]); }

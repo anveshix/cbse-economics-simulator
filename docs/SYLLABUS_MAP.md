@@ -6,7 +6,7 @@
 
 # CBSE Class XI–XII Economics — Syllabus Map & Simulation Coverage
 
-**Purpose:** a full breakdown of the CBSE Economics curriculum (both books, both classes), cross-referenced against what EconSim Pro's 18 simulations actually cover — so gaps are visible and honest, not implied away.
+**Purpose:** a full breakdown of the CBSE Economics curriculum (both books, both classes), cross-referenced against what EconSim Pro's labs actually cover (45 today: 20 simulators, 10 Graph Labs, 9 Data Labs, 6 Concept Explorers; the summary below was written when there were 18) — so gaps are visible and honest, not implied away.
 
 **A necessary caveat, stated plainly:** the chapter/topic structure below reflects the long-standing, well-established CBSE Economics curriculum. CBSE revises specific sub-topic inclusions/exclusions periodically (the post-2020 "rationalisation" round, for instance, trimmed several topics). This map has **not** been checked against an official 2026–27 CBSE circular — that document should be the final authority before treating any row below as exam-scope-confirmed. Treat "✅ Covered" as "covered relative to this map," not as a guarantee of official 2026–27 alignment.
 

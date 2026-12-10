@@ -34,6 +34,9 @@ it. Only the built pages and their sources are committed.
 | Sheet | Opened from | Syllabus | What it shows |
 |---|---|---|---|
 | `multiplier-rounds` | `macro-multiplier` | Class XII Part A, Unit 3 (Determination of Income and Employment), `XII-A-U3-MULTIPLIER` | A ₹20B order for a new factory, then round after round: firms make goods → wages and profits → 1 − MPC saved at the bank → MPC spent at the shops → the next round. Rounds of ₹1B or more are walked one by one; the rest is added in one go. Ends at ΔY = k × ΔI and ΔS = ΔI. MPC 0.8 (k = 5) or 0.6 (k = 2.5, the sim's default). |
+| `money-creation` | `macro-money-creation` | Class XII Part A, Unit 2 (Money and Banking), `XII-A-U2-CREATION` | A household deposits ₹5,000 of new cash, then deposit after deposit: into a bank → LRR share kept in reserve → the rest lent → spent at a shop, which banks it as the next deposit. Deposits of ₹1,000 or more are walked one by one; the rest is added in one go. Ends at deposits = ₹5,000 × 1/LRR, reserves = ₹5,000, loans = the difference. LRR 20% (multiplier 5, the sim's default) or 10% (multiplier 10). Lettering writes rupees as "Rs" with Indian digit grouping. |
+| `circular-flow` | `macro-gdp` (2-Sector) | Class XII Part A, Unit 1 (National Income and Related Aggregates), `XII-A-U1-CIRCULAR-FLOW` | Money round the loop, clockwise: households → goods market → firms → factor market → households; goods and factor services go the other way (dashed). Banks off: Y = C = Rs 90B. Banks on: households save Rs 30B, the banks lend it to firms as investment, so the goods market still sees C + I = Y = Rs 120B. Two stacked bars ("earned" C + S, "spent" C + I) show the identity. |
+| `national-income` | `macro-national-income-methods` (Data Lab) | Class XII Part A, Unit 1 (National Income and Related Aggregates), `XII-A-U1-METHODS` | A Sankey of the lab's default rows (farmer → flour mill → bakery), every band to scale: all sales Rs 520 → value added Rs 260 (the other Rs 260 was bought from other firms and is already counted) → wages 85, rent 25, interest 20, profit 130 → households spend Rs 260 on bread. "next rupee" follows one rupee in ten through its bands; "pay the mill workers more" moves Rs 20 from the mill's profit to wages and GDP stays 260. A row of pictures below shows wheat, flour and bread changing hands. |
 
 ## Files
 
@@ -79,7 +82,16 @@ that the page is self-contained and built from the current source, that every
 rule holds, that a sim opens it, and the economics (for `multiplier-rounds`:
 ΔI and both MPCs are settings of the sim, k and every round equal the sim's
 `compute()`, spending + saving = income after each round, total ΔY = the sim's
-ΔY, and new saving = ΔI). If you change a sim's model, rebuild its sheet.
+ΔY, and new saving = ΔI; for `money-creation`: the deposit and both LRRs are
+settings of the sim, the multiplier, every deposit and Total Money Created equal
+`compute()`, reserves + loans = deposits after each deposit, and reserves end at
+the first deposit; for `circular-flow`: C and S are the sim's defaults, Y, C, S, I
+and GDP equal the sim's 2-sector metrics with banks off and on, and one round of
+the sheet's steps passes on all of Y at every stop; for `national-income`: the
+firms are the lab's default rows, value added and incomes equal the lab's
+`GDP_VA` and `GDP_Income` and total profit its implied total profit, with and
+without the raise, and every rupee runs inside the bands it passes through). If you change a sim's model,
+rebuild its sheet.
 
 ## Adding a sheet
 

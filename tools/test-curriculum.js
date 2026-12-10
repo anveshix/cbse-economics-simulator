@@ -462,6 +462,27 @@ function extractNodePos(html, label) {
     const m = html.match(re);
     return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]) } : null;
 }
+// The 2-sector identities the circular-flow model doc states: Y = C with no
+// leakage; Y = C + S (households) and C + I = Y (firms) with the Financial
+// Market on. With banks on, Factor Payments used to stay at its slider, so
+// the defaults showed Y = 100 with C + S = 120.
+(function testCircularFlowTwoSectorIdentities() {
+    const sim = findSim('macro-gdp');
+    let bad = null, n = 0;
+    for (const bank of ['no', 'yes']) for (let c = 20; c <= 150; c += 13) for (let w = 20; w <= 150; w += 26) for (let sv = 0; sv <= 80; sv += 20) {
+        const m = sim.customRender(stubEl(), Object.assign(collectDefaults(sim), { sector: '2', bank, consumption: c, wages: w, saving: sv })).metrics;
+        n++;
+        const Y = m.wages, okHH = Math.abs(Y - (m.consumption + m.saving)) < 1e-9, okFirm = Math.abs(m.consumption + (bank === 'yes' ? m.investment : 0) - Y) < 1e-9;
+        const okGdp = Math.abs(m.gdpExp - Y) < 1e-9 && (bank === 'yes' || m.saving === 0);
+        if (!(okHH && okFirm && okGdp) && !bad) bad = `bank ${bank}, C ${c}, wages slider ${w}, S ${sv}: Y ${Y}, C ${m.consumption}, S ${m.saving}, I ${m.investment}, GDP ${m.gdpExp}`;
+    }
+    ok(!bad, `Circular Flow: 2-sector, every slider setting (${n}): Factor Payments Y = C + S, firms' receipts C + I = Y, GDP (expenditure) = Y${bad ? ' — ' + bad : ''}`);
+    const def = sim.customRender(stubEl(), Object.assign(collectDefaults(sim), { sector: '2', bank: 'yes' }));
+    ok(def.metrics.wages === 120 && /Factor Payments are set to Consumption \+ Savings here/.test(def.readings), 'Circular Flow: 2-sector + banks at the defaults: Y = 90 + 30 = 120, and the readings say why the slider is overridden');
+    const three = sim.customRender(stubEl(), Object.assign(collectDefaults(sim), { sector: '3', bank: 'yes', wages: 110 })).metrics;
+    ok(three.wages === 110, 'Circular Flow: 3-sector keeps the Factor Payments slider (illustrative, may be out of equilibrium)');
+})();
+
 (function testCircularFlowTopology() {
     const sim = findSim('macro-gdp');
     const render = (sector, bank) => {
@@ -2210,6 +2231,23 @@ require('./test-life.js')({ context, ok, SIMS, CURRICULUM_NODES });
 require('./test-circular-flow-3d.js')({ context, ok, SIMS });
 // Independent oracle (principle-viz) answers — see tools/oracle/ and docs/EXTERNAL_TOOLS_ROADMAP.md.
 require('./test-oracle.js')({ ok, SIMS });
+// The home screen's module subtitles ("Class XI · Part B · Units 4–7 · 19 Labs")
+// are static text in index.html and in Hindi; they said 11 and 9 Labs long
+// after the micro and macro modules grew to 19 and 12 cards. Tie them to SIMS.
+(function testModuleLabCounts() {
+    const indexHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+    const i18nSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'i18n_engine.js'), 'utf8');
+    ['stats', 'micro', 'macro', 'india'].forEach(mod => {
+        const n = SIMS.filter(s => s.module === mod).length;
+        const en = indexHtml.match(new RegExp(`data-i18n="module\\.${mod}\\.sub">[^<]*?(\\d+) Labs<`));
+        const hi = i18nSrc.match(new RegExp(`'module\\.${mod}\\.sub': '[^']*?(\\d+) लैब्स'`));
+        ok(en && Number(en[1]) === n, `Home screen: the ${mod} module subtitle says ${en ? en[1] : '?'} Labs; the module has ${n}`);
+        ok(hi && Number(hi[1]) === n, `Home screen: the Hindi ${mod} module subtitle says ${hi ? hi[1] : '?'} लैब्स; the module has ${n}`);
+    });
+    const hero = indexHtml.match(/<b id="hero-lab-count">(\d+)<\/b>/);
+    ok(hero && Number(hero[1]) === SIMS.length, `Home screen: the hero's fallback lab count (${hero ? hero[1] : '?'}) is SIMS.length (${SIMS.length})`);
+})();
+
 // Hand-drawn explainer sheets (explainers/, built with tools/tinycharts/make.js).
 require('./test-explainers.js')({ ok, SIMS });
 

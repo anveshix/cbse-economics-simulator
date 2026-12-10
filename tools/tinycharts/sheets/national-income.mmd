@@ -1,0 +1,47 @@
+---
+title: "One loaf, counted three ways"
+---
+stateDiagram-v2
+  [*] --> till
+  till: every sale
+  farmer: the farmer sells wheat
+  mill: the mill sells flour
+  bakery: the bakery sells bread
+  bought: bought from other firms
+  vaFarmer: value added by the farmer
+  vaMill: value added by the mill
+  vaBakery: value added by the bakery
+  wages: wages
+  rent: rent
+  interest: interest
+  profit: profit
+  bread: bread bought by households
+  state firm <<choice>>
+  state millPart <<choice>>
+  state bakeryPart <<choice>>
+  state pay <<choice>>
+  till --> till: pay the mill workers more
+  till --> firm: next rupee
+  firm --> farmer: [from the farmer]
+  firm --> mill: [from the mill]
+  firm --> bakery: [else]
+  farmer --> vaFarmer: add value
+  mill --> millPart: split the sale
+  millPart --> bought: [bought from the farmer]
+  millPart --> vaMill: [else]
+  bakery --> bakeryPart: split the sale
+  bakeryPart --> bought: [bought from the mill]
+  bakeryPart --> vaBakery: [else]
+  vaFarmer --> pay: pay it out
+  vaMill --> pay: pay it out
+  vaBakery --> pay: pay it out
+  pay --> wages: [as wages]
+  pay --> rent: [as rent]
+  pay --> interest: [as interest]
+  pay --> profit: [else]
+  wages --> bread: spend it
+  rent --> bread: spend it
+  interest --> bread: spend it
+  profit --> bread: spend it
+  bought --> till: already counted
+  bread --> till: back to the till

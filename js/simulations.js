@@ -363,6 +363,9 @@ const SIMS = [
         class: 'XII', part: 'A', unit: 1, unitTitle: 'National Income and Related Aggregates', topicLabel: 'Circular Flow of Income',
         syllabusIds: ['XII-A-U1-CIRCULAR-FLOW', 'XII-A-U1-AGGREGATES', 'XII-A-U1-MACRO-MEANING'],
         mode: 'simulator',
+        // "Picture story": explainers/circular-flow.html, built from
+        // tools/tinycharts/sheets/circular-flow.* (2-Sector, C 90, S = I 30).
+        explainer: 'circular-flow',
         // The 2026–27 taxonomy names only "Two-sector model" and "Circular
         // flow mechanism" under this Unit 1 topic (see
         // curriculum/Economics_2026-27_Content_MicroContent_Taxonomy.md
@@ -435,8 +438,17 @@ const SIMS = [
             const identityHolds = sector === '2' && !hasBank; // strict Y = C baseline
 
             const consumption = v.consumption;
-            const wages = identityHolds ? consumption : v.wages; // Y = C identity only in the strict baseline
             const saving = hasBank ? v.saving : 0;
+            // The 2-sector identities (docs/economics/models/circular-flow.md):
+            // with no leakage at all, Y = C; with the Financial Market on, every
+            // rupee households earn is spent or saved, Y = C + S, and firms
+            // receive C + I = the same amount, since I = S here. So in both
+            // 2-sector cases Factor Payments (Y) is set by the model, not the
+            // slider. The slider used to stay live with banks on, so the
+            // defaults showed Y = 100 while households spent 90 and saved 30.
+            // 3- and 4-sector stay illustrative (they may be out of equilibrium).
+            const twoSectorBank = sector === '2' && hasBank;
+            const wages = identityHolds ? consumption : twoSectorBank ? consumption + saving : v.wages;
             const investment = hasBank ? saving : 50; // S=I when the Financial Market is modeled; else an illustrative fixed I
             const taxes = has3 ? 35 : 0;
             const g = has3 ? v.g : 0;
@@ -618,6 +630,7 @@ const SIMS = [
                            <div class="reading-row"><span>Consumption Expenditure (C)</span><b>₹${consumption}B</b></div>
                            <div class="reading-row"><span>Factor Payments (Wages etc.)</span><b>₹${wages}B</b></div>
                            ${identityHolds ? `<div class="reading-row insight-row">Wages is forced equal to Consumption here — that's what "Y = C" means with no leakage channel open yet.</div>` : ''}
+                           ${twoSectorBank ? `<div class="reading-row insight-row">Factor Payments are set to Consumption + Savings here — households spend or save every rupee they earn (Y = C + S), and firms get back C + I, the same amount, because I = S.</div>` : ''}
                            ${hasBank ? `<div class="reading-row"><span>Savings (S) — Leakage</span><b>₹${saving}B</b></div>
                            <div class="reading-row"><span>Investment (I) — Injection</span><b>₹${investment}B</b></div>` : ''}
                            ${has3 ? `<div class="reading-row"><span>Taxes (T) — Leakage</span><b>₹${taxes}B</b></div>

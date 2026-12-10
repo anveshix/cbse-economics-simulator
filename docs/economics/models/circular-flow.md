@@ -41,6 +41,14 @@ whether national income rises, falls, or is in equilibrium.
   settles at, rather than an identity true at every point) is taught — see Unit 3,
   Determination of Income and Employment. Do not "fix" this sim to let S and I diverge;
   that would conflate two different, both-correct, both-taught models.
+- **2-Sector + Financial Market**: Factor Payments is also set by the model here,
+  `wages = consumption + saving` (`twoSectorBank` in `customRender()`), so `Y = C + S`
+  for households and firms receive `C + I = Y`; a reading row explains the override.
+  Until 2026-12 the Factor Payments slider stayed live in this case, so the defaults
+  showed `Y = 100` while households spent 90 and saved 30 — an identity the bullet above
+  claims but the sim broke. `tools/test-curriculum.js`
+  (`testCircularFlowTwoSectorIdentities`) sweeps the sliders to keep it. The 3- and
+  4-sector models keep the slider: they are illustrative and may be out of equilibrium.
 - **3-Sector**: Taxes are modelled as a single household→government flow (`taxes = 35`,
   fixed, not a slider) — a simplification; real government revenue also includes
   corporate/indirect taxes collected from firms. Government spending is modelled as a

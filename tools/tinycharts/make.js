@@ -40,6 +40,9 @@ const BUN = process.env.BUN || 'bun';
 // The page title for each sheet; every sheet in sheets/ needs one.
 const TITLES = {
     'multiplier-rounds': 'The multiplier, round by round',
+    'money-creation': 'Money creation, deposit by deposit',
+    'circular-flow': 'The circular flow, round and round',
+    'national-income': 'National income, counted three ways',
 };
 
 const NOTICE = `<!--
