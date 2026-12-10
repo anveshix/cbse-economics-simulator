@@ -1,0 +1,22 @@
+---
+title: "One new factory, round after round"
+---
+stateDiagram-v2
+  [*] --> invest
+  invest: the new factory
+  produce: firms make goods
+  income: wages and profits
+  save: into the bank
+  spend: at the shops
+  settled: the new equilibrium
+  state enough <<choice>>
+  invest --> invest: change MPC
+  invest --> produce: place the order
+  produce --> income: pay out
+  income --> save: save a part
+  save --> spend: spend the rest
+  spend --> enough: next round
+  enough --> produce: [next round at least 1B]
+  enough --> settled: [else]
+  spend --> settled: add up the rest
+  settled --> invest: start again

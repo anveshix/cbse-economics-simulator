@@ -512,6 +512,11 @@ a framework the project never had:
   the Keynesian cross (2,696 cases). Python is needed only to regenerate the
   answers after a deliberate model change (`npm run oracle:fixtures`); see
   `tools/oracle/README.md`.
+- **Test** also runs `tools/test-explainers.js`: the hand-drawn explainer pages in
+  `explainers/` (see *Explainer pages* below). It checks each page carries its licence
+  notice, loads nothing from the network, embeds the current sheet source, is opened by a
+  sim, and that the sheet's own model agrees with the sim's `compute()`. No Bun or browser
+  is needed; only the committed pages.
 - **Build** → there is nothing to bundle; "build" means `tools/smoke.js` (a Playwright
   headless pass) serves the static files, opens every simulation, exercises its
   controls, and asserts zero console/page errors, at both a desktop and a mobile
@@ -519,6 +524,25 @@ a framework the project never had:
 
 Run all four with `npm run verify`. Run them after every module you add — do not batch
 verification to the end of a session.
+
+## Explainer pages (`explainers/*.html`) — hand-drawn picture stories
+
+A sim with `explainer: '<name>'` shows a **✏️ Picture story** link in the sim top bar
+(`#sim-explainer`, set in `openSim()`), which opens `explainers/<name>.html` in a new tab:
+one self-contained, offline page with a step-by-step drawing, buttons and Play all. The
+first is `multiplier-rounds` (from `macro-multiplier`).
+
+- They are built on a developer's machine with the fan-made tinycharts generator
+  (Bun + `node tools/tinycharts/make.js`), like the Python oracle: sources in
+  `tools/tinycharts/sheets/`, built pages committed. `npm run verify` never needs it.
+- **Licence:** the generator is PolyForm **Noncommercial** 1.0.0. Allowed because the app
+  is free and non-commercial; if that ever changes, remove or redraw these pages. Never
+  copy the generator's code into `js/`. Every page must keep its notice (the test checks).
+  No rights to the tinycharts design or name: the app calls them "Picture story".
+- Lettering on a sheet is English only (a generator rule); the link and its tooltip are
+  bilingual. Use the sim's own numbers, and add economics checks for every new sheet to
+  `tools/test-explainers.js`. If a sim's model changes, rebuild its sheet.
+- How to build and add one: `tools/tinycharts/README.md`.
 
 ## The AI Tutor ("Multiplier Coach", `js/ai-tutor.js`) — a per-sim rule-based coach
 

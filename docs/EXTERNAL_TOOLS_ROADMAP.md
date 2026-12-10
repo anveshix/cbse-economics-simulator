@@ -89,6 +89,12 @@ Original plan:
 No tool here helps. IED is timelines and data. Step 7 (CSV) lets students bring in their own
 current figures, which matches Alignment Rule #15.
 
+### Hand-drawn explainer pages (added 2026-12-10)
+
+| # | Topic | Sims | Tool | What to do |
+|---|---|---|---|---|
+| 10 ✅ | XII-A U3 Investment multiplier (first sheet) | `macro-multiplier` | fan-made tinycharts generator (`tunglt1810/tinycharts`, PolyForm Noncommercial 1.0.0) | **Done.** A development-only generator, like the oracle: `tools/tinycharts/make.js` checks each sheet's statechart rules, builds one self-contained HTML page into `explainers/`, and audits it in Chromium (no overlapping text, every state drawn, the story plays, no network). The multiplier sim's new **✏️ Picture story** link opens `explainers/multiplier-rounds.html`: a ₹20B factory order, then round after round (firms make goods → wages and profits → 1 − MPC saved → MPC spent → next round), rounds under ₹1B added in one go, ending at ΔY = k × ΔI and ΔS = ΔI; MPC 0.8 or 0.6. Rules checked over every reachable state: spending + saving = income, only rounds of ₹1B+ are walked (a planted bug in the guard breaks it), the equilibrium is k × ΔI with saving = ΔI. `tools/test-explainers.js` runs the sheet's model against `compute()` (k, every round, total ΔY) and checks the licence notice, offline-ness and that the page is current; 7 planted errors, all caught. Allowed only because the app is free and non-commercial; the page shows the Required Notice. Next candidates: circular flow (cycle), national income as a Sankey, money creation by banks (stock-and-flow), forms of market (decision tree). Sheet lettering is English only; the link is bilingual. See `tools/tinycharts/README.md`. |
+
 ### Later (big, optional)
 - **Step 9 — "Draw it yourself" practice** (idea from IB-EconGraph-AI): the student sketches
   a shift on a blank Graph Lab, and the app checks the direction against the model.

@@ -7,7 +7,7 @@
   <meta name="description" content="Live gamified economics simulations for CBSE Class XI and XII students. Understand Supply & Demand, GDP, Multiplier, Correlation, and more through interactive learning experiences." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0b2545" />
@@ -234,6 +234,7 @@
         <button type="button" class="graph-export-btn" data-graph-export="png" data-i18n="common.savePng" data-i18n-title="common.savePngHint" title="Save this graph as a PNG picture — for your project file" disabled>🖼️ Save PNG</button>
         <button type="button" class="graph-export-btn" data-graph-export="svg" data-i18n="common.saveSvg" data-i18n-title="common.saveSvgHint" title="Save this graph as an SVG (sharp at any size; opens in a browser, Word or Google Docs)" disabled>SVG</button>
       </span>
+      <a class="graph-export-btn explainer-link" id="sim-explainer" href="#" target="_blank" rel="noopener" data-i18n="common.explainer" data-i18n-title="common.explainerHint" title="Open a hand-drawn, step-by-step picture of this idea in a new tab (the lettering on the picture is in English)" hidden>✏️ Picture story</a>
       <button type="button" class="projector-btn" id="projector-toggle" title="Classroom / Projector Mode (Press P)" aria-pressed="false">📽️ Projector</button>
       <div class="sim-xp-tag" id="sim-xp-tag">+100 XP</div>
     </div>
@@ -414,7 +415,7 @@
 <script src="js/holo-mode.js?v=3"></script>
 <script src="js/graph-export.js?v=1"></script>
 <script src="js/story-mode.js?v=4"></script>
-<script src="js/simulations.js?v=11"></script>
+<script src="js/simulations.js?v=12"></script>
 <script src="js/simulations_extended.js?v=11"></script>
 <script src="js/simulations_class11_micro.js?v=5"></script>
 <script src="js/simulations_statistics_datalab.js?v=3"></script>
@@ -430,7 +431,7 @@
 <script src="js/quiz-data-macro-datalab.js?v=1"></script>
 <script src="js/quiz-data-ied.js?v=1"></script>
 <script src="js/quiz-data-graphlab.js?v=3"></script>
-<script src="js/i18n_engine.js?v=5"></script>
+<script src="js/i18n_engine.js?v=6"></script>
 <script src="js/i18n_hi.js?v=5"></script>
 <script src="js/i18n_hi_extended.js?v=4"></script>
 <script src="js/i18n_hi_class11_micro.js?v=4"></script>
@@ -450,7 +451,7 @@
 <script src="js/life-worlds-micro.js?v=1"></script>
 <script src="js/life-worlds-macro.js?v=1"></script>
 <script src="js/life-worlds-more.js?v=1"></script>
-<script src="js/app.js?v=10"></script>
+<script src="js/app.js?v=11"></script>
 <script>
   // Installable, offline-capable web app (see sw.js). Service workers only
   // run over http(s), never file://, so opening index.html directly still works.

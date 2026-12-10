@@ -53,6 +53,8 @@ if (typeof globalThis.I18N_HI === 'undefined') {
         'common.saveSvg': 'SVG',
         'common.savePngHint': 'इस ग्राफ़ को PNG चित्र के रूप में सहेजें — अपनी परियोजना फ़ाइल के लिए',
         'common.saveSvgHint': 'इस ग्राफ़ को SVG के रूप में सहेजें (किसी भी आकार में साफ़; ब्राउज़र, Word या Google Docs में खुलता है)',
+        'common.explainer': '✏️ चित्र-कथा',
+        'common.explainerHint': 'इस विचार का हाथ से बना, क़दम-दर-क़दम चित्र नए टैब में खोलें (चित्र पर लिखावट अंग्रेज़ी में है)',
 
         'card.concept': '📚 अवधारणा',
         'card.formulas': '📐 प्रमुख सूत्र',

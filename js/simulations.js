@@ -674,6 +674,10 @@ const SIMS = [
     },
     {
         id: 'macro-multiplier',
+        // The hand-drawn "Picture story" of the multiplier rounds:
+        // explainers/multiplier-rounds.html (same ΔI = 20 and MPC 0.8 / 0.6;
+        // tools/test-explainers.js checks its numbers against compute()).
+        explainer: 'multiplier-rounds',
         metricLabels: { k: 'Spending Multiplier (k)', kt: 'Tax Multiplier (kt)', Y0: 'Old Equilibrium Income', Y1: 'New Equilibrium Income', dySpending: 'ΔY from Spending', dyTax: 'ΔY from Tax' },
         // Already plots AE-before and AE-after as two explicit, named
         // curves — that IS its before/after, authored as economics rather
