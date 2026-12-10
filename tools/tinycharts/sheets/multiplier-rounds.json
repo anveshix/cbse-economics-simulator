@@ -1,0 +1,26 @@
+{
+ "title": "One new factory, round after round",
+ "checked": "Every reachable state checked (6 states, 102 with their data, 124 steps). All 4 rules hold.",
+ "rules": [
+  {
+   "rule": "Every step can happen, and none is a dead end",
+   "says": "Each of the 6 states is reached from the start, every step can fire, and no state leaves you stuck.",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "Every rupee earned is spent or saved",
+   "says": "Of each round of income, the MPC share is spent and the rest is saved. Spending plus saving always adds up to the income earned.",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "Only rounds of 1B or more go round",
+   "says": "A round under 1B is not walked one by one. It and every later round are added up in one go.",
+   "path": "Take away the next round at least 1B guard and it breaks in 26 steps: change MPC, place the order, pay out, save a part, spend the rest, next round, pay out, save a part, spend the rest, next round, pay out, save a part, spend the rest, next round, pay out, save a part, spend the rest, next round, pay out, save a part, spend the rest, next round, pay out, save a part, spend the rest, next round."
+  },
+  {
+   "rule": "At the new equilibrium, income rises k times and saving matches investment",
+   "says": "Income rises by k = 1 / (1 - MPC) times the new investment, and new saving equals the new investment of 20.",
+   "path": "Holds on every path."
+  }
+ ]
+}

@@ -2210,6 +2210,8 @@ require('./test-life.js')({ context, ok, SIMS, CURRICULUM_NODES });
 require('./test-circular-flow-3d.js')({ context, ok, SIMS });
 // Independent oracle (principle-viz) answers — see tools/oracle/ and docs/EXTERNAL_TOOLS_ROADMAP.md.
 require('./test-oracle.js')({ ok, SIMS });
+// Hand-drawn explainer sheets (explainers/, built with tools/tinycharts/make.js).
+require('./test-explainers.js')({ ok, SIMS });
 
 console.log(`\n${checks} assertions run, ${failures} failed, ${warnings} warnings.`);
 if (failures > 0) {

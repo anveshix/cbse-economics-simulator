@@ -161,6 +161,14 @@ function openSim(simId) {
             tagEl.innerText = sim.module.toUpperCase();
         }
 
+        // A hand-drawn explainer sheet (explainers/<name>.html, built with
+        // tools/tinycharts/make.js), for sims that name one in `explainer`.
+        const explainerEl = document.getElementById('sim-explainer');
+        if (explainerEl) {
+            explainerEl.hidden = !sim.explainer;
+            explainerEl.href = sim.explainer ? `explainers/${sim.explainer}.html` : '#';
+        }
+
         if (typeof renderSim === 'function') {
             renderSim(sim);
         }
