@@ -301,6 +301,39 @@ module.exports = function runLifeTests({ context, ok, SIMS, CURRICULUM_NODES }) 
         ok(!wrong.insights.some(i => i.holds), 'Mandi: a seller who always undercut and guessed "no change" every time is told they lived none of it');
         const h = play(w, 1, explorer).history;
         ok(h[0].outcome.sold === 0 && h[1].outcome.sold === T.STOCK && h[1].outcome.revenue < h[1].outcome.best, 'Mandi: too high → nothing sold; too low → sold out but money left on the table');
+
+        // The scene draws the model (docs/CLASS_XI_ALIVE_PLAN.md, R1): every
+        // day × every asking price, the people and crates on screen are the
+        // outcome's own traded / shortage / surplus, 1 figure = FIG_KG kg.
+        let figBad = null;
+        const count = (svg, kind) => (svg.match(new RegExp(`data-fig="${kind}"`, 'g')) || []).length;
+        for (let day = 1; day <= w.rounds; day++) {
+            for (let ask = T.ASK_MIN; ask <= T.ASK_MAX; ask++) {
+                const o = w.step({}, { ask }, day), f = T.figures(o), U = T.FIG_KG;
+                const fail = msg => { if (!figBad) figBad = `day ${day}, ask ₹${ask}: ${msg}`; };
+                if (f.pairs !== Math.round(o.traded / U)) fail(`${f.pairs} trading pairs for ${o.traded} kg traded`);
+                if (Math.abs(f.buyers * U - o.qd) > U || Math.abs(f.crates * U - o.qs) > U) fail(`${f.buyers} buyers / ${f.crates} crates for Qd ${o.qd} / Qs ${o.qs}`);
+                if ((o.shortage > 0) !== (f.buyers > f.crates) || (o.surplus > 0) !== (f.crates > f.buyers)) fail(`shortage ${o.shortage} / surplus ${o.surplus} but ${f.buyers} buyers and ${f.crates} crates`);
+                ['en', 'hi'].forEach(l => {
+                    setLang(l);
+                    const svg = w.scene({}, o, day);
+                    if (count(svg, 'buyer') !== f.pairs || count(svg, 'crate') !== f.pairs) fail(`${l}: scene draws ${count(svg, 'buyer')} buyers and ${count(svg, 'crate')} crates trading, model says ${f.pairs}`);
+                    if (count(svg, 'queue') !== f.queue || count(svg, 'pile') !== f.pile) fail(`${l}: scene draws a queue of ${count(svg, 'queue')} and a pile of ${count(svg, 'pile')}, model says ${f.queue} and ${f.pile}`);
+                    if ((count(svg, 'mine') === 1) !== (o.sold > 0)) fail(`${l}: a buyer at your stall ${count(svg, 'mine') ? 'is' : 'is not'} drawn, but you sold ${o.sold} kg`);
+                    const past = (svg.match(/class="mw-past"/g) || []).length;
+                    if (past !== (o.sold > 0 ? 0 : Math.min(2, f.pairs))) fail(`${l}: ${past} buyers walk past your stall though you sold ${o.sold} kg`);
+                    if (/NaN|undefined|Infinity/.test(svg)) fail(`${l}: NaN/undefined in the scene`);
+                    if (o.shortage > 0 && !svg.includes(`${o.shortage} `)) fail(`${l}: the shortage (${o.shortage} kg) is not written in the scene`);
+                    if (o.surplus > 0 && !svg.includes(`${o.surplus} `)) fail(`${l}: the surplus (${o.surplus} kg) is not written in the scene`);
+                });
+                setLang('en');
+            }
+            const before = w.scene({}, null, day);
+            if (/data-fig=/.test(before) && !figBad) figBad = `day ${day}: the scene before the day already shows today's counts (it would give the gut call away)`;
+        }
+        ok(!figBad, `Mandi scene: on every day and at every asking price, the buyers, crates, queue, pile and your stall are the model's own numbers${figBad ? ' — ' + figBad : ''}`);
+        const cf = T.figures(w.step({}, { ask: 24 }, 8)), ff = T.figures(w.step({}, { ask: 36 }, 10));
+        ok(cf.queue > 0 && cf.pile === 0 && ff.pile > 0 && ff.queue === 0, `Mandi scene: the ceiling day shows a queue of buyers (${cf.queue}) and the support-price day a pile of crates (${ff.pile})`);
     })();
 
     // ── 3. Pocket money: DMU and the equi-marginal rule ────────────

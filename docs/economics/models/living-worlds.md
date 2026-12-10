@@ -83,6 +83,34 @@ a binding ceiling gives shortage = Qd − Qs, a binding floor gives surplus = Qs
 control neither exists. A seller who always matched the rate is **not** told they discovered
 price-taking.
 
+**The Mandi scene** (`scene()`, December 2026; plan: `docs/CLASS_XI_ALIVE_PLAN.md`, Step 1).
+The day is drawn as people and crates: buyers walk in from the left gate, sellers' crates
+come in from the right, and each matched buyer–crate pair is a trade. Under the ceiling, the
+buyers who found nothing stand in a grey queue; under the support price, the crates nobody
+bought pile up in grey. If you ask above the rate, two buyers visit your stall and walk on to
+another one. If you sell, a buyer stands at your stall, and your crate empties by the share you
+sold (6.25 of 10 kg on the floor day).
+
+- **Counts come from `MANDI.figures(o)`**: 1 figure = 10 kg. The pairs are `round(traded/10)`;
+  the queue is `round(shortage/10)` and the pile `round(surplus/10)` (at least 1 whenever there
+  is any). They are built from traded, shortage and surplus directly, never by rounding Qd and
+  Qs separately, so rounding can never hide a shortage or a surplus. The exact kg are written
+  in the scene.
+- Your own 10 kg is the crate at your stall, outside the counts: one seller among hundreds
+  does not move the market.
+- **The still frame is the truth.** Every figure is drawn where it ends; the walk only plays
+  from the gate to there (CSS `life-walk` / `life-walk-past`, transform only). With reduced
+  motion, in a screenshot or in print, the picture is the same.
+- Before the day, the scene shows a neutral crowd and "₹ ?". Today's counts would give the
+  gut call away.
+
+**Tests (`testLifeMandi`, scene part).** For every day × every asking price ₹15–45, in English
+and Hindi: the drawn buyers, crates, queue, pile, the buyer at your stall and the walk-past
+buyers match `figures()` and `sold`. Buyers vs crates follow shortage/surplus. Shortage and
+surplus kg are written. There is no NaN. The before-day scene has no counts. 6 of 6 planted
+errors are caught (queue built from the surplus, pairs from Qd, a dropped crate, a part sale
+drawn as none, walk-past after a sale, and counts shown before the day, which crashes the run).
+
 ## 3. Pocket money — `pocket-money` (XI · Part B · Unit 5)
 
 **Rule.** With ₹120 and two goods whose marginal utility falls, joy is greatest where the
