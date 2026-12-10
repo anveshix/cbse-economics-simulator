@@ -28,7 +28,12 @@
 //     model(v) => {
 //       curves:  [{ id, label, pts:[[x,y],…], color, dash?, width?, labelAt? }],
 //       points:  [{ id, x, y, label?, color?, drop?, sub? }],
-//       arrows:  [{ from:[x,y], to:[x,y], label?, color?, bend?, labelDx?, labelDy? }],
+//       arrows:  [{ from:[x,y], to:[x,y], label?, color?, bend?, labelDx?, labelDy?,
+//                   labelAt? }],  labelAt: 'top-left' puts the chip just above
+//                   and left of the arrow's upper end (or, near the Y-axis,
+//                   below and right of its lower end) instead of on its
+//                   midpoint — for short arrows between two rising lines,
+//                   where a midpoint chip would sit on top of both lines.
 //       handles: [{ id, x, y, bind, axis:'x'|'y', k?, invert?, shape?, hint? }],
 //       verdict: { kind, title, detail },   // rendered under the graph
 //       readings:[{ label, value }] | 'html',
@@ -192,10 +197,27 @@ function glArrow(a, s) {
     const id = 'gl-arrow-' + col.replace(/[^a-z0-9]/gi, '');
     let out = `<path class="gl-arrowline" d="${d}" stroke="${col}" marker-end="url(#${id})"></path>`;
     if (a.label) {
-        const lx = (bend ? cx : mx) + (a.labelDx || 0);
-        const ly = (bend ? cy : my) + (a.labelDy == null ? -9 : a.labelDy);
         const text = glDiagramText(a.label);
         const w = String(text).length * 5.6 + 14;
+        let lx = (bend ? cx : mx) + (a.labelDx || 0);
+        let ly = (bend ? cy : my) + (a.labelDy == null ? -9 : a.labelDy);
+        if (a.labelAt === 'top-left') {
+            // Chip's right edge 12px left of the arrow, its bottom 6px above the
+            // upper end (clear of a drag handle sitting there). With two
+            // rising lines that corner is empty, and so is the mirror corner
+            // below-right of the lower end, which is used when the chip
+            // would not fit between the arrow and the Y-axis.
+            const left = Math.min(x1, x2) - 12 - w / 2;
+            if (left - w / 2 >= GL_PAD.l + 2) {
+                lx = left;
+                ly = Math.max(GL_PAD.t + 9, Math.min(y1, y2) - 15);
+            } else {
+                lx = Math.max(x1, x2) + 12 + w / 2;
+                ly = Math.max(y1, y2) + 15;
+            }
+            lx += a.labelDx || 0;
+            ly += a.labelDy || 0;
+        }
         out += `<g transform="translate(${lx.toFixed(1)},${ly.toFixed(1)})">
             <rect class="gl-arrow-chip" x="${(-w / 2).toFixed(1)}" y="-9" width="${w.toFixed(1)}" height="18" rx="9" stroke="${col}"></rect>
             <text class="gl-arrow-text" x="0" y="4" text-anchor="middle" fill="${col}">${glEsc(text)}</text></g>`;

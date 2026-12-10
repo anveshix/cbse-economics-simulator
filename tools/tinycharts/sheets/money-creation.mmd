@@ -1,0 +1,22 @@
+---
+title: "One deposit, many loans"
+---
+stateDiagram-v2
+  [*] --> cash
+  cash: the first deposit
+  bank: into a bank
+  reserve: kept in reserve
+  loan: lent out
+  shop: spent at a shop
+  settled: every round added
+  state enough <<choice>>
+  cash --> cash: change LRR
+  cash --> bank: deposit the cash
+  bank --> reserve: keep the reserve
+  reserve --> loan: lend the rest
+  loan --> shop: spend the loan
+  shop --> enough: bank the sales
+  enough --> bank: [next deposit at least 1000]
+  enough --> settled: [else]
+  shop --> settled: add up the rest
+  settled --> cash: start again

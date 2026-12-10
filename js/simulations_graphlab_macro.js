@@ -364,7 +364,11 @@ SIMS.push({
                 // the S point up to the C point — a length of C − S, which is
                 // not S (at the defaults a ₹240 cr arrow labelled "Saving ₹30 cr").
                 arrows: atBE || !onChart(c) || !onChart(v.y) ? [] : [{
-                    from: [v.y, v.y], to: [v.y, c], color: s < 0 ? '#ea580c' : '#7c3aed', bend: 0, labelDy: -10,
+                    from: [v.y, v.y], to: [v.y, c], color: s < 0 ? '#ea580c' : '#7c3aed', bend: 0,
+                    // A ₹30 cr gap is a few pixels long, so a chip on its midpoint
+                    // covered the C line, the 45° line and the income handle.
+                    // Both lines rise, so above-left of the arrow's top is clear.
+                    labelAt: 'top-left',
                     label: s < 0 ? `Dissaving ₹${fmt(-s, 0)} cr` : `Saving ₹${fmt(s, 0)} cr`
                 }],
                 handles: [

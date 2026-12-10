@@ -529,8 +529,10 @@ verification to the end of a session.
 
 A sim with `explainer: '<name>'` shows a **✏️ Picture story** link in the sim top bar
 (`#sim-explainer`, set in `openSim()`), which opens `explainers/<name>.html` in a new tab:
-one self-contained, offline page with a step-by-step drawing, buttons and Play all. The
-first is `multiplier-rounds` (from `macro-multiplier`).
+one self-contained, offline page with a step-by-step drawing, buttons and Play all. There
+are four: `multiplier-rounds` (from `macro-multiplier`), `money-creation` (from
+`macro-money-creation`), `circular-flow` (from `macro-gdp`, two-sector only) and
+`national-income` (from `macro-national-income-methods`).
 
 - They are built on a developer's machine with the fan-made tinycharts generator
   (Bun + `node tools/tinycharts/make.js`), like the Python oracle: sources in

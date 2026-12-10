@@ -9,7 +9,7 @@
 ## Features
 
 - **10 Living Worlds** — role-play economies (a chai stall, a mandi, a town survey, an island, a national-income count and more). Students decide first; the textbook concept is named afterwards, from their own rounds.
-- **44 simulators, graph labs, data labs and concept explorers** covering Statistics for Economics, Introductory Microeconomics (Class XI) and Introductory Macroeconomics and Indian Economic Development (Class XII).
+- **45 labs — 20 simulators, 10 Graph Labs, 9 Data Labs and 6 Concept Explorers —** covering Statistics for Economics, Introductory Microeconomics (Class XI) and Introductory Macroeconomics and Indian Economic Development (Class XII).
 - **Movement vs shift in Graph Labs** — drag a point along a curve (movement) or drag the whole curve (shift); the app names exactly what changed.
 - **Story Mode, PREDICT cards and quizzes** with answers computed from the model, not typed by hand.
 - **English and Hindi** for simulators, charts, diagrams and Living Worlds (coverage is tracked per simulator in `js/i18n_*`).

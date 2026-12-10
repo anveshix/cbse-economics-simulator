@@ -1,0 +1,31 @@
+{
+ "title": "One loaf, counted three ways",
+ "checked": "Every reachable state checked (13 states, 80 with their data, 100 steps). All 5 rules hold.",
+ "rules": [
+  {
+   "rule": "Every step can happen, and none is a dead end",
+   "says": "Each of the 13 states is reached from the start, every step can fire, and no state leaves you stuck.",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "Three methods, one total",
+   "says": "Value added (sales minus what was bought from other firms), incomes (wages, rent, interest, profit) and final spending on bread all come to 260. Adding up every sale gives 520: that counts the wheat and flour twice.",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "Profit is what is left",
+   "says": "A firm pays wages, rent and interest out of its value added; profit is the rest. A raise for the mill workers takes from its profit, not from the total.",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "Bought-in goods are not counted again",
+   "says": "A rupee the mill or the bakery paid for wheat or flour goes to \"bought from other firms\" and stops there. It never becomes an income or a second sale of bread.",
+   "path": "Take away the from the farmer guard and it breaks in 7 steps: next rupee, add value, pay it out, spend it, back to the till, next rupee, add value."
+  },
+  {
+   "rule": "Each rupee keeps to its band",
+   "says": "A rupee goes to the firm, and then the income, whose band it is in, and nowhere else.",
+   "path": "Take away the from the mill guard and it breaks in 1 step: next rupee."
+  }
+ ]
+}

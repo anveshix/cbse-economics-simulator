@@ -1,7 +1,11 @@
-// Class XI · Part B — Introductory Microeconomics: the simulators that
-// were completely missing before this integration pass (Unit 4 PPF &
-// Opportunity Cost, Unit 5 Indifference Curve analysis, Unit 6 Revenue
-// curves & Producer Equilibrium, Unit 6 Price Elasticity of Supply).
+// Class XI · Part B — Introductory Microeconomics: the six labs that were
+// missing before the curriculum integration passes — Unit 4 PPF &
+// Opportunity Cost (micro-ppf) and Positive vs Normative Economics
+// (micro-positive-normative), Unit 5 Indifference Curve analysis
+// (micro-indifference-curve) and Individual & Market Demand
+// (micro-market-demand, a Data Lab), Unit 6 Revenue curves & Producer
+// Equilibrium (micro-revenue-producer-equilibrium) and Price Elasticity of
+// Supply (micro-elasticity-supply).
 // See CLAUDE.md for the data contract.
 
 if (typeof SIMS !== 'undefined') {

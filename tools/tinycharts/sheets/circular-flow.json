@@ -1,0 +1,21 @@
+{
+ "title": "One loop of money",
+ "checked": "Every reachable state checked (6 states, 11 with their data, 15 steps). All 3 rules hold.",
+ "rules": [
+  {
+   "rule": "Every step can happen, and none is a dead end",
+   "says": "Each of the 6 states is reached from the start, every step can fire, and no state leaves you stuck.",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "Money in equals money out at every stop",
+   "says": "Households, the goods market, firms and the factor market each pass on all the money they receive, so the same Y goes round; the banks pass on exactly what is saved, I = S.",
+   "path": "Take away the banks on guard and it breaks in 2 steps: start the flow, spend."
+  },
+  {
+   "rule": "Without banks Y = C; with banks Y = C + S = C + I",
+   "says": "With no leakage households spend all they earn. With banks they spend C and save S, and the banks lend S to firms as investment, so spending at the market is still Y.",
+   "path": "Holds on every path."
+  }
+ ]
+}

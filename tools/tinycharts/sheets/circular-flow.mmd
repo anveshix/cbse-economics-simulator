@@ -1,0 +1,22 @@
+---
+title: "One loop of money"
+---
+stateDiagram-v2
+  [*] --> economy
+  economy: the economy
+  households: households
+  bank: banks
+  goods: goods market
+  firms: firms
+  factors: factor market
+  state split <<choice>>
+  economy --> economy: change banks
+  economy --> households: start the flow
+  households --> split: spend
+  split --> bank: [banks on]
+  split --> goods: [else]
+  bank --> goods: lend for investment
+  goods --> firms: take the sales
+  firms --> factors: hire factors
+  factors --> households: pay incomes
+  households --> economy: stop
