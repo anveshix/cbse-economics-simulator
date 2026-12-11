@@ -81,7 +81,8 @@ const FILES = [
     'js/life-engine.js',
     'js/life-worlds-micro.js',
     'js/life-worlds-macro.js',
-    'js/life-worlds-more.js'
+    'js/life-worlds-more.js',
+    'js/classroom.js'
 ];
 
 function noop() {}
@@ -2228,6 +2229,7 @@ console.log(`Dynamic readings translation coverage: ${readingsDictCoverage} sims
 
 // ── The Living Economy (js/life-engine.js + js/life-worlds-*.js) ──
 require('./test-life.js')({ context, ok, SIMS, CURRICULUM_NODES });
+require('./test-classroom.js')({ context, ok, SIMS });
 require('./test-circular-flow-3d.js')({ context, ok, SIMS });
 // Independent oracle (principle-viz) answers — see tools/oracle/ and docs/EXTERNAL_TOOLS_ROADMAP.md.
 require('./test-oracle.js')({ ok, SIMS });

@@ -614,6 +614,13 @@ serverless proxy holding the key), it should replace the FAQ/answer logic in
   hide-on-switch to a non-`aiTutor` sim) as part of manual verification before shipping —
   not yet folded into `tools/smoke.js`'s automated sweep (open backlog item).
 
+## Classroom loop (`js/classroom.js`, `js/classroom-ui.js`, `teacher.html`) — no backend
+
+- **📎 Assign** (sim top bar) copies `index.html#a=<b64url JSON>` carrying sim id, language, current control values (simulator controls or Graph Lab vars) and a ≤140-char note. Opening it (also on `hashchange`) opens the sim, applies the values through the same DOM/`glSetVar` paths a student uses, and shows the note (textContent only).
+- **🎫 Exit ticket** appears on quiz results: `ES1.<payload>.<checksum>` (sim, name, score/total, day). The checksum catches typos and edits only — **it is forgeable; never describe it as secure or use it for high-stakes marks.**
+- `teacher.html` pastes codes → per-lab averages, student table, CSV (formula-injection-safe). Nothing is uploaded.
+- The codec is pure and tested in `tools/test-classroom.js`. Backlog: per-misconception tags in tickets, class heatmap by concept, Data Lab survey sharing.
+
 ## Working conventions
 
 1. Never remove or repurpose an existing `sim.id` — cards may be referenced by saved
