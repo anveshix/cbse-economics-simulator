@@ -845,6 +845,22 @@ SIMS.push({
         'Utility used here: U = X^0.5 · Y^0.5, so MRS = MUx / MUy = Y / X'
     ],
     graphLab: {
+        // PREDICT: this lab asks its own question; the answer is read from the model's
+        // output for the scenario (see glOpenPredictGate), never authored per scenario.
+        predict: true,
+        predictQuestion: {
+            prompt: { en: '🤔 Predict: what happens to the BUDGET LINE?', hi: '🤔 भविष्यवाणी करें: बजट रेखा का क्या होगा?' },
+            choices: [
+                { kind: 'parallel', label: { en: '↗ Shifts parallel — BOTH intercepts move', hi: '↗ समानांतर खिसकती है — दोनों अंतःखंड बदलते हैं' } },
+                { kind: 'swivel', label: { en: '🔄 Swivels — only ONE intercept moves', hi: '🔄 घूमती है — केवल एक अंतःखंड बदलता है' } },
+                { kind: 'none', label: { en: '❌ The line does not move', hi: '❌ रेखा नहीं हिलती' } }
+            ],
+            answer: (res, base) => {
+                const m = res.metrics, b = base.metrics, eps = 1e-9;
+                const dx = Math.abs(m.xInt - b.xInt) > eps, dy = Math.abs(m.yInt - b.yInt) > eps;
+                return dx && dy ? 'parallel' : (dx || dy ? 'swivel' : 'none');
+            }
+        },
         groupLabels: { price: 'Prices — these SWIVEL the budget line', other: 'Income — this SHIFTS the budget line parallel' },
         x: { label: 'Good X (units) →', min: 0, max: 50 },
         y: { label: 'Good Y (units) →', min: 0, max: 50 },
@@ -1049,6 +1065,25 @@ SIMS.push({
         'MC cuts AVC and AC at their MINIMUM points, from below'
     ],
     graphLab: {
+        // PREDICT: this lab asks its own question; the answer is read from the model's
+        // output for the scenario (see glOpenPredictGate), never authored per scenario.
+        predict: true,
+        predictQuestion: {
+            prompt: { en: '🤔 Predict: which cost curves move?', hi: '🤔 भविष्यवाणी करें: कौन-से लागत वक्र खिसकेंगे?' },
+            choices: [
+                { kind: 'fixed', label: { en: 'AC and AFC move — AVC and MC stay put', hi: 'AC और AFC खिसकते हैं — AVC और MC अपनी जगह रहते हैं' } },
+                { kind: 'variable', label: { en: 'AVC and MC move (so AC moves too)', hi: 'AVC और MC खिसकते हैं (इसलिए AC भी खिसकता है)' } },
+                { kind: 'none', label: { en: 'No curve moves — only the point we read', hi: 'कोई वक्र नहीं खिसकता — केवल पढ़ा जा रहा बिंदु बदलता है' } }
+            ],
+            answer: (res, base) => {
+                const moved = id => {
+                    const a = res.curves.find(c => c.id === id), b = base.curves.find(c => c.id === id);
+                    return !!a && !!b && a.pts.some((p, i) => Math.abs(p[1] - b.pts[i][1]) > 1e-9);
+                };
+                if (moved('mc') || moved('avc')) return 'variable';
+                return moved('ac') || moved('afc') ? 'fixed' : 'none';
+            }
+        },
         groupLabels: { price: 'Where you are reading the curves', other: 'Cost conditions that move the curves' },
         x: { label: 'Output (units) →', min: 0, max: 20 },
         y: { label: 'Cost (₹) →', min: 0, max: 120 },
@@ -1264,6 +1299,22 @@ SIMS.push({
         'Profit = (AR − AC) × Q'
     ],
     graphLab: {
+        // PREDICT: this lab asks its own question; the answer is read from the model's
+        // output for the scenario (see glOpenPredictGate), never authored per scenario.
+        predict: true,
+        predictQuestion: {
+            prompt: { en: '🤔 Predict: what happens to the profit-maximising output (where MR = MC)?', hi: '🤔 भविष्यवाणी करें: लाभ-अधिकतम उत्पादन (जहाँ MR = MC) का क्या होगा?' },
+            choices: [
+                { kind: 'up', label: { en: '⬆ It rises', hi: '⬆ बढ़ता है' } },
+                { kind: 'down', label: { en: '⬇ It falls', hi: '⬇ घटता है' } },
+                { kind: 'same', label: { en: '➡ It stays the same', hi: '➡ वही रहता है' } }
+            ],
+            answer: (res, base) => {
+                const a = res.metrics.eqQ, b = base.metrics.eqQ;
+                if (a === null || a === undefined || b === null || b === undefined) return null;
+                return Math.abs(a - b) < 0.05 ? 'same' : (a > b ? 'up' : 'down');
+            }
+        },
         groupLabels: { price: 'Output & price you choose', other: 'Market form and cost conditions' },
         x: { label: 'Output (units) →', min: 0, max: 20 },
         y: { label: 'Revenue / Cost per unit (₹) →', min: 0, max: 60 },
@@ -1455,6 +1506,19 @@ SIMS.push({
         'More resources or better technology ⇒ PPC shifts outward'
     ],
     graphLab: {
+        // PREDICT: this lab asks its own question; the answer is read from the model's
+        // output for the scenario (see glOpenPredictGate), never authored per scenario.
+        predict: true,
+        predictQuestion: {
+            prompt: { en: '🤔 Predict: what does this show?', hi: '🤔 भविष्यवाणी करें: यह क्या दिखाता है?' },
+            choices: [
+                { kind: 'on', label: { en: '✔ A point ON the PPC — efficient', hi: '✔ PPC पर एक बिंदु — कुशल' } },
+                { kind: 'inside', label: { en: '⚠ A point INSIDE the PPC — idle resources', hi: '⚠ PPC के अंदर एक बिंदु — निष्क्रिय संसाधन' } },
+                { kind: 'outside', label: { en: '✖ A point OUTSIDE the PPC — unattainable', hi: '✖ PPC के बाहर एक बिंदु — अप्राप्य' } },
+                { kind: 'grows', label: { en: '↗ The whole PPC itself moves', hi: '↗ पूरा PPC ही खिसकता है' } }
+            ],
+            answer: (res, base, trial) => (trial.growth !== base.metrics.growth ? 'grows' : res.metrics.zone)
+        },
         groupLabels: { price: 'Your production point (drag it)', other: 'The economy’s productive capacity' },
         x: { label: 'Good X (units) →', min: 0, max: 50 },
         y: { label: 'Good Y (units) →', min: 0, max: 50 },

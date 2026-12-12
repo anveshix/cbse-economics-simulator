@@ -3194,3 +3194,5 @@ body.projector-mode .gl-svg text {
 .gl-conf-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
 .gl-conf-btn:disabled { opacity: .55; cursor: default; }
 .gl-predict-calib { margin-top: 6px; font-weight: 600; }
+
+.gl-predict-note { margin-top: 6px; font-style: italic; }

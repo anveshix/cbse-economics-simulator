@@ -1,7 +1,9 @@
 // Classroom codec: round-trips, tamper detection, hostile input, formula-injection-safe CSV,
 // and every shipped sim id/control survives an assignment round-trip.
 const vm = require('vm');
-module.exports = function ({ context, ok, SIMS }) {
+module.exports = function ({ context, ok: okRaw, SIMS }) {
+    // The shared harness's ok() is (condition, label); this file reads better label-first.
+    const ok = (label, cond, detail) => okRaw(!!cond, detail === undefined ? label : `${label} — ${detail}`);
     const C = vm.runInContext('Classroom', context);
     const eq = (n, a, b) => ok(n, JSON.stringify(a) === JSON.stringify(b), `${JSON.stringify(a)} vs ${JSON.stringify(b)}`);
     const a = C.decodeAssignment(C.encodeAssignment({ simId: 'micro-ppf', lang: 'hi', controls: { x: 3.5, m: 'on' }, note: 'पहले predict करें ✓' }));

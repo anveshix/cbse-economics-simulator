@@ -452,10 +452,8 @@ those engines too and would wire in the same way). Covered by
 
 ## PREDICT, the Teaching & Learning Toolkit, and misconceptions
 
-Added on top of the Graph Lab / Quiz systems above, currently live on the 5
-"gold-standard" sims (`gl-demand-movement-shift`, `gl-supply-movement-shift`,
-`gl-market-equilibrium-shifts`, `micro-elasticity`, `micro-ppf`) and **not yet
-propagated to the other 39** — treat that as an open backlog item, not a design
+Added on top of the Graph Lab / Quiz systems above, currently live on all 10 Graph Labs (gate) and
+`micro-elasticity`, `micro-ppf` (card); **not yet propagated to the other simulator-mode sims** — treat that as an open backlog item, not a design
 decision to leave it that way. See `docs/economics/pedagogy/README.md` for when each
 piece below is actually worth adding to a sim (none of them are mandatory the way
 `practice`/`challenge`/i18n/`QUIZ_BANK` are).
@@ -468,7 +466,8 @@ piece below is actually worth adding to a sim (none of them are mandatory the wa
   `'movement'` means "price away from equilibrium," not "movement along a curve" — before
   the scenario applies. The graded answer is always `sim.graphLab.model()`'s own live
   output for that scenario's target state, never a separately-authored answer.
-- **Confidence bets (`js/calibration.js`)** — the PREDICT gate asks "How sure are you?" (🤷 guessing · 🙂 fairly · 💪 sure, default fairly) before the guess. Result feedback names the two teachable cases (sure-and-wrong, lucky guess) and, from 3 "sure" answers on, shows "when you said Sure you were right r of n times". Stored only on the student's device (`econsim-calibration`, last 200); not sent anywhere and not part of exit tickets. Applies to every lab with `graphLab.predict: true` (3 today: demand, supply, market-equilibrium shifts). Rolling PREDICT out to the other 7 labs needs a per-lab `predictChoices` set (+ Hindi in `SIM_I18N_HI`) because their `verdict.kind` values mean different things — author them lab by lab against each model's verdict, never reuse the movement/shift defaults.
+- **Confidence bets (`js/calibration.js`)** — the PREDICT gate asks "How sure are you?" (🤷 guessing · 🙂 fairly · 💪 sure, default fairly) before the guess. Result feedback names the two teachable cases (sure-and-wrong, lucky guess) and, from 3 "sure" answers on, shows "when you said Sure you were right r of n times". Stored only on the student's device (`econsim-calibration`, last 200); not sent anywhere and not part of exit tickets. Applies to every lab with `graphLab.predict: true` — **all 10 Graph Labs**.
+- **`graphLab.predictQuestion`** — `{ prompt:{en,hi}, choices:[{kind,label:{en,hi}}], answer(result, base, trial) → kind|null }`. Used by the 7 labs whose `verdict.kind` is overloaded or constant (budget line parallel/swivel, which cost curves move, equilibrium output up/down/same, PPC zone, AD–AS gap type, saving/dissaving, rupee direction). `answer` reads the model's own output for the scenario against the lab-defaults output (`glComputeScenarioResult`); returning `null` fails open (the scenario just applies). **On a PREDICT lab the scenario button's note is withheld until the student commits** — it is the answer — and reappears in the result. `tools/test-predict.js` pins each scenario to a textbook answer written independently of `answer()`; a new scenario needs its expected answer there.
 - **PREDICT card (`simulator`-mode sims)** — `sim.predict = { controlId, prompt,
   choices, evaluate(before, after) }` (`js/sim-engine.js`'s `resetPredictCard`/
   `checkPredictReveal`). For a *continuous* slider rather than a discrete scenario click:
@@ -621,7 +620,7 @@ serverless proxy holding the key), it should replace the FAQ/answer logic in
 - **🎫 Exit ticket** appears on quiz results: `ES1.<payload>.<checksum>` (sim, name, score/total, day). The checksum catches typos and edits only — **it is forgeable; never describe it as secure or use it for high-stakes marks.**
 - `teacher.html` pastes codes → per-lab averages, student table, CSV (formula-injection-safe). Nothing is uploaded.
 - Tickets also carry `w`: the syllabus topic of each wrong answer (`quizTopicOf`: the question's `syllabusId`, else the sim's single topic, else the sim id — never a guess among several). `teacher.html` turns these into a "Topics to reteach" heatmap. Older tickets without `w` still decode.
-- The codec is pure and tested in `tools/test-classroom.js`. Backlog: per-misconception ids (needs stable ids on `q.misconceptions`), Data Lab survey sharing.
+- The codec is pure and tested in `tools/test-classroom.js`. **Note:** the harness's `ok()` is `(condition, label)`; `tools/test-classroom.js` and `tools/test-predict.js` wrap it label-first — an unwrapped `ok('label', cond)` always passes, so check a new test can fail before trusting it. Backlog: per-misconception ids (needs stable ids on `q.misconceptions`), Data Lab survey sharing.
 
 ## Working conventions
 

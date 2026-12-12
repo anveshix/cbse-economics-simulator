@@ -30,6 +30,18 @@ SIMS.push({
         'Inflationary gap = actual AD at Y_F − AD needed at Y_F'
     ],
     graphLab: {
+        // PREDICT: this lab asks its own question; the answer is read from the model's
+        // output for the scenario (see glOpenPredictGate), never authored per scenario.
+        predict: true,
+        predictQuestion: {
+            prompt: { en: '🤔 Predict: which gap results at full-employment output?', hi: '🤔 भविष्यवाणी करें: पूर्ण-रोज़गार उत्पादन पर कौन-सा अंतराल बनेगा?' },
+            choices: [
+                { kind: 'none', label: { en: '✔ No gap — AD just equals full-employment output', hi: '✔ कोई अंतराल नहीं — AD पूर्ण-रोज़गार उत्पादन के बराबर है' } },
+                { kind: 'deflationary', label: { en: '⬇ Deflationary gap — deficient demand', hi: '⬇ अवस्फीतिक अंतराल — अभावी माँग' } },
+                { kind: 'inflationary', label: { en: '⬆ Inflationary gap — excess demand', hi: '⬆ स्फीतिक अंतराल — अधिमाँग' } }
+            ],
+            answer: res => (res.metrics.gap > 1 ? 'inflationary' : (res.metrics.gap < -1 ? 'deflationary' : 'none'))
+        },
         groupLabels: { price: 'The benchmark you measure against', other: 'What determines the AD line' },
         x: { label: 'Income / Output (Y) ₹ crore →', min: 0, max: 1000 },
         y: { label: 'Aggregate Demand (AD) ₹ crore →', min: 0, max: 1000 },
@@ -243,6 +255,18 @@ SIMS.push({
         'Multiplier k = 1 / MPS = 1 / (1 − MPC)'
     ],
     graphLab: {
+        // PREDICT: this lab asks its own question; the answer is read from the model's
+        // output for the scenario (see glOpenPredictGate), never authored per scenario.
+        predict: true,
+        predictQuestion: {
+            prompt: { en: '🤔 Predict: is the household saving, dissaving, or at break-even?', hi: '🤔 भविष्यवाणी करें: परिवार बचत कर रहा है, अबचत, या सम-विच्छेद पर है?' },
+            choices: [
+                { kind: 'saving', label: { en: '💰 Saving (S > 0, APC < 1)', hi: '💰 बचत (S > 0, APC < 1)' } },
+                { kind: 'breakeven', label: { en: '⚖ Break-even (S = 0, APC = 1)', hi: '⚖ सम-विच्छेद (S = 0, APC = 1)' } },
+                { kind: 'dissaving', label: { en: '📉 Dissaving (S < 0, APC > 1)', hi: '📉 अबचत (S < 0, APC > 1)' } }
+            ],
+            answer: res => (Math.abs(res.metrics.s) < 0.5 ? 'breakeven' : (res.metrics.s < 0 ? 'dissaving' : 'saving'))
+        },
         groupLabels: { price: 'Where you are reading the functions', other: 'What determines the consumption line' },
         x: { label: 'Income (Y) ₹ crore →', min: 0, max: 600 },
         y: { label: 'Consumption / Saving ₹ crore →', min: -100, max: 600 },
@@ -438,6 +462,18 @@ SIMS.push({
         'Depreciation/appreciation = market-driven; devaluation/revaluation = government-decided'
     ],
     graphLab: {
+        // PREDICT: this lab asks its own question; the answer is read from the model's
+        // output for the scenario (see glOpenPredictGate), never authored per scenario.
+        predict: true,
+        predictQuestion: {
+            prompt: { en: '🤔 Predict: what happens to the rupee?', hi: '🤔 भविष्यवाणी करें: रुपये का क्या होगा?' },
+            choices: [
+                { kind: 'depreciates', label: { en: '⬇ Depreciates — more ₹ per $', hi: '⬇ मूल्यह्रास — प्रति $ अधिक ₹' } },
+                { kind: 'appreciates', label: { en: '⬆ Appreciates — fewer ₹ per $', hi: '⬆ मूल्यवृद्धि — प्रति $ कम ₹' } },
+                { kind: 'none', label: { en: '➡ No change', hi: '➡ कोई बदलाव नहीं' } }
+            ],
+            answer: res => (res.metrics.dRate > 0.4 ? 'depreciates' : (res.metrics.dRate < -0.4 ? 'appreciates' : 'none'))
+        },
         groupLabels: { price: 'The rate you set', other: 'What shifts forex demand and supply' },
         x: { label: 'Quantity of Foreign Exchange (US $ million) →', min: 0, max: 100 },
         y: { label: 'Exchange Rate (₹ per US $) →', min: 40, max: 120 },

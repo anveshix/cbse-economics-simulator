@@ -760,7 +760,9 @@ function glRenderScenarios(sim, panel) {
         labelSpan.className = 'gl-scenario-label';
         labelSpan.textContent = label;
         btn.appendChild(labelSpan);
-        if (note) {
+        // On a PREDICT lab the note is the ANSWER ("Rupee depreciates"), so it is
+        // withheld until the student has committed — it reappears in the result.
+        if (note && !sim.graphLab.predict) {
             const noteSpan = document.createElement('span');
             noteSpan.className = 'gl-scenario-note';
             noteSpan.textContent = note;
@@ -809,6 +811,24 @@ function glComputeScenarioVerdict(sim, sc) {
         return null;
     }
 }
+
+// The scenario's full model output beside the lab's DEFAULT-state output, for
+// labs whose PREDICT question compares "after" with "before" (graphLab.predictQuestion).
+function glComputeScenarioResult(sim, sc) {
+    const defaults = {}, trial = {};
+    (sim.graphLab.vars || []).forEach(v => { defaults[v.id] = v.value; trial[v.id] = v.value; });
+    Object.keys(sc.set || {}).forEach(k => { trial[k] = sc.set[k]; });
+    try {
+        const result = sim.graphLab.model(trial, { prev: trial, base: trial });
+        const base = sim.graphLab.model(defaults, { prev: defaults, base: defaults });
+        return result && base ? { result, base, trial, defaults } : null;
+    } catch (err) {
+        return null;
+    }
+}
+const glText = o => (o && typeof o === 'object')
+    ? ((typeof currentLang !== 'undefined' && currentLang === 'hi' && o.hi) ? o.hi : o.en)
+    : String(o == null ? '' : o);
 
 // Default 4-way choice set — right for any lab using the movement/shift/
 // both/none vocabulary (glMoveShiftVerdict: demand, supply). A lab whose
@@ -874,18 +894,31 @@ const predictGateMachine = createMachine({
 function glOpenPredictGate(sim, sc, applyScenario) {
     const gate = document.getElementById('gl-predict-gate');
     if (!gate) { applyScenario(); return; }
-    const answerVerdict = glComputeScenarioVerdict(sim, sc);
-    if (!answerVerdict) { applyScenario(); return; }
+    // A lab may ask its OWN question (graphLab.predictQuestion) instead of grading
+    // the guess against verdict.kind — needed where kind is overloaded or constant.
+    // The answer is still computed from the model's own output for that scenario.
+    const pq = sim.graphLab.predictQuestion;
+    let answerVerdict, answerKind;
+    if (pq) {
+        const r = glComputeScenarioResult(sim, sc);
+        answerVerdict = r && r.result.verdict;
+        try { answerKind = r ? pq.answer(r.result, r.base, r.trial) : null; } catch (err) { answerKind = null; }
+        if (!answerVerdict || !pq.choices.some(c => c.kind === answerKind)) { applyScenario(); return; }
+    } else {
+        answerVerdict = glComputeScenarioVerdict(sim, sc);
+        if (!answerVerdict) { applyScenario(); return; }
+        answerKind = answerVerdict.kind;
+    }
 
-    const choices = sim.graphLab.predictChoices || GL_PREDICT_CHOICES;
+    const choices = pq ? pq.choices : (sim.graphLab.predictChoices || GL_PREDICT_CHOICES);
     // A lab's own choices have Hindi in SIM_I18N_HI (graphLab.predictChoices).
-    const choiceLabel = (c, i) => (sim.graphLab.predictChoices && hiPath(sim, `graphLab.predictChoices.${i}.label`)) || c.label || tEngine(c.key, c.fallback);
+    const choiceLabel = (c, i) => pq ? glText(c.label) : ((sim.graphLab.predictChoices && hiPath(sim, `graphLab.predictChoices.${i}.label`)) || c.label || tEngine(c.key, c.fallback));
     const scLabel = hiPath(sim, `graphLab.scenarios.${(sim.graphLab.scenarios || []).indexOf(sc)}.label`) || sc.label;
     predictGateMachine.send('OPEN', { label: scLabel });
 
     gate.classList.remove('hidden');
     gate.innerHTML = `
-        <p class="gl-predict-prompt">${tEngine('gl.predictPrompt', '🤔 Before this applies — predict: what will it cause?')}</p>
+        <p class="gl-predict-prompt">${pq ? glText(pq.prompt) : tEngine('gl.predictPrompt', '🤔 Before this applies — predict: what will it cause?')}</p>
         <div class="gl-predict-conf" role="radiogroup" aria-label="${tEngine('gl.confLabel', 'How sure are you?')}">
             <span>${tEngine('gl.confLabel', 'How sure are you?')}</span>
             <button type="button" class="gl-conf-btn" role="radio" aria-checked="false" data-level="1">${tEngine('gl.confGuess', '🤷 Guessing')}</button>
@@ -910,7 +943,7 @@ function glOpenPredictGate(sim, sc, applyScenario) {
         if (predictGateMachine.state !== 'asking') return; // already answered or withdrawn
         applyScenario();
         if (!chosenKind) { predictGateMachine.send('SKIP'); return; }
-        const correct = chosenKind === answerVerdict.kind;
+        const correct = chosenKind === answerKind;
         predictGateMachine.send('RESOLVE', { correct });
         const resultEl = document.getElementById('gl-predict-result');
         if (resultEl) {
@@ -921,6 +954,9 @@ function glOpenPredictGate(sim, sc, applyScenario) {
                 ? tEngine('gl.predictCorrectPrefix', '✅ Correct! It really was:')
                 : tEngine('gl.predictWrongPrefix', '❌ Not quite — it was actually:');
             resultEl.innerHTML = `<b>${prefix}</b> ${glLocalVerdict(answerVerdict).title}`;
+            // The scenario's one-line note, withheld from the button until now.
+            const note = (currentLang === 'hi' && hiPath(sim, `graphLab.scenarios.${(sim.graphLab.scenarios || []).indexOf(sc)}.note`)) || sc.note;
+            if (note) { const nd = document.createElement('div'); nd.className = 'gl-predict-note'; nd.textContent = '📝 ' + note; resultEl.appendChild(nd); }
             if (typeof Calibration !== 'undefined') {
                 Calibration.record(sim.id, confidence, correct);
                 const FB = {
