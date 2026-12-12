@@ -886,12 +886,25 @@ function glOpenPredictGate(sim, sc, applyScenario) {
     gate.classList.remove('hidden');
     gate.innerHTML = `
         <p class="gl-predict-prompt">${tEngine('gl.predictPrompt', '🤔 Before this applies — predict: what will it cause?')}</p>
+        <div class="gl-predict-conf" role="radiogroup" aria-label="${tEngine('gl.confLabel', 'How sure are you?')}">
+            <span>${tEngine('gl.confLabel', 'How sure are you?')}</span>
+            <button type="button" class="gl-conf-btn" role="radio" aria-checked="false" data-level="1">${tEngine('gl.confGuess', '🤷 Guessing')}</button>
+            <button type="button" class="gl-conf-btn active" role="radio" aria-checked="true" data-level="2">${tEngine('gl.confFairly', '🙂 Fairly sure')}</button>
+            <button type="button" class="gl-conf-btn" role="radio" aria-checked="false" data-level="3">${tEngine('gl.confSure', '💪 Sure')}</button>
+        </div>
         <div class="gl-predict-choices">
             ${choices.map((c, i) => `<button type="button" class="gl-predict-btn" data-kind="${c.kind}">${choiceLabel(c, i)}</button>`).join('')}
         </div>
         <button type="button" class="gl-predict-skip">${tEngine('gl.predictSkip', 'Skip prediction →')}</button>
         <div class="gl-predict-result hidden" id="gl-predict-result"></div>
     `;
+
+    let confidence = 2;
+    gate.querySelectorAll('.gl-conf-btn').forEach(b => b.addEventListener('click', () => {
+        if (predictGateMachine.state !== 'asking') return;
+        confidence = Number(b.dataset.level);
+        gate.querySelectorAll('.gl-conf-btn').forEach(x => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-checked', String(on)); });
+    }));
 
     const finish = (chosenKind) => {
         if (predictGateMachine.state !== 'asking') return; // already answered or withdrawn
@@ -908,8 +921,23 @@ function glOpenPredictGate(sim, sc, applyScenario) {
                 ? tEngine('gl.predictCorrectPrefix', '✅ Correct! It really was:')
                 : tEngine('gl.predictWrongPrefix', '❌ Not quite — it was actually:');
             resultEl.innerHTML = `<b>${prefix}</b> ${glLocalVerdict(answerVerdict).title}`;
+            if (typeof Calibration !== 'undefined') {
+                Calibration.record(sim.id, confidence, correct);
+                const FB = {
+                    sureWrong: ['gl.fbSureWrong', '⚠️ You were sure, and it was wrong — this is the idea to fix. Re-read the verdict above.'],
+                    sureRight: ['gl.fbSureRight', '💪 Confident and correct.'],
+                    guessRight: ['gl.fbGuessRight', '🍀 Right — but you were guessing. Say out loud WHY before moving on.'],
+                    guessWrong: ['gl.fbGuessWrong', '👍 An honest guess. Now watch the diagram to see why.']
+                };
+                const kind = Calibration.feedbackKind(confidence, correct);
+                const st = Calibration.stats()[3];
+                const lines = [];
+                if (kind) lines.push(tEngine(FB[kind][0], FB[kind][1]));
+                if (st.n >= 3) lines.push(tEngine('gl.fbCalib', 'When you said "Sure", you were right {r} of {n} times.').replace('{r}', st.right).replace('{n}', st.n));
+                lines.forEach(t => { const d = document.createElement('div'); d.className = 'gl-predict-calib'; d.textContent = t; resultEl.appendChild(d); });
+            }
         }
-        gate.querySelectorAll('.gl-predict-btn, .gl-predict-skip').forEach(b => { b.disabled = true; });
+        gate.querySelectorAll('.gl-conf-btn, .gl-predict-btn, .gl-predict-skip').forEach(b => { b.disabled = true; });
     };
 
     gate.querySelectorAll('.gl-predict-btn').forEach(btn => {

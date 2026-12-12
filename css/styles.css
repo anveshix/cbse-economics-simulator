@@ -3187,3 +3187,10 @@ body.projector-mode .gl-svg text {
 .exit-ticket { margin-top: 14px; padding: 12px; border: 1px dashed rgba(255,255,255,.5); border-radius: 12px; display: grid; gap: 8px; }
 .exit-ticket-code { word-break: break-all; font-size: .8rem; user-select: all; }
 .exit-ticket-name { margin-left: 6px; padding: 4px 8px; border-radius: 6px; }
+
+/* PREDICT confidence bet (js/calibration.js) */
+.gl-predict-conf { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; font-size: .85rem; }
+.gl-conf-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.gl-conf-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+.gl-conf-btn:disabled { opacity: .55; cursor: default; }
+.gl-predict-calib { margin-top: 6px; font-weight: 600; }

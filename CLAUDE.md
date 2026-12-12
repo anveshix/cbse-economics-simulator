@@ -468,6 +468,7 @@ piece below is actually worth adding to a sim (none of them are mandatory the wa
   `'movement'` means "price away from equilibrium," not "movement along a curve" — before
   the scenario applies. The graded answer is always `sim.graphLab.model()`'s own live
   output for that scenario's target state, never a separately-authored answer.
+- **Confidence bets (`js/calibration.js`)** — the PREDICT gate asks "How sure are you?" (🤷 guessing · 🙂 fairly · 💪 sure, default fairly) before the guess. Result feedback names the two teachable cases (sure-and-wrong, lucky guess) and, from 3 "sure" answers on, shows "when you said Sure you were right r of n times". Stored only on the student's device (`econsim-calibration`, last 200); not sent anywhere and not part of exit tickets. Applies to every lab with `graphLab.predict: true` (3 today: demand, supply, market-equilibrium shifts). Rolling PREDICT out to the other 7 labs needs a per-lab `predictChoices` set (+ Hindi in `SIM_I18N_HI`) because their `verdict.kind` values mean different things — author them lab by lab against each model's verdict, never reuse the movement/shift defaults.
 - **PREDICT card (`simulator`-mode sims)** — `sim.predict = { controlId, prompt,
   choices, evaluate(before, after) }` (`js/sim-engine.js`'s `resetPredictCard`/
   `checkPredictReveal`). For a *continuous* slider rather than a discrete scenario click:

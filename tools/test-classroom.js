@@ -32,4 +32,22 @@ module.exports = function ({ context, ok, SIMS }) {
     const sm = C.summarise([mk('A', 8, ['T1', 'T1']), mk('B', 9, ['T1']), mk('C', 9, ['T2'])].join('\n'));
     ok('classroom: topic heatmap counts students once, wrong answers all', sm.byTopic.T1.students === 2 && sm.byTopic.T1.wrong === 3 && sm.byTopic.T2.students === 1);
     ok('classroom: CSV carries missed topics', C.toCSV(sm.rows).includes('T1 T1'));
+
+    // ── PREDICT confidence bets (js/calibration.js) ─────────
+    const K = vm.runInContext('Calibration', context);
+    const mem = () => { const d = {}; return { getItem: k => (k in d ? d[k] : null), setItem: (k, v) => { d[k] = String(v); } }; };
+    const st = mem();
+    K.record('a', 3, false, st); K.record('a', 3, true, st); K.record('b', 1, true, st); K.record('b', 2, true, st);
+    const S = K.stats(st);
+    ok('calibration: stats count per confidence level', S[3].n === 2 && S[3].right === 1 && S[1].n === 1 && S[2].right === 1);
+    ok('calibration: invalid level not stored', K.record('a', 9, true, st) === false && K.load(st).length === 4);
+    const junk = mem(); junk.setItem(K.KEY, '{"x":1}');
+    ok('calibration: corrupt storage reads as empty', K.load(junk).length === 0);
+    for (let i = 0; i < 250; i++) K.record('a', 2, true, st);
+    ok('calibration: history capped', K.load(st).length === 200);
+    ok('calibration: feedback matrix', K.feedbackKind(3, false) === 'sureWrong' && K.feedbackKind(3, true) === 'sureRight' && K.feedbackKind(1, true) === 'guessRight' && K.feedbackKind(1, false) === 'guessWrong' && K.feedbackKind(2, true) === null);
+    const HI = vm.runInContext('I18N_HI', context);
+    ['gl.confLabel', 'gl.confGuess', 'gl.confFairly', 'gl.confSure', 'gl.fbSureWrong', 'gl.fbSureRight', 'gl.fbGuessRight', 'gl.fbGuessWrong', 'gl.fbCalib'].forEach(k =>
+        ok('calibration: Hindi for ' + k, /[\u0900-\u097F]/.test(HI[k] || '')));
+    ok('calibration: Hindi keeps {r}/{n} placeholders', HI['gl.fbCalib'].includes('{r}') && HI['gl.fbCalib'].includes('{n}'));
 };

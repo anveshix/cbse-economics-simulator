@@ -82,7 +82,8 @@ const FILES = [
     'js/life-worlds-micro.js',
     'js/life-worlds-macro.js',
     'js/life-worlds-more.js',
-    'js/classroom.js'
+    'js/classroom.js',
+    'js/calibration.js'
 ];
 
 function noop() {}
