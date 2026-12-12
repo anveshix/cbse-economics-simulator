@@ -21,4 +21,15 @@ module.exports = function ({ context, ok, SIMS }) {
     let bad = 0;
     SIMS.forEach(s => { const r = C.decodeAssignment(C.encodeAssignment({ simId: s.id })); if (!r || r.simId !== s.id) bad++; });
     ok('classroom: every sim id round-trips', bad === 0);
+    // ── missed topics ───────────────────────────────────────
+    const mk = (n, score, missed) => C.encodeTicket({ simId: 'micro-ppf', name: n, score, total: 10, missed });
+    const m = C.decodeTicket(mk('A', 8, ['XI-B-U5-DEMAND', 'XI-B-U5-DEMAND']));
+    eq('classroom: missed topics round-trip', m.missed, ['XI-B-U5-DEMAND', 'XI-B-U5-DEMAND']);
+    ok('classroom: ticket without missed still decodes (old tickets)', C.decodeTicket(mk('B', 10)).missed.length === 0);
+    ok('classroom: hostile topic ids dropped', C.decodeTicket(mk('C', 9, ['<script>', 'a b', 'OK-1'])).missed.join() === 'OK-1');
+    const rawBad = C.encodeTicket({ simId: 's', name: 'x', score: 9, total: 10, missed: ['A', 'B', 'C'] });
+    ok('classroom: more misses than wrong answers is rejected', rawBad.startsWith('ES1.') && C.decodeTicket(rawBad).ok === false);
+    const sm = C.summarise([mk('A', 8, ['T1', 'T1']), mk('B', 9, ['T1']), mk('C', 9, ['T2'])].join('\n'));
+    ok('classroom: topic heatmap counts students once, wrong answers all', sm.byTopic.T1.students === 2 && sm.byTopic.T1.wrong === 3 && sm.byTopic.T2.students === 1);
+    ok('classroom: CSV carries missed topics', C.toCSV(sm.rows).includes('T1 T1'));
 };

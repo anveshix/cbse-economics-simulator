@@ -619,7 +619,8 @@ serverless proxy holding the key), it should replace the FAQ/answer logic in
 - **📎 Assign** (sim top bar) copies `index.html#a=<b64url JSON>` carrying sim id, language, current control values (simulator controls or Graph Lab vars) and a ≤140-char note. Opening it (also on `hashchange`) opens the sim, applies the values through the same DOM/`glSetVar` paths a student uses, and shows the note (textContent only).
 - **🎫 Exit ticket** appears on quiz results: `ES1.<payload>.<checksum>` (sim, name, score/total, day). The checksum catches typos and edits only — **it is forgeable; never describe it as secure or use it for high-stakes marks.**
 - `teacher.html` pastes codes → per-lab averages, student table, CSV (formula-injection-safe). Nothing is uploaded.
-- The codec is pure and tested in `tools/test-classroom.js`. Backlog: per-misconception tags in tickets, class heatmap by concept, Data Lab survey sharing.
+- Tickets also carry `w`: the syllabus topic of each wrong answer (`quizTopicOf`: the question's `syllabusId`, else the sim's single topic, else the sim id — never a guess among several). `teacher.html` turns these into a "Topics to reteach" heatmap. Older tickets without `w` still decode.
+- The codec is pure and tested in `tools/test-classroom.js`. Backlog: per-misconception ids (needs stable ids on `q.misconceptions`), Data Lab survey sharing.
 
 ## Working conventions
 

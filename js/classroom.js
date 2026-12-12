@@ -81,10 +81,15 @@ const Classroom = (() => {
     }
 
     // ── exit ticket ─────────────────────────────────────────
-    // t: { simId, name, score, total, day? (YYYYMMDD), lang? }
+    // Topic ids of questions answered wrongly (one entry per wrong answer, max 10).
+    const TOPIC = /^[A-Za-z0-9._-]{1,48}$/;
+    const topics = a => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string' && TOPIC.test(x)).slice(0, 10);
+    // t: { simId, name, score, total, day? (YYYYMMDD), lang?, missed?: [topicId] }
     function encodeTicket(t) {
         const total = Math.max(0, Math.floor(t.total)), score = Math.min(total, Math.max(0, Math.floor(t.score)));
-        const body = b64enc(JSON.stringify({ s: clean(t.simId, 64), n: clean(t.name, MAX_NAME), k: score, t: total, d: t.day || 0, l: t.lang === 'hi' ? 'hi' : 'en' }));
+        const o = { s: clean(t.simId, 64), n: clean(t.name, MAX_NAME), k: score, t: total, d: t.day || 0, l: t.lang === 'hi' ? 'hi' : 'en' };
+        const w = topics(t.missed); if (w.length) o.w = w;
+        const body = b64enc(JSON.stringify(o));
         return `ES1.${body}.${fnv('ES1.' + body)}`;
     }
     // → {ok:true, simId, name, score, total, day, lang} | {ok:false, reason}
@@ -93,8 +98,8 @@ const Classroom = (() => {
         if (!m) return { ok: false, reason: 'format' };
         if (fnv('ES1.' + m[1]) !== m[2]) return { ok: false, reason: 'checksum' };
         const o = parse(b64dec(m[1]));
-        if (!o || typeof o.s !== 'string' || !Number.isInteger(o.k) || !Number.isInteger(o.t) || o.k < 0 || o.t < 1 || o.k > o.t) return { ok: false, reason: 'content' };
-        return { ok: true, simId: clean(o.s, 64), name: clean(o.n, MAX_NAME), score: o.k, total: o.t, day: Number(o.d) || 0, lang: o.l === 'hi' ? 'hi' : 'en' };
+        if (!o || typeof o.s !== 'string' || !Number.isInteger(o.k) || !Number.isInteger(o.t) || o.k < 0 || o.t < 1 || o.k > o.t || (o.w && o.w.length > o.t - o.k)) return { ok: false, reason: 'content' };
+        return { ok: true, simId: clean(o.s, 64), name: clean(o.n, MAX_NAME), score: o.k, total: o.t, day: Number(o.d) || 0, lang: o.l === 'hi' ? 'hi' : 'en', missed: topics(o.w) };
     }
     // Teacher side: pasted text → {rows, bad, duplicates, bySim}. Identical codes count once.
     function summarise(text) {
@@ -110,8 +115,18 @@ const Classroom = (() => {
             const b = bySim[r.simId] || (bySim[r.simId] = { n: 0, score: 0, total: 0 });
             b.n++; b.score += r.score; b.total += r.total;
         });
+        // Per topic: how many students missed it at least once, and how many wrong answers in all.
+        const byTopic = {};
+        rows.forEach(r => {
+            const mine = {};
+            r.missed.forEach(id => { mine[id] = (mine[id] || 0) + 1; });
+            Object.keys(mine).forEach(id => {
+                const b = byTopic[id] || (byTopic[id] = { students: 0, wrong: 0 });
+                b.students++; b.wrong += mine[id];
+            });
+        });
         Object.keys(bySim).forEach(k => { bySim[k].pct = Math.round(100 * bySim[k].score / bySim[k].total); });
-        return { rows, bad, duplicates, bySim };
+        return { rows, bad, duplicates, bySim, byTopic };
     }
     // CSV cell safe against spreadsheet formula injection (same rule as the Data Lab export).
     function csvCell(v) {
@@ -120,8 +135,8 @@ const Classroom = (() => {
         return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
     }
     function toCSV(rows) {
-        return ['name,sim,score,total,percent,day'].concat(rows.map(r =>
-            [r.name, r.simId, r.score, r.total, Math.round(100 * r.score / r.total), r.day].map(csvCell).join(','))).join('\n');
+        return ['name,sim,score,total,percent,day,missed_topics'].concat(rows.map(r =>
+            [r.name, r.simId, r.score, r.total, Math.round(100 * r.score / r.total), r.day, (r.missed || []).join(' ')].map(csvCell).join(','))).join('\n');
     }
     return { encodeAssignment, decodeAssignment, encodeTicket, decodeTicket, summarise, toCSV, csvCell };
 })();

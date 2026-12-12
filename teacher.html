@@ -9,13 +9,18 @@ table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #
 <br><small>Codes carry a typo/edit checksum only; they can be forged, so don't use them for graded marks.</small></p>
 <textarea id="in" placeholder="ES1.…"></textarea>
 <p><button id="csv">⬇ Download CSV</button> <span id="msg"></span></p>
-<h2>By lab</h2><table id="bysim"></table><h2>Students</h2><table id="rows"></table>
+<h2>Topics to reteach <small>(students who missed it at least once)</small></h2><table id="topics"></table><h2>By lab</h2><table id="bysim"></table><h2>Students</h2><table id="rows"></table>
+<script src="js/curriculum-data.js"></script>
 <script src="js/classroom.js"></script>
 <script>
 const $=id=>document.getElementById(id);let last=[];
 function cell(tr,t,tag){const c=document.createElement(tag||'td');c.textContent=t;tr.appendChild(c);return c}
 function draw(){const s=Classroom.summarise($('in').value);last=s.rows;
  $('msg').textContent=`${s.rows.length} valid · ${s.duplicates} duplicate · ${s.bad} invalid`;
+ const tp=$('topics');tp.innerHTML='';let th=document.createElement('tr');['Topic','Students','Wrong answers',''].forEach(x=>cell(th,x,'th'));tp.appendChild(th);
+ const N=Math.max(1,s.rows.length),nm=id=>{const n=(window.CURRICULUM_NODES||[]).find(x=>x.id===id);return n?n.topic:id};
+ Object.keys(s.byTopic).sort((x,y)=>s.byTopic[y].students-s.byTopic[x].students).forEach(k=>{const r=document.createElement('tr'),v=s.byTopic[k];cell(r,nm(k));cell(r,v.students+' / '+s.rows.length);cell(r,v.wrong);
+  const bar=document.createElement('div');bar.className='bar';bar.style.width=Math.round(100*v.students/N)+'%';bar.style.background='#dc2626';cell(r,'').appendChild(bar);tp.appendChild(r)});
  const b=$('bysim');b.innerHTML='';let h=document.createElement('tr');['Lab','Students','Average %',''].forEach(x=>cell(h,x,'th'));b.appendChild(h);
  Object.keys(s.bySim).sort((x,y)=>s.bySim[x].pct-s.bySim[y].pct).forEach(k=>{const r=document.createElement('tr'),v=s.bySim[k];cell(r,k);cell(r,v.n);cell(r,v.pct);
   const bar=document.createElement('div');bar.className='bar';bar.style.width=v.pct+'%';cell(r,'').appendChild(bar);b.appendChild(r)});

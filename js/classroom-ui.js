@@ -72,7 +72,7 @@
         if (!box) { box = document.createElement('div'); box.id = 'exit-ticket'; box.className = 'exit-ticket'; host.appendChild(box); }
         const name = localStorage.getItem(NAME_KEY) || '';
         const d = new Date(), day = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-        const build = n => Classroom.encodeTicket({ simId: sim.id, name: n, score, total: questions.length, day, lang: currentLang });
+        const build = n => Classroom.encodeTicket({ simId: sim.id, name: n, score, total: questions.length, day, lang: currentLang, missed: quizState.missed });
         box.innerHTML = '';
         const lab = document.createElement('label'); lab.textContent = T('🎫 Exit ticket — your name: ', '🎫 एग्ज़िट टिकट — आपका नाम: ');
         const inp = document.createElement('input'); inp.maxLength = 24; inp.value = name; inp.className = 'exit-ticket-name';

@@ -22,7 +22,7 @@
 // quizState is the quiz machine's context (see quizMachine below). Kept as a
 // global of the same name and shape so existing readers keep working;
 // `answered` is now DERIVED from the machine's state, never set by hand.
-let quizState = { sim: null, items: [], questions: [], index: 0, score: 0, chosen: null, answered: false };
+let quizState = { sim: null, items: [], questions: [], index: 0, score: 0, chosen: null, answered: false, missed: [] };
 
 // Populated by js/quiz-data*.js, one property per sim id: { static: [...],
 // applyTemplates: [...] } — see the file header above for the shape of
@@ -238,6 +238,14 @@ function quizView(item) {
     return Object.assign({}, q, { options, correctIndex: order.indexOf(q.correctIndex), item });
 }
 
+// The syllabus topic a question tests: its own syllabusId, else the sim's single
+// topic, else the sim id (a sim covering several topics must not guess one).
+function quizTopicOf(sim, view) {
+    if (view && view.syllabusId) return view.syllabusId;
+    const ids = (sim && sim.syllabusIds) || [];
+    return ids.length === 1 ? ids[0] : (sim ? sim.id : 'unknown');
+}
+
 // ── The quiz machine ─────────────────────────────────────────────
 //   closed ─OPEN→ asking ─ANSWER→ answered ─NEXT→ asking (more questions)
 //                                          └FINISH→ results
@@ -251,7 +259,7 @@ const quizMachine = createMachine({
     describe: ctx => ({ simId: ctx.sim ? ctx.sim.id : null, index: ctx.index, total: ctx.items.length, score: ctx.score }),
     states: {
         closed: {
-            on: { OPEN: { target: 'asking', action: (ctx, p) => Object.assign(ctx, { sim: p.sim, items: p.items, index: 0, score: 0, chosen: null }) } },
+            on: { OPEN: { target: 'asking', action: (ctx, p) => Object.assign(ctx, { sim: p.sim, items: p.items, index: 0, score: 0, chosen: null, missed: [] }) } },
             enter: () => { const o = document.getElementById('quiz-overlay'); if (o) o.classList.add('hidden'); }
         },
         asking: {
@@ -261,7 +269,9 @@ const quizMachine = createMachine({
                     guard: (ctx, p) => Number.isInteger(p && p.i) && p.i >= 0,
                     action: (ctx, p) => {
                         ctx.chosen = p.i;
-                        if (p.i === quizView(ctx.items[ctx.index]).correctIndex) ctx.score++;
+                        const v = quizView(ctx.items[ctx.index]);
+                        if (p.i === v.correctIndex) ctx.score++;
+                        else ctx.missed.push(quizTopicOf(ctx.sim, v)); // for the exit ticket (js/classroom.js)
                     }
                 },
                 CLOSE: 'closed'
@@ -274,7 +284,7 @@ const quizMachine = createMachine({
                 CLOSE: 'closed'
             }
         },
-        results: { on: { CLOSE: 'closed', OPEN: { target: 'asking', action: (ctx, p) => Object.assign(ctx, { sim: p.sim, items: p.items, index: 0, score: 0, chosen: null }) } } }
+        results: { on: { CLOSE: 'closed', OPEN: { target: 'asking', action: (ctx, p) => Object.assign(ctx, { sim: p.sim, items: p.items, index: 0, score: 0, chosen: null, missed: [] }) } } }
     }
 });
 // Keep the legacy derived fields true after every transition.
