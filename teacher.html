@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EconSim — Teacher roster</title>
+<style>body{font:16px system-ui;max-width:820px;margin:24px auto;padding:0 16px;color:#111}textarea{width:100%;height:140px}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bbb;padding:6px 8px;text-align:left}th{background:#eef}
+.bar{height:10px;background:#2563eb;border-radius:5px}button{padding:8px 14px}small{color:#444}</style></head><body>
+<h1>Teacher roster</h1>
+<p>Paste students' exit-ticket codes (one per line, or space-separated). Everything stays in this browser — nothing is uploaded.
+<br><small>Codes carry a typo/edit checksum only; they can be forged, so don't use them for graded marks.</small></p>
+<textarea id="in" placeholder="ES1.…"></textarea>
+<p><button id="csv">⬇ Download CSV</button> <span id="msg"></span></p>
+<h2>By lab</h2><table id="bysim"></table><h2>Students</h2><table id="rows"></table>
+<script src="js/classroom.js"></script>
+<script>
+const $=id=>document.getElementById(id);let last=[];
+function cell(tr,t,tag){const c=document.createElement(tag||'td');c.textContent=t;tr.appendChild(c);return c}
+function draw(){const s=Classroom.summarise($('in').value);last=s.rows;
+ $('msg').textContent=`${s.rows.length} valid · ${s.duplicates} duplicate · ${s.bad} invalid`;
+ const b=$('bysim');b.innerHTML='';let h=document.createElement('tr');['Lab','Students','Average %',''].forEach(x=>cell(h,x,'th'));b.appendChild(h);
+ Object.keys(s.bySim).sort((x,y)=>s.bySim[x].pct-s.bySim[y].pct).forEach(k=>{const r=document.createElement('tr'),v=s.bySim[k];cell(r,k);cell(r,v.n);cell(r,v.pct);
+  const bar=document.createElement('div');bar.className='bar';bar.style.width=v.pct+'%';cell(r,'').appendChild(bar);b.appendChild(r)});
+ const t=$('rows');t.innerHTML='';h=document.createElement('tr');['Name','Lab','Score','%'].forEach(x=>cell(h,x,'th'));t.appendChild(h);
+ s.rows.forEach(x=>{const r=document.createElement('tr');cell(r,x.name||'—');cell(r,x.simId);cell(r,x.score+' / '+x.total);cell(r,Math.round(100*x.score/x.total));t.appendChild(r)})}
+$('in').addEventListener('input',draw);
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Classroom.toCSV(last)],{type:'text/csv'}));a.download='roster.csv';a.click()};
+</script></body></html>

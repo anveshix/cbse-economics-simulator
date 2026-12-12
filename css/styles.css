@@ -3181,3 +3181,9 @@ body.projector-mode #controls-panel .control-val {
 body.projector-mode .gl-svg text {
   font-weight: 700;
 }
+
+/* Classroom loop (js/classroom-ui.js) */
+.assign-banner { margin: 8px 16px 0; padding: 8px 12px; border-radius: 10px; background: #1e3a8a; color: #fff; font-weight: 600; }
+.exit-ticket { margin-top: 14px; padding: 12px; border: 1px dashed rgba(255,255,255,.5); border-radius: 12px; display: grid; gap: 8px; }
+.exit-ticket-code { word-break: break-all; font-size: .8rem; user-select: all; }
+.exit-ticket-name { margin-left: 6px; padding: 4px 8px; border-radius: 6px; }
