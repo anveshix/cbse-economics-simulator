@@ -44,6 +44,9 @@ const appGlobals = {
     glSetVar: 'readonly', glVar: 'readonly', glRender: 'readonly',
     glLineSeg: 'readonly', GL_TERMS: 'readonly', glMoveShiftVerdict: 'readonly',
     glEsc: 'readonly', glSim: 'writable',
+    // js/classroom.js (pure codec) and js/calibration.js (PREDICT confidence record).
+    Classroom: 'readonly', Calibration: 'readonly',
+    glComputeScenarioResult: 'readonly', glText: 'readonly',
     // js/holo-mode.js — the immersive presentation layer over Graph Labs.
     holoAttach: 'readonly', holoUpdate: 'readonly',
     glLocalVerdict: 'readonly', glDiagramText: 'readonly', GL_DIAGRAM_HI: 'readonly', PART_TITLES_HI: 'readonly', UNIT_TITLES_HI: 'readonly', TOPIC_LABELS_HI: 'readonly', CHART_I18N_HI: 'readonly', DATALAB_ROWS_HI: 'readonly', translateChartText: 'readonly', localizeChart: 'readonly', localDefaultRows: 'readonly', localUnit: 'readonly', quizHindiLabels: 'readonly', predictChoiceLabel: 'readonly', glDisplayedState: 'readonly',
@@ -99,6 +102,7 @@ module.exports = [
                 localStorage: 'readonly', sessionStorage: 'readonly', fetch: 'readonly', setTimeout: 'readonly',
                 performance: 'readonly', requestAnimationFrame: 'readonly', cancelAnimationFrame: 'readonly', DOMParser: 'readonly',
                 Blob: 'readonly', URL: 'readonly', FileReader: 'readonly', XMLSerializer: 'readonly', Image: 'readonly', MutationObserver: 'readonly', clearTimeout: 'readonly',
+                location: 'readonly', navigator: 'readonly', history: 'readonly', Event: 'readonly',
                 module: 'writable', require: 'readonly',
                 ...appGlobals
             }

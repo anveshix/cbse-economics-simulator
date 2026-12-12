@@ -3084,6 +3084,14 @@ body.projector-mode .canvas-shell {
     overflow: hidden;
   }
 
+  /* A Graph Lab's stage holds the diagram AND the verdict AND the variable strip,
+     so it needs its own full height (the 800px set above for .screen-sim-graphlab).
+     The cockpit rule above out-ranks that (id selector) and squeezed the stage to
+     ~360–470px, which shrank the diagram itself to 0–38px — invisible and undraggable
+     on a laptop. The column scrolls instead; the diagram is at the top. */
+  #screen-sim.screen-sim-graphlab .sim-left { overflow-y: auto; }
+  #screen-sim.screen-sim-graphlab .canvas-shell { flex: 0 0 auto; min-height: 800px; }
+
   #screen-sim #controls-panel {
     flex: 0 1 38%;
     max-height: 38%;
@@ -3105,6 +3113,10 @@ body.projector-mode .canvas-shell {
     padding-right: 4px;
   }
 
+  /* Every card keeps its natural height. As flex children with overflow:hidden they
+     were shrinkable to ~2px, which clipped a card's own header — a collapsed card
+     could then no longer be clicked open. The column scrolls instead (overflow-y). */
+  #screen-sim .sim-right > .info-card,
   #screen-sim .sim-right .readings-card {
     flex: 0 0 auto;
   }

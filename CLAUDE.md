@@ -249,6 +249,8 @@ Three points that are load-bearing rather than stylistic:
    with several variables moving at once, `testGraphLabGlidePathsStayFinite` walks the
    exact glide path of every scenario of every Graph Lab.
 
+**Layout trap (fixed, keep fixed):** the desktop "zero-scroll cockpit" rules in `css/styles.css` (`#screen-sim .canvas-shell { flex: 1 1 62% }`, id-specificity) used to override the Graph Lab's own 800px stage, leaving ~360–470px that the verdict banner and variable strip filled — the diagram itself shrank to 0–38px (invisible, undraggable) at 1280×720 and 1440×900. `#screen-sim.screen-sim-graphlab` now restates the stage height and lets the left column scroll; likewise `.sim-right > .info-card` is `flex: 0 0 auto` so a collapsed card can't be squashed under its own header. `tools/smoke.js`'s real pointer drag on every lab is what caught both — do not weaken it.
+
 ### Story Mode (`js/story-mode.js`) — live through a classic exam situation
 
 `graphLab.stories` turns a lab into a guided, predict-first walkthrough: a real situation
@@ -532,7 +534,7 @@ a framework the project never had:
   controls, and asserts zero console/page errors, at both a desktop and a mobile
   viewport.
 
-Run all four with `npm run verify`. Run them after every module you add — do not batch
+Run all four with `npm run verify` (needs `npm install` once for eslint; all five steps pass on this branch). Run them after every module you add — do not batch
 verification to the end of a session.
 
 ## Explainer pages (`explainers/*.html`) — hand-drawn picture stories

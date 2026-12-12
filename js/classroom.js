@@ -50,7 +50,9 @@ const Classroom = (() => {
         for (let i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 0x01000193) >>> 0; }
         return h.toString(36).padStart(7, '0');
     }
-    const clean = (t, n) => String(t == null ? '' : t).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
+    // Strip C0 control characters and angle brackets (built from code points: a literal control-char regex trips no-control-regex).
+    const BAD = new RegExp('[' + String.fromCharCode(0) + '-' + String.fromCharCode(31) + '<>]', 'g');
+    const clean = (t, n) => String(t == null ? '' : t).replace(BAD, '').trim().slice(0, n);
     const parse = s => { try { const o = JSON.parse(s); return o && typeof o === 'object' ? o : null; } catch { return null; } };
 
     // ── assignment ──────────────────────────────────────────
