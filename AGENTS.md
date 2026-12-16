@@ -1,9 +1,10 @@
 # AGENTS.md
 
-This repository's operating contract lives in **[`CLAUDE.md`](./CLAUDE.md)** — architecture,
+This repository's operating contract starts in **[`CLAUDE.md`](./CLAUDE.md)** (short) and continues in
+[`docs/architecture/AGENT_GUIDE.md`](docs/architecture/AGENT_GUIDE.md) (full) — architecture,
 curriculum source of truth, the PREDICT/Teaching-&-Learning-Toolkit/misconceptions
 systems, the no-build verification pipeline, and the five working conventions every
-change must follow. Read it in full before making any change here.
+change must follow. Read CLAUDE.md, then only the guide section your change touches.
 
 This file exists only so agents/tools that specifically look for `AGENTS.md` (rather
 than `CLAUDE.md`) land somewhere useful. It is a pointer, not a second contract —
