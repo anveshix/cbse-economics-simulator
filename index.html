@@ -7,7 +7,7 @@
   <meta name="description" content="Live gamified economics simulations for CBSE Class XI and XII students. Understand Supply & Demand, GDP, Multiplier, Correlation, and more through interactive learning experiences." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=12" />
+  <link rel="stylesheet" href="css/styles.css?v=13" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0b2545" />
@@ -50,20 +50,20 @@
 
 <!-- ░░ NAVIGATION ░░ -->
 <nav id="main-nav">
-  <div class="nav-logo" onclick="showScreen('home')" style="cursor:pointer">
+  <button type="button" class="nav-logo" onclick="showScreen('home')" aria-label="EconSim Pro — home (मुख्य पृष्ठ)">
     <span class="logo-mark">📈</span>
     <span class="logo-text">EconSim<span class="logo-accent">Pro</span></span>
     <span class="logo-sub">CBSE XI–XII</span>
-  </div>
+  </button>
   <div class="nav-center" id="nav-breadcrumb"></div>
   <div class="nav-right">
-    <button id="lang-toggle" onclick="toggleLanguage()" class="icon-btn lang-toggle-btn">EN</button>
+    <button id="lang-toggle" onclick="toggleLanguage()" class="icon-btn lang-toggle-btn" aria-label="Switch language (भाषा बदलें)">EN</button>
     <div class="xp-chip">
       <span class="xp-star">⭐</span>
       <span id="nav-xp">0 XP</span>
     </div>
     <div class="level-chip" id="nav-level">Lv 1</div>
-    <button class="icon-btn" id="profile-nav-btn" onclick="showScreen('profile')" title="My Profile" data-i18n-title="nav.profileTitle">👤</button>
+    <button class="icon-btn" id="profile-nav-btn" aria-label="My profile (मेरी प्रोफ़ाइल)" onclick="showScreen('profile')" title="My Profile" data-i18n-title="nav.profileTitle">👤</button>
   </div>
 </nav>
 
@@ -210,7 +210,7 @@
     </div>
   </section>
 
-  <footer style="padding: 24px 28px; border-top: 1px solid var(--border2); display: flex; justify-content: space-between; align-items: center; color: var(--text3); font-size: 12px; margin-top: 40px;">
+  <footer class="site-footer">
     <span data-i18n="footer.tagline">EconSim Pro — CBSE Economics Lab</span>
     <span>&copy; PP creations by Paras Pranav</span>
   </footer>
@@ -300,7 +300,7 @@
         </div>
       </div>
       <button class="quiz-launch-btn" id="quiz-launch-btn" data-i18n="sim.takeQuiz">🎯 Take the Quiz  →</button>
-      <div style="text-align: center; color: var(--text3); font-size: 11px; margin-top: 16px; margin-bottom: 8px; letter-spacing: 0.5px;">
+      <div class="sim-copyright">
         &copy; PP creations by Paras Pranav
       </div>
     </div>
@@ -359,19 +359,19 @@
     </div>
   </div>
 
-  <footer style="padding: 24px 0; border-top: 1px solid var(--border2); display: flex; justify-content: space-between; align-items: center; color: var(--text3); font-size: 12px; margin-top: 40px;">
+  <footer class="site-footer site-footer--flush">
     <span>EconSim Pro Profile</span>
     <span>&copy; PP creations by Paras Pranav</span>
   </footer>
 
 </div>
 
-<div id="quiz-overlay" class="overlay hidden">
+<div id="quiz-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="qm-heading">
   <div class="quiz-modal">
     <div class="quiz-modal-header">
       <span class="quiz-module-icon" id="qm-icon">📈</span>
       <span class="quiz-heading" id="qm-heading">Quick Quiz</span>
-      <button class="quiz-close-btn" id="quiz-close-btn">✕</button>
+      <button type="button" class="quiz-close-btn" id="quiz-close-btn" aria-label="Close quiz (प्रश्नोत्तरी बंद करें)">✕</button>
     </div>
     <div class="quiz-progress-bar-outer">
       <div class="quiz-progress-bar-inner" id="quiz-pbar"></div>
