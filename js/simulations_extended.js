@@ -901,7 +901,6 @@ if (typeof SIMS !== 'undefined') {
                 { id: 'yr', label: 'Years of Growth', min: 0, max: 30, step: 1, value: 10, unit: ' yrs' }
             ],
             compute(v) {
-                const t = v.yr / 30;
                 // "Structural Transformation" and "rising formal share" are both
                 // claims about a TRAJECTORY over years, but a bar chart driven
                 // by a single "Years of Growth" slider only ever showed one
