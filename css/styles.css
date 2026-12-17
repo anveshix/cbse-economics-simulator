@@ -3258,3 +3258,10 @@ button.nav-logo:focus-visible { outline: 2px solid #6366f1; outline-offset: 4px;
   .logo-sub { display: none; }
   .site-footer { padding: 20px 16px; }
 }
+
+/* B1. Graph Labs: the diagram is the lesson, so it must never be squeezed
+   away by the verdict/variable strip. On short desktop windows (e.g. a
+   1280x720 laptop) the stage is height-locked and the diagram collapsed to
+   ~14px, hiding the draggable handles. Keep its natural size; the stage
+   (.gl-shell) scrolls instead. */
+.gl-canvas-wrap { flex-shrink: 0; }
