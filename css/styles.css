@@ -3187,3 +3187,74 @@ body.projector-mode .gl-svg text {
 .exit-ticket { margin-top: 14px; padding: 12px; border: 1px dashed rgba(255,255,255,.5); border-radius: 12px; display: grid; gap: 8px; }
 .exit-ticket-code { word-break: break-all; font-size: .8rem; user-select: all; }
 .exit-ticket-name { margin-left: 6px; padding: 4px 8px; border-radius: 6px; }
+
+/* ══════════════════════════════════════════════════════════════
+   UI/UX audit pass (v13) — structure, consistency, touch targets.
+   Kept in one block so it can be reviewed or reverted as a unit.
+   ══════════════════════════════════════════════════════════════ */
+
+/* A1. Sidebar cards must never be squeezed by the fixed-height flex column:
+   collapsed cards were clipped to ~17px, hiding their titles. */
+.sim-right > * { flex-shrink: 0; }
+
+/* A2. Logo is a real <button> now (keyboard + screen-reader reachable). */
+button.nav-logo {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+button.nav-logo:focus-visible { outline: 2px solid #6366f1; outline-offset: 4px; border-radius: 8px; }
+
+/* A3. Footers and copyright line: classes instead of inline styles. */
+.site-footer {
+  padding: 24px 28px;
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text3);
+  font-size: 12px;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.site-footer--flush { padding-left: 0; padding-right: 0; }
+.sim-copyright {
+  text-align: center;
+  color: var(--text3);
+  font-size: 12px;
+  margin: 16px 0 8px;
+}
+
+/* A4. The nav already says "CBSE XI–XII"; the hero repeated it. */
+.hero .hero-badge { display: none; }
+
+/* A5. Lab cards: one consistent column width per row (no stretched
+   last-row cards), equal heights, clear resting affordance. */
+.grid, .sims-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.sim-card { min-width: 0; }
+
+/* A6. Touch targets: 44px minimum on touch screens. */
+@media (pointer: coarse), (max-width: 640px) {
+  .icon-btn, .back-btn, .panel-toolbar-btn, .class-filter-btn,
+  .graph-export-btn, .projector-btn, .quiz-close-btn { min-height: 44px; }
+  .icon-btn, .quiz-close-btn { min-width: 44px; }
+}
+
+/* A7. Narrow screens: compact nav so the chips don't wrap onto a 2nd row. */
+@media (max-width: 480px) {
+  #main-nav { gap: 8px; }
+  .logo-sub { display: none; }
+  .site-footer { padding: 20px 16px; }
+}
