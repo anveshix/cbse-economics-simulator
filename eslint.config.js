@@ -105,7 +105,10 @@ module.exports = [
             }
         },
         rules: {
-            'no-unused-vars': ['warn', { args: 'none', varsIgnorePattern: '^_' }],
+            // Every js/*.js file is a classic <script> sharing one global scope, so a
+            // top-level function/const is "unused" here but used by another file.
+            // vars:'local' skips those; unused locals still warn.
+            'no-unused-vars': ['warn', { vars: 'local', args: 'none', caughtErrors: 'none', varsIgnorePattern: '^_' }],
             'no-undef': 'error',
             'no-redeclare': ['error', { builtinGlobals: false }],
             'no-empty': ['warn', { allowEmptyCatch: true }]

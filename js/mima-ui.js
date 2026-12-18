@@ -35,10 +35,6 @@
         try { sessionStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch (e) { /* private mode: position just won't persist */ }
     }
 
-    function mimaLabel(key, en, hi) {
-        return (typeof currentLang !== 'undefined' && currentLang === 'hi') ? hi : en;
-    }
-
     function currentLangCode() {
         return (typeof currentLang !== 'undefined' && currentLang === 'hi') ? 'hi' : 'en';
     }
