@@ -244,12 +244,19 @@ function glArrow(a, s) {
 // The grab target. Deliberately larger than it looks (an invisible fat
 // hit-circle under a small visible ring) so it works with a finger on a
 // phone, not just a mouse.
+function glAriaValue(h) {
+    const v = ((glSim && glSim.graphLab && glSim.graphLab.vars) || []).find(x => x.id === h.bind);
+    const now = typeof glState !== 'undefined' && glState ? glState[h.bind] : undefined;
+    if (!v || typeof now !== 'number') return '';
+    return ` aria-valuenow="${now}" aria-valuemin="${v.min}" aria-valuemax="${v.max}"`;
+}
+
 function glHandle(h, s) {
     const px = s.sx(h.x), py = s.sy(h.y);
     const col = h.color || '#7c3aed';
     const cls = 'gl-handle' + (h.axis === 'y' ? ' gl-handle--y' : ' gl-handle--x');
     return `<g class="${cls}" data-handle="${glEsc(h.id)}" tabindex="0" role="slider"
-               aria-label="${glEsc(glDiagramText(h.hint) || h.id)}" transform="translate(${px.toFixed(1)},${py.toFixed(1)})">
+               aria-label="${glEsc(glDiagramText(h.hint) || h.id)}"${glAriaValue(h)} transform="translate(${px.toFixed(1)},${py.toFixed(1)})">
         <circle class="gl-handle-hit" r="24"></circle>
         <circle class="gl-handle-halo" r="13" stroke="${col}"></circle>
         <circle class="gl-handle-dot" r="7" fill="${col}"></circle>
@@ -640,7 +647,7 @@ function glRender(sim, syncChips, opts) {
     let host = overlay.querySelector('.gl-shell');
     if (!host) {
         overlay.innerHTML = `<div class="gl-shell">
-            <div class="gl-canvas-wrap"><svg class="gl-svg" viewBox="0 0 ${GL_W} ${GL_H}" preserveAspectRatio="xMidYMid meet" role="img"></svg></div>
+            <div class="gl-canvas-wrap"><svg class="gl-svg" viewBox="0 0 ${GL_W} ${GL_H}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Economics diagram. Drag the handles, or focus a handle and use the arrow keys."></svg></div>
             <div class="gl-verdict-host" id="gl-verdict-host"></div>
             <div class="gl-var-strip" id="gl-var-strip"></div>
             <div class="gl-strip-foot">

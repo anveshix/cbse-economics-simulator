@@ -3351,3 +3351,9 @@ button.nav-logo:focus-visible { outline: 2px solid #6366f1; outline-offset: 4px;
   .screen-sim-flow #sim-dom-overlay { overflow-x: auto; }
   .screen-sim-flow .flow-diagram { min-width: 520px; }
 }
+
+/* a11y contrast (WCAG AA 4.5:1) for small indigo/grey text */
+.panel-toolbar-btn, .reset-btn, .control-number, #datalab-reset, #home-collapse-toggle, #sim-collapse-toggle { color: #4338ca; }
+.logo-sub { color: #475569; }
+.collapsible-header .panel-chevron[role="button"] { cursor: pointer; }
+.collapsible-header .panel-chevron[role="button"]:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }

@@ -851,7 +851,7 @@ const SURVEY_METHOD = { road: B2('Market Road doors', 'बाज़ार रो
 const kRupee = v => `₹${(Math.round(v * 10) / 10).toFixed(1)}k`;
 
 LIFE_WORLDS.push({
-    id: 'town-survey', icon: '📋', accent: '#d97706', minutes: 6,
+    id: 'town-survey', icon: '📋', accent: '#b45309', minutes: 6,
     title: B2('Survey the Town', 'शहर का सर्वेक्षण'),
     role: B2('a field investigator with a clipboard', 'क्लिपबोर्ड लिए एक क्षेत्र-अन्वेषक'),
     tagline: B2('200 households. You cannot visit them all. How close can a few doors get you?', '200 परिवार। आप सबके यहाँ नहीं जा सकते। कुछ दरवाज़े आपको कितना पास पहुँचा सकते हैं?'),
