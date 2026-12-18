@@ -270,6 +270,7 @@ function renderDataLabTable(sim, container) {
             <span class="panel-chevron" aria-hidden="true">⌄</span>
         </div>
         <p class="controls-panel-hint">${tEngine('engine.dataLabHint', 'Type your own numbers directly into the table below — the calculation, chart and interpretation update instantly. Add or remove rows to try a dataset of your own, not just the sample.')}</p>
+        ${typeof liveGraphSwitchHTML === 'function' ? liveGraphSwitchHTML(sim) : ''}
         <div class="datalab-table-wrap"><table class="datalab-table"><thead><tr>`;
     cols.forEach((c, idx) => { html += `<th>${colLabels[idx]}${c.unit ? ` (${typeof localUnit === 'function' ? localUnit(c.unit) : c.unit})` : ''}</th>`; });
     html += `<th class="datalab-row-action-col"></th></tr></thead><tbody>`;
@@ -351,6 +352,8 @@ function renderDataLabTable(sim, container) {
         });
     }
 
+    if (typeof liveGraphWireSwitch === 'function') liveGraphWireSwitch(sim, container);
+
     const dataLabHeader = container.querySelector('.controls-panel-header');
     if (dataLabHeader && typeof initPanelCollapse === 'function') initPanelCollapse(container, dataLabHeader, 'controls', false);
 }
@@ -375,13 +378,19 @@ function recomputeDataLab(sim, rebuildTable) {
     const layout = Object.assign({}, base, result.layout || {});
     layout.xaxis = styledAxisTitle(Object.assign({}, base.xaxis, (result.layout && result.layout.xaxis) || {}));
     layout.yaxis = styledAxisTitle(Object.assign({}, base.yaxis, (result.layout && result.layout.yaxis) || {}));
-    if (typeof Plotly !== 'undefined') {
+    // Statistics labs with a live graph (js/live-graph.js) draw an SVG the
+    // student can drag; every other Data Lab, or Classic chart, uses Plotly.
+    const drewLive = typeof renderLiveGraph === 'function' && renderLiveGraph(sim, overlay, cleanRows, result);
+    if (!drewLive && typeof Plotly !== 'undefined') {
         const shown = typeof localizeChart === 'function' ? localizeChart(sim, result.traces || [], layout) : { traces: result.traces || [], layout };
         Plotly.react(overlay, shown.traces, shown.layout, { displayModeBar: false, responsive: true }).catch(() => {});
     }
-    overlay.classList.remove('chart-fresh');
-    void overlay.offsetWidth; // restart the CSS "just updated" fade
-    overlay.classList.add('chart-fresh');
+    const dragging = typeof lgDragging !== 'undefined' && lgDragging;
+    if (!dragging) {
+        overlay.classList.remove('chart-fresh');
+        void overlay.offsetWidth; // restart the CSS "just updated" fade
+        overlay.classList.add('chart-fresh');
+    }
 
     if (readingsBody) {
         const statsHTML = (result.stats || []).map(s => `<div class="reading-row"><span>${dataLabEsc(translateReadings(sim, s.label))}</span><b>${dataLabEsc(translateReadings(sim, String(s.value)))}</b></div>`).join('');
@@ -389,9 +398,11 @@ function recomputeDataLab(sim, rebuildTable) {
         // If interpretation contains trusted HTML tags like <i>, preserve them safely while escaping dangerous scripts/attributes
         const interpretation = rawInterp ? dataLabEsc(rawInterp).replace(/&lt;(\/?(?:i|b|em|strong|span))&gt;/gi, '<$1>') : '';
         readingsBody.innerHTML = whatChangedHTML + statsHTML + (interpretation ? `<div class="reading-row insight-row">💡 ${interpretation}</div>` : '');
-        readingsBody.classList.remove('pulse');
-        void readingsBody.offsetWidth;
-        readingsBody.classList.add('pulse');
+        if (!dragging) {
+            readingsBody.classList.remove('pulse');
+            void readingsBody.offsetWidth;
+            readingsBody.classList.add('pulse');
+        }
     }
 
     if (Array.isArray(result.formulas)) {
