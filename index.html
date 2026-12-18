@@ -336,7 +336,7 @@
 <div id="screen-profile" class="screen">
   <div class="sim-topbar">
     <button class="back-btn" onclick="showScreen('home')" data-i18n="common.back">← Back</button>
-    <div class="sim-topbar-mid"><span class="sim-title-nav" data-i18n="profile.title">My Profile</span></div>
+    <div class="sim-topbar-mid"><span class="sim-title-nav" role="heading" aria-level="1" data-i18n="profile.title">My Profile</span></div>
     <div></div>
   </div>
   <div class="profile-wrap">
@@ -355,7 +355,9 @@
     </div>
     <div class="all-badges-section">
       <h3 class="section-title" data-i18n="profile.allAchievements">All Achievements</h3>
-      <div class="all-badges-grid" id="all-badges-grid"></div>
+      <div class="all-badges-grid" id="all-badges-grid">
+        <p class="empty-hint" data-i18n="profile.badgesEmpty">Badges you earn will appear here.</p>
+      </div>
     </div>
   </div>
 
@@ -380,7 +382,7 @@
       <div class="quiz-q-counter" id="quiz-q-counter">Q 1 of 10</div>
       <div class="quiz-question" id="quiz-question">Loading…</div>
       <div class="quiz-options" id="quiz-options"></div>
-      <div class="quiz-feedback hidden" id="quiz-feedback"></div>
+      <div class="quiz-feedback hidden" id="quiz-feedback" role="status" aria-live="polite"></div>
       <button type="button" class="quiz-next-btn hidden" id="quiz-next-btn">Next Question →</button>
     </div>
     <div class="quiz-result hidden" id="quiz-result">

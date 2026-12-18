@@ -3256,7 +3256,7 @@ button.nav-logo:focus-visible { outline: 2px solid #6366f1; outline-offset: 4px;
 @media (max-width: 480px) {
   #main-nav { gap: 8px; }
   .logo-sub { display: none; }
-  .site-footer { padding: 20px 16px; }
+  .site-footer, .site-footer--flush { padding: 20px 16px 20px 16px; }
 }
 
 /* B1. Graph Labs: the diagram is the lesson, so it must never be squeezed
@@ -3303,3 +3303,10 @@ button.nav-logo:focus-visible { outline: 2px solid #6366f1; outline-offset: 4px;
   .logo-mark { display: none; }
   .nav-right { flex-shrink: 0; }
 }
+
+/* ── Profile + quiz audit ───────────────────────────────────────
+   Footer text was flush against the screen edge on Profile and sat under
+   the floating tutor button; the empty achievements card had no message. */
+.site-footer, .site-footer--flush { padding-left: 28px; padding-right: 88px; }
+.all-badges-grid > .empty-hint { grid-column: 1 / -1; margin: 4px 0 0; }
+.quiz-close-btn { min-width: 36px; min-height: 36px; }

@@ -77,6 +77,7 @@ if (typeof globalThis.I18N_HI === 'undefined') {
         'quiz.incorrect': '❌ यह सही नहीं है।',
 
         'profile.title': 'मेरी प्रोफ़ाइल',
+        'profile.badgesEmpty': 'आपके अर्जित बैज यहाँ दिखेंगे।',
         'profile.nameDefault': 'अर्थशास्त्री',
         'profile.levelText': 'स्तर 1 — नौसिखिया',
         'profile.xpLabel': 'अगले स्तर के लिए 0 / 500 XP',
