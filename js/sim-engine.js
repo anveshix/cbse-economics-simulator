@@ -1290,6 +1290,9 @@ function renderSim(sim) {
     renderPractice(sim);
     renderChallengeShell(sim);
     renderTLM(sim);
+    // Cutaway scene (js/cutaway.js) for a lab that has one; it also clears
+    // the last lab's scene, so call it for every lab.
+    if (typeof cutawayMount === 'function') cutawayMount(sim);
 
     if (sim.mode === 'graphlab' && typeof renderGraphLab === 'function') {
         // Graph Labs render their own SVG diagram and put their variable
