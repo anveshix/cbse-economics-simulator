@@ -40,6 +40,7 @@
             Ystar: 'संतुलन आय (AD = AS)', gapSize: 'अंतराल का आकार (Yfe पर ऊर्ध्वाधर)', adAtYfe: 'पूर्ण रोज़गार पर AD', output: 'उत्पादन'
         },
         'stats-dispersion': { range: 'परिसर' },
+        'stats-sampling-census': { n: 'सर्वेक्षित परिवार', margin: 'त्रुटि-सीमा (±)', cost: 'सर्वेक्षण लागत', savingPct: 'जनगणना की तुलना में बचत', censusCost: 'जनगणना लागत' },
         'india-human-capital': { literacy: 'साक्षरता दर (%)', lifeExpectancy: 'जीवन प्रत्याशा (वर्ष)' },
         'india-employment-structure': {
             agri: 'कृषि (% रोज़गार)', industry: 'उद्योग (% रोज़गार)', services: 'सेवाएँ (% रोज़गार)',
