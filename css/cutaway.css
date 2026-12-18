@@ -63,3 +63,5 @@
 .cw-wide { grid-column: 1 / -1; margin-top: 0; }
 .cw-toggle { grid-column: 1 / -1; background: #fff; border: 2px solid #d5dde1; color: #1d2b33; font-weight: 600; }
 .cw-toggle[aria-pressed="true"] { border-color: #c2410c; background: #fdeee6; color: #8a2d07; }
+.cw-table tr.cw-now td { background: #fff4d6; font-weight: 700; }
+.cw-btn:disabled { opacity: .45; cursor: not-allowed; }

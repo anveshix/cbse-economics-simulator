@@ -164,6 +164,7 @@ function cutawayMount(sim) {
     if (typeof document === 'undefined') return null;
     cwStop(null);
     cwdStop(null);
+    cwmStop(null);
     document.querySelectorAll('.cw-card').forEach(el => el.remove());
     if (!cutawayAvailable(sim)) { cwState.simId = null; return null; }
     const left = document.querySelector('.sim-left');
@@ -636,11 +637,279 @@ function cwDrawDispersion(card) {
         ${lines(fA, name('a'))}${lines(fB, name('b'))}`;
 }
 
+// ── the Forms of Market scene ───────────────────────────────────
+// A kite bazaar at Makar Sankranti. Every seller sells the same kite
+// (identical product), so the lab's Cournot model fits: demand is
+// P = 100 − Q and with N sellers the price is P(N) = (100 + N·MC)/(N + 1).
+// The sky shows how many kites sell in an hour, the cut-open lane shows
+// the N stalls, and the cellar blackboard draws P(N) against cost.
+const CWM_TEXT = {
+    title: ['Forms of market (बाज़ार के रूप): inside the kite bazaar', 'बाज़ार के रूप: पतंग बाज़ार के अंदर'],
+    sub: ['It is Makar Sankranti (मकर संक्रांति) and everyone wants a kite. Every stall sells the same kite. Add sellers one by one and watch the price fall toward what a kite costs to make.',
+        'मकर संक्रांति है और सबको पतंग चाहिए। हर दुकान एक जैसी पतंग बेचती है। एक-एक करके विक्रेता बढ़ाइए और देखिए कि कीमत पतंग बनाने की लागत की ओर कैसे गिरती है।'],
+    forms: ['Jump to a form of market', 'बाज़ार के रूप पर जाएँ'],
+    play: ['▶ Sellers arrive (विक्रेता आते हैं)', '▶ विक्रेता आते हैं'],
+    add: ['+1 seller (एक विक्रेता)', '+1 विक्रेता'],
+    remove: ['−1 seller', '−1 विक्रेता'],
+    sellers: ['Number of sellers (विक्रेताओं की संख्या)', 'विक्रेताओं की संख्या'],
+    cost: ['Cost of making one kite (लागत)', 'एक पतंग बनाने की लागत'],
+    costHint: ['This is the marginal cost (सीमांत लागत): the cost of one more kite. It is the same for every seller.', 'यह सीमांत लागत है: एक और पतंग बनाने की लागत। यह हर विक्रेता के लिए समान है।'],
+    sky: ['kites sold an hour (बिक्री)', 'पतंगें प्रति घंटा बिकीं'],
+    aKite: ['a kite', 'प्रति पतंग'],
+    lane: ['THE BAZAAR LANE (बाज़ार गली), cut open', 'बाज़ार गली, कटी हुई'],
+    sameKite: ['same kite, same price', 'एक जैसी पतंग, एक कीमत'],
+    each: ['each sells', 'हर एक बेचता है'],
+    perHr: ['an hour', 'प्रति घंटा'],
+    workshop: ['cost', 'लागत'],
+    board: ['Cellar blackboard (श्यामपट): price and number of sellers', 'तहख़ाने का श्यामपट: कीमत और विक्रेताओं की संख्या'],
+    price: ['Price', 'कीमत'],
+    above: ['above cost', 'लागत से ऊपर'],
+    costLine: ['Cost', 'लागत'],
+    nAxis: ['Number of sellers →', 'विक्रेताओं की संख्या →'],
+    work: ['Show the working (गणना देखें)', 'गणना देखें'],
+    tN: ['Sellers N', 'विक्रेता N'],
+    tP: ['Price P', 'कीमत P'],
+    tQ: ['Kites Q', 'पतंगें Q'],
+    tq: ['Each sells', 'हर एक बेचता'],
+    tGap: ['P − cost', 'P − लागत'],
+    formula: ['With N sellers of the same kite and demand P = 100 − Q, each seller picks how many kites to bring, taking the others as given (the Cournot model used by this lab).',
+        'N विक्रेता, एक जैसी पतंग और माँग P = 100 − Q: हर विक्रेता यह मानकर कि बाक़ी जितना लाएँगे उतना लाएँगे, तय करता है कि वह कितनी पतंगें लाए (इस लैब का कूर्नो मॉडल)।'],
+    example: ['The kite bazaar is an example made for teaching. Monopoly and oligopoly are shown for contrast; your syllabus studies perfect competition.',
+        'पतंग बाज़ार पढ़ाने के लिए बनाया गया उदाहरण है। एकाधिकार और अल्पाधिकार तुलना के लिए दिखाए गए हैं; आपके पाठ्यक्रम में पूर्ण प्रतिस्पर्धा पढ़ाई जाती है।']
+};
+const CWM_FORMS = {
+    mono: {
+        n: 1, chip: ['Monopoly', 'एकाधिकार'], hi: 'एकाधिकार',
+        msg: ['One seller and no close substitute, so the seller is a price maker (कीमत निर्धारक). It brings fewer kites and charges far above cost.',
+            'एक ही विक्रेता और कोई निकट विकल्प नहीं, इसलिए वह कीमत निर्धारक है। वह कम पतंगें लाता है और लागत से बहुत ऊपर कीमत लेता है।']
+    },
+    oligo: {
+        n: 3, chip: ['Oligopoly', 'अल्पाधिकार'], hi: 'अल्पाधिकार',
+        msg: ['A few sellers watch each other closely: what one brings changes what the others can sell. Each new rival pulls the price down a lot.',
+            'कुछ विक्रेता एक-दूसरे पर नज़र रखते हैं: एक जितना लाता है, उससे दूसरों की बिक्री बदलती है। हर नया प्रतिद्वंद्वी कीमत को काफ़ी नीचे खींचता है।']
+    },
+    many: {
+        n: 30, chip: ['Many sellers', 'अनेक विक्रेता'], hi: 'अनेक विक्रेता',
+        msg: ['Very many sellers of the same kite: no one stall can change the price, so each is a price taker (कीमत स्वीकारक). This is close to perfect competition (पूर्ण प्रतिस्पर्धा), where price comes down to cost.',
+            'एक जैसी पतंग के बहुत सारे विक्रेता: कोई एक दुकान कीमत नहीं बदल सकती, इसलिए हर एक कीमत स्वीकारक है। यह पूर्ण प्रतिस्पर्धा के निकट है, जहाँ कीमत लागत तक आ जाती है।']
+    }
+};
+const CWM_FORM_IDS = ['mono', 'oligo', 'many'];
+const CWM_QUIZ = {
+    q: ['Look at the curve on the blackboard. When does the price fall more: from 1 to 10 sellers, or from 10 to 30 sellers?', 'श्यामपट का वक्र देखें। कीमत कब ज़्यादा गिरती है: 1 से 10 विक्रेता होने पर, या 10 से 30 होने पर?'],
+    opts: [
+        { t: ['From 1 to 10 sellers', '1 से 10 विक्रेता'], ok: true, why: ['Right. At cost ₹20 the price falls from ₹60 to ₹27.3, then only to ₹22.6. The first few rivals matter most.', 'सही। ₹20 लागत पर कीमत ₹60 से ₹27.3 पर आती है, फिर केवल ₹22.6 तक। शुरू के कुछ प्रतिद्वंद्वी सबसे ज़्यादा असर डालते हैं।'] },
+        { t: ['From 10 to 30 sellers', '10 से 30 विक्रेता'], why: ['Look again: after 10 sellers the curve is almost flat, close to the cost line.', 'फिर देखें: 10 विक्रेताओं के बाद वक्र लगभग सपाट है, लागत रेखा के पास।'] },
+        { t: ['By the same amount', 'बराबर'], why: ['The curve is steep at the start and flat later, so the falls are not equal.', 'वक्र शुरू में खड़ा और बाद में सपाट है, इसलिए गिरावट बराबर नहीं।'] }
+    ]
+};
+const CWM_TABLE_N = [1, 2, 3, 5, 10, 20, 30];
+const CWM_NMAX = 30;
+
+// The lab's own model: P(N) = (100 + N·MC)/(N + 1), Q = 100 − P, each seller q = Q/N.
+function cwmMarket(n, mc) {
+    const P = (100 + n * mc) / (n + 1);
+    const Q = 100 - P;
+    return { n, mc, P, Q, q: Q / n, gap: P - mc };
+}
+const cwmForm = n => n === 1 ? 'mono' : n <= 10 ? 'oligo' : 'many';
+
+const cwmState = { n: 1, mc: 20, timer: null };
+function cwmStop(root) {
+    if (cwmState.timer) { clearInterval(cwmState.timer); cwmState.timer = null; }
+    const b = root && root.querySelector('#cwm-play');
+    if (b) b.textContent = cwT(CWM_TEXT.play);
+}
+
+function cwBuildMarkets(card) {
+    cwmState.n = 1; cwmState.mc = 20; cwmStop(null);
+    card.innerHTML = `
+        <div class="cw-top">
+            <span class="cw-badge">${cwEsc(cwT('badge'))}</span>
+            <button type="button" class="cw-hide" id="cw-hide" aria-expanded="true">${cwEsc(cwT('hide'))}</button>
+        </div>
+        <div class="cw-inner" id="cw-inner">
+            <h2 class="cw-h">${cwEsc(cwT(CWM_TEXT.title))}</h2>
+            <p class="cw-sub">${cwEsc(cwT(CWM_TEXT.sub))}</p>
+            <div class="cw-stories" role="group" aria-label="${cwEsc(cwT(CWM_TEXT.forms))}">
+                ${CWM_FORM_IDS.map(id => `<button type="button" class="cw-chip" data-form="${id}" aria-pressed="${id === 'mono'}">${cwEsc(cwT(CWM_FORMS[id].chip))}${cwHi() ? '' : `<small>${cwEsc(CWM_FORMS[id].hi)}</small>`}</button>`).join('')}
+            </div>
+            <div class="cw-layout">
+                <div class="cw-scene"><svg id="cw-svg" viewBox="0 0 360 660" role="img"></svg></div>
+                <div class="cw-side">
+                    <div class="cw-controls">
+                        <button type="button" class="cw-btn primary" id="cwm-play">${cwEsc(cwT(CWM_TEXT.play))}</button>
+                        <button type="button" class="cw-btn" id="cwm-add">${cwEsc(cwT(CWM_TEXT.add))}</button>
+                        <button type="button" class="cw-btn" id="cwm-remove">${cwEsc(cwT(CWM_TEXT.remove))}</button>
+                        <div class="cw-slider">
+                            <label for="cwm-n"><span>${cwEsc(cwT(CWM_TEXT.sellers))}</span><span id="cwm-nv">1</span></label>
+                            <input id="cwm-n" type="range" min="1" max="${CWM_NMAX}" step="1" value="1">
+                        </div>
+                        <div class="cw-slider">
+                            <label for="cwm-mc"><span>${cwEsc(cwT(CWM_TEXT.cost))}</span><span id="cwm-mcv">₹20</span></label>
+                            <input id="cwm-mc" type="range" min="10" max="60" step="5" value="20">
+                            <p class="cw-note">${cwEsc(cwT(CWM_TEXT.costHint))}</p>
+                        </div>
+                    </div>
+                    <div class="cw-meaning" id="cw-meaning" aria-live="polite"></div>
+                    <div class="cw-quiz" id="cw-quiz"></div>
+                    <details class="cw-work"><summary>${cwEsc(cwT(CWM_TEXT.work))}</summary><div id="cw-work-body"></div></details>
+                    <p class="cw-note">${cwEsc(cwT(CWM_TEXT.example))}</p>
+                </div>
+            </div>
+        </div>`;
+    const $ = sel => card.querySelector(sel);
+    const setN = n => {
+        cwmState.n = Math.max(1, Math.min(CWM_NMAX, Math.round(n)));
+        cwDrawMarkets(card);
+    };
+    $('#cw-hide').addEventListener('click', () => {
+        const inner = $('#cw-inner');
+        const open = !inner.hidden;
+        inner.hidden = open;
+        if (open) cwmStop(card);
+        $('#cw-hide').textContent = cwT(open ? 'show' : 'hide');
+        $('#cw-hide').setAttribute('aria-expanded', String(!open));
+    });
+    $('#cwm-play').addEventListener('click', () => {
+        if (cwmState.timer) { cwmStop(card); return; }
+        setN(1);
+        $('#cwm-play').textContent = cwT('pause');
+        cwmState.timer = setInterval(() => {
+            if (!card.isConnected || cwmState.n >= CWM_NMAX) { cwmStop(card); return; }
+            setN(cwmState.n + 1);
+        }, cwReduced() ? 120 : 450);
+    });
+    $('#cwm-add').addEventListener('click', () => { cwmStop(card); setN(cwmState.n + 1); });
+    $('#cwm-remove').addEventListener('click', () => { cwmStop(card); setN(cwmState.n - 1); });
+    $('#cwm-n').addEventListener('input', e => { cwmStop(card); setN(Number(e.target.value)); });
+    $('#cwm-mc').addEventListener('input', e => { cwmState.mc = Number(e.target.value); cwDrawMarkets(card); });
+    card.querySelectorAll('.cw-chip').forEach(b => b.addEventListener('click', () => { cwmStop(card); setN(CWM_FORMS[b.dataset.form].n); }));
+    cwQuiz(card, CWM_QUIZ);
+    cwDrawMarkets(card);
+}
+
+const CWM_KITE_COLS = ['#ef4444', '#f59e0b', '#10b981', '#6366f1', '#ec4899', '#0ea5e9'];
+// Fixed kite positions in the sky, filled in order as more kites sell.
+const CWM_KITE_XY = [[40, 40], [300, 34], [120, 22], [215, 52], [72, 92], [262, 96], [170, 88], [20, 128], [330, 120], [140, 132],
+    [96, 54], [244, 18], [186, 124], [48, 160], [300, 158], [110, 166], [232, 140], [340, 70]];
+
+function cwmSceneSVG(n, mc) {
+    const m = cwmMarket(n, mc);
+    const form = cwmForm(n);
+    const fmtP = v => cwF1(v);
+    let g = `<defs><linearGradient id="cw-sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ec"/><stop offset="1" stop-color="#fde7c6"/></linearGradient>
+        <pattern id="cw-brick3" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#c08a64"/><path d="M0 0H24M0 6H24M12 0V6M0 6V12M24 6V12" stroke="#a06a48" stroke-width="1"/></pattern></defs>`;
+    // Floor 1: the sky. One kite for every 5 kites sold in an hour.
+    g += `<rect x="0" y="0" width="360" height="186" fill="url(#cw-sky3)"/>`;
+    const kites = Math.round(m.Q / 5);
+    for (let i = 0; i < kites && i < CWM_KITE_XY.length; i++) {
+        const [x, y] = CWM_KITE_XY[i], c = CWM_KITE_COLS[i % CWM_KITE_COLS.length];
+        g += `<g class="cw-kite" transform="translate(${x},${y})"><path d="M0 -10 L8 0 L0 12 L-8 0 Z" fill="${c}" stroke="#1d2b33" stroke-width=".8"/><path d="M-8 0 H8 M0 -10 V12" stroke="#1d2b33" stroke-width=".6" opacity=".6"/><path d="M0 12 q4 6 0 10 q-4 5 0 9" stroke="#1d2b33" stroke-width=".8" fill="none"/></g>`;
+    }
+    // The cloth banner with the price and the hour's sales.
+    g += `<rect x="70" y="150" width="220" height="32" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>`;
+    g += `<text x="180" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c2d12" id="cwm-banner">₹${fmtP(m.P)} ${cwEsc(cwT(CWM_TEXT.aKite))}</text>`;
+    g += `<text x="180" y="177" text-anchor="middle" font-size="9.5" fill="#7c2d12">${cwF1(m.Q)} ${cwEsc(cwT(CWM_TEXT.sky))}</text>`;
+    // Floor 2: the lane cut open, one stall per seller.
+    g += `<rect x="0" y="186" width="360" height="170" fill="url(#cw-brick3)"/><rect x="12" y="196" width="336" height="154" fill="#fdf8ee" stroke="#7a4e26" stroke-width="3"/>`;
+    g += `<text x="20" y="212" font-size="11" font-weight="700" fill="#7a4e26">${cwEsc(cwT(CWM_TEXT.lane))}</text>`;
+    const big = n <= 6;
+    const cols = big ? n : 10, rows = Math.ceil(n / cols);
+    const gapX = big ? 8 : 4, areaX = 22, areaW = 316;
+    const w = big ? Math.min(72, (areaW - (cols - 1) * gapX) / cols) : (areaW - (cols - 1) * gapX) / cols;
+    const h = big ? 92 : rows <= 2 ? 50 : 34;
+    const startX = areaX + (areaW - (cols * w + (cols - 1) * gapX)) / 2;
+    for (let i = 0; i < n; i++) {
+        const cx = startX + (i % cols) * (w + gapX), cy = 222 + Math.floor(i / cols) * (h + 5);
+        const c = CWM_KITE_COLS[i % CWM_KITE_COLS.length];
+        g += `<g class="cw-stall">`;
+        g += `<rect x="${cx.toFixed(1)}" y="${cy}" width="${w.toFixed(1)}" height="${(h * 0.28).toFixed(1)}" fill="${c}"/>`;
+        g += `<rect x="${cx.toFixed(1)}" y="${(cy + h * 0.28).toFixed(1)}" width="${w.toFixed(1)}" height="${(h * 0.72).toFixed(1)}" fill="#fff7ed" stroke="#b45309" stroke-width="1"/>`;
+        const kx = cx + w / 2, ky = cy + h * 0.28 + (big ? 18 : h * 0.34), ks = big ? 1.1 : 0.55;
+        g += `<path d="M${kx} ${ky - 10 * ks} L${kx + 8 * ks} ${ky} L${kx} ${ky + 12 * ks} L${kx - 8 * ks} ${ky} Z" fill="${c}" stroke="#1d2b33" stroke-width=".6"/>`;
+        if (big) {
+            g += `<text x="${kx.toFixed(1)}" y="${(cy + h - 22).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">₹${fmtP(m.P)}</text>`;
+            g += `<text x="${kx.toFixed(1)}" y="${(cy + h - 8).toFixed(1)}" text-anchor="middle" font-size="9" fill="#1d2b33">${cwF1(m.q)}/hr</text>`;
+        }
+        g += '</g>';
+    }
+    g += `<text x="20" y="344" font-size="10" font-weight="700" fill="#7a4e26">${cwEsc(cwT(CWM_TEXT.sameKite))}</text>`;
+    g += `<text x="340" y="344" text-anchor="end" font-size="10" fill="#1d2b33">${cwEsc(cwT(CWM_TEXT.each))} ${cwF1(m.q)} ${cwEsc(cwT(CWM_TEXT.perHr))} · ${cwEsc(cwT(CWM_TEXT.workshop))} ₹${mc}</text>`;
+    // Floor 3: the cellar blackboard, price against number of sellers.
+    g += `<rect x="0" y="356" width="360" height="304" fill="#3f4a52"/><rect x="10" y="362" width="340" height="294" rx="6" fill="#7a4e26"/><rect x="16" y="368" width="328" height="282" rx="4" fill="${CW_BOARD}"/>`;
+    g += `<text class="cw-chalk" x="26" y="386" font-size="11.5" fill="${CW_CHALK}">${cwEsc(cwT(CWM_TEXT.board))}</text>`;
+    g += `<text class="cw-chalk" x="26" y="410" font-size="15" font-weight="700" fill="${CW_GOLD}" id="cwm-result">${cwEsc(cwT(CWM_FORMS[form].chip))}: ${cwEsc(cwT(CWM_TEXT.price))} ₹${fmtP(m.P)} · ₹${fmtP(m.gap)} ${cwEsc(cwT(CWM_TEXT.above))}</text>`;
+    const X0 = 56, X1 = 330, Y0 = 604, Y1 = 432;
+    const sx = v => X0 + (v - 1) / (CWM_NMAX - 1) * (X1 - X0), sy = v => Y0 - v / 100 * (Y0 - Y1);
+    // Bands for the three forms, dividers at 1.5 and 10.5 sellers.
+    g += `<rect x="${sx(1.5).toFixed(1)}" y="${Y1}" width="${(sx(10.5) - sx(1.5)).toFixed(1)}" height="${Y0 - Y1}" fill="#fde68a" fill-opacity="${form === 'oligo' ? 0.12 : 0.05}"/>`;
+    g += `<rect x="${sx(10.5).toFixed(1)}" y="${Y1}" width="${(X1 - sx(10.5)).toFixed(1)}" height="${Y0 - Y1}" fill="#4ade80" fill-opacity="${form === 'many' ? 0.12 : 0.04}"/>`;
+    g += `<text class="cw-chalk" x="${sx(6).toFixed(1)}" y="${Y1 + 14}" text-anchor="middle" font-size="9.5" fill="${CW_GOLD}" opacity=".85">${cwEsc(cwT(CWM_FORMS.oligo.chip))}</text>`;
+    g += `<text class="cw-chalk" x="${sx(20.5).toFixed(1)}" y="${Y1 + 14}" text-anchor="middle" font-size="9.5" fill="#86efac" opacity=".9">${cwEsc(cwT(CWM_FORMS.many.chip))}</text>`;
+    // Axes.
+    g += `<path d="M${X0} ${Y1} V${Y0} H${X1}" stroke="${CW_CHALK}" stroke-width="2" fill="none"/>`;
+    for (let v = 0; v <= 100; v += 25) g += `<line x1="${X0 - 4}" y1="${sy(v).toFixed(1)}" x2="${X0}" y2="${sy(v).toFixed(1)}" stroke="${CW_CHALK}"/><text x="${X0 - 7}" y="${(sy(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="${CW_CHALK}">₹${v}</text>`;
+    [1, 5, 10, 15, 20, 25, 30].forEach(v => { g += `<line x1="${sx(v).toFixed(1)}" y1="${Y0}" x2="${sx(v).toFixed(1)}" y2="${Y0 + 4}" stroke="${CW_CHALK}"/><text x="${sx(v).toFixed(1)}" y="${Y0 + 15}" text-anchor="middle" font-size="9.5" fill="${CW_CHALK}">${v}</text>`; });
+    g += `<text class="cw-chalk" x="${X1}" y="${Y0 + 31}" text-anchor="end" font-size="10.5" fill="${CW_CHALK}" opacity=".85">${cwEsc(cwT(CWM_TEXT.nAxis))}</text>`;
+    // Cost line and the price curve.
+    const ym = sy(mc);
+    g += `<line x1="${X0}" y1="${ym.toFixed(1)}" x2="${X1}" y2="${ym.toFixed(1)}" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 4"/>`;
+    g += `<text class="cw-chalk" x="${X1}" y="${(ym + 14).toFixed(1)}" text-anchor="end" font-size="10" fill="#4ade80">${cwEsc(cwT(CWM_TEXT.costLine))} (MC) ₹${mc}</text>`;
+    const pts = [];
+    for (let k = 1; k <= CWM_NMAX; k += 0.25) pts.push(`${sx(k).toFixed(1)},${sy(cwmMarket(k, mc).P).toFixed(1)}`);
+    g += `<polyline points="${pts.join(' ')}" stroke="${CW_CHALK}" stroke-width="2.5" fill="none"/>`;
+    // Earlier sellers' points, then the current one with its gap to cost.
+    for (let k = 1; k < n; k++) g += `<circle cx="${sx(k).toFixed(1)}" cy="${sy(cwmMarket(k, mc).P).toFixed(1)}" r="2.6" fill="#7dd3fc"/>`;
+    const xp = sx(n), yp = sy(m.P);
+    if (m.gap > 0.5) {
+        g += `<path class="cw-gap" d="M${xp.toFixed(1)} ${yp.toFixed(1)} V${ym.toFixed(1)} M${(xp - 5).toFixed(1)} ${ym.toFixed(1)} H${(xp + 5).toFixed(1)}" stroke="#fb923c" stroke-width="2.5"/>`;
+        // The gap's label sits just below the cost line, clear of the curve.
+        if (ym - yp > 26) g += `<text class="cw-chalk" x="${(xp + (n > 22 ? -8 : 8)).toFixed(1)}" y="${(ym + 13).toFixed(1)}" text-anchor="${n > 22 ? 'end' : 'start'}" font-size="10.5" font-weight="700" fill="#fb923c">₹${fmtP(m.gap)} ${cwEsc(cwT(CWM_TEXT.above))}</text>`;
+    }
+    g += `<circle class="cw-dot cw-new" cx="${xp.toFixed(1)}" cy="${yp.toFixed(1)}" r="6.5" fill="${CW_GOLD}" stroke="${CW_BOARD}" stroke-width="1.5"/>`;
+    g += `<text class="cw-chalk" x="${(xp + (n > 24 ? -10 : 10)).toFixed(1)}" y="${(yp - 9).toFixed(1)}" text-anchor="${n > 24 ? 'end' : 'start'}" font-size="11" font-weight="700" fill="${CW_GOLD}">₹${fmtP(m.P)}</text>`;
+    const title = cwHi()
+        ? `कटा हुआ पतंग बाज़ार: ${n} विक्रेता, कीमत ₹${fmtP(m.P)}, लागत ₹${mc}, ${cwF1(m.Q)} पतंगें प्रति घंटा`
+        : `Cutaway kite bazaar: ${n} sellers, price ₹${fmtP(m.P)}, cost ₹${mc}, ${cwF1(m.Q)} kites an hour`;
+    return { svg: `<title>${cwEsc(title)}</title>${g}`, m, form, kites: Math.min(kites, CWM_KITE_XY.length) };
+}
+
+function cwDrawMarkets(card) {
+    const svgEl = card.querySelector('#cw-svg');
+    if (!svgEl) return;
+    const n = cwmState.n, mc = cwmState.mc;
+    const out = cwmSceneSVG(n, mc), m = out.m, F = CWM_FORMS[out.form];
+    svgEl.innerHTML = out.svg;
+    const nIn = card.querySelector('#cwm-n'), mcIn = card.querySelector('#cwm-mc');
+    if (nIn && Number(nIn.value) !== n) nIn.value = String(n);
+    if (mcIn && Number(mcIn.value) !== mc) mcIn.value = String(mc);
+    card.querySelector('#cwm-nv').textContent = String(n);
+    card.querySelector('#cwm-mcv').textContent = `₹${mc}`;
+    card.querySelector('#cwm-remove').disabled = n <= 1;
+    card.querySelector('#cwm-add').disabled = n >= CWM_NMAX;
+    card.querySelectorAll('.cw-chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.form === out.form)));
+    card.querySelector('#cw-meaning').innerHTML = `<h3>${cwEsc(cwT(F.chip))}${cwHi() ? '' : ` (${cwEsc(F.hi)})`}</h3>
+        <p class="cw-r">${cwEsc(cwT(CWM_TEXT.price))} ₹${cwF1(m.P)} · ₹${cwF1(m.gap)} ${cwEsc(cwT(CWM_TEXT.above))}</p>
+        <p>${cwEsc(cwT(F.msg))}</p>`;
+    const ns = CWM_TABLE_N.includes(n) ? CWM_TABLE_N : CWM_TABLE_N.concat(n).sort((a, b) => a - b);
+    const rowsHtml = ns.map(k => {
+        const r = cwmMarket(k, mc);
+        return `<tr${k === n ? ' class="cw-now"' : ''}><td>${k}</td><td>₹${cwF1(r.P)}</td><td>${cwF1(r.Q)}</td><td>${cwF1(r.q)}</td><td>₹${cwF1(r.gap)}</td></tr>`;
+    }).join('');
+    card.querySelector('#cw-work-body').innerHTML = `<p class="cw-note">${cwEsc(cwT(CWM_TEXT.formula))}</p>
+        <p class="cw-formula">P = (100 + N × MC) ÷ (N + 1) = (100 + ${n} × ${mc}) ÷ ${n + 1} = ₹${cwF1(m.P)}<br>
+        Q = 100 − P = ${cwF1(m.Q)}; ${cwEsc(cwT(CWM_TEXT.tq).toLowerCase())} = Q ÷ N = ${cwF1(m.q)}<br>
+        P − MC = (100 − MC) ÷ (N + 1) = ${100 - mc} ÷ ${n + 1} = ₹${cwF1(m.gap)}</p>
+        <div class="cw-table-wrap"><table class="cw-table"><thead><tr><th>${cwEsc(cwT(CWM_TEXT.tN))}</th><th>${cwEsc(cwT(CWM_TEXT.tP))}</th><th>${cwEsc(cwT(CWM_TEXT.tQ))}</th><th>${cwEsc(cwT(CWM_TEXT.tq))}</th><th>${cwEsc(cwT(CWM_TEXT.tGap))}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+}
+
 const CUTAWAYS = {
     'stats-correlation': { build: cwBuildCorrelation },
-    'stats-dispersion': { build: cwBuildDispersion }
+    'stats-dispersion': { build: cwBuildDispersion },
+    'micro-market-structures': { build: cwBuildMarkets }
 };
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { CWD_TEXT, CWD_MEASURES, CWD_MEASURE_IDS, CWD_QUIZ, CWD_NAMES, cwdData, cwdMeasures, cwdSceneSVG, CUTAWAYS, CW_STORIES, CW_STORY_IDS, CW_TEXT, CW_QUIZ, CW_TEMP, CW_RAIN, cwData, cwPearson, cwWords, cwSceneSVG, cwState, cutawayAvailable, cutawayMount };
+    module.exports = { CWM_TEXT, CWM_FORMS, CWM_FORM_IDS, CWM_QUIZ, cwmMarket, cwmForm, cwmSceneSVG, CWD_TEXT, CWD_MEASURES, CWD_MEASURE_IDS, CWD_QUIZ, CWD_NAMES, cwdData, cwdMeasures, cwdSceneSVG, CUTAWAYS, CW_STORIES, CW_STORY_IDS, CW_TEXT, CW_QUIZ, CW_TEMP, CW_RAIN, cwData, cwPearson, cwWords, cwSceneSVG, cwState, cutawayAvailable, cutawayMount };
 }

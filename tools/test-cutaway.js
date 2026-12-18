@@ -56,6 +56,19 @@ module.exports = function testCutaway({ ok }) {
         const p = cw.CW_TEXT[k];
         ok(Array.isArray(p) && p.length === 2 && p[0] && hasHindi(p[1]), `Cutaway: "${k}" has English and Hindi text`);
     });
+    // ── The kite bazaar: text in both languages and the lab's own numbers ──
+    Object.keys(cw.CWM_TEXT).forEach(k => {
+        const p = cw.CWM_TEXT[k];
+        ok(Array.isArray(p) && p.length === 2 && p[0] && hasHindi(p[1]), `Cutaway: market text "${k}" has English and Hindi`);
+    });
+    cw.CWM_FORM_IDS.forEach(id => ok(hasHindi(cw.CWM_FORMS[id].hi) && cw.CWM_FORMS[id].chip, `Cutaway: market form ${id} has a chip and a Hindi name`));
+    [[1, 20, 60, 40], [3, 20, 40, 60], [10, 20, 27.27, 72.73], [30, 20, 22.58, 77.42], [1, 60, 80, 20]].forEach(([n, mc, P, Q]) => {
+        const m = cw.cwmMarket(n, mc);
+        ok(Math.abs(m.P - P) < 0.01 && Math.abs(m.Q - Q) < 0.01 && Math.abs(m.q * n - m.Q) < 1e-9 && Math.abs(m.gap - (m.P - mc)) < 1e-9, `Cutaway: ${n} sellers at cost ₹${mc} gives price ₹${P}, ${Q} kites (got ₹${m.P.toFixed(2)})`);
+    });
+    ok(cw.cwmForm(1) === 'mono' && cw.cwmForm(2) === 'oligo' && cw.cwmForm(10) === 'oligo' && cw.cwmForm(11) === 'many', 'Cutaway: 1 seller is a monopoly, 2 to 10 an oligopoly, more is many sellers');
+    ok(cw.CWM_QUIZ.opts.filter(o => o.ok).length === 1, 'Cutaway: the market question has one right answer');
+
     cw.CW_STORY_IDS.forEach(id => {
         const s = cw.CW_STORIES[id];
         ok([s.chip, s.x, s.y, s.unit, s.msg].every(p => p[0] && hasHindi(p[1])), `Cutaway: the ${id} story has English and Hindi for every line`);
@@ -223,6 +236,50 @@ module.exports = function testCutaway({ ok }) {
             if (process.env.CW_DUMP) {
                 pickM('sd'); fs.writeFileSync(path.join(process.env.CW_DUMP, `dispersion-sd-${lang}.svg`), svg().outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
                 pickM('qd'); fs.writeFileSync(path.join(process.env.CW_DUMP, `dispersion-qd-${lang}.svg`), svg().outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+            }
+        }
+
+        // ── The Market Structures lab's scene ──
+        const mkt = sims.find(x => x.id === 'micro-market-structures');
+        w.currentSim = mkt;
+        w.renderSim(mkt);
+        const mcard = doc.querySelector('.cw-card');
+        ok(!!mcard && doc.querySelectorAll('.cw-card').length === 1 && doc.querySelector('.sim-left').firstElementChild === mcard, `Cutaway (${lang}): the Market Structures lab opens with the kite bazaar scene`);
+        if (mcard) {
+            const mres = () => doc.getElementById('cwm-result').textContent;
+            const nIn = doc.getElementById('cwm-n'), mcIn = doc.getElementById('cwm-mc');
+            const setRange = (el, v) => { el.value = String(v); el.dispatchEvent(new w.Event('input', { bubbles: true })); };
+            ok(mres().includes('₹60') && mres().includes('₹40'), `Cutaway (${lang}): one seller at cost ₹20 charges ₹60, ₹40 above cost (${mres()})`);
+            ok(doc.querySelector('.cw-chip[data-form="mono"]').getAttribute('aria-pressed') === 'true', `Cutaway (${lang}): the Monopoly chip starts pressed`);
+            ok(doc.getElementById('cwm-remove').disabled && !doc.getElementById('cwm-add').disabled, `Cutaway (${lang}): −1 is off at one seller, +1 is on`);
+            click(w, doc.getElementById('cwm-add')); click(w, doc.getElementById('cwm-add'));
+            ok(nIn.value === '3' && mres().includes('₹40') && mres().includes('₹20'), `Cutaway (${lang}): +1 twice gives 3 sellers at ₹40 (${mres()})`);
+            ok(doc.querySelector('.cw-chip[data-form="oligo"]').getAttribute('aria-pressed') === 'true', `Cutaway (${lang}): 3 sellers presses the Oligopoly chip`);
+            setRange(nIn, 10); ok(mres().includes('₹27.3'), `Cutaway (${lang}): 10 sellers charge ₹27.3 (${mres()})`);
+            click(w, doc.querySelector('.cw-chip[data-form="many"]'));
+            ok(nIn.value === '30' && mres().includes('₹22.6') && doc.getElementById('cwm-add').disabled, `Cutaway (${lang}): the many-sellers chip jumps to 30 sellers at ₹22.6, and +1 is off`);
+            click(w, doc.querySelector('.cw-chip[data-form="mono"]'));
+            setRange(mcIn, 60);
+            ok(doc.getElementById('cwm-mcv').textContent === '₹60' && mres().includes('₹80') && mres().includes('₹20'), `Cutaway (${lang}): at cost ₹60 the monopoly price is ₹80 (${mres()})`);
+            setRange(mcIn, 20);
+            const work = () => doc.querySelector('#cw-work-body').textContent;
+            ok(/27\.3/.test(work()) && /22\.6/.test(work()) && doc.querySelectorAll('#cw-work-body tr.cw-now').length === 1, `Cutaway (${lang}): the working table lists the prices and marks the current row`);
+            setRange(nIn, 4);
+            ok(doc.querySelector('#cw-work-body tr.cw-now') && /36/.test(doc.querySelector('#cw-work-body tr.cw-now').textContent), `Cutaway (${lang}): a seller count not in the table (4, ₹36) gets its own row`);
+            ok(svg().querySelectorAll('.cw-dot.cw-new').length === 1, `Cutaway (${lang}): the blackboard marks the current price with one dot`);
+            const mplay = doc.getElementById('cwm-play');
+            click(w, mplay); ok(/⏸/.test(mplay.textContent), `Cutaway (${lang}): Open the bazaar starts`); click(w, mplay);
+            ok(!/⏸/.test(mplay.textContent), `Cutaway (${lang}): pressing again pauses it`);
+            const mopts = doc.querySelectorAll('.cw-opt');
+            click(w, mopts[0]); ok(mopts[0].classList.contains('right'), `Cutaway (${lang}): "1 to 10 sellers" is the right answer`);
+            if (lang === 'hi') ok(/एकाधिकार/.test(mcard.textContent) && /अल्पाधिकार/.test(mcard.textContent), 'Cutaway (hi): the kite bazaar reads in Hindi');
+            ok(!!doc.querySelector('#controls-panel .lg-card, #controls-panel [class*="live-graph"], .sim-left [class*="lg-"]') || !!w.eval('LIVE_GRAPHS')['micro-market-structures'], `Cutaway (${lang}): the live graph is still registered alongside the scene`);
+            ok(!!w.eval('FLIPBOOKS')['micro-market-structures'], `Cutaway (${lang}): the flipbook pages are still registered alongside the scene`);
+            if (process.env.CW_DUMP) {
+                [[1, 20], [3, 20], [8, 20], [30, 20], [1, 60]].forEach(([n, mc]) => {
+                    setRange(mcIn, mc); setRange(nIn, n);
+                    fs.writeFileSync(path.join(process.env.CW_DUMP, `markets-${n}-${mc}-${lang}.svg`), svg().outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+                });
             }
         }
 
