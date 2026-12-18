@@ -188,3 +188,29 @@ body.projector-mode .lg-axis-title, body.projector-mode .lg-pill text, body.proj
 .lg-pill.surp rect { fill: #f0fdfa; stroke: #0f766e; } .lg-pill.surp text { fill: #115e59; }
 .lg-pill.clear rect, .lg-pill.eq rect { fill: #ecfdf5; stroke: #059669; } .lg-pill.clear text, .lg-pill.eq text { fill: #065f46; }
 @media (prefers-reduced-motion: reduce) { .lg-dot { transition: none; } }
+
+/* Forms of market (Market Structures) */
+.lg-band { fill: transparent; }
+.lg-band.mono { fill: rgba(124, 58, 237, .07); }
+.lg-band.oligo { fill: rgba(194, 65, 12, .05); }
+.lg-band.many { fill: rgba(15, 118, 110, .05); }
+.lg-band.on.mono { fill: rgba(124, 58, 237, .16); }
+.lg-band.on.oligo { fill: rgba(194, 65, 12, .12); }
+.lg-band.on.many { fill: rgba(15, 118, 110, .12); }
+.lg-band-lab { font-size: 12px; font-weight: 700; fill: #475569; }
+.lg-mc { stroke: #0f766e; stroke-width: 3; stroke-dasharray: 9 6; }
+.lg-curve-lab.mc { fill: #0f766e; font-size: 13px; }
+.lg-pcurve { fill: none; stroke: #2563eb; stroke-width: 3.5; stroke-linejoin: round; }
+.lg-ghost-dot { fill: none; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 3 3; opacity: .6; }
+.lg-markup line { stroke: #b45309; stroke-width: 3; }
+.lg-markup text { fill: #92400e; font-size: 13px; font-weight: 800; }
+.lg-grip-dot.firm { fill: #2563eb; stroke: #fff; stroke-width: 3; }
+.lg-grip-dot.mc { fill: #0f766e; stroke: #fff; stroke-width: 3; }
+.lg-pill.mkt rect { fill: #f5f3ff; stroke: #7c3aed; }
+.lg-pill.mkt text { fill: #5b21b6; }
+.lg-pill.mkt.oligo rect { fill: #fff7ed; stroke: #c2410c; }
+.lg-pill.mkt.oligo text { fill: #9a3412; }
+.lg-pill.mkt.many rect { fill: #ecfdf5; stroke: #0f766e; }
+.lg-pill.mkt.many text { fill: #115e59; }
+.lg-pill.markup rect { fill: #fffbeb; stroke: #b45309; }
+.lg-pill.markup text { fill: #92400e; }

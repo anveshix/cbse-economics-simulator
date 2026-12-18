@@ -185,9 +185,78 @@ module.exports = function testFlipbook({ ok }) {
         w.close();
     });
 
+    // ── Forms of Market: numbers come from compute() ──
+    {
+        const wm = openPage('en');
+        const ms = wm.eval('SIMS').find(x => x.id === 'micro-market-structures');
+        const mk = fb.FLIPBOOKS['micro-market-structures'];
+        const at = (mc, n) => ms.compute({ mc, n }).metrics;
+        const r1 = v => Math.round(v * 10) / 10;
+        ok(mk && mk.length === 6, 'Flipbook: Market Structures has six pages');
+        ok(at(20, 1).P === 60 && at(20, 1).Q === 40 && /₹60/.test(mk[0].body[0]) && /40 units/.test(mk[0].body[0]) && /₹40 above cost/.test(mk[0].body[0]), 'Flipbook: page 1 monopoly numbers (₹60, 40 units, ₹40 above cost) match the model');
+        ok(r1(at(20, 2).P) === 46.7 && /₹46\.7/.test(mk[1].body[0]), 'Flipbook: page 2 says ₹46.7 for 2 firms');
+        ok(at(20, 8).P < 30 && at(20, 7).P >= 30 && mk[1].check({ mc: 20, n: 8 }, at(20, 8)) && !mk[1].check({ mc: 20, n: 9 }, at(20, 9)), 'Flipbook: page 2 task (smallest N below ₹30) is met only at 8 firms');
+        ok(r1(at(20, 10).P) === 27.3 && /₹27\.3/.test(mk[2].body[0]), 'Flipbook: page 3 says ₹27.3 for 10 firms');
+        ok(at(20, 26).P - 20 <= 3 && at(20, 25).P - 20 > 3 && mk[2].check({ mc: 20, n: 26 }, at(20, 26)) && !mk[2].check({ mc: 20, n: 10 }, at(20, 10)), 'Flipbook: page 3 task (within ₹3 of cost) needs 26 firms');
+        ok(r1(at(20, 30).P) === 22.6 && /₹22\.6/.test(mk[3].body[0]) && /₹2\.6 above cost/.test(mk[3].body[0]), 'Flipbook: page 4 says ₹22.6, ₹2.6 above cost');
+        ok(r1(at(40, 30).P) === 41.9 && /₹41\.9/.test(mk[4].body[0]) && at(40, 1).P === 70, 'Flipbook: page 5 says ₹41.9, and one firm at ₹40 cost charges ₹70');
+        ok(mk[5].quiz[0].options.find(o => o.ok).t[0] === `₹${at(20, 1).P} a unit`, 'Flipbook: the quiz answer for one firm matches the model');
+        mk.forEach((pg, i) => { if (pg.set && pg.check) ok(!pg.check(pg.set, ms.compute(pg.set).metrics, {}), `Flipbook: Market Structures page ${i + 1} is not done just by opening it`); });
+        wm.close();
+    }
+
+    // ── Forms of Market in the page: book, live graph, drag and keys ──
+    ['en', 'hi'].forEach(lang => {
+        const size = process.env.FB_SIZE ? process.env.FB_SIZE.split('x').map(Number) : null;
+        const w = openPage(lang, size);
+        const doc = w.document;
+        const s = w.eval('SIMS').find(x => x.id === 'micro-market-structures');
+        w.currentSim = s;
+        w.buildControls(s);
+        w.renderSimChart(s);
+        const svg = () => doc.querySelector('#sim-dom-overlay svg.lg-svg');
+        const dump = tag => {
+            if (!process.env.FB_DUMP) return;
+            const css = fs.readFileSync(path.join(ROOT, 'css', 'live-graph.css'), 'utf8');
+            const vb = svg().getAttribute('viewBox').split(' ');
+            fs.writeFileSync(path.join(process.env.FB_DUMP, `markets-${lang}-${tag}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" width="${vb[2]}" height="${vb[3]}" viewBox="${vb.join(' ')}"><style>${css}</style>${svg().innerHTML}</svg>`);
+        };
+        const book = doc.getElementById('fb-book');
+        ok(!!book && doc.querySelectorAll('#fb-count .fb-dot').length === 6, `Flipbook (${lang}): Market Structures shows six textbook pages`);
+        ok(!!svg() && svg().querySelectorAll('.lg-handle').length === 2, `Live Graph (${lang}): Market Structures draws with a firms point and a cost line grip`);
+        if (!book || !svg()) { w.close(); return; }
+        if (lang === 'hi') {
+            ok(/एकाधिकार/.test(svg().textContent) && /एकाधिकार/.test(book.textContent), 'Live Graph (hi): the graph and the page read in Hindi');
+            w.close();
+            return;
+        }
+        dump('mono');
+        ok(/Monopoly: 1 firm/.test(svg().textContent) && /Price ₹60, quantity 40/.test(svg().textContent) && /Above cost ₹40/.test(svg().textContent), 'Live Graph: one firm shows monopoly, ₹60, quantity 40 and ₹40 above cost');
+        // Drag the firms point one step right.
+        const grip = svg().querySelector('.lg-firm-grip');
+        const c = center(grip);
+        const mcGrip = svg().querySelector('.lg-mc-grip');
+        const step = (center(mcGrip).x + 14 - 52) / 30;
+        pointer(w, grip, 'pointerdown', c.x, c.y);
+        pointer(w, svg(), 'pointermove', c.x + step, c.y);
+        pointer(w, svg(), 'pointerup', c.x + step, c.y);
+        ok(w.eval('simEngineState.n') === 2 && doc.getElementById('ctl-n').value === '2', `Live Graph: dragging the point right adds a firm (now ${w.eval('simEngineState.n')})`);
+        ok(/Oligopoly: 2 firms/.test(svg().textContent) && !!svg().querySelector('.lg-ghost-dot'), 'Live Graph: 2 firms reads oligopoly and leaves a ghost of the old point');
+        ok(!!doc.querySelector('#fb-book .fb-try.is-done') && /1\/6/.test(doc.getElementById('fb-stars').textContent), 'Flipbook: adding the second firm lights page 1\'s star');
+        // Keys.
+        svg().querySelector('.lg-firm-grip').focus();
+        key(w, doc.activeElement, 'End');
+        ok(w.eval('simEngineState.n') === 30 && /Many sellers|Near perfect competition/.test(svg().textContent), 'Live Graph: End jumps to 30 firms, near perfect competition');
+        dump('many');
+        svg().querySelector('.lg-mc-grip').focus();
+        key(w, doc.activeElement, 'ArrowUp');
+        ok(w.eval('simEngineState.mc') === 25 && doc.getElementById('ctl-mc').value === '25', 'Live Graph: up arrow on the cost line raises cost by ₹5');
+        w.close();
+    });
+
     // Other simulators have no book.
     const w2 = openPage('en');
-    const other = w2.eval('SIMS').find(x => x.id === 'micro-market-structures');
+    const other = w2.eval('SIMS').find(x => x.id === 'macro-money-creation');
     w2.currentSim = other;
     w2.buildControls(other);
     ok(!w2.document.getElementById('fb-book'), 'Flipbook: labs without a book show none');

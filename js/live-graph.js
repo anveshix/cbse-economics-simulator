@@ -85,6 +85,22 @@ const LG_TEXT = {
     samplerTip: ['Take several samples of 10, then of 30. Bigger samples land closer to the true mean.', 'पहले 10 के कई प्रतिदर्श लें, फिर 30 के। बड़े प्रतिदर्श वास्तविक माध्य के ज़्यादा पास आते हैं।'],
     pastSamples: ['Earlier sample means', 'पिछले प्रतिदर्श माध्य'],
     hintCeil: ['Drag the dashed price line, or the demand curve.', 'धराशायी कीमत रेखा या माँग वक्र को खींचें।'],
+    hintMkt: ['Drag the blue point to change the number of firms, or the green cost line.', 'फ़र्मों की संख्या बदलने के लिए नीला बिंदु खींचें, या हरी लागत रेखा।'],
+    mktKeys: ['Left and right arrows add or remove a firm.', 'बाएँ-दाएँ तीर एक फ़र्म जोड़ते या घटाते हैं।'],
+    mcKeys: ['Up and down arrows move it by ₹5.', 'ऊपर-नीचे तीर इसे ₹5 खिसकाते हैं।'],
+    firms: ['Number of firms', 'फ़र्मों की संख्या'],
+    firm1: ['firm', 'फ़र्म'],
+    firmN: ['firms', 'फ़र्में'],
+    mono: ['Monopoly', 'एकाधिकार'],
+    oligo: ['Oligopoly', 'अल्पाधिकार'],
+    many: ['Many sellers', 'अनेक विक्रेता'],
+    manyLong: ['Near perfect competition', 'पूर्ण प्रतिस्पर्धा के निकट'],
+    mcLine: ['Cost (MC)', 'लागत (MC)'],
+    mcHandle: ['Marginal cost line', 'सीमांत लागत रेखा'],
+    firmHandle: ['Number of firms point', 'फ़र्मों की संख्या का बिंदु'],
+    markup: ['Above cost', 'लागत से ऊपर'],
+    priceQty: ['Price', 'कीमत'],
+    qtyWord: ['quantity', 'मात्रा'],
     ceilKeys: ['Up and down arrows move it by ₹5.', 'ऊपर-नीचे तीर इसे ₹5 खिसकाते हैं।'],
     ceiling: ['Ceiling', 'उच्चतम सीमा'],
     floor: ['Floor', 'न्यूनतम सीमा'],
@@ -831,6 +847,107 @@ const LG_CEILING = {
     }
 };
 
+// Forms of market (Cournot, identical product). P(N) = (100 + N·MC)/(N + 1).
+// Drag the blue point along the price curve to change N, or the green MC
+// line up and down. The bracket shows how far price sits above cost.
+const LG_MARKETS = {
+    hint: 'hintMkt',
+    control: 'n',
+    draw(sim, rows, result, W, H, locked, prev) {
+        const tr = result.traces || [];
+        if (!tr[0] || !tr[2]) throw new Error('no data');
+        const m = result.metrics || {};
+        const N = Number(m.N), P = Number(m.P), Q = Number(m.Q);
+        const mc = Number(tr[2].y[0]);
+        if (!isFinite(N) || !isFinite(P) || !isFinite(mc)) throw new Error('no data');
+        const ctlN = (sim.controls || []).find(k => k.id === 'n') || { min: 1, max: 30, step: 1 };
+        const ctlM = (sim.controls || []).find(k => k.id === 'mc') || { min: 10, max: 60, step: 5 };
+        const nMax = ctlN.max;
+        const priceAt = n => (100 + n * mc) / (n + 1);
+        const narrow = W < 460;
+        const left = 52, top = narrow ? 92 : 70, bottom = 44, right = narrow ? 14 : 24;
+        const X0 = left, X1 = W - right, Y0 = H - bottom, Y1 = top;
+        const sx = lgScale(0, nMax, X0, X1), sy = lgScale(0, 100, Y0, Y1);
+        const tx = [1, 5, 10, 15, 20, 25, 30].filter(v => v <= nMax && (!narrow || v % 10 === 0 || v === 1 || v === 5));
+        const ty = lgTicks(0, 100, 5);
+        let s = `<rect class="lg-paper" x="${X0}" y="${Y1}" width="${X1 - X0}" height="${Y0 - Y1}"/>`;
+        // Market forms as bands along the firms axis.
+        const bands = [[0, 1.5, 'mono'], [1.5, 10.5, 'oligo'], [10.5, nMax, 'many']];
+        bands.forEach(([a, b, k]) => {
+            s += `<rect class="lg-band ${k}${(k === 'mono' && N === 1) || (k === 'oligo' && N > 1 && N <= 10) || (k === 'many' && N > 10) ? ' on' : ''}" x="${sx(a)}" y="${Y1}" width="${sx(b) - sx(a)}" height="${Y0 - Y1}" pointer-events="none"/>`;
+        });
+        s += `<g pointer-events="none">${lgGridY(sy, ty, X0, X1)}</g>`;
+        // The monopoly band is one firm wide, so on a phone the pill names it instead.
+        if (!narrow) s += `<text class="lg-band-lab" x="${X0 + 2}" y="${Y1 - 6}" pointer-events="none">${lgEsc(lgT('mono'))}</text>`;
+        s += `<text class="lg-band-lab" x="${narrow ? sx(1.5) + 2 : (sx(1.5) + sx(10.5)) / 2}" y="${Y1 - 6}" text-anchor="${narrow ? 'start' : 'middle'}" pointer-events="none">${lgEsc(lgT('oligo'))}</text>`;
+        s += `<text class="lg-band-lab" x="${X1}" y="${Y1 - 6}" text-anchor="end" pointer-events="none">${lgEsc(lgT(narrow ? 'many' : 'manyLong'))}</text>`;
+        s += lgAxisY(sy, X0, ty, v => lgNum(v, 0), lgT('price'), Y0, Y1);
+        s += lgAxisX(sx, Y0, tx, v => lgNum(v, 0), '', X0, X1);
+        s += `<text class="lg-axis-title" x="${X1}" y="${Y0 + 36}" text-anchor="end">${lgEsc(lgT('firms'))}</text>`;
+        // Ghost of the previous point.
+        const pm = prev && prev.metrics;
+        if (pm && isFinite(pm.N) && isFinite(pm.P) && (pm.N !== N || Math.abs(pm.P - P) > 1e-9)) s += `<circle class="lg-ghost-dot" cx="${sx(pm.N)}" cy="${sy(pm.P)}" r="7" pointer-events="none"/>`;
+        // MC line and the price curve.
+        const ym = sy(mc);
+        s += `<line class="lg-mc" x1="${X0}" y1="${ym}" x2="${X1}" y2="${ym}" pointer-events="none"/>`;
+        const pts = [];
+        for (let n = 1; n <= nMax; n += 0.25) pts.push(`${sx(n).toFixed(1)},${sy(priceAt(n)).toFixed(1)}`);
+        s += `<polyline class="lg-pcurve" points="${pts.join(' ')}" pointer-events="none"/>`;
+        s += `<text class="lg-curve-lab mc" x="${X1 - 30}" y="${ym + 18}" text-anchor="end" pointer-events="none">${lgEsc(lgT('mcLine'))} ₹${lgNum(mc, 0)}</text>`;
+        // How far price sits above cost.
+        const gap = P - mc, xp = sx(N), yp = sy(P);
+        if (gap > 0.5) {
+            const labRight = xp < (X0 + X1) / 2;
+            const roomy = yp - ym < -36;
+            s += `<g class="lg-markup" pointer-events="none"><line x1="${xp}" y1="${yp}" x2="${xp}" y2="${ym}"/><line x1="${xp - 6}" y1="${ym}" x2="${xp + 6}" y2="${ym}"/>`;
+            if (roomy) s += `<text x="${labRight ? xp + 14 : xp - 14}" y="${(yp + ym) / 2 + 5}" text-anchor="${labRight ? 'start' : 'end'}">${lgEsc(`₹${lgNum(gap, gap < 10 ? 1 : 0)}`)}</text>`;
+            s += '</g>';
+        }
+        // Firms grip on the curve, MC grip at the right end.
+        s += `<g class="lg-handle lg-firm-grip${lgState.drag && lgState.drag.i === 0 ? ' is-dragging' : ''}" data-lg-i="0" tabindex="0" role="slider" aria-valuemin="${ctlN.min}" aria-valuemax="${ctlN.max}" aria-valuenow="${N}" aria-label="${lgEsc(`${lgT('firmHandle')}: ${N}. ${lgT('mktKeys')}`)}" transform="translate(${xp},${yp})">
+            <rect class="lg-hit" x="-22" y="-22" width="44" height="44"/><circle class="lg-grip-dot firm" r="10"/></g>`;
+        // Keep the cost grip clear of the firms point when that point nears the right edge.
+        const mgx = N > nMax - 6 ? sx(6) : X1 - 14;
+        s += `<g class="lg-handle lg-mc-grip${lgState.drag && lgState.drag.i === 1 ? ' is-dragging' : ''}" data-lg-i="1" tabindex="0" role="slider" aria-valuemin="${ctlM.min}" aria-valuemax="${ctlM.max}" aria-valuenow="${mc}" aria-label="${lgEsc(`${lgT('mcHandle')} ₹${lgNum(mc, 0)}. ${lgT('mcKeys')}`)}" transform="translate(${mgx},${ym})">
+            <rect class="lg-hit" x="-26" y="-18" width="40" height="36"/><circle class="lg-grip-dot mc" r="10"/><path class="lg-grip-arrow" d="M0 -6 L4 -1 L-4 -1 Z M0 6 L4 1 L-4 1 Z"/></g>`;
+        // Headline pills.
+        const kind = N === 1 ? 'mono' : N <= 10 ? 'oligo' : 'many';
+        const pForm = `${lgT(kind)}: ${N} ${lgT(N === 1 ? 'firm1' : 'firmN')}`;
+        const pPrice = `${lgT('priceQty')} ₹${lgNum(P, P % 1 ? 1 : 0)}, ${lgT('qtyWord')} ${lgNum(Q, Q % 1 ? 1 : 0)}`;
+        const pGap = `${lgT('markup')} ₹${lgNum(gap, gap < 10 && gap % 1 ? 1 : 0)}`;
+        if (narrow) {
+            s += lgPill(8, 16, pForm, `mkt ${kind}`, 'start');
+            s += lgPill(W - 8, 16, pGap, 'markup', 'end');
+            s += lgPill(8, 42, pPrice, 'eq', 'start');
+        } else {
+            s += lgPill(X0, 20, pForm, `mkt ${kind}`, 'start');
+            s += lgPill(X0 + (W > 640 ? 230 : 190), 20, pPrice, 'eq', 'start');
+            s += lgPill(W - 8, 20, pGap, 'markup', 'end');
+        }
+        const snap = (v, k) => Math.round(Math.min(k.max, Math.max(k.min, v)) / (k.step || 1)) * (k.step || 1);
+        return {
+            svg: s,
+            geom: {},
+            dragTo(i, p) {
+                if (i === 0) { const n = sx.invert(p.x); return isFinite(n) ? { n: snap(n, ctlN) } : null; }
+                const v = sy.invert(p.y);
+                return isFinite(v) ? { mc: snap(v, ctlM) } : null;
+            },
+            key(i, k) {
+                const ctl = i === 0 ? ctlN : ctlM, id = i === 0 ? 'n' : 'mc', v = i === 0 ? N : mc;
+                const st = ctl.step || 1;
+                const up = i === 0 ? (k === 'ArrowRight' || k === 'ArrowUp') : (k === 'ArrowUp' || k === 'ArrowRight');
+                const down = i === 0 ? (k === 'ArrowLeft' || k === 'ArrowDown') : (k === 'ArrowDown' || k === 'ArrowLeft');
+                if (up) return { [id]: snap(v + st, ctl) };
+                if (down) return { [id]: snap(v - st, ctl) };
+                if (k === 'Home') return { [id]: ctl.min };
+                if (k === 'End') return { [id]: ctl.max };
+                return null;
+            }
+        };
+    }
+};
+
 const LIVE_GRAPHS = {
     'stats-correlation': LG_SCATTER,
     'stats-central-tendency': LG_DOTLINE,
@@ -838,7 +955,8 @@ const LIVE_GRAPHS = {
     'stats-data-organisation': LG_HISTO,
     'stats-data-presentation': LG_BARPIE,
     'stats-dispersion': LG_SPREAD,
-    'micro-price-controls': LG_CEILING
+    'micro-price-controls': LG_CEILING,
+    'micro-market-structures': LG_MARKETS
 };
 
 function dataLabColLabelSafe(sim, c) {

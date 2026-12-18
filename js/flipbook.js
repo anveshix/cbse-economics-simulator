@@ -101,8 +101,78 @@ const FB_PRICE_CONTROLS = [
     }
 ];
 
+// ── Forms of Market (Class XI, Unit 7, perfect competition as the benchmark) ──
+// The sim's model (Cournot, identical product): P(N) = (100 + N·MC)/(N + 1), Q = 100 − P.
+//   MC ₹20: N 1 → ₹60, Q 40 (₹40 above cost); N 2 → ₹46.7; N 8 is the first N with P < ₹30 (₹28.9);
+//   N 10 → ₹27.3; N 26 is the first N within ₹3 of cost (₹23.0); N 30 → ₹22.6.
+//   MC ₹40: N 30 → ₹41.9; N 1 → ₹70 (₹30 above cost).
+const FB_MARKETS = [
+    {
+        set: { mc: 20, n: 1 },
+        title: ['One seller: monopoly', 'एक विक्रेता: एकाधिकार'],
+        body: ['A monopoly is the only seller of a product with no close substitute, so it can choose its price (a price maker). Each unit costs ₹20 to make (the green line), yet it charges ₹60 and sells 40 units: ₹40 above cost.',
+            'एकाधिकार में किसी ऐसी वस्तु का केवल एक विक्रेता होता है जिसका कोई निकट विकल्प नहीं, इसलिए वह अपनी कीमत ख़ुद चुन सकता है (कीमत निर्धारक)। हर इकाई बनाने में ₹20 लगते हैं (हरी रेखा), फिर भी वह ₹60 लेता है और 40 इकाई बेचता है: लागत से ₹40 ऊपर।'],
+        try: ['Drag the blue point one step right so a second firm enters.', 'नीले बिंदु को एक क़दम दाएँ खींचें ताकि दूसरी फ़र्म आ जाए।'],
+        check: s => s.n === 2 && s.mc === 20
+    },
+    {
+        set: { mc: 20, n: 2 },
+        title: ['A few sellers: oligopoly', 'कुछ विक्रेता: अल्पाधिकार'],
+        body: ['With just 2 firms the price falls to ₹46.7. In an oligopoly a few big sellers watch each other closely, because what one sells changes what the others can sell. Monopolistic competition is not on this slider: it is about different brands, not the number of firms.',
+            'केवल 2 फ़र्मों से कीमत ₹46.7 पर आ जाती है। अल्पाधिकार में कुछ बड़े विक्रेता एक-दूसरे पर नज़र रखते हैं, क्योंकि एक की बिक्री दूसरों की बिक्री बदल देती है। एकाधिकारी प्रतियोगिता इस स्लाइडर पर नहीं है: वह अलग-अलग ब्रांड की बात है, फ़र्मों की संख्या की नहीं।'],
+        try: ['Find the smallest number of firms that brings the price below ₹30.', 'फ़र्मों की वह सबसे छोटी संख्या खोजें जिससे कीमत ₹30 से नीचे आ जाए।'],
+        check: (s, m) => s.mc === 20 && s.n === 8 && m.P < 30
+    },
+    {
+        set: { mc: 20, n: 10 },
+        title: ['Many sellers: perfect competition', 'अनेक विक्रेता: पूर्ण प्रतिस्पर्धा'],
+        body: ['This is the form your syllabus studies. Perfect competition has very many buyers and sellers, identical products, free entry and exit, and full knowledge of prices. No single firm can change the price, so each is a price taker. With 10 firms the price is already down to ₹27.3.',
+            'पाठ्यक्रम में यही बाज़ार रूप पढ़ा जाता है। पूर्ण प्रतिस्पर्धा में बहुत सारे ख़रीदार और विक्रेता, एक जैसी वस्तुएँ, प्रवेश और निकास की स्वतंत्रता, और कीमतों का पूरा ज्ञान होता है। कोई एक फ़र्म कीमत नहीं बदल सकती, इसलिए हर फ़र्म कीमत स्वीकारक है। 10 फ़र्मों पर कीमत पहले ही ₹27.3 पर आ गई है।'],
+        try: ['Add firms until the price is within ₹3 of cost.', 'फ़र्में तब तक बढ़ाएँ जब तक कीमत लागत से ₹3 के भीतर न आ जाए।'],
+        check: (s, m) => s.mc === 20 && m.P - s.mc <= 3
+    },
+    {
+        set: { mc: 20, n: 30 },
+        title: ['Price follows cost', 'कीमत लागत के साथ चलती है'],
+        body: ['With 30 firms the price is ₹22.6, only ₹2.6 above cost. In a competitive market, when cost goes up, the price goes up almost as much, because no firm earns much above cost.',
+            '30 फ़र्मों पर कीमत ₹22.6 है, लागत से केवल ₹2.6 ऊपर। प्रतिस्पर्धी बाज़ार में लागत बढ़ने पर कीमत भी लगभग उतनी ही बढ़ती है, क्योंकि कोई फ़र्म लागत से बहुत ऊपर नहीं कमाती।'],
+        try: ['Drag the green cost line up to ₹40, keeping 30 firms.', '30 फ़र्में रखते हुए हरी लागत रेखा को ₹40 तक ऊपर खींचें।'],
+        check: s => s.mc === 40 && s.n === 30
+    },
+    {
+        set: { mc: 40, n: 30 },
+        title: ['Same cost, more power', 'वही लागत, ज़्यादा ताक़त'],
+        body: ['At ₹40 cost, 30 firms charge ₹41.9. Now take away the competition. A single seller with the very same cost charges far more, because no rival can undercut it.',
+            '₹40 लागत पर 30 फ़र्में ₹41.9 लेती हैं। अब प्रतिस्पर्धा हटा दीजिए। उसी लागत वाला अकेला विक्रेता कहीं ज़्यादा लेता है, क्योंकि कोई प्रतिद्वंद्वी उससे सस्ता नहीं बेच सकता।'],
+        try: ['Keep cost at ₹40 and drag back to 1 firm. How far above cost is the price now?', 'लागत ₹40 रखें और वापस 1 फ़र्म पर लाएँ। अब कीमत लागत से कितनी ऊपर है?'],
+        check: s => s.mc === 40 && s.n === 1
+    },
+    {
+        quiz: [
+            {
+                q: ['One firm, cost ₹20 a unit. What price does it charge here?', 'एक फ़र्म, लागत ₹20 प्रति इकाई। यहाँ वह क्या कीमत लेती है?'],
+                options: [
+                    { t: ['₹20 a unit', '₹20 प्रति इकाई'], why: ['₹20 is the cost. A monopoly prices well above it.', '₹20 तो लागत है। एकाधिकारी इससे काफ़ी ऊपर कीमत रखता है।'] },
+                    { t: ['₹40 a unit', '₹40 प्रति इकाई'], why: ['₹40 is how far the price sits above cost, not the price.', '₹40 कीमत और लागत का अंतर है, कीमत नहीं।'] },
+                    { t: ['₹60 a unit', '₹60 प्रति इकाई'], ok: true, why: ['With no rival it charges ₹60, ₹40 above its cost.', 'कोई प्रतिद्वंद्वी न होने से वह ₹60 लेती है, लागत से ₹40 ऊपर।'] }
+                ]
+            },
+            {
+                q: ['Under perfect competition, a single firm is a…', 'पूर्ण प्रतिस्पर्धा में एक अकेली फ़र्म होती है…'],
+                options: [
+                    { t: ['Price taker', 'कीमत स्वीकारक'], ok: true, why: ['It is too small to move the market price, so it accepts it.', 'वह बाज़ार कीमत बदलने के लिए बहुत छोटी है, इसलिए उसे स्वीकार करती है।'] },
+                    { t: ['Price maker', 'कीमत निर्धारक'], why: ['A price maker is a monopoly. One of very many sellers cannot set the price.', 'कीमत निर्धारक एकाधिकारी होता है। बहुत सारे विक्रेताओं में से एक कीमत तय नहीं कर सकता।'] }
+                ]
+            }
+        ],
+        title: ['Quick check', 'झटपट जाँच'],
+        body: ['Answer from what you saw on the graph.', 'ग्राफ़ पर जो देखा, उसी से उत्तर दें।']
+    }
+];
+
 const FLIPBOOKS = {
-    'micro-price-controls': FB_PRICE_CONTROLS
+    'micro-price-controls': FB_PRICE_CONTROLS,
+    'micro-market-structures': FB_MARKETS
 };
 
 let fbState = { simId: null, page: 0, solved: {}, answers: {}, seen: {} };
