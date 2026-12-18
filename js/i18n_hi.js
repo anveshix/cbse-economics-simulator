@@ -341,7 +341,11 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['Negative', 'ऋणात्मक'],
             [' correlation (Pearson r = ', ' सहसंबंध (पियरसन r = '],
             ["). Spearman's rank r (", '). स्पीयरमैन रैंक r ('],
-            [") is close to it here because the data has few reversals in rank order — the two methods can diverge more with outliers or non-linear patterns, which is exactly why NCERT teaches both. Correlation never proves that one variable causes the other.", ') यहाँ इसके करीब है क्योंकि डेटा में रैंक क्रम में कम उलटफेर हैं — दोनों विधियाँ आउटलायर या गैर-रैखिक पैटर्न के साथ अधिक भिन्न हो सकती हैं, यही कारण है कि NCERT दोनों सिखाता है। सहसंबंध कभी साबित नहीं करता कि एक चर दूसरे का कारण है।']
+            [') is close to it — the rank order and the raw values tell the same story. ', ') इसके करीब है — रैंक क्रम और कच्चे मान एक ही कहानी कहते हैं। '],
+            [') differs noticeably from it — an outlier or a non-linear pattern is affecting one measure more than the other. ', ') इससे स्पष्ट रूप से भिन्न है — कोई चरम मान या गैर-रैखिक पैटर्न एक माप को दूसरे से अधिक प्रभावित कर रहा है। '],
+            ['Correlation never proves that one variable causes the other.', 'सहसंबंध कभी साबित नहीं करता कि एक चर दूसरे का कारण है।'],
+            ['Correlation is not defined here: one of the two columns has the same value in every row, so there is no variation to measure. Change at least one value.', 'सहसंबंध यहाँ परिभाषित नहीं है: दोनों में से एक स्तंभ में हर पंक्ति में एक ही मान है, इसलिए मापने के लिए कोई विचरण नहीं है। कम से कम एक मान बदलें।'],
+            ['not defined', 'परिभाषित नहीं'],
         ],
         'india-poverty': [
             ['Approx. Gini Coefficient', 'अनुमानित गिनी गुणांक'],

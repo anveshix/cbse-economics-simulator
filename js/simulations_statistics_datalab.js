@@ -42,13 +42,20 @@ if (typeof SIMS !== 'undefined') {
                     const modeLabel = maxFreq <= 1 ? 'No mode (all values unique)' : modes.sort((a, b) => a - b).join(', ');
                     const modeValue = maxFreq <= 1 ? null : modes[0];
 
-                    const skew = mean > median + 0.5 ? 'Positively skewed (a few high values pull the mean above the median)'
-                        : mean < median - 0.5 ? 'Negatively skewed (a few low values pull the mean below the median)'
+                    // "Roughly symmetric" is judged RELATIVE to the data's own spread
+                    // (10% of the range), not by a fixed ±0.5 that only suits marks.
+                    const tol = 0.10 * (sorted[n - 1] - sorted[0]);
+                    const skew = mean > median + tol ? 'Positively skewed (a few high values pull the mean above the median)'
+                        : mean < median - tol ? 'Negatively skewed (a few low values pull the mean below the median)'
                             : 'Roughly symmetric (mean ≈ median)';
+                    const skewed = mean > median + tol || mean < median - tol;
 
                     const traces = [{ x: rows.map(r => r.label), y: values, type: 'bar', name: 'Marks', marker: { color: '#2563eb' } }];
                     if (isFinite(mean)) traces.push({ x: rows.map(r => r.label), y: rows.map(() => mean), mode: 'lines', name: 'Mean', line: { color: '#10b981', width: 2, dash: 'dash' } });
                     if (isFinite(median)) traces.push({ x: rows.map(r => r.label), y: rows.map(() => median), mode: 'lines', name: 'Median', line: { color: '#f59e0b', width: 2, dash: 'dot' } });
+                    // The Mode is drawn too (every tied mode), so Mean, Median and Mode can be
+                    // compared on one picture — the syllabus's "comparison of mean, median, mode".
+                    if (maxFreq > 1) modes.slice(0, 3).forEach((mv, k) => traces.push({ x: rows.map(r => r.label), y: rows.map(() => mv), mode: 'lines', name: 'Mode', showlegend: k === 0, line: { color: '#7c3aed', width: 2, dash: 'dashdot' } }));
 
                     return {
                         traces,
@@ -60,7 +67,7 @@ if (typeof SIMS !== 'undefined') {
                             { label: 'Mode', value: modeLabel }
                         ],
                         metrics: { mean, median, mode: modeValue, n },
-                        interpretation: `${skew}. ${maxFreq <= 1 ? 'With every value unique here, the mode doesn\'t summarise this dataset well — mean or median are more useful.' : `${maxFreq} students share the modal value of ${modeLabel} — the single most common score.`}`
+                        interpretation: `${skew}. ${maxFreq <= 1 ? 'With every value unique here, the mode doesn\'t summarise this dataset well — mean or median are more useful.' : `${maxFreq} students share the modal value of ${modeLabel} — the single most common score.`}${skewed ? ' In economics, for skewed data such as incomes, prices or wages, the median is usually the better "typical" value because the mean is pulled toward the extreme values.' : ''}`
                     };
                 }
             },
