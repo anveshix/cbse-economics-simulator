@@ -1,0 +1,156 @@
+/* ══════════════════════════════════════════════════════════════
+   Live Graph (js/live-graph.js): the Statistics Data Labs' graph a
+   student can drag. Graph-paper look, ink-coloured text, 40px+ hit
+   areas, keyboard focus rings, reduced motion respected.
+   ══════════════════════════════════════════════════════════════ */
+.canvas-shell:has(.lg-shell) { min-height: 470px; background: #fbfcf8; }
+@media (min-width: 900px) { .canvas-shell:has(.lg-shell) { min-height: 520px; } }
+
+.lg-shell { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.lg-svg {
+  flex: 1; width: 100%; min-height: 0; display: block;
+  font-family: 'Inter', 'Noto Sans Devanagari', 'Nirmala UI', system-ui, sans-serif;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.lg-svg.is-dragging { cursor: grabbing; }
+.lg-hint { margin: 0; padding: 6px 4px 2px; font-size: 13px; color: #475569; text-align: center; min-height: 26px; }
+
+.lg-paper { fill: #fbfcf8; }
+.lg-grid { stroke: #e3ece6; stroke-width: 1; }
+.lg-axis { stroke: #1e2a38; stroke-width: 1.5; }
+.lg-tick { fill: #475569; font-size: 11px; }
+.lg-axis-title { fill: #1e2a38; font-size: 12px; font-weight: 600; }
+
+/* Handles: big invisible hit area, visible dot or grip */
+.lg-handle { cursor: grab; outline: none; }
+.lg-hit { fill: transparent; }
+.lg-handle:focus-visible .lg-dot, .lg-handle:focus-visible .lg-grip { stroke: #1e2a38; stroke-width: 3; }
+.lg-handle:focus-visible .lg-hit { fill: rgba(37, 99, 235, 0.10); stroke: #2563eb; stroke-width: 2; stroke-dasharray: 4 3; }
+.lg-dot { stroke: #ffffff; stroke-width: 2; transition: r 0.15s ease; }
+.lg-handle.is-dragging .lg-dot, .lg-handle:hover .lg-dot { stroke: #1e2a38; }
+.lg-dot-num { fill: #ffffff; font-size: 10px; font-weight: 700; pointer-events: none; }
+
+/* Correlation */
+.lg-quad.pos { fill: rgba(5, 150, 105, 0.07); }
+.lg-quad.neg { fill: rgba(220, 38, 38, 0.06); }
+.lg-quad-label { font-size: 11px; font-weight: 600; }
+.lg-quad-label.pos { fill: #047857; }
+.lg-quad-label.neg { fill: #b91c1c; }
+.lg-pt.pos .lg-dot { fill: #047857; }
+.lg-pt.neg .lg-dot { fill: #c2410c; }
+.lg-pt.zero .lg-dot { fill: #64748b; }
+.lg-mean-line { stroke: #7c3aed; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.lg-mean-label { fill: #6d28d9; font-size: 11px; font-weight: 600; }
+.lg-fit { stroke: #b45309; stroke-width: 2.5; stroke-dasharray: 8 5; }
+.lg-meter-track { fill: #e2e8f0; }
+.lg-meter-neg { fill: rgba(220, 38, 38, 0.22); }
+.lg-meter-pos { fill: rgba(5, 150, 105, 0.24); }
+.lg-meter-r { stroke: #ffffff; stroke-width: 1; }
+.lg-meter-r.pos { fill: #047857; } .lg-meter-r.neg { fill: #b91c1c; } .lg-meter-r.zero { fill: #475569; }
+.lg-meter-sp { fill: #6d28d9; }
+.lg-meter-text { font-size: 13px; font-weight: 700; }
+.lg-meter-text.pos { fill: #047857; } .lg-meter-text.neg { fill: #b91c1c; } .lg-meter-text.zero { fill: #334155; }
+.lg-meter-sub { fill: #6d28d9; font-size: 11px; font-weight: 600; }
+
+/* Central tendency */
+.lg-person .lg-dot { fill: #2563eb; }
+.lg-person.is-mode .lg-dot { fill: #c026d3; }
+.lg-sorted-label { fill: #475569; font-size: 11px; font-weight: 600; }
+.lg-chip { fill: #ffffff; stroke: #cbd5e1; }
+.lg-chip.is-mid { fill: #fef3c7; stroke: #d97706; stroke-width: 2; }
+.lg-chip-text { fill: #1e2a38; font-size: 11px; font-weight: 600; }
+.lg-chip-text.tiny { font-size: 8px; }
+.lg-chip-mid { fill: #b45309; font-size: 11px; font-weight: 700; }
+.lg-fulcrum { fill: #059669; }
+.lg-balance { fill: #047857; font-size: 10px; font-weight: 600; }
+.lg-median-line { stroke: #d97706; stroke-width: 2; stroke-dasharray: 6 4; }
+.lg-leader { stroke-width: 1; stroke-dasharray: 2 3; }
+.lg-leader.mean { stroke: #059669; } .lg-leader.median { stroke: #d97706; } .lg-leader.mode { stroke: #c026d3; }
+.lg-pill rect { stroke-width: 1.5; }
+.lg-pill text { font-size: 12px; font-weight: 700; }
+.lg-pill.mean rect { fill: #ecfdf5; stroke: #059669; } .lg-pill.mean text { fill: #065f46; }
+.lg-pill.median rect { fill: #fffbeb; stroke: #d97706; } .lg-pill.median text { fill: #92400e; }
+.lg-pill.mode rect { fill: #fdf4ff; stroke: #c026d3; } .lg-pill.mode text { fill: #86198f; }
+
+/* Bars (index numbers, presentation) */
+.lg-bar.base { fill: #94a3b8; }
+.lg-bar.cur { fill: #2563eb; }
+.lg-grip { fill: #1e2a38; opacity: 0.85; }
+.lg-bartop.base .lg-grip { fill: #475569; }
+.lg-bar-val { fill: #1e2a38; font-size: 11px; font-weight: 700; pointer-events: none; }
+.lg-cat { fill: #334155; font-size: 11px; }
+.lg-cat-change { fill: #475569; font-size: 10px; font-weight: 600; }
+.lg-cat-change.up { fill: #b91c1c; } .lg-cat-change.down { fill: #047857; }
+.lg-legend text { fill: #334155; font-size: 11px; }
+.lg-gauge-title { fill: #1e2a38; font-size: 12px; font-weight: 700; }
+.lg-gauge-track { fill: #e2e8f0; }
+.lg-gauge-fill.up { fill: #dc2626; } .lg-gauge-fill.down { fill: #059669; } .lg-gauge-fill.same { fill: #64748b; }
+.lg-base100 { stroke: #1e2a38; stroke-width: 2; stroke-dasharray: 6 3; }
+.lg-base100-text { fill: #1e2a38; font-size: 10px; font-weight: 600; }
+.lg-gauge-num { font-size: 15px; font-weight: 800; }
+.lg-gauge-num.up, .lg-gauge-sub.up { fill: #b91c1c; }
+.lg-gauge-num.down, .lg-gauge-sub.down { fill: #047857; }
+.lg-gauge-num.same, .lg-gauge-sub.same { fill: #334155; }
+.lg-gauge-sub { font-size: 11px; font-weight: 600; }
+.lg-cbar { opacity: 0.92; }
+.lg-slice { stroke: #ffffff; stroke-width: 2; }
+.lg-slice-text { fill: #ffffff; font-size: 11px; font-weight: 700; paint-order: stroke; stroke: rgba(15, 23, 42, 0.35); stroke-width: 2px; }
+
+/* Data organisation */
+.lg-band { fill: transparent; }
+.lg-band.odd { fill: rgba(37, 99, 235, 0.04); }
+.lg-boundary { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 3 3; }
+.lg-hbar { fill: #93c5fd; stroke: #2563eb; stroke-width: 1; }
+.lg-hbar.is-modal { fill: #f0abfc; stroke: #c026d3; }
+.lg-hbar-val { fill: #1e2a38; font-size: 11px; font-weight: 700; }
+.lg-obs .lg-dot { fill: #2563eb; }
+
+/* The Live graph / Classic chart switch above the table */
+.lg-switch { display: inline-flex; gap: 4px; padding: 3px; margin: 4px 0 8px; border-radius: 999px; background: var(--surface-subtle, #f1f5f9); border: 1px solid var(--border2, #e2e8f0); }
+.lg-switch-btn { min-height: 40px; padding: 6px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--text2, #475569); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.lg-switch-btn[aria-pressed="true"] { background: #ffffff; color: #1e2a38; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
+.lg-switch-btn:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+/* Dispersion: bars stretched about the mean */
+.lg-spreaddot { stroke: #ffffff; stroke-width: 2; }
+.lg-spreaddot.up { fill: #b91c1c; } .lg-spreaddot.down { fill: #1d4ed8; }
+.lg-ghostdot { fill: none; stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.lg-handle.spread .lg-ring { fill: none; stroke: #1e2a38; stroke-width: 2; stroke-dasharray: 4 3; }
+.lg-qband { fill: #ede9fe; opacity: 0.85; }
+.lg-meanline { stroke: #059669; stroke-width: 2.5; }
+.lg-dev { stroke-width: 2.5; stroke-dasharray: 3 3; }
+.lg-dev.up { stroke: #b91c1c; } .lg-dev.down { stroke: #1d4ed8; }
+.lg-dev-val { font-size: 11px; font-weight: 700; }
+.lg-dev-val.up { fill: #b91c1c; } .lg-dev-val.down { fill: #1d4ed8; }
+.lg-range line { stroke: #b91c1c; stroke-width: 2.5; }
+.lg-range text, .lg-qd text { font-size: 12px; font-weight: 700; }
+.lg-range text { fill: #991b1b; }
+.lg-qd line { stroke: #6d28d9; stroke-width: 2; }
+.lg-qd text { fill: #5b21b6; }
+.lg-pill.sd rect { fill: #eff6ff; stroke: #2563eb; } .lg-pill.sd text { fill: #1e3a8a; }
+.lg-pill.cv rect { fill: #f8fafc; stroke: #64748b; } .lg-pill.cv text { fill: #334155; }
+.lg-pill.cv.hot rect { fill: #fef2f2; stroke: #b91c1c; } .lg-pill.cv.hot text { fill: #991b1b; }
+.lg-pill.range rect { fill: #fef2f2; stroke: #b91c1c; } .lg-pill.range text { fill: #991b1b; }
+.lg-pill.qdp rect { fill: #f5f3ff; stroke: #6d28d9; } .lg-pill.qdp text { fill: #5b21b6; }
+.lg-pill.spreadv rect { fill: #ffffff; stroke: #1e2a38; } .lg-pill.spreadv text { fill: #1e2a38; }
+.controls-panel .lg-switch { margin: 0 0 10px; }
+
+/* Data Collection: sample vs census picture */
+.lg-sampler { margin: 10px 0 14px; padding: 10px 12px; border: 1px solid #d6e2da; border-radius: 12px; background: #fbfcf8; }
+.lg-sampler-title { font-weight: 700; color: #1e2a38; margin-bottom: 4px; }
+.lg-sampler-svg { display: block; width: 100%; height: auto; }
+.lg-kid { fill: #cbd5e1; stroke: #64748b; stroke-width: 1; }
+.lg-kid.on { fill: #2563eb; stroke: #1e3a8a; }
+.lg-past { fill: #2563eb; opacity: 0.45; }
+.lg-past.nbig { fill: #059669; opacity: 0.6; }
+.lg-samplemean { stroke: #2563eb; stroke-width: 3; }
+.lg-sampler-read { fill: #1e2a38; font-size: 14px; font-weight: 700; }
+.lg-sampler-btns { flex-wrap: wrap; }
+.lg-sampler-tip { margin: 6px 0 0; font-size: 13px; color: #475569; }
+
+body.projector-mode .lg-tick, body.projector-mode .lg-cat { font-size: 14px; }
+body.projector-mode .lg-axis-title, body.projector-mode .lg-pill text, body.projector-mode .lg-meter-text { font-size: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-dot { transition: none; }
+}

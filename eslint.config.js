@@ -39,6 +39,9 @@ const appGlobals = {
     aiTutorOnRender: 'readonly', aiTutorOnSimSwitch: 'readonly',
     simEngineState: 'writable', prevSimResult: 'writable',
     renderDataLab: 'readonly', renderExplorer: 'readonly',
+    // js/datalab-engine.js <-> js/live-graph.js (the draggable Statistics graphs).
+    recomputeDataLab: 'readonly', dataLabRows: 'writable', dataLabValidate: 'readonly',
+    renderLiveGraph: 'readonly', liveGraphAvailable: 'readonly', scenarioPicture: 'readonly', liveGraphSwitchHTML: 'readonly', liveGraphWireSwitch: 'readonly', lgDragging: 'writable',
     // js/graph-lab-engine.js (mode: 'graphlab') + the Graph Lab sim files.
     renderGraphLab: 'readonly', glShowGhost: 'writable', glState: 'writable',
     glSetVar: 'readonly', glVar: 'readonly', glRender: 'readonly',
