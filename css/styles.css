@@ -3357,3 +3357,7 @@ button.nav-logo:focus-visible { outline: 2px solid #6366f1; outline-offset: 4px;
 .logo-sub { color: #475569; }
 .collapsible-header .panel-chevron[role="button"] { cursor: pointer; }
 .collapsible-header .panel-chevron[role="button"]:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+
+.gl-layers { display: inline-flex; gap: 10px; align-items: center; margin-right: 6px; }
+.gl-layer { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; font-weight: 600; color: var(--text2, #334155); cursor: pointer; min-height: 32px; }
+.gl-layer input { width: 16px; height: 16px; accent-color: #4f46e5; }

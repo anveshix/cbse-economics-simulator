@@ -538,14 +538,20 @@ function glDeclutterLabels(svg) {
     });
 }
 
+// Concept layers (read-only view filter over the model's own output —
+// nothing is computed here): curves are always drawn; the equilibrium /
+// reading points and the shift arrows can be peeled away so a learner
+// meets the bare curves first, then adds each layer of the concept.
+const glLayers = { points: true, arrows: true };
+
 function glSvgBody(m, s, cfg) {
     return [
         glDefs(),
         `<rect class="gl-plot-bg" x="${GL_PAD.l}" y="${GL_PAD.t}" width="${s.pw}" height="${s.ph}"></rect>`,
         glAxes(cfg, s),
         (m.curves || []).map(c => glCurve(c, s)).join(''),
-        (m.arrows || []).map(a => glArrow(a, s)).join(''),
-        (m.points || []).map(p => glPoint(p, s, cfg)).join(''),
+        glLayers.arrows ? (m.arrows || []).map(a => glArrow(a, s)).join('') : '',
+        glLayers.points ? (m.points || []).map(p => glPoint(p, s, cfg)).join('') : '',
         (m.handles || []).map(h => glHandle(h, s)).join('')
     ].join('');
 }
@@ -653,6 +659,10 @@ function glRender(sim, syncChips, opts) {
             <div class="gl-strip-foot">
                 <span class="gl-strip-hint">${tEngine('gl.dragHint', '✋ Drag the ● handles on the diagram, or scrub a chip below — both move the same variable.')}</span>
                 <span class="gl-strip-actions">
+                    <span class="gl-layers" role="group" aria-label="${tEngine('gl.layers', 'Diagram layers')}">
+                        <label class="gl-layer"><input type="checkbox" id="gl-layer-points" checked> ${tEngine('gl.layerPoints', 'Points (बिंदु)')}</label>
+                        <label class="gl-layer"><input type="checkbox" id="gl-layer-arrows" checked> ${tEngine('gl.layerArrows', 'Shifts (खिसकाव)')}</label>
+                    </span>
                     <button type="button" class="gl-ghost-btn" id="gl-ghost-btn"></button>
                     <button type="button" class="gl-reset-btn" id="gl-reset-btn">${tEngine('engine.reset', '↺ Reset')}</button>
                 </span>
@@ -665,6 +675,11 @@ function glRender(sim, syncChips, opts) {
             (cfg.vars || []).forEach(v => { glState[v.id] = v.value; });
             glSnapshot = Object.assign({}, glState);
             glRender(sim, true, { glideFrom: from });
+        });
+        [['points', '#gl-layer-points'], ['arrows', '#gl-layer-arrows']].forEach(([k, sel]) => {
+            const cb = host.querySelector(sel);
+            cb.checked = glLayers[k];
+            cb.addEventListener('change', () => { glLayers[k] = cb.checked; glRender(sim, false); });
         });
         const gb = host.querySelector('#gl-ghost-btn');
         gb.addEventListener('click', () => { glShowGhost = !glShowGhost; glRender(sim, false); });
