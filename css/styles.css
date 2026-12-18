@@ -3310,3 +3310,44 @@ button.nav-logo:focus-visible { outline: 2px solid #6366f1; outline-offset: 4px;
 .site-footer, .site-footer--flush { padding-left: 28px; padding-right: 88px; }
 .all-badges-grid > .empty-hint { grid-column: 1 / -1; margin: 4px 0 0; }
 .quiz-close-btn { min-width: 36px; min-height: 36px; }
+
+/* Charts on phones need room for a wrapped legend + labelled axes. */
+@media (max-width: 900px) {
+  #screen-sim:not(.screen-sim-graphlab) .canvas-shell { min-height: 420px; }
+}
+
+/* Top-bar actions (Save PNG / SVG / Assign / Projector / XP) wrap instead of
+   pushing the page wider than the phone. */
+.sim-topbar-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; }
+@media (max-width: 640px) { .sim-topbar-actions { flex-basis: 100%; justify-content: flex-start; } }
+
+/* ── Graph Labs: legible, never clipped ──────────────────────────
+   Desktop cockpit: the stage used to be squeezed to the window height, which
+   cut the diagram's x-axis off on ~720px-tall screens. The diagram + verdict +
+   variable strip now keep their full height and the LEFT COLUMN scrolls. */
+@media (min-width: 961px) {
+  #screen-sim.screen-sim-graphlab .sim-left { overflow-y: auto; }
+  #screen-sim.screen-sim-graphlab .canvas-shell { flex: 0 0 auto; min-height: 800px; }
+}
+/* Phones: the diagram is drawn on an 880-unit canvas; squeezed into ~330px its
+   labels shrank to ~5px. Keep it at a readable minimum width and let the wrapper
+   scroll sideways. Handles keep touch-action:none so dragging them still drags. */
+@media (max-width: 640px) {
+  .gl-canvas-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .gl-svg { min-width: 640px; touch-action: pan-x pan-y pinch-zoom; }
+  .gl-handle, .gl-handle * { touch-action: none; }
+}
+
+/* Circular flow of income: a fixed 500x390 drawing. Give it a stage tall enough
+   that its labels are readable; on phones keep a readable width and scroll sideways. */
+@media (min-width: 961px) {
+  #screen-sim.screen-sim-flow .sim-left { overflow-y: auto; }
+  #screen-sim.screen-sim-flow .canvas-shell { flex: 0 0 auto; min-height: 560px; }
+}
+@media (max-width: 900px) {
+  #screen-sim.screen-sim-flow .canvas-shell { min-height: 440px; }
+}
+@media (max-width: 640px) {
+  .screen-sim-flow #sim-dom-overlay { overflow-x: auto; }
+  .screen-sim-flow .flow-diagram { min-width: 520px; }
+}

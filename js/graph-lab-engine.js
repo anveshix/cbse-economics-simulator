@@ -64,7 +64,7 @@
 // screen. See CLAUDE.md.
 // ══════════════════════════════════════════════════════════════
 
-const GL_PAD = { t: 26, r: 92, b: 62, l: 78 };
+const GL_PAD = { t: 26, r: 118, b: 62, l: 78 };
 const GL_W = 880;
 const GL_H = 430;
 
@@ -136,10 +136,14 @@ function glEsc(s) {
 function glAxes(cfg, s) {
     const x0 = s.sx(cfg.x.min), y0 = s.sy(cfg.y.min);
     const xEnd = GL_W - GL_PAD.r + 26, yEnd = GL_PAD.t - 14;
+    // When the y-range dips below zero (Saving is negative below break-even) the
+    // horizontal axis belongs at y = 0, where the origin O is — not at the bottom
+    // of the plot, where it would read as "Saving = −100".
+    const yZero = cfg.y.min < 0 && cfg.y.max > 0 ? s.sy(0) : y0;
     return `
-    <line class="gl-axis" x1="${x0}" y1="${y0}" x2="${xEnd}" y2="${y0}" marker-end="url(#gl-axis-arrow)"></line>
+    <line class="gl-axis" x1="${x0}" y1="${yZero}" x2="${xEnd}" y2="${yZero}" marker-end="url(#gl-axis-arrow)"></line>
     <line class="gl-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${yEnd}" marker-end="url(#gl-axis-arrow)"></line>
-    <text class="gl-origin" x="${x0 - 13}" y="${y0 + 17}">O</text>
+    <text class="gl-origin" x="${x0 - 13}" y="${yZero + 17}">O</text>
     <text class="gl-axis-title" x="${(x0 + xEnd) / 2}" y="${y0 + 44}" text-anchor="middle">${glEsc(glDiagramText(cfg.x.label))}</text>
     <text class="gl-axis-title" x="${x0 - 50}" y="${(y0 + yEnd) / 2}" text-anchor="middle"
           transform="rotate(-90 ${x0 - 50} ${(y0 + yEnd) / 2})">${glEsc(glDiagramText(cfg.y.label))}</text>`;
@@ -151,11 +155,23 @@ function glCurve(c, s) {
     const d = pts.map((p, i) => `${i ? 'L' : 'M'} ${s.sx(p[0]).toFixed(1)} ${s.sy(p[1]).toFixed(1)}`).join(' ');
     const last = pts[pts.length - 1];
     const at = c.labelAt === 'start' ? pts[0] : last;
-    const lx = s.sx(at[0]) + (c.labelDx || 8);
-    const ly = s.sy(at[1]) + (c.labelDy || -6);
+    let lx = s.sx(at[0]) + (c.labelDx || 8);
+    let ly = s.sy(at[1]) + (c.labelDy || -6);
+    let anchor = '';
+    // A label too wide for the right-hand margin ("D (forex demand)") would run off
+    // the diagram or be struck through by its own curve. Right-align it to the end
+    // of the curve instead, on the side the curve is NOT on.
+    if (c.label && !c.labelDx && !c.labelDy && c.labelAt !== 'start' && pts.length > 1) {
+        const room = GL_W - 6 - s.sx(at[0]);
+        if (String(glDiagramText(c.label)).length * 6.6 > room) {
+            const prev = pts[pts.length - 2];
+            const rising = s.sy(last[1]) < s.sy(prev[1]);
+            lx = s.sx(at[0]) - 4; ly = s.sy(at[1]) + (rising ? -10 : 18); anchor = ' text-anchor="end"';
+        }
+    }
     const dash = c.dash ? ` stroke-dasharray="${c.dash}"` : '';
     const label = c.label
-        ? `<text class="gl-curve-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${c.color}">${glEsc(glDiagramText(c.label))}</text>` : '';
+        ? `<text class="gl-curve-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}"${anchor} fill="${c.color}">${glEsc(glDiagramText(c.label))}</text>` : '';
     return `<path class="gl-curve" d="${d}" stroke="${c.color}" stroke-width="${c.width || 2.8}"${dash}
              opacity="${c.opacity == null ? 1 : c.opacity}"></path>${label}`;
 }
@@ -480,6 +496,41 @@ function glWireHandles(svg, handles, s) {
     });
 }
 
+// Curve and point labels are placed at the end of their curve, so they could run
+// off the right edge ("S = −C̄ + (1−b)Y", "D (forex demand)") or stack on top of
+// each other (AC / AVC / MC finish within a few pixels). After drawing, measure
+// the real text boxes: pull each one back inside the diagram, then nudge any that
+// still overlap an earlier label downward. Positions only — no economics.
+function glDeclutterLabels(svg) {
+    if (!svg || typeof svg.querySelectorAll !== 'function') return;
+    const labels = Array.from(svg.querySelectorAll('.gl-curve-label, .gl-point-label, .gl-point-sub'));
+    if (!labels.length) return;
+    const minX = GL_PAD.l + 4, maxX = GL_W - 6, minY = GL_PAD.t + 10, maxY = GL_H - GL_PAD.b - 4;
+    const placed = [];
+    labels.sort((a, b) => (parseFloat(a.getAttribute('y')) || 0) - (parseFloat(b.getAttribute('y')) || 0));
+    labels.forEach(t => {
+        let box;
+        try { box = t.getBBox(); } catch { return; }
+        if (!box || !box.width) return;
+        let x = parseFloat(t.getAttribute('x')) || 0, y = parseFloat(t.getAttribute('y')) || 0;
+        if (box.x + box.width > maxX) x -= (box.x + box.width) - maxX;
+        if (box.x < minX) x += minX - box.x;
+        let top = box.y + (y - parseFloat(t.getAttribute('y')));
+        const dx = x - (parseFloat(t.getAttribute('x')) || 0);
+        for (let i = 0; i < 6; i++) {
+            const r = { l: box.x + dx - 1, r: box.x + dx + box.width + 1, t: top - 1, b: top + box.height + 1 };
+            const hit = placed.find(p => r.l < p.r && r.r > p.l && r.t < p.b && r.b > p.t);
+            if (!hit) break;
+            const shift = hit.b - r.t + 1;
+            y += shift; top += shift;
+        }
+        if (top + box.height > maxY + 14) { const back = top + box.height - (maxY + 14); y -= back; top -= back; }
+        if (top < minY - 10) { y += (minY - 10) - top; top = minY - 10; }
+        t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', y.toFixed(1));
+        placed.push({ l: box.x + dx, r: box.x + dx + box.width, t: top, b: top + box.height });
+    });
+}
+
 function glSvgBody(m, s, cfg) {
     return [
         glDefs(),
@@ -534,7 +585,7 @@ function glGlideSvg(sim, svg, from, finalBody, handles, s) {
     const keys = (cfg.vars || []).map(v => v.id).filter(k =>
         typeof from[k] === 'number' && typeof to[k] === 'number' &&
         isFinite(from[k]) && isFinite(to[k]) && from[k] !== to[k]);
-    const settle = () => { svg.innerHTML = finalBody; glWireHandles(svg, handles, s); };
+    const settle = () => { svg.innerHTML = finalBody; glDeclutterLabels(svg); glWireHandles(svg, handles, s); };
     if (!keys.length || !glMotionOK() || typeof requestAnimationFrame !== 'function') { settle(); return; }
 
     const t0 = performance.now();
@@ -631,6 +682,7 @@ function glRender(sim, syncChips, opts) {
         glGlideSvg(sim, svg, glideFrom, svgBody, m.handles || [], s);
     } else {
         svg.innerHTML = svgBody;
+        glDeclutterLabels(svg);
         glWireHandles(svg, m.handles || [], s);
     }
 

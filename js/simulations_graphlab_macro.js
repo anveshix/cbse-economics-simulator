@@ -349,8 +349,7 @@ SIMS.push({
                 curves: [
                     { id: 'ref', label: '45° (C = Y)', color: '#1e1b3a', width: 2.2, dash: '4 4', pts: [[0, 0], [600, 600]], labelAt: 'end', labelDx: -58, labelDy: 16 },
                     { id: 'c', label: 'C = C̄ + bY', color: '#2563eb', width: 3.2, pts: line(C) },
-                    { id: 's', label: 'S = −C̄ + (1−b)Y', color: '#16a34a', width: 3, pts: line(S) },
-                    { id: 'zero', label: '', color: '#cbd5e1', width: 1.6, pts: [[0, 0], [600, 0]] }
+                    { id: 's', label: 'S = −C̄ + (1−b)Y', color: '#16a34a', width: 3, pts: line(S) }
                 ],
                 // A point is drawn only if it lies inside the axes; otherwise
                 // it would be painted in the margin with stray drop lines.

@@ -155,7 +155,10 @@ function plotlyDefaultLayout() {
         gridcolor: 'rgba(15,23,42,0.12)',
         zeroline: true,
         zerolinewidth: 2,
-        zerolinecolor: 'rgba(15,23,42,0.35)'
+        zerolinecolor: 'rgba(15,23,42,0.35)',
+        // Let Plotly grow the margin to fit tick labels + the axis title, so a
+        // long category name or a right-hand axis title never overprints them.
+        automargin: true
     };
 
     return {
@@ -175,6 +178,129 @@ function plotlyDefaultLayout() {
 // bold, clearly legible title font — this converts the string form into
 // that styled object after the default/per-sim axis configs are merged,
 // so the styling always applies regardless of which axis title is used.
+// Final, width-aware layout pass shared by every Plotly chart (simulators and
+// Data Labs). Runs AFTER localizeChart() so it measures the words the student
+// actually sees (English or Hindi). It makes sure that, at any width:
+//   - a secondary (right-hand) axis gets the same tick font and auto-margin,
+//   - long category names wrap onto short lines instead of being cut off,
+//   - a long y-axis title wraps instead of being clipped by the chart height,
+//   - the legend sits at the very bottom, in a margin sized for its real
+//     number of rows, so it never overprints the x-axis labels or title.
+function fitPlotlyLayout(layout, traces, host) {
+    if (!layout) return layout;
+    const W = (host && host.clientWidth) || 600;
+    const H = (host && host.clientHeight) || 380;
+    const isProjector = typeof document !== 'undefined' && document.body && document.body.classList.contains('projector-mode');
+    const narrow = W < 520;
+    const tickSize = isProjector ? 15 : (narrow ? 11 : 12.5);
+    const legendSize = isProjector ? 15 : (narrow ? 11.5 : 12.5);
+    const chars = (t) => String(t).replace(/<[^>]*>/g, '').length;
+    const wrap = (text, width) => {
+        const lines = []; let line = '';
+        String(text).split(' ').forEach(w => {
+            if (line && chars(line + ' ' + w) > width) { lines.push(line); line = w; } else { line = line ? line + ' ' + w : w; }
+        });
+        if (line) lines.push(line);
+        return lines;
+    };
+    ['xaxis', 'yaxis'].forEach(k => { if (layout[k]) layout[k].tickfont = Object.assign({}, layout[k].tickfont, { size: tickSize }); });
+
+    if (layout.yaxis2) {
+        const y1 = layout.yaxis || {};
+        layout.yaxis2 = styledAxisTitle(Object.assign({ tickfont: y1.tickfont, automargin: true, showline: true, linewidth: 2, linecolor: y1.linecolor, showgrid: false, zeroline: false }, layout.yaxis2));
+    }
+
+    // Category x-axis: wrap long names so neighbours never collide.
+    let tickLines = 1;
+    const cats = [];
+    (traces || []).forEach(t => {
+        if (t && Array.isArray(t.x) && t.x.length && t.x.every(v => typeof v === 'string')) t.x.forEach(v => { if (cats.indexOf(v) < 0) cats.push(v); });
+    });
+    let rotatedExtra = 0;
+    let stackedPie = false;
+    if (layout.xaxis && cats.length && !layout.xaxis.ticktext && !layout.xaxis.tickvals) {
+        const plotW = Math.max(120, W - 110);
+        const perSlot = Math.max(4, Math.floor((plotW / cats.length) / (tickSize * 0.58)));
+        const longestWord = Math.max.apply(null, cats.map(c => Math.max.apply(null, String(c).split(' ').map(chars))));
+        if (cats.some(c => chars(c) > perSlot)) {
+            if (longestWord <= perSlot) {
+                // Every word fits its slot: stack the words on short lines.
+                const wrapped = cats.map(c => wrap(c, perSlot));
+                tickLines = Math.max.apply(null, wrapped.map(l => l.length));
+                layout.xaxis.tickvals = cats;
+                layout.xaxis.ticktext = wrapped.map(l => l.join('<br>'));
+                layout.xaxis.tickangle = 0;
+            } else {
+                // Words are wider than a slot: one tilted line each (never wrapped
+                // AND tilted — the lines of neighbouring labels then collide).
+                const longest = Math.max.apply(null, cats.map(chars));
+                layout.xaxis.tickvals = cats;
+                layout.xaxis.ticktext = cats.slice();
+                layout.xaxis.tickangle = -45;
+                rotatedExtra = Math.round(longest * tickSize * 0.58 * 0.71) - tickSize;
+            }
+        }
+    }
+    // A pie next to a bar chart: stack them on a phone instead of squeezing both.
+    const pie = (traces || []).find(t => t && t.type === 'pie' && t.domain);
+    if (narrow && pie && layout.xaxis && layout.xaxis.domain && layout.yaxis) {
+        layout.xaxis.domain = [0, 1];
+        layout.yaxis.domain = [0.62, 1];
+        pie.domain = { x: [0.16, 0.84], y: [0.07, 0.36] };
+        stackedPie = true;
+    }
+    // Long x-axis title: wrap instead of running off both edges.
+    if (layout.xaxis && layout.xaxis.title && typeof layout.xaxis.title.text === 'string' && !/<br>/.test(layout.xaxis.title.text)) {
+        const maxX = Math.max(14, Math.floor((W - 90) / (narrow ? 6.8 : 7.6)));
+        if (chars(layout.xaxis.title.text) > maxX) {
+            const lines = wrap(layout.xaxis.title.text, maxX);
+            layout.xaxis.title = Object.assign({}, layout.xaxis.title, { text: lines.join('<br>') });
+            tickLines += lines.length - 1;
+        }
+    }
+
+    // Legend: anchored to the bottom of the whole chart, margin sized to fit.
+    const margin = Object.assign({}, layout.margin);
+    let legendH = 0;
+    if (layout.showlegend !== false) {
+        const legendTraces = (traces || []).filter(t => t && t.showlegend !== false && t.name);
+        if (legendTraces.length) {
+            const avail = W - 24;
+            // A single legend entry longer than the chart is wrapped onto lines.
+            const maxEntry = Math.max(12, Math.floor((avail - 40) / (legendSize * 0.56)));
+            legendTraces.forEach(t => { const n = String(t.name); if (!/<br>/.test(n) && chars(n) > maxEntry) t.name = wrap(n, maxEntry).join('<br>'); });
+            let rows = 0, used = 0, lineRows = 1;
+            legendTraces.forEach(t => {
+                const lines = String(t.name).split('<br>');
+                const w = 34 + Math.max.apply(null, lines.map(chars)) * legendSize * 0.56;
+                if (used && used + w > avail) { rows += lineRows; used = 0; lineRows = 1; }
+                used += w; lineRows = Math.max(lineRows, lines.length);
+            });
+            rows += lineRows;
+            legendH = rows * (legendSize + 9) + 8;
+            layout.legend = Object.assign({}, layout.legend, {
+                orientation: 'h', yref: 'container', y: 0, yanchor: 'bottom', x: 0.5, xanchor: 'center',
+                font: { size: legendSize, color: '#0f172a' }
+            });
+        } else {
+            layout.showlegend = false;
+        }
+    }
+    margin.b = stackedPie ? 28 : legendH + (isProjector ? 70 : 62) + (tickLines - 1) * Math.round(tickSize * 1.15) + rotatedExtra;
+    layout.margin = margin;
+
+    // y-axis titles: wrap to what the plot height can actually hold.
+    const plotH = Math.max(80, H - (margin.t || 24) - margin.b);
+    const maxChars = Math.max(10, Math.floor(plotH / (narrow ? 6.6 : 7.4)));
+    ['yaxis', 'yaxis2'].forEach(k => {
+        const ax = layout[k];
+        if (ax && ax.title && typeof ax.title.text === 'string' && !/<br>/.test(ax.title.text) && chars(ax.title.text) > maxChars) {
+            ax.title = Object.assign({}, ax.title, { text: wrap(ax.title.text, maxChars).join('<br>') });
+        }
+    });
+    return layout;
+}
+
 function styledAxisTitle(axis) {
     const isProjector = typeof document !== 'undefined' && document.body && document.body.classList.contains('projector-mode');
     if (axis && typeof axis.title === 'string' && axis.title.length) {
@@ -954,6 +1080,7 @@ function renderSimChart(sim) {
         _mimaGhostedNames = ghosts.map(g => translateChartText(sim, String(g.name || '').replace(/ \(before\)$/, '')));
         if (typeof Plotly !== 'undefined') {
             const shown = localizeChart(sim, ghosts.concat(result.traces || []), layout);
+            fitPlotlyLayout(shown.layout, shown.traces, overlay);
             Plotly.react(overlay, shown.traces, shown.layout, { displayModeBar: false, responsive: true }).catch(() => {});
         }
         if (sim.predict) checkPredictReveal(sim, result);
@@ -1253,6 +1380,8 @@ function renderSim(sim) {
     // needs to be taller for it — and only for it.
     const simScreen = document.getElementById('screen-sim');
     if (simScreen) simScreen.classList.toggle('screen-sim-graphlab', sim.mode === 'graphlab');
+    // The circular-flow diagram is a fixed 500x390 drawing: give it a stage tall enough to show it at a readable size.
+    if (simScreen) simScreen.classList.toggle('screen-sim-flow', sim.id === 'macro-gdp');
     // Plain Simulator-mode sims are the only ones that fill #controls-panel
     // with the slider-per-row `.control-row` markup buildControls() below
     // produces — Data Labs put a table there and Explorers put nav/cards,

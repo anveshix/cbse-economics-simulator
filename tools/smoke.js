@@ -210,6 +210,10 @@ function ok(cond, label) {
             ok(await page.locator('#sim-dom-overlay .gl-verdict').count() > 0, `${id}: graph lab renders a verdict banner naming what changed`);
             ok(await page.locator('#sim-dom-overlay .gl-chip').count() > 0, `${id}: graph lab renders its variable strip below the diagram`);
             ok(await page.locator('#sim-dom-overlay .gl-svg .gl-axis').count() >= 2, `${id}: graph lab draws both labelled axes`);
+            // The diagram is the lesson: it must never be squeezed to a sliver by the
+            // verdict/variable strip on a short window (regression: it was ~14px high).
+            const glSvgBox = await page.locator('#sim-dom-overlay .gl-svg').first().boundingBox();
+            ok(!!glSvgBox && glSvgBox.height >= 250, `${id}: graph lab diagram keeps a readable height (got ${glSvgBox ? Math.round(glSvgBox.height) : 'none'}px)`);
 
             // Assert on RENDERED output, not internals: a top-level `let` in
             // a classic script never lands on `window`, and the point of the

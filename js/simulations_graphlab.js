@@ -1198,7 +1198,7 @@ SIMS.push({
                     { id: 'onAC', x: v.q, y: ac(v.q), label: 'AC', color: '#2563eb', xTick: `Q=${fmt(v.q, 1)}`, yTick: `₹${fmt(ac(v.q), 0)}` },
                     { id: 'onMC', x: v.q, y: mc(v.q), label: 'MC', color: '#dc2626', drop: false },
                     { id: 'onAVC', x: v.q, y: avc(v.q), label: 'AVC', color: '#16a34a', drop: false },
-                    { id: 'minAVC', x: minAVC.q, y: minAVC.v, label: 'min AVC', color: '#065f46', drop: false, labelDy: 16 },
+                    { id: 'minAVC', x: minAVC.q, y: minAVC.v, label: 'min AVC', color: '#065f46', drop: false, labelDx: -58, labelDy: -12 },
                     { id: 'minAC', x: minAC.q, y: minAC.v, label: 'min AC', color: '#1d4ed8', drop: false, labelDy: 18 }
                 ],
                 arrows: [],

@@ -377,6 +377,7 @@ function recomputeDataLab(sim, rebuildTable) {
     layout.yaxis = styledAxisTitle(Object.assign({}, base.yaxis, (result.layout && result.layout.yaxis) || {}));
     if (typeof Plotly !== 'undefined') {
         const shown = typeof localizeChart === 'function' ? localizeChart(sim, result.traces || [], layout) : { traces: result.traces || [], layout };
+        if (typeof fitPlotlyLayout === 'function') fitPlotlyLayout(shown.layout, shown.traces, overlay);
         Plotly.react(overlay, shown.traces, shown.layout, { displayModeBar: false, responsive: true }).catch(() => {});
     }
     overlay.classList.remove('chart-fresh');
