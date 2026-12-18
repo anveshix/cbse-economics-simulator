@@ -163,6 +163,7 @@ function cutawayAvailable(sim) { return !!(sim && CUTAWAYS[sim.id]); }
 function cutawayMount(sim) {
     if (typeof document === 'undefined') return null;
     cwStop(null);
+    cwdStop(null);
     document.querySelectorAll('.cw-card').forEach(el => el.remove());
     if (!cutawayAvailable(sim)) { cwState.simId = null; return null; }
     const left = document.querySelector('.sim-left');
@@ -239,13 +240,14 @@ function cwBuildCorrelation(card) {
     cwDrawCorrelation(card);
 }
 
-function cwQuiz(card) {
+function cwQuiz(card, quiz) {
+    const Q = quiz || CW_QUIZ;
     const box = card.querySelector('#cw-quiz');
-    box.innerHTML = `<h3>${cwEsc(cwT('look'))}</h3><p>${cwEsc(cwT(CW_QUIZ.q))}</p>
-        <div class="cw-opts">${CW_QUIZ.opts.map((o, i) => `<button type="button" class="cw-opt" data-i="${i}">${cwEsc(cwT(o.t))}</button>`).join('')}</div>
+    box.innerHTML = `<h3>${cwEsc(cwT('look'))}</h3><p>${cwEsc(cwT(Q.q))}</p>
+        <div class="cw-opts">${Q.opts.map((o, i) => `<button type="button" class="cw-opt" data-i="${i}">${cwEsc(cwT(o.t))}</button>`).join('')}</div>
         <p class="cw-why" aria-live="polite"></p>`;
     box.querySelectorAll('.cw-opt').forEach(b => b.addEventListener('click', () => {
-        const o = CW_QUIZ.opts[Number(b.dataset.i)];
+        const o = Q.opts[Number(b.dataset.i)];
         box.querySelectorAll('.cw-opt').forEach(x => x.classList.remove('right', 'wrong'));
         b.classList.add(o.ok ? 'right' : 'wrong');
         const why = box.querySelector('.cw-why');
@@ -361,10 +363,284 @@ function cwDrawCorrelation(card) {
         <p class="cw-note">X: ${cwEsc(cwT(S.x))}. Y: ${cwEsc(cwT(S.y))}. ${cwEsc(cwT('rRange'))}</p>`;
 }
 
+// ── Measures of Dispersion (परिक्षेपण के माप): gully cricket ─────
+// Two batters with the same average, 40 runs over 10 innings. Raju
+// scores about the same every time; Meena swings between big and small
+// scores. A ground on top shows this innings' scores, the pavilion
+// shelves hold all ten innings as bars, and the cellar blackboard puts
+// both on one runs line with the picked measure drawn over the dots.
+// Quartiles use the NCERT (N+1)/4 rule, the same as the lab below.
+const CWD_A = [38, 42, 40, 36, 44, 41, 39, 43, 37, 40];
+// Meena's deviations from 40; they add up to 0, so her mean stays 40 at
+// every "ups and downs" setting (steps of 20% keep every score whole).
+const CWD_DEV = [-30, 25, -15, 35, -25, 10, -35, 20, 5, 10];
+const CWD_BIG = 100;
+const CWD_TEXT = {
+    title: ['Dispersion (परिक्षेपण): same average, different batters', 'परिक्षेपण: औसत एक, बल्लेबाज़ अलग'],
+    sub: ['Raju and Meena both average 40 runs over 10 innings. The average hides the difference; the measures of dispersion show it.',
+        'राजू और मीना दोनों का 10 पारियों में औसत 40 रन है। औसत अंतर छिपा लेता है; परिक्षेपण के माप उसे दिखाते हैं।'],
+    measures: ['Pick a measure', 'माप चुनें'],
+    play: ['▶ Play the innings (पारियाँ चलाएँ)', '▶ पारियाँ चलाएँ'],
+    step: ['+1 innings (एक पारी)', '+1 पारी'],
+    spread: ["Meena's ups and downs (उतार-चढ़ाव)", 'मीना का उतार-चढ़ाव'],
+    spreadHint: ['Her average stays 40 at every setting. Only the spread changes.', 'हर स्थिति में उसका औसत 40 ही रहता है। केवल फैलाव बदलता है।'],
+    big: ['One big innings for Meena: 100 runs (एक बड़ी पारी)', 'मीना की एक बड़ी पारी: 100 रन'],
+    bigHint: ['Her 10th innings becomes 100. Watch which measure jumps and which hardly moves.', 'उसकी 10वीं पारी 100 रन हो जाती है। देखिए कौन-सा माप उछलता है और कौन-सा मुश्किल से हिलता है।'],
+    ground: ['THE GROUND (मैदान)', 'मैदान'],
+    innings: ['Innings', 'पारी'],
+    pavilion: ['THE PAVILION (पवेलियन), cut open: all 10 innings', 'पवेलियन, कटा हुआ: सभी 10 पारियाँ'],
+    board: ['Cellar blackboard (श्यामपट): runs on one line', 'तहख़ाने का श्यामपट: एक रेखा पर रन'],
+    runs: ['Runs (रन) →', 'रन →'],
+    mean: ['mean', 'माध्य'],
+    work: ['Show the working (गणना देखें)', 'गणना देखें'],
+    more: ['is more consistent (अधिक स्थिर)', 'अधिक स्थिर है'],
+    same: ['Both are equally consistent (बराबर स्थिर)', 'दोनों बराबर स्थिर हैं'],
+    lower: ['Lower spread means more consistent.', 'कम फैलाव का अर्थ है अधिक स्थिरता।'],
+    example: ['The scores are example data made for teaching, not real players.', 'ये रन पढ़ाने के लिए बनाए गए उदाहरण हैं, असली खिलाड़ी नहीं।'],
+    sorted: ['in order', 'क्रम में']
+};
+const CWD_NAMES = { a: ['Raju', 'राजू'], b: ['Meena', 'मीना'] };
+const CWD_MEASURES = {
+    range: {
+        chip: ['Range', 'विस्तार'], hi: 'विस्तार', short: ['Range', 'विस्तार'],
+        msg: ['Range = highest − lowest. It is quick, but it looks at only two innings. Turn on one big innings and watch it jump.',
+            'विस्तार = सबसे बड़ा − सबसे छोटा। यह जल्दी निकलता है, पर केवल दो पारियों को देखता है। एक बड़ी पारी चालू करके इसका उछाल देखिए।']
+    },
+    qd: {
+        chip: ['Quartile Deviation', 'चतुर्थक विचलन'], hi: 'चतुर्थक विचलन', short: ['QD', 'चतु. वि.'],
+        msg: ['QD = (Q3 − Q1) ÷ 2, half the width of the middle half of the scores. One big innings moves it only a little, because it ignores the ends.',
+            'चतुर्थक विचलन = (Q3 − Q1) ÷ 2, यानी बीच के आधे रनों की आधी चौड़ाई। एक बड़ी पारी इसे थोड़ा ही हिलाती है, क्योंकि यह सिरों को नहीं देखता।']
+    },
+    sd: {
+        chip: ['Standard Deviation', 'मानक विचलन'], hi: 'मानक विचलन', short: ['SD (σ)', 'मा. वि. (σ)'],
+        msg: ['SD (σ) uses every innings: it is the typical distance of a score from the mean. The orange sticks are those distances; the green band is mean ± σ.',
+            'मानक विचलन (σ) हर पारी का उपयोग करता है: यह माध्य से किसी स्कोर की सामान्य दूरी है। नारंगी डंडियाँ वही दूरियाँ हैं; हरी पट्टी माध्य ± σ है।']
+    },
+    cv: {
+        chip: ['Coefficient of Variation', 'विचरण गुणांक'], hi: 'विचरण गुणांक', short: ['CV', 'वि. गु.'],
+        msg: ['CV = σ ÷ mean × 100. It is a relative measure, so it can compare players even when their averages differ. The lower CV is the more consistent batter.',
+            'विचरण गुणांक = σ ÷ माध्य × 100। यह सापेक्ष माप है, इसलिए अलग औसत वाले खिलाड़ियों की भी तुलना कर सकता है। कम विचरण गुणांक वाला बल्लेबाज़ अधिक स्थिर है।']
+    }
+};
+const CWD_MEASURE_IDS = ['range', 'qd', 'sd', 'cv'];
+const CWD_QUIZ = {
+    q: ['Pick Standard Deviation and look at the blackboard. Whose dots stay closer to the mean line?', 'मानक विचलन चुनकर श्यामपट देखें। किसके बिंदु माध्य रेखा के ज़्यादा पास रहते हैं?'],
+    opts: [
+        { t: ['Raju (राजू)', 'राजू'], ok: true, why: ['Right. His dots hug the line, so his σ is small and he is the more consistent batter.', 'सही। उसके बिंदु रेखा से सटे हैं, इसलिए उसका σ छोटा है और वह अधिक स्थिर बल्लेबाज़ है।'] },
+        { t: ['Meena (मीना)', 'मीना'], why: ['Look again: her dots are spread far to both sides of 40.', 'फिर देखें: उसके बिंदु 40 के दोनों ओर दूर तक फैले हैं।'] },
+        { t: ['Both the same (दोनों बराबर)', 'दोनों बराबर'], why: ['Their averages are the same, but the spread of the dots is not.', 'औसत बराबर है, पर बिंदुओं का फैलाव नहीं।'] }
+    ]
+};
+
+function cwdData(spread, big) {
+    const b = CWD_DEV.map(d => Math.round(40 + d * spread));
+    if (big) b[9] = CWD_BIG;
+    return { a: CWD_A.slice(), b };
+}
+// Range, quartiles (NCERT (N+1)/4 rule), QD, mean, SD (σ, divide by n) and CV.
+function cwdMeasures(xs) {
+    const n = xs.length;
+    const sorted = xs.slice().sort((p, q) => p - q);
+    const quartile = p => {
+        const pos = Math.min(Math.max(p * (n + 1), 1), n);
+        const lo = Math.floor(pos), frac = pos - lo;
+        const a = sorted[lo - 1], b = sorted[Math.min(lo, n - 1)];
+        return a + (b - a) * frac;
+    };
+    const mean = xs.reduce((a, b) => a + b, 0) / n;
+    const sq = xs.map(x => (x - mean) ** 2);
+    const sumSq = sq.reduce((a, b) => a + b, 0);
+    const sd = Math.sqrt(sumSq / n);
+    const q1 = quartile(0.25), q3 = quartile(0.75);
+    const min = sorted[0], max = sorted[n - 1];
+    return { n, sorted, mean, min, max, range: max - min, coeffRange: max + min ? (max - min) / (max + min) * 100 : 0, q1, q3, qd: (q3 - q1) / 2, sq, sumSq, sd, cv: mean ? sd / mean * 100 : 0 };
+}
+const cwdValue = (m, id) => id === 'range' ? m.range : id === 'qd' ? m.qd : id === 'sd' ? m.sd : m.cv;
+const cwdFmt = (v, id) => id === 'cv' ? `${cwF1(v)}%` : cwF1(v);
+
+const cwdState = { measure: 'sd', spread: 1, big: false, shown: 10, timer: null };
+function cwdStop(root) {
+    if (cwdState.timer) { clearInterval(cwdState.timer); cwdState.timer = null; }
+    const b = root && root.querySelector('#cwd-play');
+    if (b) b.textContent = cwT(CWD_TEXT.play);
+}
+
+function cwBuildDispersion(card) {
+    cwdState.measure = 'sd'; cwdState.spread = 1; cwdState.big = false; cwdState.shown = 10; cwdStop(null);
+    card.innerHTML = `
+        <div class="cw-top">
+            <span class="cw-badge">${cwEsc(cwT('badge'))}</span>
+            <button type="button" class="cw-hide" id="cw-hide" aria-expanded="true">${cwEsc(cwT('hide'))}</button>
+        </div>
+        <div class="cw-inner" id="cw-inner">
+            <h2 class="cw-h">${cwEsc(cwT(CWD_TEXT.title))}</h2>
+            <p class="cw-sub">${cwEsc(cwT(CWD_TEXT.sub))}</p>
+            <div class="cw-stories" role="group" aria-label="${cwEsc(cwT(CWD_TEXT.measures))}">
+                ${CWD_MEASURE_IDS.map(id => `<button type="button" class="cw-chip" data-measure="${id}" aria-pressed="${id === cwdState.measure}">${cwEsc(cwT(CWD_MEASURES[id].chip))}${cwHi() ? '' : `<small>${cwEsc(CWD_MEASURES[id].hi)}</small>`}</button>`).join('')}
+            </div>
+            <div class="cw-layout">
+                <div class="cw-scene"><svg id="cw-svg" viewBox="0 0 360 660" role="img"></svg></div>
+                <div class="cw-side">
+                    <div class="cw-controls">
+                        <button type="button" class="cw-btn primary" id="cwd-play">${cwEsc(cwT(CWD_TEXT.play))}</button>
+                        <button type="button" class="cw-btn" id="cwd-step">${cwEsc(cwT(CWD_TEXT.step))}</button>
+                        <div class="cw-slider">
+                            <label for="cwd-spread"><span>${cwEsc(cwT(CWD_TEXT.spread))}</span><span id="cwd-spreadv">100%</span></label>
+                            <input id="cwd-spread" type="range" min="0" max="100" step="20" value="100">
+                            <p class="cw-note">${cwEsc(cwT(CWD_TEXT.spreadHint))}</p>
+                        </div>
+                        <button type="button" class="cw-btn cw-toggle" id="cwd-big" aria-pressed="false">${cwEsc(cwT(CWD_TEXT.big))}</button>
+                        <p class="cw-note cw-wide">${cwEsc(cwT(CWD_TEXT.bigHint))}</p>
+                    </div>
+                    <div class="cw-meaning" id="cw-meaning" aria-live="polite"></div>
+                    <div class="cw-quiz" id="cw-quiz"></div>
+                    <details class="cw-work"><summary>${cwEsc(cwT(CWD_TEXT.work))}</summary><div id="cw-work-body"></div></details>
+                    <p class="cw-note">${cwEsc(cwT(CWD_TEXT.example))}</p>
+                </div>
+            </div>
+        </div>`;
+    const $ = sel => card.querySelector(sel);
+    $('#cw-hide').addEventListener('click', () => {
+        const inner = $('#cw-inner');
+        const open = !inner.hidden;
+        inner.hidden = open;
+        if (open) cwdStop(card);
+        $('#cw-hide').textContent = cwT(open ? 'show' : 'hide');
+        $('#cw-hide').setAttribute('aria-expanded', String(!open));
+    });
+    $('#cwd-play').addEventListener('click', () => {
+        if (cwdState.timer) { cwdStop(card); return; }
+        cwdState.shown = 1; cwDrawDispersion(card);
+        $('#cwd-play').textContent = cwT('pause');
+        cwdState.timer = setInterval(() => {
+            if (!card.isConnected || cwdState.shown >= 10) { cwdStop(card); return; }
+            cwdState.shown++; cwDrawDispersion(card);
+        }, cwReduced() ? 250 : 750);
+    });
+    $('#cwd-step').addEventListener('click', () => { cwdStop(card); cwdState.shown = cwdState.shown >= 10 ? 1 : cwdState.shown + 1; cwDrawDispersion(card); });
+    $('#cwd-spread').addEventListener('input', e => { cwdState.spread = Number(e.target.value) / 100; $('#cwd-spreadv').textContent = e.target.value + '%'; cwDrawDispersion(card); });
+    $('#cwd-big').addEventListener('click', () => { cwdState.big = !cwdState.big; $('#cwd-big').setAttribute('aria-pressed', String(cwdState.big)); cwDrawDispersion(card); });
+    card.querySelectorAll('.cw-chip').forEach(b => b.addEventListener('click', () => {
+        cwdState.measure = b.dataset.measure;
+        card.querySelectorAll('.cw-chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        cwDrawDispersion(card);
+    }));
+    cwQuiz(card, CWD_QUIZ);
+    cwDrawDispersion(card);
+}
+
+function cwdSceneSVG(measure, spread, big, shown) {
+    const { a, b } = cwdData(spread, big);
+    const k = Math.max(1, Math.min(10, shown));
+    const A = a.slice(0, k), Bv = b.slice(0, k);
+    const ready = k >= 3;
+    const mA = cwdMeasures(A), mB = cwdMeasures(Bv);
+    const name = id => cwT(CWD_NAMES[id]);
+    const M = CWD_MEASURES[measure];
+    let g = `<defs><linearGradient id="cw-sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ef"/><stop offset="1" stop-color="#e3f3fa"/></linearGradient>
+        <pattern id="cw-brick" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#b9785a"/><path d="M0 0H24M0 6H24M12 0V6M0 6V12M24 6V12" stroke="#9a5d43" stroke-width="1"/></pattern></defs>`;
+    // Floor 1: the gully ground and the chalk scoreboard on a wall.
+    g += `<rect x="0" y="0" width="360" height="150" fill="url(#cw-sky2)"/><rect x="0" y="112" width="360" height="38" fill="#8fbf6a"/><rect x="150" y="118" width="60" height="32" fill="#d9c08a"/>`;
+    g += `<g stroke="#f8fafc" stroke-width="3" stroke-linecap="round"><line x1="26" y1="96" x2="26" y2="134"/><line x1="34" y1="96" x2="34" y2="134"/><line x1="42" y1="96" x2="42" y2="134"/></g><path d="M24 95H44" stroke="#b45309" stroke-width="3"/>`;
+    g += `<circle class="cw-ball" cx="${60 + (k * 23) % 50}" cy="${108 - (k % 3) * 8}" r="5" fill="#dc2626"/>`;
+    g += `<path d="M318 130 l14 -52 l8 2 l-14 52 z" fill="#d6a35c" stroke="#7a4e26" stroke-width="2"/>`;
+    g += `<rect x="92" y="14" width="200" height="88" rx="6" fill="${CW_BOARD}" stroke="#7a4e26" stroke-width="4"/>`;
+    g += `<text class="cw-chalk" x="192" y="36" text-anchor="middle" font-size="13" fill="${CW_CHALK}">${cwEsc(cwT(CWD_TEXT.innings))} ${k}${cwHi() ? '' : ` (${CWD_TEXT.innings[1]} ${k})`}</text>`;
+    g += `<text class="cw-chalk" x="104" y="64" font-size="15" fill="${CW_CHALK}">${cwEsc(name('a'))}</text><text class="cw-chalk" x="280" y="64" text-anchor="end" font-size="20" font-weight="700" fill="${CW_GOLD}">${a[k - 1]}</text>`;
+    g += `<text class="cw-chalk" x="104" y="90" font-size="15" fill="${CW_CHALK}">${cwEsc(name('b'))}</text><text class="cw-chalk" x="280" y="90" text-anchor="end" font-size="20" font-weight="700" fill="#fdba74">${b[k - 1]}</text>`;
+    // Floor 2: the pavilion shelves, one bar per innings.
+    g += `<rect x="0" y="150" width="360" height="180" fill="url(#cw-brick)"/><path d="M0 150 L360 150 L345 170 L15 170 Z" fill="#8f9ba3"/>`;
+    g += `<rect x="14" y="174" width="332" height="150" fill="#fdf8ee" stroke="#7a4e26" stroke-width="3"/>`;
+    g += `<text x="24" y="192" font-size="11.5" font-weight="700" fill="#7a4e26">${cwEsc(cwT(CWD_TEXT.pavilion))}</text>`;
+    const vmax = Math.max(100, ...a, ...b);
+    const shelf = (vals, base, col, label) => {
+        let s = `<text x="24" y="${base - 18}" font-size="12" font-weight="700" fill="#1d2b33">${cwEsc(label)}</text>`;
+        s += `<rect x="20" y="${base}" width="320" height="6" fill="#7a4e26"/>`;
+        vals.forEach((v, i) => {
+            const h = v / vmax * 50, x = 100 + i * 23;
+            s += `<rect x="${x}" y="${(base - h).toFixed(1)}" width="15" height="${h.toFixed(1)}" rx="2" fill="${i < k ? col : '#d6d3cc'}"/>`;
+        });
+        s += `<line x1="96" y1="${(base - 40 / vmax * 50).toFixed(1)}" x2="334" y2="${(base - 40 / vmax * 50).toFixed(1)}" stroke="#1f7a45" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+        return s;
+    };
+    g += shelf(a, 256, '#0b6e8a', `${name('a')} (A)`);
+    g += shelf(b, 316, '#c2410c', `${name('b')} (B)`);
+    g += `<text x="334" y="${(256 - 40 / vmax * 50 - 4).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#1f7a45">40</text>`;
+    // Floor 3: the cellar blackboard, both batters on one runs line.
+    g += `<rect x="0" y="330" width="360" height="330" fill="#3f4a52"/><rect x="10" y="338" width="340" height="314" rx="6" fill="#7a4e26"/><rect x="16" y="344" width="328" height="302" rx="4" fill="${CW_BOARD}"/>`;
+    g += `<text class="cw-chalk" x="26" y="364" font-size="12.5" fill="${CW_CHALK}">${cwEsc(cwT(CWD_TEXT.board))}</text>`;
+    const vA = cwdValue(mA, measure), vB = cwdValue(mB, measure);
+    g += `<text class="cw-chalk" x="26" y="390" font-size="15" font-weight="700" fill="${CW_GOLD}" id="cwd-result">${cwEsc(cwT(M.short))}: ${cwEsc(name('a'))} ${ready ? cwdFmt(vA, measure) : '…'} · ${cwEsc(name('b'))} ${ready ? cwdFmt(vB, measure) : '…'}</text>`;
+    const verdict = !ready ? '' : Math.abs(vA - vB) < 1e-9 ? cwT(CWD_TEXT.same) : `${vA < vB ? name('a') : name('b')} ${cwT(CWD_TEXT.more)}`;
+    g += `<text class="cw-chalk" x="26" y="408" font-size="11" fill="${CW_CHALK}" id="cwd-verdict">${cwEsc(verdict)}</text>`;
+    const X0 = 52, X1 = 332, px = v => X0 + v / vmax * (X1 - X0);
+    const rows = [{ id: 'a', vals: A, m: mA, y: 470, col: '#7dd3fc' }, { id: 'b', vals: Bv, m: mB, y: 568, col: '#fdba74' }];
+    rows.forEach(r => {
+        g += `<text class="cw-chalk" x="24" y="${r.y + 4}" font-size="13" font-weight="700" fill="${r.col}">${r.id.toUpperCase()}</text>`;
+        if (ready && measure === 'qd') {
+            g += `<rect class="cw-overlay" x="${px(r.m.q1).toFixed(1)}" y="${r.y - 28}" width="${Math.max(2, px(r.m.q3) - px(r.m.q1)).toFixed(1)}" height="56" fill="${CW_GOLD}" fill-opacity=".18" stroke="${CW_GOLD}" stroke-width="1.5"/>`;
+            g += `<text class="cw-chalk" x="${Math.min(px(r.m.q3) + 4, 300).toFixed(1)}" y="${r.y - 30}" font-size="10" fill="${CW_GOLD}">Q1 ${cwF1(r.m.q1)}, Q3 ${cwF1(r.m.q3)}</text>`;
+        }
+        if (ready && (measure === 'sd' || measure === 'cv')) {
+            const lo = Math.max(0, r.m.mean - r.m.sd), hi = r.m.mean + r.m.sd;
+            g += `<rect class="cw-overlay" x="${px(lo).toFixed(1)}" y="${r.y - 28}" width="${Math.max(2, px(hi) - px(lo)).toFixed(1)}" height="56" fill="#4ade80" fill-opacity=".16" stroke="#4ade80" stroke-width="1" stroke-dasharray="3 3"/>`;
+        }
+        // Each row's own mean line.
+        g += `<line x1="${px(r.m.mean).toFixed(1)}" y1="${r.y - 32}" x2="${px(r.m.mean).toFixed(1)}" y2="${r.y + 30}" stroke="#4ade80" stroke-width="2" stroke-dasharray="5 4"/>`;
+        g += `<text class="cw-chalk" x="${px(r.m.mean).toFixed(1)}" y="${r.y + 42}" text-anchor="middle" font-size="9.5" fill="#4ade80">${cwEsc(cwT(CWD_TEXT.mean))} ${cwF1(r.m.mean)}</text>`;
+        r.vals.forEach((v, i) => {
+            const cy = r.y + (i - 4.5) * 4.6, cx = px(v);
+            if (ready && measure === 'sd') g += `<line class="cw-stick" x1="${px(r.m.mean).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="#fb923c" stroke-width="2" opacity=".85"/>`;
+            g += `<circle class="cw-dot${i === k - 1 ? ' cw-new' : ''}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="${i === k - 1 ? CW_GOLD : r.col}" stroke="${CW_BOARD}" stroke-width="1"/>`;
+        });
+        if (ready && measure === 'range') {
+            const yb = r.y + 30, x0 = px(r.m.min), x1 = px(r.m.max);
+            g += `<path class="cw-overlay" d="M${x0.toFixed(1)} ${yb - 6} V${yb} H${x1.toFixed(1)} V${yb - 6}" stroke="${CW_GOLD}" stroke-width="2.5" fill="none"/>`;
+        }
+        if (ready && measure !== 'qd') {
+            const lab = measure === 'range' ? `${cwT(M.short)} ${cwF1(r.m.range)}` : measure === 'sd' ? `σ ${cwF1(r.m.sd)}` : `CV ${cwF1(r.m.cv)}%`;
+            g += `<text class="cw-chalk" x="330" y="${r.y - 30}" text-anchor="end" font-size="11" font-weight="700" fill="${CW_GOLD}">${cwEsc(lab)}</text>`;
+        }
+    });
+    g += `<path d="M${X0} 622 H${X1}" stroke="${CW_CHALK}" stroke-width="2"/>`;
+    for (let v = 0; v <= vmax; v += 20) g += `<line x1="${px(v).toFixed(1)}" y1="618" x2="${px(v).toFixed(1)}" y2="626" stroke="${CW_CHALK}"/><text x="${px(v).toFixed(1)}" y="638" text-anchor="middle" font-size="10" fill="${CW_CHALK}">${v}</text>`;
+    g += `<text class="cw-chalk" x="${X1}" y="612" text-anchor="end" font-size="10.5" fill="${CW_CHALK}" opacity=".85">${cwEsc(cwT(CWD_TEXT.runs))}</text>`;
+    const title = cwHi()
+        ? `कटा हुआ गली क्रिकेट मैदान, पारी ${k}: ${cwT(M.chip)} राजू ${ready ? cwdFmt(vA, measure) : '…'}, मीना ${ready ? cwdFmt(vB, measure) : '…'}`
+        : `Cutaway gully cricket ground, innings ${k}: ${cwT(M.chip)} Raju ${ready ? cwdFmt(vA, measure) : '…'}, Meena ${ready ? cwdFmt(vB, measure) : '…'}`;
+    return { svg: `<title>${cwEsc(title)}</title>${g}`, a, b, mA, mB, vA, vB, ready };
+}
+
+function cwDrawDispersion(card) {
+    const svgEl = card.querySelector('#cw-svg');
+    if (!svgEl) return;
+    const id = cwdState.measure, M = CWD_MEASURES[id];
+    const out = cwdSceneSVG(id, cwdState.spread, cwdState.big, cwdState.shown);
+    svgEl.innerHTML = out.svg;
+    // The meaning card and working always use all 10 innings.
+    const full = cwdData(cwdState.spread, cwdState.big);
+    const fA = cwdMeasures(full.a), fB = cwdMeasures(full.b);
+    const va = cwdValue(fA, id), vb = cwdValue(fB, id);
+    const name = k => cwT(CWD_NAMES[k]);
+    const verdict = Math.abs(va - vb) < 1e-9 ? cwT(CWD_TEXT.same) : `${va < vb ? name('a') : name('b')} ${cwT(CWD_TEXT.more)}`;
+    card.querySelector('#cw-meaning').innerHTML = `<h3>${cwEsc(cwT(M.chip))}${cwHi() ? '' : ` (${cwEsc(M.hi)})`}</h3>
+        <p class="cw-r">${cwEsc(name('a'))} ${cwdFmt(va, id)} · ${cwEsc(name('b'))} ${cwdFmt(vb, id)}</p>
+        <p><b>${cwEsc(verdict)}.</b> ${cwEsc(cwT(CWD_TEXT.lower))}</p><p>${cwEsc(cwT(M.msg))}</p>`;
+    const rowsHtml = full.a.map((x, i) => `<tr><td>${i + 1}</td><td>${x}</td><td>${cwF1(x - fA.mean)}</td><td>${cwF1(fA.sq[i])}</td><td>${full.b[i]}</td><td>${cwF1(full.b[i] - fB.mean)}</td><td>${cwF1(fB.sq[i])}</td></tr>`).join('');
+    const lines = (m, who) => `<p class="cw-formula"><b>${cwEsc(who)}</b>, ${cwEsc(cwT(CWD_TEXT.sorted))}: ${m.sorted.join(', ')}<br>
+        Range = ${m.max} − ${m.min} = ${cwF1(m.range)}; coeff. of range = ${cwF1(m.range)} ÷ ${m.max + m.min} × 100 = ${cwF1(m.coeffRange)}%<br>
+        Q1 = (${m.n} + 1) ÷ 4 = ${cwF1((m.n + 1) / 4)}th item = ${cwF1(m.q1)}; Q3 = 3 × (${m.n} + 1) ÷ 4 = ${cwF1(3 * (m.n + 1) / 4)}th item = ${cwF1(m.q3)}; QD = (${cwF1(m.q3)} − ${cwF1(m.q1)}) ÷ 2 = ${cwF1(m.qd)}<br>
+        x̄ = ${cwF1(m.mean * m.n)} ÷ ${m.n} = ${cwF1(m.mean)}; σ = √(${cwF1(m.sumSq)} ÷ ${m.n}) = ${cwF1(m.sd)}; CV = ${cwF1(m.sd)} ÷ ${cwF1(m.mean)} × 100 = ${cwF1(m.cv)}%</p>`;
+    card.querySelector('#cw-work-body').innerHTML = `<div class="cw-table-wrap"><table class="cw-table"><thead><tr><th>${cwEsc(cwT(CWD_TEXT.innings))}</th><th>${cwEsc(name('a'))} x</th><th>x − x̄</th><th>(x − x̄)²</th><th>${cwEsc(name('b'))} x</th><th>x − x̄</th><th>(x − x̄)²</th></tr></thead><tbody>${rowsHtml}</tbody>
+        <tfoot><tr><td>Σ</td><td>${cwF1(fA.mean * 10)}</td><td>0</td><td>${cwF1(fA.sumSq)}</td><td>${cwF1(fB.mean * 10)}</td><td>0</td><td>${cwF1(fB.sumSq)}</td></tr></tfoot></table></div>
+        ${lines(fA, name('a'))}${lines(fB, name('b'))}`;
+}
+
 const CUTAWAYS = {
-    'stats-correlation': { build: cwBuildCorrelation }
+    'stats-correlation': { build: cwBuildCorrelation },
+    'stats-dispersion': { build: cwBuildDispersion }
 };
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { CUTAWAYS, CW_STORIES, CW_STORY_IDS, CW_TEXT, CW_QUIZ, CW_TEMP, CW_RAIN, cwData, cwPearson, cwWords, cwSceneSVG, cwState, cutawayAvailable, cutawayMount };
+    module.exports = { CWD_TEXT, CWD_MEASURES, CWD_MEASURE_IDS, CWD_QUIZ, CWD_NAMES, cwdData, cwdMeasures, cwdSceneSVG, CUTAWAYS, CW_STORIES, CW_STORY_IDS, CW_TEXT, CW_QUIZ, CW_TEMP, CW_RAIN, cwData, cwPearson, cwWords, cwSceneSVG, cwState, cutawayAvailable, cutawayMount };
 }

@@ -60,3 +60,6 @@
 .cw-needle { transition: all 0.4s ease; }
 .cw-hide:focus-visible, .cw-chip:focus-visible, .cw-btn:focus-visible, .cw-opt:focus-visible, .cw-slider input:focus-visible, .cw-work summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .cw-new { animation: none; } .cw-needle { transition: none; } }
+.cw-wide { grid-column: 1 / -1; margin-top: 0; }
+.cw-toggle { grid-column: 1 / -1; background: #fff; border: 2px solid #d5dde1; color: #1d2b33; font-weight: 600; }
+.cw-toggle[aria-pressed="true"] { border-color: #c2410c; background: #fdeee6; color: #8a2d07; }

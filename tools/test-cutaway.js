@@ -89,6 +89,29 @@ module.exports = function testCutaway({ ok }) {
     ok(cw.cwWords(-0.96).kind === 'neg' && cw.cwWords(0.92).kind === 'pos' && cw.cwWords(0.08).kind === 'zero' && cw.cwWords(-0.96).strength[0] === 'very strong',
         'Cutaway: the words for r match its size and sign');
 
+    // ── Dispersion: the numbers ──
+    ['title', 'sub', 'spread', 'big', 'pavilion', 'board', 'more', 'same', 'example'].forEach(k => ok(hasHindi(cw.CWD_TEXT[k][1]), `Cutaway: dispersion "${k}" has Hindi text`));
+    cw.CWD_MEASURE_IDS.forEach(id => ok(hasHindi(cw.CWD_MEASURES[id].msg[1]) && hasHindi(cw.CWD_MEASURES[id].chip[1]), `Cutaway: the ${id} measure has English and Hindi`));
+    ok(cw.CWD_QUIZ.opts.filter(o => o.ok).length === 1, 'Cutaway: the dispersion question has one right answer');
+    const dm = (spread, big, who) => cw.cwdMeasures(cw.cwdData(spread, big)[who]);
+    const A = dm(1, false, 'a'), B = dm(1, false, 'b');
+    ok(A.mean === 40 && [0, 0.2, 0.4, 0.6, 0.8, 1].every(sp => dm(sp, false, 'b').mean === 40 && cw.cwdData(sp, false).b.every(Number.isInteger)),
+        "Cutaway: both batters average 40 and Meena's scores stay whole at every ups-and-downs setting");
+    // Hand-worked: Raju sorted 36,37,38,39,40,40,41,42,43,44 → Q1 = 37 + 0.75 = 37.75, Q3 = 42 + 0.25 = 42.25.
+    ok(A.range === 8 && A.q1 === 37.75 && A.q3 === 42.25 && A.qd === 2.25 && Math.abs(A.sd - Math.sqrt(60 / 10)) < 1e-12,
+        `Cutaway: Raju's Range 8, QD 2.25 and σ = √6 match the hand working (σ = ${A.sd.toFixed(3)})`);
+    // Meena sorted 5,10,15,25,45,50,50,60,65,75 → Q1 = 10 + 0.75×5 = 13.75, Q3 = 60 + 0.25×5 = 61.25; Σ(x−x̄)² = 5450.
+    ok(B.range === 70 && B.q1 === 13.75 && B.q3 === 61.25 && B.qd === 23.75 && B.sumSq === 5450 && Math.abs(B.cv - Math.sqrt(545) / 40 * 100) < 1e-9,
+        `Cutaway: Meena's Range 70, QD 23.75, σ = √545 and CV match the hand working (CV ${B.cv.toFixed(1)}%)`);
+    ok(dm(0, false, 'b').sd === 0 && dm(0, false, 'b').range === 0, 'Cutaway: with no ups and downs Meena scores 40 every time, so every measure is 0');
+    const Bbig = dm(1, true, 'b');
+    const grow = k => Bbig[k] / B[k];
+    ok(Bbig.max === 100 && grow('range') > grow('sd') && grow('sd') > grow('qd') && grow('qd') < 1.2,
+        `Cutaway: one big innings stretches Range most, then σ, and QD least (×${grow('range').toFixed(2)}, ×${grow('sd').toFixed(2)}, ×${grow('qd').toFixed(2)})`);
+    // The lab's own quartile rule gives the same Q1 and Q3.
+    const corrLabLike = xs => { const s = xs.slice().sort((p, q) => p - q); const q = p => { const pos = Math.min(Math.max(p * (s.length + 1), 1), s.length); const lo = Math.floor(pos), f = pos - lo; return s[lo - 1] + (s[Math.min(lo, s.length - 1)] - s[lo - 1]) * f; }; return [q(0.25), q(0.75)]; };
+    ok(corrLabLike(cw.cwdData(1, false).a).join() === [A.q1, A.q3].join(), 'Cutaway: quartiles follow the same NCERT (N+1)/4 rule as the Dispersion lab');
+
     // ── In the page ──
     ['en', 'hi'].forEach(lang => {
         const w = openPage(lang);
@@ -166,8 +189,45 @@ module.exports = function testCutaway({ ok }) {
             });
         }
 
+        // ── The Dispersion lab's scene ──
+        const disp = sims.find(x => x.id === 'stats-dispersion');
+        w.currentSim = disp;
+        w.renderSim(disp);
+        const dcard = doc.querySelector('.cw-card');
+        ok(!!dcard && doc.querySelectorAll('.cw-card').length === 1 && doc.querySelector('.sim-left').firstElementChild === dcard, `Cutaway (${lang}): the Dispersion lab opens with the cricket scene, replacing the chai stall`);
+        if (dcard) {
+            const res = () => doc.getElementById('cwd-result').textContent;
+            const verdict = () => doc.getElementById('cwd-verdict').textContent;
+            const nm = lang === 'hi' ? ['राजू', 'मीना'] : ['Raju', 'Meena'];
+            ok(res().includes(`${nm[0]} 2.4`) && res().includes(`${nm[1]} 23.3`) && verdict().startsWith(nm[0]), `Cutaway (${lang}): SD shows Raju 2.4 and Meena 23.3, Raju more consistent (${res()})`);
+            ok(svg().querySelectorAll('.cw-stick').length === 20, `Cutaway (${lang}): SD draws a stick from each of the 20 dots to its mean`);
+            const pickM = id => click(w, doc.querySelector(`.cw-chip[data-measure="${id}"]`));
+            pickM('range'); ok(res().includes(`${nm[0]} 8`) && res().includes(`${nm[1]} 70`) && svg().querySelectorAll('.cw-stick').length === 0, `Cutaway (${lang}): Range shows 8 and 70`);
+            click(w, doc.getElementById('cwd-big'));
+            ok(res().includes(`${nm[1]} 95`) && doc.getElementById('cwd-big').getAttribute('aria-pressed') === 'true', `Cutaway (${lang}): one big innings stretches Meena's Range to 95`);
+            pickM('qd'); ok(res().includes(`${nm[1]} 26.9`), `Cutaway (${lang}): her QD only moves to 26.9`);
+            click(w, doc.getElementById('cwd-big'));
+            pickM('cv'); ok(res().includes('6.1%') && res().includes('58.4%'), `Cutaway (${lang}): CV shows 6.1% and 58.4%`);
+            const sp = doc.getElementById('cwd-spread');
+            sp.value = '0'; sp.dispatchEvent(new w.Event('input', { bubbles: true }));
+            ok(res().includes(`${nm[1]} 0%`) && verdict().startsWith(nm[1]), `Cutaway (${lang}): with no ups and downs Meena's CV is 0% and she is the steadier one`);
+            sp.value = '100'; sp.dispatchEvent(new w.Event('input', { bubbles: true }));
+            click(w, doc.getElementById('cwd-step'));
+            ok(res().includes('…') && svg().querySelectorAll('circle.cw-dot').length === 2, `Cutaway (${lang}): +1 innings after all ten starts again at innings 1`);
+            const dplay = doc.getElementById('cwd-play');
+            click(w, dplay); ok(/⏸/.test(dplay.textContent), `Cutaway (${lang}): Play the innings starts`); click(w, dplay);
+            ok(/=\s*2\.4/.test(doc.querySelector('#cw-work-body').textContent) && /5450/.test(doc.querySelector('#cw-work-body').textContent.replace(/,/g, '')), `Cutaway (${lang}): the working shows σ = 2.4 for Raju and Σ(x − x̄)² = 5450 for Meena`);
+            const dopts = doc.querySelectorAll('.cw-opt');
+            click(w, dopts[0]); ok(dopts[0].classList.contains('right'), `Cutaway (${lang}): Raju is the right answer to the look question`);
+            if (lang === 'hi') ok(/मानक विचलन/.test(dcard.textContent) && /परिक्षेपण/.test(dcard.textContent), 'Cutaway (hi): the cricket scene reads in Hindi');
+            if (process.env.CW_DUMP) {
+                pickM('sd'); fs.writeFileSync(path.join(process.env.CW_DUMP, `dispersion-sd-${lang}.svg`), svg().outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+                pickM('qd'); fs.writeFileSync(path.join(process.env.CW_DUMP, `dispersion-qd-${lang}.svg`), svg().outerHTML.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+            }
+        }
+
         // Opening another lab removes the scene.
-        const other = sims.find(x => x.id === 'stats-dispersion') || sims.find(x => x.id !== 'stats-correlation' && x.mode === 'datalab');
+        const other = sims.find(x => x.id === 'stats-central-tendency') || sims.find(x => !w.eval('CUTAWAYS')[x.id] && x.mode === 'datalab');
         w.currentSim = other;
         w.renderSim(other);
         ok(!doc.querySelector('.cw-card'), `Cutaway (${lang}): opening ${other.id} removes the scene`);
