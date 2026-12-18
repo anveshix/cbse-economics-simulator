@@ -83,7 +83,23 @@ const LG_TEXT = {
     offBy: ['off by', 'अंतर'],
     exact: ['exact, but you asked everyone', 'सटीक, पर सबसे पूछना पड़ा'],
     samplerTip: ['Take several samples of 10, then of 30. Bigger samples land closer to the true mean.', 'पहले 10 के कई प्रतिदर्श लें, फिर 30 के। बड़े प्रतिदर्श वास्तविक माध्य के ज़्यादा पास आते हैं।'],
-    pastSamples: ['Earlier sample means', 'पिछले प्रतिदर्श माध्य']
+    pastSamples: ['Earlier sample means', 'पिछले प्रतिदर्श माध्य'],
+    hintCeil: ['Drag the dashed price line, or the demand curve.', 'धराशायी कीमत रेखा या माँग वक्र को खींचें।'],
+    ceilKeys: ['Up and down arrows move it by ₹5.', 'ऊपर-नीचे तीर इसे ₹5 खिसकाते हैं।'],
+    ceiling: ['Ceiling', 'उच्चतम सीमा'],
+    floor: ['Floor', 'न्यूनतम सीमा'],
+    atEq: ['At equilibrium', 'संतुलन पर'],
+    shortage: ['Shortage', 'कमी'],
+    surplus: ['Surplus', 'अधिशेष'],
+    noGap: ['Market clears', 'बाज़ार साफ़'],
+    eqm: ['Equilibrium', 'संतुलन'],
+    units: ['units', 'इकाई'],
+    demandW: ['Demand', 'माँग'],
+    supplyW: ['Supply', 'पूर्ति'],
+    qty: ['Quantity', 'मात्रा'],
+    blackMkt: ['Black market', 'कालाबाज़ार'],
+    govBuys: ['Govt buys the surplus', 'सरकार अधिशेष ख़रीदती है'],
+    demandHandle: ['Demand curve: drag up or down to shift it', 'माँग वक्र: खिसकाने के लिए ऊपर-नीचे खींचें']
 };
 
 // Category colours for bars and pie slices. All reach 3:1 against the
@@ -708,13 +724,121 @@ const LG_SPREAD = {
     }
 };
 
+// ── 8. Price ceiling and floor: drag the government's price line ─
+// A simulator with two controls: the dashed line is 'ctrl', the demand
+// curve's grip is 'demandShift'. Every number comes from compute().
+const LG_CEILING = {
+    hint: 'hintCeil',
+    control: 'ctrl',
+    draw(sim, rows, result, W, H, locked, prev) {
+        const tr = result.traces || [];
+        if (!tr[0] || !tr[2] || !tr[5]) throw new Error('no data');
+        const a = Number(tr[0].y[0]);                 // demand intercept: P = a − Q
+        const c = Number(tr[1].y[0]);                 // supply intercept: P = c + Q
+        const ctrl = Number(tr[2].y[0]);
+        const Qe = Number(tr[5].x[0]), Pe = Number(tr[5].y[0]);
+        const m = result.metrics || {};
+        const qd = Math.max(a - ctrl, 0), qs = Math.max(ctrl - c, 0);
+        const isCeiling = !!m.isCeiling;
+        const gap = Math.max(Number(m.gap) || 0, 0);
+        const ctlP = (sim.controls || []).find(k => k.id === 'ctrl') || { min: 20, max: 100, step: 5 };
+        const ctlD = (sim.controls || []).find(k => k.id === 'demandShift') || { min: -20, max: 20, step: 5 };
+        const shift = typeof simEngineState !== 'undefined' && isFinite(simEngineState.demandShift) ? simEngineState.demandShift : a - 100;
+        const narrow = W < 460;
+        const left = 52, top = narrow ? 66 : 44, bottom = 44, right = narrow ? 14 : 24;
+        const X0 = left, X1 = W - right, Y0 = H - bottom, Y1 = top;
+        const sx = lgScale(0, 100, X0, X1), sy = lgScale(0, 120, Y0, Y1);
+        const t = lgTicks(0, 100, narrow ? 4 : 5), ty = lgTicks(0, 120, 6);
+        const clipQ = q => Math.min(100, Math.max(0, q));
+        let s = `<rect class="lg-paper" x="${X0}" y="${Y1}" width="${X1 - X0}" height="${Y0 - Y1}"/>`;
+        s += `<g pointer-events="none">${lgGridY(sy, ty, X0, X1)}${lgGridX(sx, t, Y0, Y1)}</g>`;
+        s += lgAxisY(sy, X0, ty, v => lgNum(v, 0), lgT('price'), Y0, Y1);
+        s += lgAxisX(sx, Y0, t, v => lgNum(v, 0), '', X0, X1);
+        s += `<text class="lg-axis-title" x="${X1}" y="${Y0 + 36}" text-anchor="end">${lgEsc(lgT('qty'))}</text>`;
+        // Where the market would settle on its own.
+        s += `<g pointer-events="none"><line class="lg-guide" x1="${X0}" y1="${sy(Pe)}" x2="${sx(Qe)}" y2="${sy(Pe)}"/><line class="lg-guide" x1="${sx(Qe)}" y1="${sy(Pe)}" x2="${sx(Qe)}" y2="${Y0}"/></g>`;
+        // Ghost of the previous control line.
+        const pc = prev && prev.traces && prev.traces[2] ? Number(prev.traces[2].y[0]) : NaN;
+        if (isFinite(pc) && Math.abs(pc - ctrl) > 1e-9) s += `<line class="lg-ctrl-ghost" x1="${X0}" y1="${sy(pc)}" x2="${X1}" y2="${sy(pc)}" pointer-events="none"/>`;
+        // Supply, then demand (with its grip).
+        const qTop = Math.min(100, 120 - c);
+        s += `<line class="lg-supply" x1="${sx(0)}" y1="${sy(c)}" x2="${sx(qTop)}" y2="${sy(c + qTop)}" pointer-events="none"/>`;
+        s += `<text class="lg-curve-lab supply" x="${sx(qTop) - 12}" y="${sy(c + qTop) + 6}" text-anchor="end">S</text>`;
+        const dEnd = clipQ(a);
+        s += `<line class="lg-demand" x1="${sx(0)}" y1="${sy(a)}" x2="${sx(dEnd)}" y2="${sy(a - dEnd)}" pointer-events="none"/>`;
+        s += `<text class="lg-curve-lab demand" x="${sx(dEnd) - 12}" y="${sy(a - dEnd) - 4}" text-anchor="end">D</text>`;
+        // Gap between Qs and Qd on the control line.
+        const lo = Math.min(qd, qs), hi = Math.max(qd, qs);
+        const yc = sy(ctrl);
+        if (gap > 0.5) {
+            s += `<g class="lg-gap ${isCeiling ? 'short' : 'surp'}" pointer-events="none"><line x1="${sx(lo)}" y1="${yc}" x2="${sx(clipQ(hi))}" y2="${yc}"/>`;
+            s += `<line x1="${sx(lo)}" y1="${yc - 7}" x2="${sx(lo)}" y2="${yc + 7}"/><line x1="${sx(clipQ(hi))}" y1="${yc - 7}" x2="${sx(clipQ(hi))}" y2="${yc + 7}"/>`;
+            s += `<text x="${(sx(lo) + sx(clipQ(hi))) / 2}" y="${isCeiling ? yc + 22 : yc - 12}" text-anchor="middle">${lgEsc(`${lgT(isCeiling ? 'shortage' : 'surplus')} ${lgNum(gap, 0)}`)}</text></g>`;
+            s += `<circle class="lg-qdot demand" cx="${sx(clipQ(qd))}" cy="${yc}" r="5" pointer-events="none"/><circle class="lg-qdot supply" cx="${sx(clipQ(qs))}" cy="${yc}" r="5" pointer-events="none"/>`;
+            // Under a ceiling only Qs is sold; buyers would pay up to D(Qs) for it.
+            if (isCeiling && qs > 0) {
+                const bp = a - qs;
+                s += `<g class="lg-black" pointer-events="none"><line x1="${sx(qs)}" y1="${yc}" x2="${sx(qs)}" y2="${sy(bp)}"/><circle cx="${sx(qs)}" cy="${sy(bp)}" r="5"/>`;
+                s += `<text x="${sx(qs) + 8}" y="${sy(bp) - 6}">${lgEsc(`${lgT('blackMkt')} ₹${lgNum(bp, 0)}`)}</text></g>`;
+            }
+            if (!isCeiling && !narrow) s += `<text class="lg-gov-note" x="${(sx(lo) + sx(clipQ(hi))) / 2}" y="${yc - 28}" text-anchor="middle" pointer-events="none">${lgEsc(lgT('govBuys'))}</text>`;
+        }
+        s += `<circle class="lg-eqdot" cx="${sx(Qe)}" cy="${sy(Pe)}" r="6" pointer-events="none"/><text class="lg-eqlab" x="${sx(Qe)}" y="${sy(Pe) - 12}" text-anchor="middle" pointer-events="none">E</text>`;
+        // The government's price line, with a grip on the right.
+        const kind = Math.abs(ctrl - Pe) < 1e-9 ? 'atEq' : (isCeiling ? 'ceiling' : 'floor');
+        s += `<line class="lg-ctrl ${kind}" x1="${X0}" y1="${yc}" x2="${X1}" y2="${yc}" pointer-events="none"/>`;
+        const gx = X1 - 22;
+        s += `<g class="lg-handle lg-ctrl-grip${lgState.drag && lgState.drag.i === 0 ? ' is-dragging' : ''}" data-lg-i="0" tabindex="0" role="slider" aria-valuemin="${ctlP.min}" aria-valuemax="${ctlP.max}" aria-valuenow="${ctrl}" aria-label="${lgEsc(`${lgT(kind)} ₹${lgNum(ctrl, 0)}. ${lgT('ceilKeys')}`)}" transform="translate(${gx},${yc})">
+            <rect class="lg-hit" x="-${X1 - X0 - 22}" y="-18" width="${X1 - X0}" height="36"/><circle class="lg-grip-dot" r="11"/><path class="lg-grip-arrow" d="M0 -7 L4 -2 L-4 -2 Z M0 7 L4 2 L-4 2 Z"/></g>`;
+        // Demand grip at Q = 15 on the demand curve.
+        const dq = 15;
+        s += `<g class="lg-handle lg-demand-grip${lgState.drag && lgState.drag.i === 1 ? ' is-dragging' : ''}" data-lg-i="1" tabindex="0" role="slider" aria-valuemin="${ctlD.min}" aria-valuemax="${ctlD.max}" aria-valuenow="${shift}" aria-label="${lgEsc(`${lgT('demandHandle')}. ${lgT('ceilKeys')}`)}" transform="translate(${sx(dq)},${sy(a - dq)})">
+            <rect class="lg-hit" x="-22" y="-22" width="44" height="44"/><circle class="lg-grip-dot demand" r="9"/></g>`;
+        // Headline pills.
+        const pType = `${lgT(kind)} ₹${lgNum(ctrl, 0)}`;
+        const pGap = gap > 0.5 ? `${lgT(isCeiling ? 'shortage' : 'surplus')} = ${lgNum(gap, 0)} ${lgT('units')}` : lgT('noGap');
+        const pEq = `${lgT('eqm')} ₹${lgNum(Pe, 0)}, ${lgNum(Qe, 0)} ${lgT('units')}`;
+        if (narrow) {
+            s += lgPill(8, 16, pType, `ctl ${kind}`, 'start');
+            s += lgPill(W - 8, 16, pGap, gap > 0.5 ? (isCeiling ? 'short' : 'surp') : 'clear', 'end');
+            s += lgPill(8, 42, pEq, 'eq', 'start');
+        } else {
+            s += lgPill(X0, 20, pType, `ctl ${kind}`, 'start');
+            s += lgPill(X0 + 170, 20, pGap, gap > 0.5 ? (isCeiling ? 'short' : 'surp') : 'clear', 'start');
+            s += lgPill(W - 8, 20, pEq, 'eq', 'end');
+        }
+        const snap = (v, k) => Math.round(Math.min(k.max, Math.max(k.min, v)) / (k.step || 1)) * (k.step || 1);
+        return {
+            svg: s,
+            geom: {},
+            dragTo(i, p) {
+                const P = sy.invert(p.y);
+                if (!isFinite(P)) return null;
+                if (i === 0) return { ctrl: snap(P, ctlP) };
+                // Keep the grip on the curve: new a = P + 15.
+                return { demandShift: snap(P + dq - 100, ctlD) };
+            },
+            key(i, k) {
+                const ctl = i === 0 ? ctlP : ctlD, id = i === 0 ? 'ctrl' : 'demandShift', v = i === 0 ? ctrl : shift;
+                const st = ctl.step || 1;
+                if (k === 'ArrowUp' || k === 'ArrowRight') return { [id]: snap(v + st, ctl) };
+                if (k === 'ArrowDown' || k === 'ArrowLeft') return { [id]: snap(v - st, ctl) };
+                if (k === 'Home') return { [id]: ctl.min };
+                if (k === 'End') return { [id]: ctl.max };
+                return null;
+            }
+        };
+    }
+};
+
 const LIVE_GRAPHS = {
     'stats-correlation': LG_SCATTER,
     'stats-central-tendency': LG_DOTLINE,
     'stats-index-numbers': LG_PRICEBARS,
     'stats-data-organisation': LG_HISTO,
     'stats-data-presentation': LG_BARPIE,
-    'stats-dispersion': LG_SPREAD
+    'stats-dispersion': LG_SPREAD,
+    'micro-price-controls': LG_CEILING
 };
 
 function dataLabColLabelSafe(sim, c) {

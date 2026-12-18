@@ -2255,6 +2255,8 @@ require('./test-explainers.js')({ ok, SIMS });
 
 // Live (draggable) graphs for the Statistics labs, in a simulated page.
 require('./test-live-graph.js')({ ok });
+// Textbook pages (flipbook) and the Price Controls live graph.
+require('./test-flipbook.js')({ ok });
 
 console.log(`\n${checks} assertions run, ${failures} failed, ${warnings} warnings.`);
 if (failures > 0) {

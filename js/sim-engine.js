@@ -796,6 +796,15 @@ function buildControls(sim) {
         });
     });
 
+    // Textbook pages (js/flipbook.js), only for a lab that has a book: they
+    // sit above the sliders and open on the page the student last read.
+    if (typeof flipbookAvailable === 'function' && flipbookAvailable(sim)) {
+        const book = renderFlipbook(sim);
+        const first = panel.querySelector('.predict-card, .control-row');
+        panel.insertBefore(book, first || null);
+        flipbookRestore(sim);
+    }
+
     applyControlVisibility(sim);
     if (sim.predict) resetPredictCard(sim);
 }
@@ -1020,6 +1029,7 @@ function renderSimChart(sim) {
     }
 
     refreshChallenge(sim, result.metrics);
+    if (typeof flipbookOnUpdate === 'function') flipbookOnUpdate(sim, result.metrics);
 
     // Hand the SAME structured data just rendered into the readings panel
     // to Mima — never a re-derived version. See js/mima-context.js's header.
