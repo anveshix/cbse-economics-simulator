@@ -3265,3 +3265,41 @@ button.nav-logo:focus-visible { outline: 2px solid #6366f1; outline-offset: 4px;
    ~14px, hiding the draggable handles. Keep its natural size; the stage
    (.gl-shell) scrolls instead. */
 .gl-canvas-wrap { flex-shrink: 0; }
+
+/* ── Batch 2: Home hierarchy + mobile nav ───────────────────────
+   Living Economy hub: one scrolling row (snap) instead of a 3-row grid, so
+   the CBSE lab modules start on the first screen instead of ~1000px down. */
+.life-hub .life-grid {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+.life-hub .life-card { flex: 0 0 232px; scroll-snap-align: start; }
+.life-hub .life-hub-sub { margin-bottom: 12px; }
+
+/* Nav: keep logo + chips on ONE row at phone widths. */
+@media (max-width: 480px) {
+  #main-nav { padding: 8px 12px; gap: 6px; flex-wrap: nowrap; }
+  .xp-star { display: none; }
+  .icon-btn { width: 40px; }
+  .nav-right { gap: 6px; }
+  .nav-logo { font-size: 16px; gap: 6px; }
+  .logo-mark { font-size: 18px; }
+  .xp-chip, .level-chip { padding-left: 8px; padding-right: 8px; }
+  .lang-toggle-btn { width: auto; padding: 0 8px; font-size: 12px; }
+}
+
+/* Toolbar: filters wrap on their own line; Collapse All stays one line tall. */
+.panel-toolbar { flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.panel-toolbar-btn { align-self: flex-start; white-space: nowrap; }
+.class-filter-bar { flex-wrap: wrap; }
+@media (max-width: 480px) {
+  .xp-chip, .level-chip, .lang-toggle-btn { white-space: nowrap; flex-shrink: 0; }
+  .nav-logo { min-width: 0; font-size: 15px; }
+  .logo-mark { display: none; }
+  .nav-right { flex-shrink: 0; }
+}

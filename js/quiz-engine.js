@@ -280,6 +280,41 @@ const quizMachine = createMachine({
 // Keep the legacy derived fields true after every transition.
 quizMachine.subscribe(state => { quizState.answered = state === 'answered' || state === 'results'; });
 
+// Keyboard access for the quiz dialog: Esc closes, Tab stays inside, and focus
+// returns to whatever opened it (the "Take the Quiz" button) on close.
+(function quizFocusManagement() {
+    let opener = null;
+    let isOpen = false;
+    const focusables = () => Array.from(document.querySelectorAll(
+        '#quiz-overlay button:not([disabled]):not(.hidden), #quiz-overlay [tabindex]:not([tabindex="-1"])'
+    )).filter(el => el.offsetParent !== null);
+    function onKey(e) {
+        if (e.key === 'Escape') { e.preventDefault(); closeQuiz(); return; }
+        if (e.key !== 'Tab') return;
+        const items = focusables();
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (!document.getElementById('quiz-overlay').contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    quizMachine.subscribe(state => {
+        const nowOpen = state !== 'closed';
+        if (nowOpen && !isOpen) {
+            opener = document.activeElement;
+            document.addEventListener('keydown', onKey);
+            const btn = document.getElementById('quiz-close-btn');
+            // The overlay is un-hidden after this transition fires, so focus next tick.
+            if (btn) setTimeout(() => btn.focus(), 0);
+        } else if (!nowOpen && isOpen) {
+            document.removeEventListener('keydown', onKey);
+            if (opener && typeof opener.focus === 'function' && document.contains(opener)) opener.focus();
+            opener = null;
+        }
+        isOpen = nowOpen;
+    });
+})();
+
 // Leaving the sim closes its quiz.
 if (typeof onSimLeave === 'function') onSimLeave(() => closeQuiz());
 
