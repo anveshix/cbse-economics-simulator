@@ -383,6 +383,7 @@ function recomputeDataLab(sim, rebuildTable) {
     const drewLive = typeof renderLiveGraph === 'function' && renderLiveGraph(sim, overlay, cleanRows, result);
     if (!drewLive && typeof Plotly !== 'undefined') {
         const shown = typeof localizeChart === 'function' ? localizeChart(sim, result.traces || [], layout) : { traces: result.traces || [], layout };
+        if (typeof fitPlotlyLayout === 'function') fitPlotlyLayout(shown.layout, shown.traces, overlay);
         Plotly.react(overlay, shown.traces, shown.layout, { displayModeBar: false, responsive: true }).catch(() => {});
     }
     const dragging = typeof lgDragging !== 'undefined' && lgDragging;

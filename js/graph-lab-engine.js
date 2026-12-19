@@ -64,7 +64,7 @@
 // screen. See CLAUDE.md.
 // ══════════════════════════════════════════════════════════════
 
-const GL_PAD = { t: 26, r: 92, b: 62, l: 78 };
+const GL_PAD = { t: 26, r: 118, b: 62, l: 78 };
 const GL_W = 880;
 const GL_H = 430;
 
@@ -136,10 +136,14 @@ function glEsc(s) {
 function glAxes(cfg, s) {
     const x0 = s.sx(cfg.x.min), y0 = s.sy(cfg.y.min);
     const xEnd = GL_W - GL_PAD.r + 26, yEnd = GL_PAD.t - 14;
+    // When the y-range dips below zero (Saving is negative below break-even) the
+    // horizontal axis belongs at y = 0, where the origin O is — not at the bottom
+    // of the plot, where it would read as "Saving = −100".
+    const yZero = cfg.y.min < 0 && cfg.y.max > 0 ? s.sy(0) : y0;
     return `
-    <line class="gl-axis" x1="${x0}" y1="${y0}" x2="${xEnd}" y2="${y0}" marker-end="url(#gl-axis-arrow)"></line>
+    <line class="gl-axis" x1="${x0}" y1="${yZero}" x2="${xEnd}" y2="${yZero}" marker-end="url(#gl-axis-arrow)"></line>
     <line class="gl-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${yEnd}" marker-end="url(#gl-axis-arrow)"></line>
-    <text class="gl-origin" x="${x0 - 13}" y="${y0 + 17}">O</text>
+    <text class="gl-origin" x="${x0 - 13}" y="${yZero + 17}">O</text>
     <text class="gl-axis-title" x="${(x0 + xEnd) / 2}" y="${y0 + 44}" text-anchor="middle">${glEsc(glDiagramText(cfg.x.label))}</text>
     <text class="gl-axis-title" x="${x0 - 50}" y="${(y0 + yEnd) / 2}" text-anchor="middle"
           transform="rotate(-90 ${x0 - 50} ${(y0 + yEnd) / 2})">${glEsc(glDiagramText(cfg.y.label))}</text>`;
@@ -151,11 +155,23 @@ function glCurve(c, s) {
     const d = pts.map((p, i) => `${i ? 'L' : 'M'} ${s.sx(p[0]).toFixed(1)} ${s.sy(p[1]).toFixed(1)}`).join(' ');
     const last = pts[pts.length - 1];
     const at = c.labelAt === 'start' ? pts[0] : last;
-    const lx = s.sx(at[0]) + (c.labelDx || 8);
-    const ly = s.sy(at[1]) + (c.labelDy || -6);
+    let lx = s.sx(at[0]) + (c.labelDx || 8);
+    let ly = s.sy(at[1]) + (c.labelDy || -6);
+    let anchor = '';
+    // A label too wide for the right-hand margin ("D (forex demand)") would run off
+    // the diagram or be struck through by its own curve. Right-align it to the end
+    // of the curve instead, on the side the curve is NOT on.
+    if (c.label && !c.labelDx && !c.labelDy && c.labelAt !== 'start' && pts.length > 1) {
+        const room = GL_W - 6 - s.sx(at[0]);
+        if (String(glDiagramText(c.label)).length * 6.6 > room) {
+            const prev = pts[pts.length - 2];
+            const rising = s.sy(last[1]) < s.sy(prev[1]);
+            lx = s.sx(at[0]) - 4; ly = s.sy(at[1]) + (rising ? -10 : 18); anchor = ' text-anchor="end"';
+        }
+    }
     const dash = c.dash ? ` stroke-dasharray="${c.dash}"` : '';
     const label = c.label
-        ? `<text class="gl-curve-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${c.color}">${glEsc(glDiagramText(c.label))}</text>` : '';
+        ? `<text class="gl-curve-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}"${anchor} fill="${c.color}">${glEsc(glDiagramText(c.label))}</text>` : '';
     return `<path class="gl-curve" d="${d}" stroke="${c.color}" stroke-width="${c.width || 2.8}"${dash}
              opacity="${c.opacity == null ? 1 : c.opacity}"></path>${label}`;
 }
@@ -228,12 +244,19 @@ function glArrow(a, s) {
 // The grab target. Deliberately larger than it looks (an invisible fat
 // hit-circle under a small visible ring) so it works with a finger on a
 // phone, not just a mouse.
+function glAriaValue(h) {
+    const v = ((glSim && glSim.graphLab && glSim.graphLab.vars) || []).find(x => x.id === h.bind);
+    const now = typeof glState !== 'undefined' && glState ? glState[h.bind] : undefined;
+    if (!v || typeof now !== 'number') return '';
+    return ` aria-valuenow="${now}" aria-valuemin="${v.min}" aria-valuemax="${v.max}"`;
+}
+
 function glHandle(h, s) {
     const px = s.sx(h.x), py = s.sy(h.y);
     const col = h.color || '#7c3aed';
     const cls = 'gl-handle' + (h.axis === 'y' ? ' gl-handle--y' : ' gl-handle--x');
     return `<g class="${cls}" data-handle="${glEsc(h.id)}" tabindex="0" role="slider"
-               aria-label="${glEsc(glDiagramText(h.hint) || h.id)}" transform="translate(${px.toFixed(1)},${py.toFixed(1)})">
+               aria-label="${glEsc(glDiagramText(h.hint) || h.id)}"${glAriaValue(h)} transform="translate(${px.toFixed(1)},${py.toFixed(1)})">
         <circle class="gl-handle-hit" r="24"></circle>
         <circle class="gl-handle-halo" r="13" stroke="${col}"></circle>
         <circle class="gl-handle-dot" r="7" fill="${col}"></circle>
@@ -480,14 +503,55 @@ function glWireHandles(svg, handles, s) {
     });
 }
 
+// Curve and point labels are placed at the end of their curve, so they could run
+// off the right edge ("S = −C̄ + (1−b)Y", "D (forex demand)") or stack on top of
+// each other (AC / AVC / MC finish within a few pixels). After drawing, measure
+// the real text boxes: pull each one back inside the diagram, then nudge any that
+// still overlap an earlier label downward. Positions only — no economics.
+function glDeclutterLabels(svg) {
+    if (!svg || typeof svg.querySelectorAll !== 'function') return;
+    const labels = Array.from(svg.querySelectorAll('.gl-curve-label, .gl-point-label, .gl-point-sub'));
+    if (!labels.length) return;
+    const minX = GL_PAD.l + 4, maxX = GL_W - 6, minY = GL_PAD.t + 10, maxY = GL_H - GL_PAD.b - 4;
+    const placed = [];
+    labels.sort((a, b) => (parseFloat(a.getAttribute('y')) || 0) - (parseFloat(b.getAttribute('y')) || 0));
+    labels.forEach(t => {
+        let box;
+        try { box = t.getBBox(); } catch { return; }
+        if (!box || !box.width) return;
+        let x = parseFloat(t.getAttribute('x')) || 0, y = parseFloat(t.getAttribute('y')) || 0;
+        if (box.x + box.width > maxX) x -= (box.x + box.width) - maxX;
+        if (box.x < minX) x += minX - box.x;
+        let top = box.y + (y - parseFloat(t.getAttribute('y')));
+        const dx = x - (parseFloat(t.getAttribute('x')) || 0);
+        for (let i = 0; i < 6; i++) {
+            const r = { l: box.x + dx - 1, r: box.x + dx + box.width + 1, t: top - 1, b: top + box.height + 1 };
+            const hit = placed.find(p => r.l < p.r && r.r > p.l && r.t < p.b && r.b > p.t);
+            if (!hit) break;
+            const shift = hit.b - r.t + 1;
+            y += shift; top += shift;
+        }
+        if (top + box.height > maxY + 14) { const back = top + box.height - (maxY + 14); y -= back; top -= back; }
+        if (top < minY - 10) { y += (minY - 10) - top; top = minY - 10; }
+        t.setAttribute('x', x.toFixed(1)); t.setAttribute('y', y.toFixed(1));
+        placed.push({ l: box.x + dx, r: box.x + dx + box.width, t: top, b: top + box.height });
+    });
+}
+
+// Concept layers (read-only view filter over the model's own output —
+// nothing is computed here): curves are always drawn; the equilibrium /
+// reading points and the shift arrows can be peeled away so a learner
+// meets the bare curves first, then adds each layer of the concept.
+const glLayers = { points: true, arrows: true };
+
 function glSvgBody(m, s, cfg) {
     return [
         glDefs(),
         `<rect class="gl-plot-bg" x="${GL_PAD.l}" y="${GL_PAD.t}" width="${s.pw}" height="${s.ph}"></rect>`,
         glAxes(cfg, s),
         (m.curves || []).map(c => glCurve(c, s)).join(''),
-        (m.arrows || []).map(a => glArrow(a, s)).join(''),
-        (m.points || []).map(p => glPoint(p, s, cfg)).join(''),
+        glLayers.arrows ? (m.arrows || []).map(a => glArrow(a, s)).join('') : '',
+        glLayers.points ? (m.points || []).map(p => glPoint(p, s, cfg)).join('') : '',
         (m.handles || []).map(h => glHandle(h, s)).join('')
     ].join('');
 }
@@ -534,7 +598,7 @@ function glGlideSvg(sim, svg, from, finalBody, handles, s) {
     const keys = (cfg.vars || []).map(v => v.id).filter(k =>
         typeof from[k] === 'number' && typeof to[k] === 'number' &&
         isFinite(from[k]) && isFinite(to[k]) && from[k] !== to[k]);
-    const settle = () => { svg.innerHTML = finalBody; glWireHandles(svg, handles, s); };
+    const settle = () => { svg.innerHTML = finalBody; glDeclutterLabels(svg); glWireHandles(svg, handles, s); };
     if (!keys.length || !glMotionOK() || typeof requestAnimationFrame !== 'function') { settle(); return; }
 
     const t0 = performance.now();
@@ -589,12 +653,16 @@ function glRender(sim, syncChips, opts) {
     let host = overlay.querySelector('.gl-shell');
     if (!host) {
         overlay.innerHTML = `<div class="gl-shell">
-            <div class="gl-canvas-wrap"><svg class="gl-svg" viewBox="0 0 ${GL_W} ${GL_H}" preserveAspectRatio="xMidYMid meet" role="img"></svg></div>
+            <div class="gl-canvas-wrap"><svg class="gl-svg" viewBox="0 0 ${GL_W} ${GL_H}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Economics diagram. Drag the handles, or focus a handle and use the arrow keys."></svg></div>
             <div class="gl-verdict-host" id="gl-verdict-host"></div>
             <div class="gl-var-strip" id="gl-var-strip"></div>
             <div class="gl-strip-foot">
                 <span class="gl-strip-hint">${tEngine('gl.dragHint', '✋ Drag the ● handles on the diagram, or scrub a chip below — both move the same variable.')}</span>
                 <span class="gl-strip-actions">
+                    <span class="gl-layers" role="group" aria-label="${tEngine('gl.layers', 'Diagram layers')}">
+                        <label class="gl-layer"><input type="checkbox" id="gl-layer-points" checked> ${tEngine('gl.layerPoints', 'Points (बिंदु)')}</label>
+                        <label class="gl-layer"><input type="checkbox" id="gl-layer-arrows" checked> ${tEngine('gl.layerArrows', 'Shifts (खिसकाव)')}</label>
+                    </span>
                     <button type="button" class="gl-ghost-btn" id="gl-ghost-btn"></button>
                     <button type="button" class="gl-reset-btn" id="gl-reset-btn">${tEngine('engine.reset', '↺ Reset')}</button>
                 </span>
@@ -607,6 +675,11 @@ function glRender(sim, syncChips, opts) {
             (cfg.vars || []).forEach(v => { glState[v.id] = v.value; });
             glSnapshot = Object.assign({}, glState);
             glRender(sim, true, { glideFrom: from });
+        });
+        [['points', '#gl-layer-points'], ['arrows', '#gl-layer-arrows']].forEach(([k, sel]) => {
+            const cb = host.querySelector(sel);
+            cb.checked = glLayers[k];
+            cb.addEventListener('change', () => { glLayers[k] = cb.checked; glRender(sim, false); });
         });
         const gb = host.querySelector('#gl-ghost-btn');
         gb.addEventListener('click', () => { glShowGhost = !glShowGhost; glRender(sim, false); });
@@ -631,6 +704,7 @@ function glRender(sim, syncChips, opts) {
         glGlideSvg(sim, svg, glideFrom, svgBody, m.handles || [], s);
     } else {
         svg.innerHTML = svgBody;
+        glDeclutterLabels(svg);
         glWireHandles(svg, m.handles || [], s);
     }
 

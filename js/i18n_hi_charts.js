@@ -54,7 +54,7 @@ const CHART_I18N_HI = {
     ],
     'micro-consumer-equilibrium': [
         ['Marginal Utility (in ₹)', 'सीमांत उपयोगिता (₹ में)'],
-        ['(TU at its maximum — the stop only if the good were free)', '(TU अधिकतम — रुकने का बिंदु केवल तब, जब वस्तु मुफ़्त हो)'],
+        ['(TU at its maximum — you would stop here only if the good were free)', '(TU अधिकतम — रुकने का बिंदु केवल तब, जब वस्तु मुफ़्त हो)'],
         ['Zero Utility', 'शून्य उपयोगिता'], ['Units Consumed', 'उपभोग की गई इकाइयाँ'],
         ['Marginal Utility (₹ worth)', 'सीमांत उपयोगिता (₹ मूल्य)'], ['Equi-Marginal Equilibrium', 'सम-सीमांत संतुलन'],
         ['Your', 'आपका'], ['Units of X purchased', 'खरीदी गई X की इकाइयाँ'], ['Marginal Utility per Rupee', 'प्रति रुपया सीमांत उपयोगिता']
@@ -139,7 +139,7 @@ const CHART_I18N_HI = {
     ],
     'macro-propensity': [['Fitted Consumption Line', 'आसंजित उपभोग रेखा']],
     'ied-comparison-neighbours': [
-        ['GDP Growth Rate', 'GDP संवृद्धि दर'], ['right axis', 'दायाँ अक्ष'], ['Agriculture Share of GDP', 'GDP में कृषि का हिस्सा'],
+        ['GDP Growth Rate', 'GDP संवृद्धि दर'], ['Value (% or HDI × 100)', 'मान (% या HDI × 100)'], ['Agriculture Share of GDP', 'GDP में कृषि का हिस्सा'],
         ['Country', 'देश'], ['Agriculture Share', 'कृषि का हिस्सा']
     ]
 };

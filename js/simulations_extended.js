@@ -105,7 +105,7 @@ if (typeof SIMS !== 'undefined') {
                         { x: qs, y: mus, mode: 'lines', name: 'Marginal Utility (in ₹)', line: { color: '#2563eb', width: 3 } },
                         { x: [0, 20], y: [P, P], mode: 'lines', name: `Price = ₹${P}`, line: { color: '#dc2626', width: 2.5, dash: 'dash' } },
                         { x: [Qstar], y: [P], mode: 'markers', name: 'Equilibrium (MU = Price)', marker: { color: '#16a34a', size: 13, symbol: 'star' } },
-                        { x: [20], y: [0], mode: 'markers', name: 'MU = 0 (TU at its maximum — the stop only if the good were free)', marker: { color: '#94a3b8', size: 9 } },
+                        { x: [20], y: [0], mode: 'markers', name: 'MU = 0 (TU at its maximum — you would stop here only if the good were free)', marker: { color: '#94a3b8', size: 9 } },
                         { x: [Q], y: [MU], mode: 'markers', name: 'Current MU', marker: { color: '#ef4444', size: 10 } },
                         { x: qs, y: qs.map(() => 0), mode: 'lines', name: 'Zero Utility', line: { color: '#9ca3af', dash: 'dot' }, showlegend: false }
                     ],
@@ -484,7 +484,7 @@ if (typeof SIMS !== 'undefined') {
                         }
                     ],
                     layout: {
-                        xaxis: { title: 'Budget Component' }, yaxis: { title: '₹ Billion', range: [0, deficitTop * 1.25] }, showlegend: false,
+                        xaxis: { title: 'Budget Component', range: [-0.5, 5.5] }, yaxis: { title: '₹ Billion', range: [0, deficitTop * 1.25] }, showlegend: false,
                         // The Fiscal Deficit is the syllabus's own named headline
                         // number — drawing it as a visible bracket between the two
                         // TOTAL bars (not just the four components) is the same
@@ -496,7 +496,7 @@ if (typeof SIMS !== 'undefined') {
                             line: { color: '#7c3aed', width: 5 }
                         }] : [],
                         annotations: fiscalDeficit > 0.5 ? [{
-                            x: 'Total Receipts (excl. borrowing)', xshift: 60, y: deficitTop * 1.1, yshift: 14, showarrow: false,
+                            x: 'Total Expenditure', xanchor: 'right', xshift: 24, y: deficitTop * 1.1, yshift: 14, showarrow: false,
                             text: `Fiscal Deficit: ₹${fmt(fiscalDeficit, 0)}B`, font: { color: '#7c3aed', size: 13 }
                         }] : []
                     },

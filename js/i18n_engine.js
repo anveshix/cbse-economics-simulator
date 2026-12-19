@@ -77,6 +77,7 @@ if (typeof globalThis.I18N_HI === 'undefined') {
         'quiz.incorrect': '❌ यह सही नहीं है।',
 
         'profile.title': 'मेरी प्रोफ़ाइल',
+        'profile.badgesEmpty': 'आपके अर्जित बैज यहाँ दिखेंगे।',
         'profile.nameDefault': 'अर्थशास्त्री',
         'profile.levelText': 'स्तर 1 — नौसिखिया',
         'profile.xpLabel': 'अगले स्तर के लिए 0 / 500 XP',
@@ -115,6 +116,10 @@ if (typeof globalThis.I18N_HI === 'undefined') {
         'gl.ownPrice': 'स्वयं की कीमत → वक्र पर संचलन (movement)',
         'gl.nonPrice': 'अन्य निर्धारक → वक्र का खिसकना (shift)',
         'gl.dragHint': '✋ आरेख पर ● हैंडल खींचें, या नीचे किसी चिप को खिसकाएँ — दोनों एक ही चर को बदलते हैं।',
+        'gl.layers': 'आरेख की परतें',
+        'gl.layerPoints': 'बिंदु',
+        'gl.layerArrows': 'खिसकाव',
+
         'gl.ghostOn': '👻 मूल वक्र: चालू',
         'gl.ghostOff': '👻 मूल वक्र: बंद',
         'gl.scenarios': '🎬 पाठ्यपुस्तक परिदृश्य',

@@ -33,7 +33,7 @@ function savePanelCollapsed(key, collapsed) {
 
 function setPanelCollapsed(panelEl, headerEl, key, collapsed) {
     panelEl.classList.toggle('collapsed', collapsed);
-    if (headerEl) headerEl.setAttribute('aria-expanded', String(!collapsed));
+    if (headerEl) (headerEl._ariaTarget || headerEl).setAttribute('aria-expanded', String(!collapsed));
     savePanelCollapsed(key, collapsed);
 }
 
@@ -47,7 +47,22 @@ function initPanelCollapse(panelEl, headerEl, key, defaultCollapsed) {
     if (!panelEl || !headerEl) return;
     let collapsed = loadPanelCollapsed(key, defaultCollapsed);
     panelEl.classList.toggle('collapsed', collapsed);
-    headerEl.setAttribute('aria-expanded', String(!collapsed));
+    // A header that holds its own buttons (e.g. "Reset") must not itself be a
+    // role=button — interactive controls cannot nest. The chevron becomes the
+    // keyboard/screen-reader toggle instead; a mouse click anywhere still toggles.
+    if (!headerEl._ariaTarget) {
+        headerEl._ariaTarget = headerEl;
+        if (headerEl.querySelector && headerEl.querySelector('button, a[href], input, select, textarea')) {
+            const chev = headerEl.querySelector('.panel-chevron');
+            headerEl.removeAttribute('role'); headerEl.removeAttribute('tabindex'); headerEl.removeAttribute('aria-expanded');
+            if (chev) {
+                chev.setAttribute('role', 'button'); chev.setAttribute('tabindex', '0');
+                chev.setAttribute('aria-label', 'Expand or collapse this panel'); chev.removeAttribute('aria-hidden');
+                headerEl._ariaTarget = chev;
+            }
+        }
+    }
+    headerEl._ariaTarget.setAttribute('aria-expanded', String(!collapsed));
     if (headerEl.dataset.collapseWired === '1') return;
     headerEl.dataset.collapseWired = '1';
     const toggle = () => {
@@ -55,8 +70,8 @@ function initPanelCollapse(panelEl, headerEl, key, defaultCollapsed) {
         setPanelCollapsed(panelEl, headerEl, key, collapsed);
     };
     headerEl.addEventListener('click', toggle);
-    headerEl.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    headerEl._ariaTarget.addEventListener('keydown', (e) => {
+        if (e.target === headerEl._ariaTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); }
     });
 }
 

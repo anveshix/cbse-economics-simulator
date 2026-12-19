@@ -3256,7 +3256,7 @@ button.nav-logo:focus-visible { outline: 2px solid #6366f1; outline-offset: 4px;
 @media (max-width: 480px) {
   #main-nav { gap: 8px; }
   .logo-sub { display: none; }
-  .site-footer { padding: 20px 16px; }
+  .site-footer, .site-footer--flush { padding: 20px 16px 20px 16px; }
 }
 
 /* B1. Graph Labs: the diagram is the lesson, so it must never be squeezed
@@ -3303,3 +3303,61 @@ button.nav-logo:focus-visible { outline: 2px solid #6366f1; outline-offset: 4px;
   .logo-mark { display: none; }
   .nav-right { flex-shrink: 0; }
 }
+
+/* ── Profile + quiz audit ───────────────────────────────────────
+   Footer text was flush against the screen edge on Profile and sat under
+   the floating tutor button; the empty achievements card had no message. */
+.site-footer, .site-footer--flush { padding-left: 28px; padding-right: 88px; }
+.all-badges-grid > .empty-hint { grid-column: 1 / -1; margin: 4px 0 0; }
+.quiz-close-btn { min-width: 36px; min-height: 36px; }
+
+/* Charts on phones need room for a wrapped legend + labelled axes. */
+@media (max-width: 900px) {
+  #screen-sim:not(.screen-sim-graphlab) .canvas-shell { min-height: 420px; }
+}
+
+/* Top-bar actions (Save PNG / SVG / Assign / Projector / XP) wrap instead of
+   pushing the page wider than the phone. */
+.sim-topbar-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; }
+@media (max-width: 640px) { .sim-topbar-actions { flex-basis: 100%; justify-content: flex-start; } }
+
+/* ── Graph Labs: legible, never clipped ──────────────────────────
+   Desktop cockpit: the stage used to be squeezed to the window height, which
+   cut the diagram's x-axis off on ~720px-tall screens. The diagram + verdict +
+   variable strip now keep their full height and the LEFT COLUMN scrolls. */
+@media (min-width: 961px) {
+  #screen-sim.screen-sim-graphlab .sim-left { overflow-y: auto; }
+  #screen-sim.screen-sim-graphlab .canvas-shell { flex: 0 0 auto; min-height: 800px; }
+}
+/* Phones: the diagram is drawn on an 880-unit canvas; squeezed into ~330px its
+   labels shrank to ~5px. Keep it at a readable minimum width and let the wrapper
+   scroll sideways. Handles keep touch-action:none so dragging them still drags. */
+@media (max-width: 640px) {
+  .gl-canvas-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .gl-svg { min-width: 640px; touch-action: pan-x pan-y pinch-zoom; }
+  .gl-handle, .gl-handle * { touch-action: none; }
+}
+
+/* Circular flow of income: a fixed 500x390 drawing. Give it a stage tall enough
+   that its labels are readable; on phones keep a readable width and scroll sideways. */
+@media (min-width: 961px) {
+  #screen-sim.screen-sim-flow .sim-left { overflow-y: auto; }
+  #screen-sim.screen-sim-flow .canvas-shell { flex: 0 0 auto; min-height: 560px; }
+}
+@media (max-width: 900px) {
+  #screen-sim.screen-sim-flow .canvas-shell { min-height: 440px; }
+}
+@media (max-width: 640px) {
+  .screen-sim-flow #sim-dom-overlay { overflow-x: auto; }
+  .screen-sim-flow .flow-diagram { min-width: 520px; }
+}
+
+/* a11y contrast (WCAG AA 4.5:1) for small indigo/grey text */
+.panel-toolbar-btn, .reset-btn, .control-number, #datalab-reset, #home-collapse-toggle, #sim-collapse-toggle { color: #4338ca; }
+.logo-sub { color: #475569; }
+.collapsible-header .panel-chevron[role="button"] { cursor: pointer; }
+.collapsible-header .panel-chevron[role="button"]:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+
+.gl-layers { display: inline-flex; gap: 10px; align-items: center; margin-right: 6px; }
+.gl-layer { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; font-weight: 600; color: var(--text2, #334155); cursor: pointer; min-height: 32px; }
+.gl-layer input { width: 16px; height: 16px; accent-color: #4f46e5; }
