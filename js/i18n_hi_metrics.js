@@ -22,6 +22,9 @@
             g: 'सरकारी व्यय (G)', nx: 'निवल निर्यात (X − M)', taxes: 'कर (T)', exportsVal: 'निर्यात (X)',
             imports: 'आयात (M)', totalInjections: 'कुल इंजेक्शन', totalLeakages: 'कुल लीकेज', gdpExp: 'GDP (व्यय विधि)'
         },
+        'macro-money-supply': { currencyPublic: 'जनता के पास करेंसी', ndd: 'निवल माँग जमा', moneySupply: 'मुद्रा पूर्ति' },
+        'macro-reserve-instruments': { lendable: 'बैंकों के पास उधार योग्य निधि', multiplier: 'साख गुणक', omoEffect: 'OMO से मुद्रा पूर्ति में संभावित परिवर्तन', loanPer1000: '₹1,000 की जमानत पर ऋण' },
+        'macro-policy-rates': { reverse: 'रिवर्स रेपो दर', bankRate: 'बैंक दर', lending: 'बैंक की उधार दर', loanCost: '₹10 लाख के ऋण पर वार्षिक ब्याज', parkEarn: 'RBI के पास ₹100 करोड़ पर वार्षिक कमाई', borrowCost: 'RBI से ₹100 करोड़ उधार पर वार्षिक ब्याज' },
         'macro-aggregates': { gdpMP: 'बाज़ार कीमत पर GDP', gnpMP: 'बाज़ार कीमत पर GNP', ndpMP: 'बाज़ार कीमत पर NDP', nnpMP: 'बाज़ार कीमत पर NNP', gdpFC: 'साधन लागत पर GDP', nnpFC: 'साधन लागत पर NNP (राष्ट्रीय आय)' },
         'macro-multiplier': {
             k: 'व्यय गुणक (k)', kt: 'कर गुणक (kt)', dySpending: 'व्यय से ΔY', dyTax: 'कर से ΔY', Y0: 'पुरानी संतुलन आय', Y1: 'नई संतुलन आय'
@@ -34,7 +37,7 @@
         'micro-producer-costs': { qStar: 'न्यूनतम-AC उत्पादन (Q*)', acStar: 'न्यूनतम बिंदु पर AC', phase: 'अवस्था (साधन के प्रतिफल)' },
         'micro-price-controls': { gap: 'कमी / अधिशेष', traded: 'वास्तव में बेची-खरीदी गई मात्रा' },
         'micro-market-structures': { P: 'बाज़ार कीमत', Q: 'बाज़ार मात्रा', N: 'फ़र्मों की संख्या' },
-        'macro-money-creation': { totalMoney: 'कुल सृजित मुद्रा' },
+        'macro-money-creation': { totalMoney: 'कुल सृजित मुद्रा', creditCreated: 'सृजित साख (ऋण)' },
         'macro-govt-budget': { revenueDeficit: 'राजस्व घाटा', fiscalDeficit: 'राजकोषीय घाटा', primaryDeficit: 'प्राथमिक घाटा' },
         'macro-forex': { P: 'विनिमय दर (₹/$)', Q: 'व्यापारित US$ की मात्रा' },
         'macro-inflation-gap': {

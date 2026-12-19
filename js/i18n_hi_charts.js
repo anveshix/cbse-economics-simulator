@@ -178,6 +178,20 @@ const CHART_I18N_HI = {
     'macro-national-income-methods': [
         ['Value Added Method', 'मूल्य वर्धित विधि'], ['Income Method', 'आय विधि'], ['Method', 'विधि']
     ],
+    'macro-money-supply': [
+        ['Items', 'मदें'], ['Currency issued', 'जारी करेंसी'], ['Cash in bank vaults (not counted)', 'बैंक तिजोरी में नकद (गिना नहीं जाता)'], ['Currency held by the public', 'जनता के पास करेंसी'],
+        ['Demand deposits (gross)', 'माँग जमा (सकल)'], ['Inter-bank deposits (not counted)', 'अंतर-बैंक जमा (गिनी नहीं जाती)'], ['Net demand deposits', 'निवल माँग जमा'], ['Money supply', 'मुद्रा पूर्ति'],
+        ['Component', 'घटक'], ['Amount (₹ crore)', 'राशि (₹ करोड़)']
+    ],
+    'macro-reserve-instruments': [
+        ['Baseline (CRR 4%, SLR 18%, no OMO, margin 25%)', 'आधार-रेखा (CRR 4%, SLR 18%, OMO नहीं, सीमांत आवश्यकता 25%)'], ['With your settings', 'आपकी सेटिंग के साथ'],
+        ['Lendable funds with banks (₹ crore)', 'बैंकों के पास उधार योग्य निधि (₹ करोड़)'], ['Potential money-supply change from OMO (₹ crore)', 'OMO से मुद्रा पूर्ति में संभावित परिवर्तन (₹ करोड़)'],
+        ['Loan against ₹1,000 collateral (₹)', '₹1,000 की जमानत पर ऋण (₹)'], ['Measure', 'माप'], ['Amount', 'राशि']
+    ],
+    'macro-policy-rates': [
+        ['Baseline (repo 6.5%)', 'आधार-रेखा (रेपो 6.5%)'], ['With your settings', 'आपकी सेटिंग के साथ'], ['Reverse repo rate', 'रिवर्स रेपो दर'], ['Repo rate', 'रेपो दर'],
+        ['Bank rate', 'बैंक दर'], ['Bank lending rate', 'बैंक की उधार दर'], ['Interest rate (% per year)', 'ब्याज दर (% प्रति वर्ष)'], ['Rate', 'दर']
+    ],
     'macro-aggregates': [
         ['Aggregates', 'समुच्चय'], ['GDP at market price', 'बाज़ार कीमत पर GDP'], ['GNP at market price', 'बाज़ार कीमत पर GNP'], ['NDP at market price', 'बाज़ार कीमत पर NDP'],
         ['NNP at market price', 'बाज़ार कीमत पर NNP'], ['GDP at factor cost', 'साधन लागत पर GDP'], ['NNP at factor cost (National Income)', 'साधन लागत पर NNP (राष्ट्रीय आय)'],
