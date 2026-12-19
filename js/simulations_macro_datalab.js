@@ -770,5 +770,198 @@ if (typeof SIMS !== 'undefined') {
                 check(state, metrics) { return !!metrics && metrics.debt10 < state.debt0; }
             }
         }
+        ,{
+            id: 'macro-bop-classify',
+            module: 'macro',
+            title: 'Balance of Payments: Classify the Transaction',
+            desc: 'Decide which BoP account each transaction belongs to — current or capital — whether it is a credit or a debit, and whether it is a visible or an invisible item.',
+            class: 'XII', part: 'A', unit: 5, unitTitle: 'Balance of Payments', topicLabel: 'BoP: Classifying Transactions',
+            syllabusIds: ['XII-A-U5-BOP'],
+            mode: 'explorer',
+            concept: '<p>The <b>balance of payments (BoP)</b> is a systematic record of all economic transactions between the residents of a country and the rest of the world during a year. It has two main accounts.</p><p>The <b>current account</b> records trade in goods (<b>visible</b> items), trade in services such as software, tourism, banking and shipping (<b>invisible</b> items), income from investment, and <b>unilateral transfers</b> such as remittances and gifts. The <b>capital account</b> records flows of capital: foreign direct investment, portfolio investment, external borrowing and lending, and changes in official reserves.</p><p>A transaction that brings foreign exchange into the country is a <b>credit</b> (+); one that sends it out is a <b>debit</b> (−).</p>',
+            formulas: ['Balance of trade = Exports of goods − Imports of goods', 'Current account = Balance of trade + Net services + Net income + Net transfers', 'Credit (+): foreign exchange comes in; Debit (−): foreign exchange goes out'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'An Indian software firm sells services to a client in the USA.', options: ['Current account', 'Capital account'], correctIndex: 0, explain: 'Current account — export of services (an invisible item). It brings in foreign exchange, so it is a credit.' },
+                    { prompt: 'India imports crude oil.', options: ['Current account', 'Capital account'], correctIndex: 0, explain: 'Current account — import of goods (a visible item), recorded as a debit.' },
+                    { prompt: 'A foreign company sets up a new factory in India (foreign direct investment).', options: ['Current account', 'Capital account'], correctIndex: 1, explain: 'Capital account — FDI is a flow of capital, not a payment for goods or services.' },
+                    { prompt: 'Foreign portfolio investors buy shares on the Indian stock market.', options: ['Current account', 'Capital account'], correctIndex: 1, explain: 'Capital account — portfolio investment is a capital inflow.' },
+                    { prompt: 'Indians working abroad send money to their families in India.', options: ['Current account', 'Capital account'], correctIndex: 0, explain: 'Current account — remittances are unilateral transfers (nothing is received in return), recorded as a credit.' },
+                    { prompt: 'India pays interest on a loan taken from a foreign bank.', options: ['Current account', 'Capital account'], correctIndex: 0, explain: 'Current account — interest is investment income paid abroad, a debit. (The loan itself is in the capital account; the interest on it is not.)' },
+                    { prompt: 'An Indian company takes a loan from a foreign bank (external commercial borrowing).', options: ['Current account', 'Capital account'], correctIndex: 1, explain: 'Capital account — external borrowing brings in capital, so it is a capital inflow.' },
+                    { prompt: 'Foreign tourists spend money on hotels and travel in India.', options: ['Current account', 'Capital account'], correctIndex: 0, explain: 'Current account — tourism is an export of services, a credit.' },
+                    { prompt: 'An Indian company buys a company located abroad.', options: ['Current account', 'Capital account'], correctIndex: 1, explain: 'Capital account — it is a capital outflow (a purchase of foreign assets).' },
+                    { prompt: 'India sends a gift of money to another country.', options: ['Current account', 'Capital account'], correctIndex: 0, explain: 'Current account — a gift is a unilateral transfer, recorded as a debit.' },
+                    { prompt: 'Receipts from exports of goods are recorded as a…', options: ['Credit (+)', 'Debit (−)'], correctIndex: 0, explain: 'Credit — any transaction that brings foreign exchange into the country is a credit.' },
+                    { prompt: 'Payment for imports of services is recorded as a…', options: ['Credit (+)', 'Debit (−)'], correctIndex: 1, explain: 'Debit — any transaction that takes foreign exchange out of the country is a debit.' },
+                    { prompt: 'Export of tea is a…', options: ['Visible item', 'Invisible item'], correctIndex: 0, explain: 'Visible item — goods can be seen and checked at the border.' },
+                    { prompt: 'Banking and shipping services sold to foreigners are…', options: ['Visible item', 'Invisible item'], correctIndex: 1, explain: 'Invisible items — services cannot be seen at the border.' },
+                    { prompt: 'The balance of trade records…', options: ['Exports and imports of goods only', 'Goods, services and transfers together'], correctIndex: 0, explain: 'Balance of trade = exports of goods − imports of goods. Adding services and transfers gives the current account.' },
+                    { prompt: 'Why does the BoP have an item called \'errors and omissions\'?', options: ['Data come from different sources, so recorded receipts and payments may not match exactly', 'Because exports always exceed imports', 'Because capital flows are illegal to record'], correctIndex: 0, explain: 'It is the balancing item that absorbs statistical mismatches.' }
+            ] },
+            practice: [
+                { prompt: 'A foreign company lends money to an Indian firm. Later the firm pays interest on it. In which account does each appear?', hint: 'The loan is a capital-account inflow; the interest payment is a debit in the current account (investment income).' }
+            ]
+        }
+        ,{
+            id: 'macro-bop-balance',
+            module: 'macro',
+            title: 'Balance of Payments: Accounts, Surplus and Deficit',
+            desc: 'Set trade, services, transfers, capital flows and errors: see the trade balance, current account, capital account, overall BoP position and the change in reserves.',
+            class: 'XII', part: 'A', unit: 5, unitTitle: 'Balance of Payments', topicLabel: 'BoP Accounts & Position',
+            syllabusIds: ['XII-A-U5-BOP'],
+            mode: 'simulator',
+            metricLabels: { bot: 'Trade balance (goods)', invis: 'Services and transfers', ca: 'Current account balance', ka: 'Capital account balance', bop: 'Overall BoP balance' },
+            concept: '<p>The <b>current account balance</b> adds the trade balance (goods) to net services and net transfers. The <b>capital account balance</b> is net capital inflow (FDI, portfolio investment, borrowing) less outflow. Together with <b>errors and omissions</b> they give the <b>overall BoP balance</b>.</p><p>A <b>BoP surplus</b> means foreign exchange coming in exceeds foreign exchange going out: the central bank\'s reserves rise. A <b>BoP deficit</b> means the opposite: reserves fall (or the country borrows more). A large current account deficit is sustainable only while capital inflows cover it. Note that the <b>trade balance</b> counts goods only, so a trade deficit can sit beside a current account surplus when services and remittances are large.</p>',
+            formulas: ['Trade balance = Exports of goods − Imports of goods', 'Current account = Trade balance + (Services receipts − Services payments) + Net transfers', 'Overall BoP = Current account + Capital account + Errors and omissions', 'Change in reserves = Overall BoP balance'],
+            controls: [
+                { id: 'xg', label: 'Exports of goods ($ billion)', min: 0, max: 300, step: 10, value: 150, unit: '' },
+                { id: 'mg', label: 'Imports of goods ($ billion)', min: 0, max: 300, step: 10, value: 230, unit: '' },
+                { id: 'xs', label: 'Receipts from services ($ billion)', min: 0, max: 200, step: 10, value: 110, unit: '' },
+                { id: 'ms', label: 'Payments for services ($ billion)', min: 0, max: 200, step: 10, value: 60, unit: '' },
+                { id: 'tr', label: 'Net transfers and income (+ inflow, − outflow, $ billion)', min: -50, max: 80, step: 5, value: 25, unit: '' },
+                { id: 'ka', label: 'Net capital inflow: FDI + portfolio + borrowing ($ billion)', min: -100, max: 100, step: 5, value: 30, unit: '' },
+                { id: 'eo', label: 'Errors and omissions ($ billion)', min: -20, max: 20, step: 1, value: 0, unit: '' }
+            ],
+            compute(v) {
+                const bot = v.xg - v.mg;
+                const invis = (v.xs - v.ms) + v.tr;
+                const ca = bot + invis;
+                const ka = v.ka;
+                const bop = ca + ka + v.eo;
+                const sg = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + fmt(Math.abs(x), 0);
+                const tag = (x) => (x > 0.5 ? ' (surplus)' : x < -0.5 ? ' (deficit)' : '');
+                const position = Math.abs(bop) < 0.5 ? 'Balanced' : bop > 0 ? 'Surplus (reserves rise)' : 'Deficit (reserves fall)';
+                const names = ['Trade balance (goods)', 'Services and transfers', 'Current account', 'Capital account', 'Errors and omissions', 'Overall BoP'];
+                const vals = [bot, invis, ca, ka, v.eo, bop];
+                const msg = Math.abs(bop) < 0.5 ? 'The BoP is balanced: foreign exchange coming in matches foreign exchange going out, so reserves do not change.'
+                    : ca < 0 && bop >= 0 ? 'The current account deficit is more than covered by net capital inflow, so the overall BoP is in surplus and reserves build up.'
+                    : ca < 0 ? 'Capital inflow does not cover the current account deficit, so the BoP is in deficit and reserves must fall to fill the gap.'
+                    : bop > 0 ? 'The current account surplus and the capital flows together leave the BoP in surplus.'
+                    : 'Net capital outflow is larger than the current account surplus, so the BoP is in deficit.';
+                return {
+                    traces: [
+                        { type: 'bar', x: names, y: vals, name: 'Balance', marker: { color: vals.map((x, i) => i === 5 ? (x >= 0 ? '#16a34a' : '#dc2626') : (x >= 0 ? '#2563eb' : '#f59e0b')) }, text: vals.map(sg), textposition: 'outside' }
+                    ],
+                    layout: { xaxis: { title: '' }, yaxis: { title: '$ billion', zeroline: true, range: [Math.min(0, ...vals) - 30, Math.max(0, ...vals) + 30] }, showlegend: false },
+                    metrics: { bot, invis, ca, ka, bop },
+                    readings: `<div class="reading-row"><span>Trade balance (goods)</span><b>${sg(bot)}${tag(bot).replace('surplus', 'trade surplus').replace('deficit', 'trade deficit')}</b></div>
+                               <div class="reading-row"><span>Services and transfers</span><b>${sg(invis)}</b></div>
+                               <div class="reading-row"><span>Current account balance</span><b>${sg(ca)}${tag(ca)}</b></div>
+                               <div class="reading-row"><span>Capital account balance</span><b>${sg(ka)}${tag(ka)}</b></div>
+                               <div class="reading-row"><span>Errors and omissions</span><b>${sg(v.eo)}</b></div>
+                               <div class="reading-row"><span>Overall BoP balance</span><b>${sg(bop)}</b></div>
+                               <div class="reading-row"><span>BoP position</span><b>${position}</b></div>
+                               <div class="reading-row"><span>Change in forex reserves</span><b>${sg(bop)}</b></div>
+                               <div class="reading-row insight-row">💡 ${msg}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'With the default settings, is the trade balance in surplus or deficit? And the current account?', hint: 'Trade balance = 150 − 230 = −80 (deficit). Services +50 and transfers +25 bring the current account to −5 — a smaller deficit.' },
+                { prompt: 'Set net capital inflow to zero. What happens to the BoP and reserves?', hint: 'With the current account at −5 and no capital inflow the BoP is in deficit and reserves fall by 5.' },
+                { prompt: 'Raise services receipts until the current account turns positive although the trade balance is still negative.', hint: 'A trade deficit can coexist with a current account surplus when invisibles are large, as with software exports and remittances.' }
+            ],
+            challenge: {
+                prompt: 'Get an overall BoP surplus while the current account is in deficit.',
+                check(state, metrics) { return !!metrics && metrics.ca < 0 && metrics.bop > 0; }
+            }
+        }
+        ,{
+            id: 'macro-exrate-regimes',
+            module: 'macro',
+            title: 'Exchange-Rate Systems in Action: Fixed, Flexible, Managed',
+            desc: 'Shock the demand for dollars and watch the rate, the central bank and the reserves under a flexible, a fixed and a managed floating system.',
+            class: 'XII', part: 'A', unit: 5, unitTitle: 'Balance of Payments', topicLabel: 'Exchange-Rate Regimes in Action',
+            syllabusIds: ['XII-A-U5-EXRATE', 'XII-A-U5-EVALUATION'],
+            mode: 'simulator',
+            metricLabels: { rate: 'Rate in force (₹/$)', pStar: 'Market-clearing rate (₹/$)', reserves: 'Change in forex reserves', move: 'Rupee move vs base rate (%)' },
+            concept: '<p>Under a <b>flexible</b> system the rate goes wherever demand for dollars meets supply, so the central bank does not need to act. Under a <b>fixed</b> (pegged) system the central bank holds the rate at an official level: if demand for dollars exceeds supply at that rate it must <b>sell dollars from its reserves</b>; if supply exceeds demand it <b>buys dollars</b>. Under <b>managed floating</b> the rate floats inside a band around the official level and the central bank steps in only when the market rate would leave the band.</p><p>The base case is a market-clearing rate of ₹65 per dollar. A rise in demand for dollars (for example more imports or capital outflow) pushes the market rate up; a fall pushes it down.</p>',
+            formulas: ['Demand for $: Qd = (a − R) ÷ 0.5, Supply of $: Qs = (R − 40) ÷ 0.5, where a = 90 + shock', 'Market-clearing rate = (a + 40) ÷ 2', 'Change in reserves = Qs − Qd at the rate in force (negative = central bank sells dollars)', 'Managed floating: rate in force = market rate, held within [official − band, official + band]'],
+            controls: [
+                { id: 'regime', label: 'Exchange-rate system', type: 'select', value: 'fixed', options: [
+                    { value: 'flexible', label: 'Flexible (floating)' },
+                    { value: 'fixed', label: 'Fixed (pegged)' },
+                    { value: 'managed', label: 'Managed floating' }
+                ] },
+                { id: 'shock', label: 'Shock to demand for dollars (+ more demand, − less)', min: -20, max: 20, step: 2, value: 10, unit: '' },
+                { id: 'peg', label: 'Official rate (₹/$), used by fixed and managed systems', min: 55, max: 75, step: 1, value: 65, unit: '' },
+                { id: 'band', label: 'Band around the official rate (± ₹)', min: 0, max: 10, step: 1, value: 3, unit: '', showWhen: { id: 'regime', equals: 'managed' } }
+            ],
+            compute(v) {
+                const a = 90 + v.shock, b = 0.5, c = 40, d = 0.5;
+                const pStar = (a + c) / 2;
+                const rate = v.regime === 'flexible' ? pStar : v.regime === 'fixed' ? v.peg : Math.min(v.peg + v.band, Math.max(v.peg - v.band, pStar));
+                const qd = (a - rate) / b, qs = (rate - c) / d;
+                const reserves = qs - qd;
+                const move = (rate - 65) / 65 * 100;
+                const qs0 = range(121);
+                const intervening = Math.abs(reserves) >= 0.5;
+                const regimeName = v.regime === 'flexible' ? 'Flexible (floating)' : v.regime === 'fixed' ? 'Fixed (pegged)' : 'Managed floating';
+                const action = !intervening ? 'None — the market clears' : reserves < 0 ? 'Sells dollars from reserves' : 'Buys dollars into reserves';
+                const insight = v.regime === 'flexible' ? 'The rate moves to clear the market, so no reserves are used — but the rate itself absorbs every shock.'
+                    : v.regime === 'fixed' ? (!intervening ? 'The market already clears at the official rate, so the central bank does not need to act.'
+                        : reserves < 0 ? 'At the fixed rate the demand for dollars exceeds supply, so the central bank must sell dollars from its reserves. Reserves are limited — that is the weak point of a fixed rate.'
+                        : 'At the fixed rate the supply of dollars exceeds demand, so the central bank buys the extra dollars and its reserves rise.')
+                    : (!intervening ? 'The market-clearing rate lies inside the band, so the rate floats freely and no intervention is needed.'
+                        : 'The market rate would leave the band, so the central bank steps in just enough to hold the rate at the edge of the band.');
+                const dir = move > 0.05 ? 'Depreciated by ' + fmt(move, 1) + '%' : move < -0.05 ? 'Appreciated by ' + fmt(-move, 1) + '%' : 'Unchanged';
+                return {
+                    traces: [
+                        { x: qs0, y: qs0.map(q => a - b * q), mode: 'lines', name: 'Demand for $', line: { color: '#2563eb', width: 3 } },
+                        { x: qs0, y: qs0.map(q => c + d * q), mode: 'lines', name: 'Supply of $', line: { color: '#f59e0b', width: 3 } },
+                        { x: [0, 120], y: [rate, rate], mode: 'lines', name: 'Rate in force', line: { color: '#16a34a', width: 2, dash: 'dash' } },
+                        { x: [(a - pStar) / b], y: [pStar], mode: 'markers', name: 'Market-clearing rate', marker: { color: '#ef4444', size: 10 } },
+                        { x: intervening ? [qs, qd] : [], y: intervening ? [rate, rate] : [], mode: 'lines', name: 'Central bank intervention', line: { color: '#7c3aed', width: 8 }, showlegend: intervening }
+                    ],
+                    layout: { xaxis: { title: 'Quantity of US$ (millions)', range: [0, 120] }, yaxis: { title: 'Exchange Rate (₹/$)', range: [20, 100] } },
+                    metrics: { rate, pStar, reserves, move },
+                    readings: `<div class="reading-row"><span>Exchange-rate system</span><b>${regimeName}</b></div>
+                               <div class="reading-row"><span>Market-clearing rate</span><b>₹${fmt(pStar, 1)} / $</b></div>
+                               <div class="reading-row"><span>Rate in force</span><b>₹${fmt(rate, 1)} / $</b></div>
+                               <div class="reading-row"><span>Central bank action</span><b>${action}</b></div>
+                               <div class="reading-row"><span>Change in forex reserves</span><b>${reserves > 0.05 ? '+' : reserves < -0.05 ? '−' : ''}${fmt(Math.abs(reserves), 0)} million $</b></div>
+                               <div class="reading-row"><span>Rupee against the base rate (₹65)</span><b>${dir}</b></div>
+                               <div class="reading-row insight-row">💡 ${insight}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Keep the shock at +10. Switch between flexible, fixed and managed. Which system uses the most reserves and which lets the rate move the most?', hint: 'Fixed: the rate stays at ₹65 and reserves fall by 20. Flexible: the rate goes to ₹70 and reserves are untouched. Managed (band ±3): the rate goes to ₹68 and reserves fall by 8.' },
+                { prompt: 'Under the fixed system set the shock to −10. What does the central bank do?', hint: 'Supply of dollars exceeds demand at ₹65, so the central bank buys 20 million dollars and reserves rise.' },
+                { prompt: 'Under managed floating make the shock small (+4). Does the central bank intervene?', hint: 'The market rate ₹67 is within 65 ± 3, so the rate floats freely and reserves do not change.' }
+            ],
+            challenge: {
+                prompt: 'Under managed floating, pick a shock large enough that the central bank intervenes, but with reserves falling by less than under the fixed system.',
+                check(state, metrics) { const fixedRes = 4 * state.peg - 260 - 2 * state.shock; return state.regime === 'managed' && !!metrics && metrics.reserves < -0.5 && metrics.reserves > fixedRes; }
+            }
+        }
+        ,{
+            id: 'macro-exrate-evaluation',
+            module: 'macro',
+            title: 'Fixed, Flexible and Managed Exchange Rates: Merits and Demerits',
+            desc: 'Cards that identify each exchange-rate system, weigh its merits and demerits, and separate devaluation and revaluation from depreciation and appreciation.',
+            class: 'XII', part: 'A', unit: 5, unitTitle: 'Balance of Payments', topicLabel: 'Exchange-Rate Systems: Merits & Demerits',
+            syllabusIds: ['XII-A-U5-EXRATE', 'XII-A-U5-EVALUATION'],
+            mode: 'explorer',
+            concept: '<p>A <b>fixed</b> exchange rate is set officially and defended by the central bank; a <b>flexible</b> rate is set by demand and supply of foreign exchange; <b>managed floating</b> lets the market set the rate but allows occasional official intervention.</p><p><b>Flexible:</b> merits — a BoP deficit tends to correct itself through depreciation, and no large reserves are needed; demerits — the rate can be volatile and invites speculation. <b>Fixed:</b> merits — certainty encourages trade and investment; demerits — large reserves are needed, speculative attacks are possible and the BoP cannot correct itself automatically. An official rise or fall in the currency\'s value under a fixed system is <b>devaluation</b> or <b>revaluation</b>; a market-driven change under a flexible system is <b>depreciation</b> or <b>appreciation</b>.</p>',
+            formulas: ['Flexible rate: set by demand and supply of foreign exchange', 'Fixed rate: set officially; central bank buys or sells foreign exchange to hold it', 'Devaluation / revaluation: official change; Depreciation / appreciation: market change'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'The central bank promises to keep the rupee at a set rate per dollar by buying or selling dollars. Which system is this?', options: ['Fixed (pegged) exchange rate', 'Flexible (floating) exchange rate', 'Managed floating exchange rate'], correctIndex: 0, explain: 'A fixed rate is set officially and defended by the central bank.' },
+                    { prompt: 'The rate is set only by demand and supply of foreign exchange; the central bank does not step in. Which system?', options: ['Fixed (pegged) exchange rate', 'Flexible (floating) exchange rate', 'Managed floating exchange rate'], correctIndex: 1, explain: 'This is the flexible (floating) system.' },
+                    { prompt: 'The rate mostly floats, but the central bank sometimes buys or sells dollars to soften sharp swings. Which system?', options: ['Fixed (pegged) exchange rate', 'Flexible (floating) exchange rate', 'Managed floating exchange rate'], correctIndex: 2, explain: 'Managed floating mixes market determination with occasional official intervention.' },
+                    { prompt: 'Which system does NOT require the central bank to hold large reserves of foreign exchange just to defend a rate?', options: ['Fixed (pegged) exchange rate', 'Flexible (floating) exchange rate'], correctIndex: 1, explain: 'When the rate moves freely there is no rate to defend, so reserves are not needed for that purpose.' },
+                    { prompt: 'Which is a merit of a flexible exchange rate?', options: ['A BoP deficit tends to correct itself, because depreciation makes exports cheaper and imports dearer', 'Traders know exactly what the rate will be next year', 'It rules out all speculation'], correctIndex: 0, explain: 'Depreciation raises exports and cuts imports, which helps remove the deficit.' },
+                    { prompt: 'Which is a demerit of a flexible exchange rate?', options: ['The rate can swing sharply, making trade and investment plans uncertain', 'It needs very large reserves of foreign exchange', 'It cannot respond to a BoP deficit'], correctIndex: 0, explain: 'Volatility and speculation are the main demerits.' },
+                    { prompt: 'Which is a merit of a fixed exchange rate?', options: ['Stable, predictable rates encourage trade and investment', 'The rate corrects a BoP deficit automatically', 'No foreign exchange reserves are needed'], correctIndex: 0, explain: 'Certainty about the rate lowers risk for traders and investors.' },
+                    { prompt: 'Which is a demerit of a fixed exchange rate?', options: ['It needs large reserves and may face speculative attacks if people expect the peg to break', 'The rate changes every hour', 'It makes it impossible to import anything'], correctIndex: 0, explain: 'The central bank must keep buying or selling to hold the rate, and reserves are limited.' },
+                    { prompt: 'Under a fixed system the government officially raises the rupee price of the dollar. This is…', options: ['Devaluation', 'Depreciation', 'Revaluation', 'Appreciation'], correctIndex: 0, explain: 'Devaluation is an official decision under a fixed rate; depreciation is a market outcome.' },
+                    { prompt: 'Under a flexible system market forces raise the rupee price of the dollar. This is…', options: ['Depreciation of the rupee', 'Devaluation of the rupee', 'Revaluation of the rupee', 'Appreciation of the rupee'], correctIndex: 0, explain: 'Market-driven fall in the currency\'s value is depreciation.' },
+                    { prompt: 'Under a fixed system the government officially lowers the rupee price of the dollar. This is…', options: ['Revaluation', 'Devaluation', 'Depreciation', 'Appreciation'], correctIndex: 0, explain: 'An official rise in the currency\'s value is revaluation.' },
+                    { prompt: 'Under managed floating the central bank…', options: ['Lets the market set the rate but steps in to limit sharp moves', 'Never intervenes in any way', 'Fixes the rate permanently'], correctIndex: 0, explain: 'It is a middle path between fixed and flexible systems.' },
+                    { prompt: 'If the rupee depreciates, Indian exports tend to…', options: ['Rise, because they become cheaper for foreign buyers', 'Fall, because they become dearer for foreign buyers'], correctIndex: 0, explain: 'A cheaper rupee lowers the dollar price of Indian goods.' },
+                    { prompt: 'A BoP deficit under a fixed rate must be financed by…', options: ['Drawing down foreign exchange reserves', 'Letting the rate depreciate automatically'], correctIndex: 0, explain: 'With the rate held fixed, the central bank supplies the missing dollars from reserves.' }
+            ] },
+            practice: [
+                { prompt: 'Why is devaluation a policy decision while depreciation is not?', hint: 'Devaluation is announced by the government or central bank under a fixed rate. Depreciation happens through the market when demand for foreign exchange rises.' }
+            ]
+        }
     );
 }

@@ -2058,6 +2058,30 @@ function extractNodePos(html, label) {
     approx(b({ rate: 10 }).pd1, b({}).pd1, 1e-9, 'Budget: the interest rate does not change the primary deficit');
 })();
 
+(function testUnit5BoP() {
+    const bb = findSim('macro-bop-balance');
+    const b = o => bb.compute(Object.assign({ xg: 150, mg: 230, xs: 110, ms: 60, tr: 25, ka: 30, eo: 0 }, o)).metrics;
+    approx(b({}).bot, -80, 1e-9, 'BoP: trade balance = exports of goods − imports of goods');
+    approx(b({}).invis, 75, 1e-9, 'BoP: services and transfers = (services receipts − payments) + net transfers');
+    approx(b({}).ca, -5, 1e-9, 'BoP: current account = trade balance + services + transfers');
+    approx(b({}).bop, 25, 1e-9, 'BoP: overall balance = current + capital + errors');
+    ok(b({ ka: 0 }).bop < 0, 'BoP: a current account deficit with no capital inflow is a BoP deficit');
+    ok(b({ xs: 190 }).ca > 0 && b({ xs: 190 }).bot < 0, 'BoP: large services receipts can give a current account surplus beside a trade deficit');
+    approx(b({ eo: 7 }).bop - b({}).bop, 7, 1e-9, 'BoP: errors and omissions enter the overall balance one for one');
+    const fx = findSim('macro-exrate-regimes');
+    const r = o => fx.compute(Object.assign({ regime: 'fixed', shock: 10, peg: 65, band: 3 }, o)).metrics;
+    approx(r({ regime: 'flexible', shock: 0 }).rate, 65, 1e-9, 'Forex: base market-clearing rate is 65');
+    approx(r({ regime: 'flexible' }).rate, 70, 1e-9, 'Forex: a +10 shock to demand lifts the flexible rate to 70');
+    approx(r({ regime: 'flexible' }).reserves, 0, 1e-9, 'Forex: flexible rate needs no reserves (Qd = Qs)');
+    approx(r({}).rate, 65, 1e-9, 'Forex: fixed rate stays at the peg');
+    approx(r({}).reserves, -20, 1e-9, 'Forex: fixed rate with +10 shock sells 20 million dollars');
+    approx(r({ shock: -10 }).reserves, 20, 1e-9, 'Forex: fixed rate with −10 shock buys 20 million dollars');
+    approx(r({ regime: 'managed' }).rate, 68, 1e-9, 'Forex: managed floating holds the rate at the band edge');
+    approx(r({ regime: 'managed' }).reserves, -8, 1e-9, 'Forex: managed floating uses less reserves than fixed');
+    approx(r({ regime: 'managed', shock: 4 }).rate, r({ regime: 'flexible', shock: 4 }).rate, 1e-9, 'Forex: inside the band the managed rate floats freely');
+    approx(r({ regime: 'managed', shock: 4 }).reserves, 0, 1e-9, 'Forex: no intervention inside the band');
+})();
+
 (function testPropensity() {
     const sim = findSim('macro-propensity');
     // Perfectly linear C = 40 + 0.7Y — MPC must recover exactly 0.7.
