@@ -254,6 +254,9 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['Equilibrium Quantity of Y', 'Y की संतुलन मात्रा'],
             ['MRS at Equilibrium', 'संतुलन पर MRS'],
             ['Price Ratio (Px/Py)', 'कीमत अनुपात (Px/Py)'],
+            ['MRS on the same curve: less X → at E → more X', 'उसी वक्र पर MRS: कम X → E पर → अधिक X'],
+            ['📉 Second condition: MRS must FALL as the consumer moves down the curve to more X (diminishing MRS), which is why the curve is convex to the origin. Here ', '📉 दूसरी शर्त: जैसे-जैसे उपभोक्ता वक्र पर नीचे अधिक X की ओर जाता है, MRS को गिरना चाहिए (ह्रासमान MRS) — इसी कारण वक्र मूल बिंदु की ओर उत्तल होता है। यहाँ '],
+            [', so E is a true maximum and not a minimum.', ', इसलिए E वास्तविक अधिकतम है, न्यूनतम नहीं।'],
             ['The budget line just touches (is tangent to) the middle indifference curve exactly at the red point — that\'s why MRS ≈ Price Ratio there (', 'बजट रेखा ठीक लाल बिंदु पर मध्य तटस्थता वक्र को स्पर्श करती है (उसकी स्पर्शरेखा है) — यही कारण है कि वहाँ MRS ≈ कीमत अनुपात है ('],
             ['). The lower curve is attainable but gives less satisfaction; the higher curve would be preferred but costs more than the budget allows.', ')। निचला वक्र प्राप्य है लेकिन कम संतुष्टि देता है; ऊँचे वक्र को प्राथमिकता दी जाती लेकिन इसकी लागत बजट की अनुमति से अधिक है।']
         ],

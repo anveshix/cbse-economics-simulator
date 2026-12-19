@@ -1605,6 +1605,29 @@ function extractNodePos(html, label) {
     const emIn = emSim.compute({ kind: 'inelastic', p0: 60, p1: 50 }).metrics, emEl = emSim.compute({ kind: 'elastic', p0: 60, p1: 50 }).metrics;
     ok(emIn.Ed === 0 && emEl.Ed === null && emEl.EdInfinite === true, 'Elasticity methods: perfectly inelastic Ed = 0; perfectly elastic Ed = ∞ (reported as infinite, metric stays finite)');
 
+    // 10g. Unit 5 — IC analysis: second condition (diminishing MRS) is computed on the curve, not asserted.
+    const icSim = findSim('micro-indifference-curve');
+    {
+        let okMrs = true;
+        for (const a of [0.2, 0.5, 0.8]) for (const px of [2, 5, 20]) for (const py of [2, 5, 20]) {
+            const m = icSim.compute({ income: 150, px, py, pref: a }).metrics;
+            if (!(m.mrsLeft > m.mrs && m.mrs > m.mrsRight)) okMrs = false;
+            if (Math.abs(m.mrs - px / py) > 1e-9) okMrs = false;
+        }
+        ok(okMrs, 'IC analysis: MRS = Px/Py at E and MRS strictly falls along the same IC (convexity) for every preference/price state');
+    }
+
+    // 10h. Unit 5 — demand determinants: inferior goods and price expectations shift DD the right way.
+    {
+        const dm = findSim('gl-demand-movement-shift').graphLab;
+        const base = Object.assign({}, ...dm.vars.map(v => ({ [v.id]: v.value })));
+        const q0 = dm.model(base).metrics.q;
+        const inf = dm.model(Object.assign({}, base, { income: -15 })), exp = dm.model(Object.assign({}, base, { expect: 15 }));
+        ok(inf.verdict.kind === 'shift' && inf.metrics.q < q0, 'Demand determinants: income ↑ for an INFERIOR good (negative income effect) shifts DD left — a decrease in demand');
+        ok(exp.verdict.kind === 'shift' && exp.metrics.q > q0, 'Demand determinants: expecting a higher future price shifts DD right — an increase in demand now');
+        ok(dm.scenarios.length === 8 && dm.vars.some(v => v.id === 'expect'), 'Demand determinants: scenarios and control for expectations / inferior goods are present');
+    }
+
     // 11–12. No supply dead zones: every step of a supply-raising control moves the price.
     const sd = findSim('micro-supply-demand');
     let sdOk = true, prevP = Infinity;

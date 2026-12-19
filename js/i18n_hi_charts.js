@@ -123,7 +123,7 @@ const CHART_I18N_HI = {
     'micro-ppf': [['(Efficient Frontier)', '(कुशल सीमा)'], ['Chosen Point', 'चुना गया बिंदु'], ['Slope = opportunity cost (MRT)', 'ढलान = अवसर लागत (MRT)']],
     'micro-indifference-curve': [
         ['Lower IC (attainable, not chosen)', 'निचला IC (प्राप्य, पर चुना नहीं गया)'], ['IC through Equilibrium', 'संतुलन से गुज़रता IC'],
-        ['Higher IC (unattainable)', 'ऊँचा IC (अप्राप्य)'], ['Budget Line (shaded = budget set)', 'बजट रेखा (छायांकित = बजट समुच्चय)'], ['Budget Line', 'बजट रेखा'], ['Consumer Equilibrium', 'उपभोक्ता संतुलन']
+        ['Higher IC (unattainable)', 'ऊँचा IC (अप्राप्य)'], ['Same IC: MRS falls as X rises', 'उसी IC पर: X बढ़ने पर MRS घटता है'], ['Budget Line (shaded = budget set)', 'बजट रेखा (छायांकित = बजट समुच्चय)'], ['Budget Line', 'बजट रेखा'], ['Consumer Equilibrium', 'उपभोक्ता संतुलन']
     ],
     'micro-market-demand': [
         ['Household A (DD)', 'परिवार A (DD)'], ['Household B (DD)', 'परिवार B (DD)'], ['Household C (DD)', 'परिवार C (DD)'],

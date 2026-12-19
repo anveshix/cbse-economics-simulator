@@ -178,7 +178,7 @@ if (typeof SIMS !== 'undefined') {
         },
         {
             id: 'micro-indifference-curve',
-            metricLabels: { X: 'Good X at Equilibrium', Y: 'Good Y at Equilibrium', priceRatio: 'Price Ratio (Px/Py)' },
+            metricLabels: { X: 'Good X at Equilibrium', Y: 'Good Y at Equilibrium', priceRatio: 'Price Ratio (Px/Py)', mrsLeft: 'MRS with half the X', mrsRight: 'MRS with 1.5× the X' },
             module: 'micro',
             title: "Consumer Equilibrium: Indifference Curve Analysis",
             desc: 'Budget line meets the highest attainable indifference curve — drag Income and Prices and watch the tangency point move.',
@@ -200,6 +200,12 @@ if (typeof SIMS !== 'undefined') {
                 const Ustar = Math.pow(Xstar, a) * Math.pow(Ystar, 1 - a);
                 const mrs = (a / (1 - a)) * (Ystar / Xstar);
                 const priceRatio = Px / Py;
+                // Second condition: MRS must FALL as X rises along the IC (convexity).
+                // Read the MRS at two other bundles on the SAME curve, one with
+                // half as much X and one with 1.5 times as much.
+                const mrsAt = x => (a / (1 - a)) * (Math.pow(Ustar / Math.pow(x, a), 1 / (1 - a)) / x);
+                const xL = Xstar * 0.5, xR = Xstar * 1.5;
+                const mrsLeft = mrsAt(xL), mrsRight = mrsAt(xR);
 
                 const xMaxBudget = M / Px;
                 const xsBudget = range(41).map(i => (i / 40) * xMaxBudget);
@@ -221,14 +227,17 @@ if (typeof SIMS !== 'undefined') {
                         { x: icMid.xs, y: icMid.ys, mode: 'lines', name: 'IC through Equilibrium', line: { color: '#6366f1', width: 3 } },
                         { x: icHigh.xs, y: icHigh.ys, mode: 'lines', name: 'Higher IC (unattainable)', line: { color: '#c4b5fd', width: 2, dash: 'dash' } },
                         { x: xsBudget, y: ysBudget, mode: 'lines', name: 'Budget Line (shaded = budget set)', fill: 'tozeroy', fillcolor: 'rgba(245, 158, 11, 0.10)', line: { color: '#f59e0b', width: 3 } },
-                        { x: [Xstar], y: [Ystar], mode: 'markers', name: 'Consumer Equilibrium', marker: { color: '#ef4444', size: 12 } }
+                        { x: [Xstar], y: [Ystar], mode: 'markers', name: 'Consumer Equilibrium', marker: { color: '#ef4444', size: 12 } },
+                        { x: [xL, xR], y: [xL, xR].map(x => Math.pow(Ustar / Math.pow(x, a), 1 / (1 - a))), mode: 'markers+text', name: 'Same IC: MRS falls as X rises', text: [`MRS ${fmt(mrsLeft)}`, `MRS ${fmt(mrsRight)}`], textposition: 'top right', marker: { color: '#6366f1', size: 8, symbol: 'diamond' } }
                     ],
                     layout: { xaxis: { title: 'Good X', range: [0, xMaxBudget * 1.3] }, yaxis: { title: 'Good Y', range: [0, yAxisMax] } },
-                    metrics: { X: Xstar, Y: Ystar, mrs, priceRatio },
+                    metrics: { X: Xstar, Y: Ystar, mrs, priceRatio, mrsLeft, mrsRight },
                     readings: `<div class="reading-row"><span>Equilibrium Quantity of X</span><b>${fmt(Xstar)}</b></div>
                                <div class="reading-row"><span>Equilibrium Quantity of Y</span><b>${fmt(Ystar)}</b></div>
                                <div class="reading-row"><span>MRS at Equilibrium</span><b>${fmt(mrs)}</b></div>
                                <div class="reading-row"><span>Price Ratio (Px/Py)</span><b>${fmt(priceRatio)}</b></div>
+                               <div class="reading-row"><span>MRS on the same curve: less X → at E → more X</span><b>${fmt(mrsLeft)} → ${fmt(mrs)} → ${fmt(mrsRight)}</b></div>
+                               <div class="reading-row insight-row">📉 Second condition: MRS must FALL as the consumer moves down the curve to more X (diminishing MRS), which is why the curve is convex to the origin. Here ${fmt(mrsLeft)} &gt; ${fmt(mrs)} &gt; ${fmt(mrsRight)}, so E is a true maximum and not a minimum.</div>
                                <div class="reading-row insight-row">💡 The budget line just touches (is tangent to) the middle indifference curve exactly at the red point — that's why MRS ≈ Price Ratio there (${fmt(mrs)} ≈ ${fmt(priceRatio)}). The lower curve is attainable but gives less satisfaction; the higher curve would be preferred but costs more than the budget allows.</div>`
                 };
             },
