@@ -2082,6 +2082,20 @@ function extractNodePos(html, label) {
     approx(r({ regime: 'managed', shock: 4 }).reserves, 0, 1e-9, 'Forex: no intervention inside the band');
 })();
 
+(function testUnit6Gst() {
+    const g = findSim('ied-gst-cascade');
+    const m = o => g.compute(Object.assign({ rate: 18, v1: 100, v2: 20, v3: 30 }, o)).metrics;
+    approx(m({}).taxGst, 27, 1e-9, 'GST: total tax = rate × sum of value added');
+    approx(m({}).priceGst, 177, 1e-9, 'GST: consumer price = pre-tax value + GST');
+    approx(m({}).taxOld, 18 + 0.18 * 138 + 0.18 * (138 * 1.18 + 30), 1e-9, 'GST lab: no-credit tax compounds on tax-inclusive cost');
+    ok(m({}).taxOld > m({}).taxGst, 'GST lab: cascading collects more tax than GST for the same margins');
+    approx(m({ rate: 0 }).taxOld, 0, 1e-9, 'GST lab: zero rate means zero tax in both systems');
+    ok(m({ rate: 28 }).taxOld - m({ rate: 28 }).taxGst > m({ rate: 12 }).taxOld - m({ rate: 12 }).taxGst, 'GST lab: the cascading gap widens with the rate');
+    approx(m({}).priceOld - m({}).taxOld, 150, 1e-9, 'GST lab: price without credit = pre-tax value + all tax');
+    approx(m({ v2: 0, v3: 0 }).taxGst, 18, 1e-9, 'GST: with all value added at the first stage GST collects rate × that value');
+    ok(m({ v2: 0, v3: 0 }).taxOld > 18, 'GST lab: without credit even a pure resale stage is taxed on the tax already paid');
+})();
+
 (function testPropensity() {
     const sim = findSim('macro-propensity');
     // Perfectly linear C = 40 + 0.7Y — MPC must recover exactly 0.7.

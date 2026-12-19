@@ -236,5 +236,234 @@ if (typeof SIMS !== 'undefined') {
                 check(state, metrics) { return metrics && typeof metrics.indiaHDI === 'number' && typeof metrics.chinaHDI === 'number' && metrics.indiaHDI > metrics.chinaHDI; }
             }
         }
+        ,{
+            id: 'ied-colonial-legacy',
+            module: 'india',
+            title: 'The Indian Economy at Independence: The Colonial Legacy',
+            desc: 'Cards on what colonial rule left behind: stagnant agriculture, de-industrialisation, a trade pattern that served Britain, and a weak demographic base.',
+            class: 'XII', part: 'B', unit: 6, unitTitle: 'Development Experience (1947–90) and Economic Reforms since 1991', topicLabel: 'Colonial Legacy at Independence',
+            syllabusIds: ['XII-B-U6-INDEPENDENCE'],
+            mode: 'explorer',
+            concept: '<p>At Independence in 1947 India\'s economy bore the marks of colonial policy. <b>Agriculture</b> employed most workers but stagnated; the <b>zamindari</b> system gave landlords rent without a reason to invest. Traditional <b>handicrafts declined</b> under competition from British factory goods (<b>de-industrialisation</b>) while modern industry stayed small, with a weak capital-goods base. <b>Foreign trade</b> was organised for Britain — raw materials out, finished goods in — and the export surplus paid British costs (the <b>drain of wealth</b>). Infrastructure such as railways mainly served colonial needs. <b>Demographic indicators</b> — birth and death rates, infant mortality, literacy — were very poor.</p>',
+            formulas: ['Colonial pattern: raw materials out, finished goods in', 'Export surplus used for British costs = drain of wealth'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'Under colonial rule the main aim of Britain\'s economic policy in India was to…', options: ['Serve British industrial and commercial interests', 'Industrialise India quickly', 'Raise the living standards of Indians'], correctIndex: 0, explain: 'India was run as a supplier of raw materials and a market for British manufactured goods.' },
+                    { prompt: 'India\'s traditional handicraft industries declined mainly because of…', options: ['Competition from cheap machine-made British goods and discriminatory tariffs', 'A fall in Indian demand for cloth', 'Government support for handicraft exports'], correctIndex: 0, explain: 'British policy opened India to cheap factory goods while taxing Indian finished goods abroad.' },
+                    { prompt: '\'De-industrialisation\' under colonial rule means…', options: ['The decline of India\'s traditional industries without modern industry replacing them', 'Factories closing because of strikes', 'Workers moving from services to agriculture'], correctIndex: 0, explain: 'Old crafts shrank, but a modern industrial base was not built in their place.' },
+                    { prompt: 'In the colonial period India mainly exported…', options: ['Raw materials such as cotton, jute and indigo', 'Machinery and capital goods', 'Finished cotton cloth'], correctIndex: 0, explain: 'India supplied raw materials to British industry.' },
+                    { prompt: 'In the colonial period India mainly imported…', options: ['Finished consumer goods such as cloth and light machinery from Britain', 'Raw cotton and jute', 'Only foodgrains'], correctIndex: 0, explain: 'India was a market for British manufactures.' },
+                    { prompt: 'India had a large export surplus in the colonial period, yet it did not bring wealth into the country because it was used to…', options: ['Pay for Britain\'s administrative costs, wars, interest and pensions (the \'drain of wealth\')', 'Build Indian factories', 'Pay Indian farmers'], correctIndex: 0, explain: 'The surplus was drained to Britain without equal return.' },
+                    { prompt: 'At Independence the occupational structure of India was…', options: ['Most workers depended on agriculture, with small shares in industry and services', 'Most workers were in manufacturing', 'Most workers were in services'], correctIndex: 0, explain: 'A very large share of the workforce depended on farming.' },
+                    { prompt: 'The Zamindari system kept farm productivity low mainly because…', options: ['Zamindars collected rent but invested little in the land, and cultivators had little security', 'Zamindars invested heavily in irrigation', 'Farmers owned the land and paid no revenue'], correctIndex: 0, explain: 'Little incentive or security meant little improvement.' },
+                    { prompt: 'British-built railways mainly…', options: ['Served colonial interests by moving raw materials to ports and troops, though they also linked markets', 'Were built to promote Indian manufacturing', 'Were free for Indian traders'], correctIndex: 0, explain: 'Infrastructure was built for the colonial economy first.' },
+                    { prompt: 'Which describes India\'s demography at Independence?', options: ['High birth and death rates, very high infant mortality and low literacy', 'Low birth rate and high literacy', 'Low death rate and long life expectancy'], correctIndex: 0, explain: 'Health and education indicators were very poor.' },
+                    { prompt: 'Indian agriculture at Independence was…', options: ['Stagnant, with low productivity despite being the main livelihood', 'Highly mechanised and growing fast', 'Fully irrigated'], correctIndex: 0, explain: 'Low productivity and little investment kept it stagnant.' },
+                    { prompt: 'Modern industry at Independence was…', options: ['Limited, with a weak capital-goods base', 'Strong in capital goods', 'Mostly state-owned'], correctIndex: 0, explain: 'Later plans stressed heavy industry to correct this.' }
+            ] },
+            practice: [
+                { prompt: 'Why is the colonial period the baseline against which Indian development is judged?', hint: 'Later plans aimed to correct its legacy of stagnant agriculture, weak industry, poverty and poor health and education.' }
+            ]
+        }
+        ,{
+            id: 'ied-system-planning',
+            module: 'india',
+            title: 'Economic System and the Goals of the Five-Year Plans',
+            desc: 'Cards on capitalist, socialist and mixed systems, the Planning Commission, and the four goals — growth, modernisation, self-reliance, equity.',
+            class: 'XII', part: 'B', unit: 6, unitTitle: 'Development Experience (1947–90) and Economic Reforms since 1991', topicLabel: 'Mixed Economy & Plan Goals',
+            syllabusIds: ['XII-B-U6-SYSTEM', 'XII-B-U6-PLANS'],
+            mode: 'explorer',
+            concept: '<p>India adopted a <b>mixed economy</b>: the <b>public sector</b> led in heavy industry and infrastructure, while the <b>private sector</b> continued in other areas. The <b>Planning Commission</b> (1950) prepared <b>Five-Year Plans</b> that pursued four recurring goals: <b>growth</b> (higher productive capacity), <b>modernisation</b> (new technology and social outlook), <b>self-reliance</b> (less dependence on imports) and <b>equity</b> (benefits reaching the poor).</p><p>In a <b>capitalist</b> economy resources are privately owned and allocated by markets; in a <b>socialist</b> economy the state owns them and plans production.</p>',
+            formulas: ['Mixed economy = public sector + private sector', 'Plan goals: Growth, Modernisation, Self-reliance, Equity'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'An economy in which public and private sectors exist together is a…', options: ['Mixed economy', 'Capitalist economy', 'Socialist economy'], correctIndex: 0, explain: 'India adopted a mixed economy.' },
+                    { prompt: 'India chose a mixed economy because it wanted…', options: ['State-led development of basic industries and a role for private enterprise', 'No private firms', 'A free market with no government role'], correctIndex: 0, explain: 'It combined state direction with private initiative.' },
+                    { prompt: 'In a capitalist economy resources are mainly…', options: ['Privately owned and allocated through markets', 'Owned by the state and allocated by planners', 'Allocated by custom'], correctIndex: 0, explain: 'Markets and prices guide allocation.' },
+                    { prompt: 'In a socialist economy…', options: ['The state owns the means of production and decides what, how and for whom to produce', 'All production is for export', 'Prices alone decide everything'], correctIndex: 0, explain: 'Central decisions replace market decisions.' },
+                    { prompt: 'The body set up in 1950 to prepare Five-Year Plans was the…', options: ['Planning Commission', 'Finance Commission', 'Reserve Bank of India'], correctIndex: 0, explain: 'The Planning Commission designed the Plans.' },
+                    { prompt: 'Raising the economy\'s capacity to produce goods and services is the goal of…', options: ['Growth', 'Modernisation', 'Self-reliance', 'Equity'], correctIndex: 0, explain: 'Growth means rising productive capacity and output.' },
+                    { prompt: 'Adopting new technology and a changed social outlook, such as women\'s role in work, is…', options: ['Growth', 'Modernisation', 'Self-reliance', 'Equity'], correctIndex: 1, explain: 'Modernisation covers both technology and social change.' },
+                    { prompt: 'Reducing dependence on imports, especially of food and capital goods, is…', options: ['Growth', 'Modernisation', 'Self-reliance', 'Equity'], correctIndex: 2, explain: 'Self-reliance means producing key goods at home.' },
+                    { prompt: 'Ensuring that the benefits of growth reach the poor and inequality falls is…', options: ['Growth', 'Modernisation', 'Self-reliance', 'Equity'], correctIndex: 3, explain: 'Equity concerns the fair sharing of gains.' },
+                    { prompt: 'Heavy industry and basic infrastructure were mainly assigned to the…', options: ['Public sector', 'Private sector', 'Household sector'], correctIndex: 0, explain: 'The state took the lead in heavy industry.' },
+                    { prompt: 'Why do planners pursue several goals together rather than only growth?', options: ['Growth alone may leave the poor behind; the goals are meant to support each other', 'Because growth is unimportant', 'Because the law requires four goals'], correctIndex: 0, explain: 'Balanced development needs more than output growth.' },
+                    { prompt: 'Which of these was NOT a goal of the Five-Year Plans?', options: ['Maximising foreign debt', 'Growth', 'Equity', 'Self-reliance'], correctIndex: 0, explain: 'Debt was never a goal; self-reliance aimed to avoid dependence.' }
+            ] },
+            practice: [
+                { prompt: 'Give one policy for each of the four plan goals.', hint: 'Growth: heavy industry; Modernisation: new technology; Self-reliance: import substitution; Equity: land reform.' }
+            ]
+        }
+        ,{
+            id: 'ied-agriculture-reforms',
+            module: 'india',
+            title: 'Agriculture 1950–90: Land Reforms and the Green Revolution',
+            desc: 'Sort institutional reforms from technological change, and weigh what the new agricultural strategy achieved and left undone.',
+            class: 'XII', part: 'B', unit: 6, unitTitle: 'Development Experience (1947–90) and Economic Reforms since 1991', topicLabel: 'Agriculture: Land Reform & Green Revolution',
+            syllabusIds: ['XII-B-U6-AGRICULTURE'],
+            mode: 'explorer',
+            concept: '<p>Agricultural policy had two strands. <b>Institutional reforms</b> changed land relations: abolition of intermediaries (zamindari), <b>tenancy reform</b>, <b>land ceilings</b> and <b>consolidation of holdings</b>. The <b>new agricultural strategy</b> (the <b>Green Revolution</b>, from the mid-1960s) used <b>high-yielding variety seeds</b>, chemical fertilisers and assured irrigation, backed by <b>subsidies</b> and a <b>minimum support price</b>. It raised foodgrain output and <b>marketable surplus</b> and cut food imports, but benefits were uneven across regions, crops and farm sizes, and agriculture still employed a large share of workers.</p>',
+            formulas: ['Institutional: abolish intermediaries, tenancy reform, land ceiling, consolidation', 'Technological: HYV seeds + fertiliser + irrigation (Green Revolution)'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'Abolition of zamindari (intermediaries) is a…', options: ['Land reform (institutional change)', 'Green Revolution technology', 'Price support measure'], correctIndex: 0, explain: 'It changed who holds rights over land.' },
+                    { prompt: 'A legal limit on how much land one person may own is a…', options: ['Land ceiling', 'Tenancy reform', 'Consolidation of holdings'], correctIndex: 0, explain: 'Ceilings aim to spread land more evenly.' },
+                    { prompt: 'Giving tenants security of tenure and fair rent is…', options: ['Land ceiling', 'Tenancy reform', 'Consolidation of holdings'], correctIndex: 1, explain: 'Tenancy reform protects those who farm rented land.' },
+                    { prompt: 'Joining scattered small plots into a compact holding is…', options: ['Land ceiling', 'Tenancy reform', 'Consolidation of holdings'], correctIndex: 2, explain: 'Consolidation reduces fragmentation of land.' },
+                    { prompt: 'Which of these is a technological, not an institutional, change?', options: ['High-yielding variety (HYV) seeds', 'Abolition of zamindari', 'Land ceiling'], correctIndex: 0, explain: 'Seeds and inputs are technology; land rights are institutions.' },
+                    { prompt: 'The Green Revolution relied mainly on…', options: ['HYV seeds, chemical fertilisers and assured irrigation', 'Textile mills', 'Foodgrain imports'], correctIndex: 0, explain: 'New seeds needed fertiliser and water to deliver high yields.' },
+                    { prompt: 'The Green Revolution of the mid-1960s first succeeded mainly in…', options: ['Wheat, in Punjab, Haryana and western Uttar Pradesh', 'Pulses everywhere', 'Jute in Bengal'], correctIndex: 0, explain: 'Benefits were concentrated in certain crops and regions.' },
+                    { prompt: 'An economic implication of the Green Revolution was…', options: ['Higher foodgrain output and marketable surplus, reducing food imports', 'Lower food production', 'Less fertiliser use'], correctIndex: 0, explain: 'India moved towards self-sufficiency in foodgrains.' },
+                    { prompt: 'A criticism of the Green Revolution is that…', options: ['Benefits were uneven across regions, crops and farm sizes', 'It raised no output', 'It abolished irrigation'], correctIndex: 0, explain: 'Regional and farm-size inequalities widened.' },
+                    { prompt: 'Marketable surplus is…', options: ['The part of farm output that farmers sell in the market', 'Total farm output', 'Output kept for own use'], correctIndex: 0, explain: 'More output per farm raises what reaches the market.' },
+                    { prompt: 'A Minimum Support Price (MSP) is…', options: ['A floor price at which the government buys specified crops', 'A ceiling price', 'A free seed scheme'], correctIndex: 0, explain: 'It protects farmers from price falls.' },
+                    { prompt: 'Subsidies on fertiliser, power and credit were given to…', options: ['Encourage farmers to adopt new technology', 'Discourage input use', 'Reduce output'], correctIndex: 0, explain: 'Lower input costs made new methods affordable.' },
+                    { prompt: 'Why did the share of workers in agriculture fall only slowly while its GDP share fell fast?', options: ['Industry and services did not create enough jobs to absorb surplus farm labour', 'Farm work became more productive for everyone', 'Workers preferred agriculture'], correctIndex: 0, explain: 'Jobs outside agriculture grew too slowly.' },
+                    { prompt: 'Land reforms had limited success in many states mainly because of…', options: ['Weak implementation, landlord resistance and legal loopholes', 'Excellent implementation', 'An abundance of land'], correctIndex: 0, explain: 'Laws existed but enforcement was uneven.' }
+            ] },
+            practice: [
+                { prompt: 'Why can the same Green Revolution raise national output and also raise regional inequality?', hint: 'It needed assured irrigation and inputs, so it spread first to regions and farmers that already had them.' }
+            ]
+        }
+        ,{
+            id: 'ied-industry-policy',
+            module: 'india',
+            title: 'Industrial Policy 1950–90: IPR 1956, Licensing and Small-Scale Industries',
+            desc: 'Cards on the three schedules of IPR 1956, licensing, the role of the public sector, small-scale industries and the problems of the controlled regime.',
+            class: 'XII', part: 'B', unit: 6, unitTitle: 'Development Experience (1947–90) and Economic Reforms since 1991', topicLabel: 'Industrial Policy, IPR 1956 & SSI',
+            syllabusIds: ['XII-B-U6-INDUSTRY'],
+            mode: 'explorer',
+            concept: '<p>The <b>Industrial Policy Resolution 1956</b> sorted industries into <b>three schedules</b>: A (reserved for the state), B (state-led, private firms supplementing) and C (the rest, left to the private sector under licensing). <b>Licensing</b> controlled entry, capacity and product mix; the <b>MRTP Act (1969)</b> curbed concentration of economic power. <b>Small-scale industries</b>, defined by a limit on investment in machinery, were protected through reserved products because they generate <b>employment</b> from less capital. Over time delays, red tape and weak competition — the <b>Licence-Permit-Quota Raj</b> — and losses in many public enterprises became problems.</p>',
+            formulas: ['IPR 1956: Schedule A = state, B = state-led + private, C = private', 'Licensing + MRTP = control of entry and concentration'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'The Industrial Policy Resolution 1956 divided industries into…', options: ['Three schedules (A, B and C)', 'Two lists', 'No categories'], correctIndex: 0, explain: 'The schedules set the roles of state and private sector.' },
+                    { prompt: 'Industries in Schedule A of IPR 1956 were…', options: ['Reserved for the state (exclusive public sector)', 'Left to the private sector', 'Open to all'], correctIndex: 0, explain: 'Schedule A: state-owned industries.' },
+                    { prompt: 'In Schedule B industries the state would set up new units but…', options: ['Private firms could supplement the state\'s effort', 'Only foreign firms could operate', 'Nobody else could join'], correctIndex: 0, explain: 'Schedule B was state-led with private supplementation.' },
+                    { prompt: 'Industries in Schedule C were…', options: ['Left to the private sector, subject to licensing and regulation', 'Run only by the state', 'Banned'], correctIndex: 0, explain: 'The rest of industry stayed private but regulated.' },
+                    { prompt: 'Industrial licensing required firms to…', options: ['Obtain government permission to start, expand or change products', 'Register their exports only', 'Pay no taxes'], correctIndex: 0, explain: 'Licences controlled entry and capacity.' },
+                    { prompt: 'A small-scale industry is defined mainly by…', options: ['A limit on investment in plant and machinery', 'The number of customers', 'The owner\'s nationality'], correctIndex: 0, explain: 'The investment ceiling decided the category.' },
+                    { prompt: 'A key role of small-scale industries is…', options: ['Generating employment, since they use more labour per unit of capital', 'Capital-intensive mass production', 'Creating monopolies'], correctIndex: 0, explain: 'They are labour-intensive.' },
+                    { prompt: 'Certain products were reserved for small-scale producers to…', options: ['Protect them from large-firm competition and promote employment', 'Discourage them', 'Increase imports'], correctIndex: 0, explain: 'Reservation was a protective policy.' },
+                    { prompt: 'Import substitution protected domestic industry by…', options: ['Imposing tariffs and quotas on imports', 'Subsidising imports', 'Removing all tariffs'], correctIndex: 0, explain: 'Imports became costlier or limited.' },
+                    { prompt: 'A problem of the pre-1991 licensing regime was…', options: ['Delays, red tape and weak competition (the \'Licence-Permit-Quota Raj\')', 'Too many exports', 'Excess competition'], correctIndex: 0, explain: 'Controls slowed investment and efficiency.' },
+                    { prompt: 'The MRTP Act 1969 aimed to…', options: ['Prevent concentration of economic power in large business houses', 'Promote monopolies', 'Encourage imports'], correctIndex: 0, explain: 'It was meant to curb monopoly power.' },
+                    { prompt: 'Public sector enterprises were expected to…', options: ['Build basic and heavy industries and infrastructure that private firms might not undertake', 'Make profit only', 'Provide only consumer goods'], correctIndex: 0, explain: 'The state filled gaps in capital and heavy industry.' },
+                    { prompt: 'A common criticism of public sector enterprises was…', options: ['Many ran at a loss with poor efficiency', 'They were too profitable', 'They employed nobody'], correctIndex: 0, explain: 'Weak incentives hurt performance.' }
+            ] },
+            practice: [
+                { prompt: 'Why did India protect small-scale industries even though large firms can produce more cheaply?', hint: 'Small units use more labour per unit of capital, so they create more jobs where capital is scarce.' }
+            ]
+        }
+        ,{
+            id: 'ied-foreign-trade-policy',
+            module: 'india',
+            title: 'Foreign Trade Policy 1947–90: Import Substitution',
+            desc: 'Cards on tariffs, quotas, import substitution, export pessimism and why the inward-looking policy ended in the 1991 crisis.',
+            class: 'XII', part: 'B', unit: 6, unitTitle: 'Development Experience (1947–90) and Economic Reforms since 1991', topicLabel: 'Foreign Trade Policy 1947–90',
+            syllabusIds: ['XII-B-U6-TRADE'],
+            mode: 'explorer',
+            concept: '<p>Before 1991 India followed an <b>inward-looking</b> trade policy built on <b>import substitution</b>: domestic industry was protected from imports by <b>tariffs</b> (taxes on imports) and <b>quotas</b> (limits on quantity). Planners feared <b>export pessimism</b> — that India\'s mostly primary exports had poor prospects — and rationed scarce <b>foreign exchange</b> for essential imports such as machinery and oil. Protection nurtured domestic industry but dulled competition and efficiency, and rising import bills with low reserves led to the <b>1991 balance of payments crisis</b>.</p>',
+            formulas: ['Import substitution = tariffs + quotas to protect domestic industry', 'Scarce foreign exchange → rationed for essential imports'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'Import substitution means…', options: ['Producing at home goods that would otherwise be imported', 'Importing everything', 'Subsidising exports only'], correctIndex: 0, explain: 'Domestic production replaces imports.' },
+                    { prompt: 'Which are tools of import substitution?', options: ['Tariffs and import quotas', 'Free trade agreements', 'Export subsidies only'], correctIndex: 0, explain: 'Both restrict imports.' },
+                    { prompt: 'A tariff is…', options: ['A tax on imports', 'A limit on the quantity imported', 'A subsidy on exports'], correctIndex: 0, explain: 'Tariffs raise the price of imports.' },
+                    { prompt: 'A quota is…', options: ['A limit on the quantity of a good that may be imported', 'A tax on imports', 'A gift from abroad'], correctIndex: 0, explain: 'Quotas cap physical quantities.' },
+                    { prompt: '\'Export pessimism\' was the belief that…', options: ['India\'s exports, mostly primary goods, had poor growth prospects, so growth should not depend on them', 'Exports would grow rapidly', 'India should export nothing'], correctIndex: 0, explain: 'This view supported inward-looking policy.' },
+                    { prompt: 'A result of import substitution was…', options: ['Protected domestic industries but weaker pressure to be efficient', 'Rapidly rising exports', 'No domestic industry'], correctIndex: 0, explain: 'Protection reduced competition.' },
+                    { prompt: 'The 1991 BoP crisis was linked to…', options: ['Low foreign exchange reserves, a large deficit and a rising oil import bill', 'A big trade surplus', 'Excess foreign exchange'], correctIndex: 0, explain: 'Reserves fell to a few weeks of imports.' },
+                    { prompt: 'India\'s imports in the 1950s and 60s included…', options: ['Foodgrains, machinery and capital goods', 'Software services', 'Only luxury goods'], correctIndex: 0, explain: 'Development needed machinery, and food was short.' },
+                    { prompt: 'Protecting domestic industry from foreign competition is called…', options: ['Protectionism', 'Liberalisation', 'Globalisation'], correctIndex: 0, explain: 'Protectionism uses tariffs, quotas and bans.' },
+                    { prompt: 'Why was foreign exchange scarcity a worry for planners?', options: ['Essential imports such as oil and capital goods had to be paid for in foreign exchange', 'Because India had too much of it', 'Because the rupee was not used'], correctIndex: 0, explain: 'Scarcity limited what could be imported.' },
+                    { prompt: 'A feature of pre-1991 trade policy was…', options: ['Inward-looking, with state control over trade and foreign exchange', 'Open and export-led', 'No regulation at all'], correctIndex: 0, explain: 'Trade was tightly regulated.' }
+            ] },
+            practice: [
+                { prompt: 'What is the difference between a tariff and a quota?', hint: 'A tariff taxes imports (raising price); a quota limits the quantity allowed.' }
+            ]
+        }
+        ,{
+            id: 'ied-reforms-lpg',
+            module: 'india',
+            title: 'The 1991 Reforms: Sort the Measures, Appraise the Results',
+            desc: 'Classify reform measures as liberalisation, privatisation or globalisation, then weigh merits and criticisms and place demonetisation and GST.',
+            class: 'XII', part: 'B', unit: 6, unitTitle: 'Development Experience (1947–90) and Economic Reforms since 1991', topicLabel: 'LPG Reforms: Classify & Appraise',
+            syllabusIds: ['XII-B-U6-LPG'],
+            mode: 'explorer',
+            concept: '<p>After the 1991 crisis India adopted the <b>LPG</b> reforms. <b>Liberalisation</b> removed controls: licensing abolished for most industries, financial and tax reform, easier trade and investment. <b>Privatisation</b> cut the state\'s role: disinvestment and fewer areas reserved for the public sector. <b>Globalisation</b> linked India to the world economy: outsourcing, WTO membership. Appraisal: growth, foreign investment and reserves rose, but agriculture lagged, growth created few jobs and inequality widened. <b>Demonetisation</b> (2016) and <b>GST</b> (2017) are later, separate measures — a sudden currency move and a tax reform.</p>',
+            formulas: ['LPG = Liberalisation + Privatisation + Globalisation', 'GST (2017): one destination-based indirect tax'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'Abolishing industrial licensing for most industries is…', options: ['Liberalisation', 'Privatisation', 'Globalisation'], correctIndex: 0, explain: 'Licensing removal reduces government control over industry.' },
+                    { prompt: 'The government sells part of its shares in a public sector company (disinvestment).', options: ['Liberalisation', 'Privatisation', 'Globalisation'], correctIndex: 1, explain: 'Disinvestment reduces the public sector\'s role.' },
+                    { prompt: 'An Indian company handles customer calls for a firm in the USA (outsourcing).', options: ['Liberalisation', 'Privatisation', 'Globalisation'], correctIndex: 2, explain: 'Outsourcing links the economy with the world economy.' },
+                    { prompt: 'Banks are allowed to fix many of their own interest rates (financial sector reform).', options: ['Liberalisation', 'Privatisation', 'Globalisation'], correctIndex: 0, explain: 'Deregulation is liberalisation.' },
+                    { prompt: 'The list of industries reserved for the public sector is cut sharply.', options: ['Liberalisation', 'Privatisation', 'Globalisation'], correctIndex: 1, explain: 'Opening reserved areas to private firms is privatisation.' },
+                    { prompt: 'India joins the World Trade Organization (1995).', options: ['Liberalisation', 'Privatisation', 'Globalisation'], correctIndex: 2, explain: 'Joining the WTO integrates India into world trade rules.' },
+                    { prompt: 'Entry restrictions and many price controls on firms are removed.', options: ['Liberalisation', 'Privatisation', 'Globalisation'], correctIndex: 0, explain: 'Removing controls is liberalisation.' },
+                    { prompt: 'A majority stake in a public sector firm is sold to private investors.', options: ['Liberalisation', 'Privatisation', 'Globalisation'], correctIndex: 1, explain: 'Ownership moves from the state to private hands.' },
+                    { prompt: 'The 1991 reforms were triggered mainly by…', options: ['A balance of payments crisis with very low forex reserves', 'A good harvest', 'A trade surplus'], correctIndex: 0, explain: 'The crisis made reform urgent.' },
+                    { prompt: 'A merit claimed for the LPG reforms is…', options: ['Faster GDP growth, more foreign investment and larger forex reserves', 'A boom in agriculture', 'The end of inequality'], correctIndex: 0, explain: 'Growth and external strength improved.' },
+                    { prompt: 'A criticism of the LPG reforms is…', options: ['Weak growth in agriculture, jobless growth and widening inequality', 'Slower growth', 'Smaller forex reserves'], correctIndex: 0, explain: 'Gains were uneven across sectors and groups.' },
+                    { prompt: 'Demonetisation (November 2016) withdrew…', options: ['₹500 and ₹1000 notes as legal tender', 'All coins', 'Only ₹10 notes'], correctIndex: 0, explain: 'High-value notes ceased to be legal tender overnight.' },
+                    { prompt: 'A stated aim of demonetisation was to…', options: ['Curb black money and counterfeit currency and encourage digital payments', 'Raise cash holdings', 'Cut income tax'], correctIndex: 0, explain: 'It targeted cash-based illegality.' },
+                    { prompt: 'GST replaced…', options: ['A set of central and state indirect taxes with one destination-based tax', 'Income tax', 'Customs duty'], correctIndex: 0, explain: 'Excise, VAT, service tax and others were merged.' },
+                    { prompt: 'GST is a…', options: ['Indirect tax', 'Direct tax'], correctIndex: 0, explain: 'The tax is collected from sellers but borne through prices by buyers.' }
+            ] },
+            practice: [
+                { prompt: 'Why are demonetisation and GST not part of the original LPG package?', hint: 'They came 25 years later: demonetisation was a sudden currency withdrawal and GST a tax reform, not the 1991 structural opening.' }
+            ]
+        }
+        ,{
+            id: 'ied-gst-cascade',
+            module: 'india',
+            title: 'GST and the Cascading Effect of Taxes',
+            desc: 'Follow one product through manufacturer, wholesaler and retailer: tax on tax without input credit versus GST on value added only.',
+            class: 'XII', part: 'B', unit: 6, unitTitle: 'Development Experience (1947–90) and Economic Reforms since 1991', topicLabel: 'GST and the Cascading Effect',
+            syllabusIds: ['XII-B-U6-LPG'],
+            mode: 'simulator',
+            metricLabels: { taxOld: 'Total tax without credit', taxGst: 'Total tax under GST', priceOld: 'Consumer price without credit', priceGst: 'Consumer price under GST' },
+            concept: '<p>Before GST, several taxes were levied one after another and a seller could not claim back the tax already paid on inputs, so tax was charged <b>on tax</b> at every stage — the <b>cascading effect</b>. Under <b>GST</b> each seller charges tax on the full sale price but gets an <b>input tax credit</b> for tax paid on purchases, so tax falls only on the <b>value added</b> at that stage and the total tax equals the rate times the final value added.</p><p>This lab shows the <b>worst case with no credit at all</b> against GST, using the same rupee margins at each stage. The old system did allow partial credits within some taxes, so real old-system distortions were smaller — but the direction and the logic are the same.</p>',
+            formulas: ['Without credit: price after tax at stage n = (cost + value added) × (1 + rate), tax on tax compounds', 'GST: tax at each stage = rate × value added at that stage', 'GST total tax = rate × (sum of value added) = rate × pre-tax price of the final good'],
+            controls: [
+                { id: 'rate', label: 'Tax rate (%)', min: 5, max: 28, step: 1, value: 18, unit: '%' },
+                { id: 'v1', label: 'Value added by manufacturer (₹)', min: 50, max: 200, step: 10, value: 100, unit: '' },
+                { id: 'v2', label: 'Value added by wholesaler (₹)', min: 10, max: 100, step: 5, value: 20, unit: '' },
+                { id: 'v3', label: 'Value added by retailer (₹)', min: 10, max: 100, step: 5, value: 30, unit: '' }
+            ],
+            compute(v) {
+                const t = v.rate / 100;
+                const base = v.v1 + v.v2 + v.v3;
+                // No credit: each stage's pre-tax price = (tax-inclusive cost of the previous stage) + its own value added
+                const c1 = v.v1, tax1 = t * c1, in2 = c1 + tax1;
+                const c2 = in2 + v.v2, tax2 = t * c2, in3 = c2 + tax2;
+                const c3 = in3 + v.v3, tax3 = t * c3;
+                const taxOld = tax1 + tax2 + tax3, priceOld = base + taxOld;
+                // GST: tax on value added only
+                const g1 = t * v.v1, g2 = t * v.v2, g3 = t * v.v3;
+                const taxGst = g1 + g2 + g3, priceGst = base + taxGst;
+                const stages = ['Manufacturer', 'Wholesaler', 'Retailer'];
+                return {
+                    traces: [
+                        { type: 'bar', x: stages, y: [tax1, tax2, tax3], name: 'Without input credit (tax on tax)', marker: { color: '#ef4444' } },
+                        { type: 'bar', x: stages, y: [g1, g2, g3], name: 'GST (value added only)', marker: { color: '#16a34a' } }
+                    ],
+                    layout: { barmode: 'group', xaxis: { title: '' }, yaxis: { title: '₹ tax paid at the stage', rangemode: 'tozero' } },
+                    metrics: { taxOld, taxGst, priceOld, priceGst },
+                    readings: `<div class="reading-row"><span>Pre-tax value of the good</span><b>₹${fmt(base, 0)}</b></div>
+                               <div class="reading-row"><span>Total tax without credit</span><b>₹${fmt(taxOld, 2)}</b></div>
+                               <div class="reading-row"><span>Total tax under GST</span><b>₹${fmt(taxGst, 2)}</b></div>
+                               <div class="reading-row"><span>Extra tax from cascading</span><b>₹${fmt(taxOld - taxGst, 2)}</b></div>
+                               <div class="reading-row"><span>Consumer price without credit</span><b>₹${fmt(priceOld, 2)}</b></div>
+                               <div class="reading-row"><span>Consumer price under GST</span><b>₹${fmt(priceGst, 2)}</b></div>
+                               <div class="reading-row"><span>Effective tax rate without credit</span><b>${fmt(taxOld / base * 100, 1)}%</b></div>
+                               <div class="reading-row insight-row">💡 Without credit, tax paid at an earlier stage becomes part of the next stage's cost and is taxed again. With input tax credit each seller is taxed only on the value it adds.</div>`
+                };
+            },
+            practice: [
+                { prompt: 'With the default values, how much tax does GST collect in total? Check it against the rate times the pre-tax value.', hint: '18% × (100 + 20 + 30) = ₹27.' },
+                { prompt: 'Raise the manufacturer\'s value added. What happens to the gap between the two systems?', hint: 'A larger early-stage base is taxed again at every later stage without credit, so the gap widens.' },
+                { prompt: 'Why does the gap exist even if the rate is the same?', hint: 'Without credit, earlier-stage tax is part of later-stage cost and is taxed again (tax on tax).' }
+            ],
+            challenge: {
+                prompt: 'Set a tax rate and values so that the cascading extra tax exceeds ₹50.',
+                check(state, metrics) { return !!metrics && metrics.taxOld - metrics.taxGst > 50; }
+            }
+        }
     );
 }

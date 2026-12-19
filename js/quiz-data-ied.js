@@ -479,4 +479,1119 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+    QUIZ_BANK['ied-colonial-legacy'] = {
+        static: [
+            {
+                level: 'understand',
+                question: { en: 'Under colonial rule the main aim of Britain\'s economic policy in India was to…', hi: 'औपनिवेशिक शासन में भारत में ब्रिटेन की आर्थिक नीति का मुख्य उद्देश्य था…' },
+                options: [
+                    { en: 'Serve British industrial and commercial interests', hi: 'ब्रिटेन के औद्योगिक और वाणिज्यिक हितों की पूर्ति करना' },
+                    { en: 'Industrialise India quickly', hi: 'भारत का तेज़ी से औद्योगीकरण करना' },
+                    { en: 'Raise the living standards of Indians', hi: 'भारतीयों का जीवन-स्तर ऊँचा उठाना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'India was run as a supplier of raw materials and a market for British manufactured goods.', hi: 'भारत को कच्चे माल के आपूर्तिकर्ता और ब्रिटिश निर्मित माल के बाज़ार के रूप में चलाया गया।' },
+                syllabusId: 'XII-B-U6-INDEPENDENCE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'India\'s traditional handicraft industries declined mainly because of…', hi: 'भारत के परंपरागत हस्तशिल्प उद्योग मुख्यतः क्यों नष्ट हुए?' },
+                options: [
+                    { en: 'Competition from cheap machine-made British goods and discriminatory tariffs', hi: 'सस्ते मशीन-निर्मित ब्रिटिश माल से प्रतिस्पर्धा और भेदभावपूर्ण शुल्क' },
+                    { en: 'A fall in Indian demand for cloth', hi: 'भारतीय कपड़े की माँग में गिरावट' },
+                    { en: 'Government support for handicraft exports', hi: 'हस्तशिल्प निर्यात को सरकारी सहायता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'British policy opened India to cheap factory goods while taxing Indian finished goods abroad.', hi: 'ब्रिटिश नीति ने भारत को सस्ते कारख़ाना-माल के लिए खोल दिया जबकि भारतीय तैयार माल पर विदेश में शुल्क लगाए।' },
+                syllabusId: 'XII-B-U6-INDEPENDENCE'
+            },
+            {
+                level: 'understand',
+                question: { en: '\'De-industrialisation\' under colonial rule means…', hi: 'औपनिवेशिक काल में \'अनौद्योगीकरण\' का अर्थ है…' },
+                options: [
+                    { en: 'The decline of India\'s traditional industries without modern industry replacing them', hi: 'भारत के परंपरागत उद्योगों का पतन, जबकि आधुनिक उद्योग उनका स्थान नहीं ले सके' },
+                    { en: 'Factories closing because of strikes', hi: 'हड़तालों के कारण कारख़ानों का बंद होना' },
+                    { en: 'Workers moving from services to agriculture', hi: 'श्रमिकों का सेवाओं से कृषि में जाना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Old crafts shrank, but a modern industrial base was not built in their place.', hi: 'पुराने शिल्प सिकुड़ गए, पर उनकी जगह आधुनिक औद्योगिक आधार नहीं बना।' },
+                syllabusId: 'XII-B-U6-INDEPENDENCE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'In the colonial period India mainly exported…', hi: 'औपनिवेशिक काल में भारत मुख्यतः निर्यात करता था…' },
+                options: [
+                    { en: 'Raw materials such as cotton, jute and indigo', hi: 'कपास, जूट और नील जैसे कच्चे माल' },
+                    { en: 'Machinery and capital goods', hi: 'मशीनरी और पूँजीगत माल' },
+                    { en: 'Finished cotton cloth', hi: 'तैयार सूती कपड़ा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'India supplied raw materials to British industry.', hi: 'भारत ब्रिटिश उद्योग को कच्चा माल देता था।' },
+                syllabusId: 'XII-B-U6-INDEPENDENCE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'In the colonial period India mainly imported…', hi: 'औपनिवेशिक काल में भारत मुख्यतः आयात करता था…' },
+                options: [
+                    { en: 'Finished consumer goods such as cloth and light machinery from Britain', hi: 'ब्रिटेन से कपड़ा और हल्की मशीनरी जैसा तैयार उपभोक्ता माल' },
+                    { en: 'Raw cotton and jute', hi: 'कच्ची कपास और जूट' },
+                    { en: 'Only foodgrains', hi: 'केवल अनाज' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'India was a market for British manufactures.', hi: 'भारत ब्रिटिश निर्मित माल का बाज़ार था।' },
+                syllabusId: 'XII-B-U6-INDEPENDENCE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'India had a large export surplus in the colonial period, yet it did not bring wealth into the country because it was used to…', hi: 'औपनिवेशिक काल में भारत का निर्यात आधिक्य बड़ा था, फिर भी देश में धन नहीं आया, क्योंकि उसका उपयोग हुआ…' },
+                options: [
+                    { en: 'Pay for Britain\'s administrative costs, wars, interest and pensions (the \'drain of wealth\')', hi: 'ब्रिटेन के प्रशासनिक खर्चों, युद्धों, ब्याज और पेंशन चुकाने में (\'धन का निकास\')' },
+                    { en: 'Build Indian factories', hi: 'भारतीय कारख़ाने बनाने में' },
+                    { en: 'Pay Indian farmers', hi: 'भारतीय किसानों को भुगतान में' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The surplus was drained to Britain without equal return.', hi: 'आधिक्य बिना बराबर प्रतिफल के ब्रिटेन चला गया।' },
+                syllabusId: 'XII-B-U6-INDEPENDENCE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'At Independence the occupational structure of India was…', hi: 'स्वतंत्रता के समय भारत की व्यावसायिक संरचना थी…' },
+                options: [
+                    { en: 'Most workers depended on agriculture, with small shares in industry and services', hi: 'अधिकांश कामगार कृषि पर निर्भर थे, उद्योग और सेवाओं में छोटे हिस्से के साथ' },
+                    { en: 'Most workers were in manufacturing', hi: 'अधिकांश कामगार विनिर्माण में थे' },
+                    { en: 'Most workers were in services', hi: 'अधिकांश कामगार सेवाओं में थे' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'A very large share of the workforce depended on farming.', hi: 'कामगारों का बहुत बड़ा हिस्सा खेती पर निर्भर था।' },
+                syllabusId: 'XII-B-U6-INDEPENDENCE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The Zamindari system kept farm productivity low mainly because…', hi: 'ज़मींदारी प्रथा ने कृषि उत्पादकता को मुख्यतः इसलिए कम रखा क्योंकि…' },
+                options: [
+                    { en: 'Zamindars collected rent but invested little in the land, and cultivators had little security', hi: 'ज़मींदार लगान वसूलते थे पर भूमि में निवेश कम करते थे, और काश्तकारों को सुरक्षा नहीं थी' },
+                    { en: 'Zamindars invested heavily in irrigation', hi: 'ज़मींदार सिंचाई में भारी निवेश करते थे' },
+                    { en: 'Farmers owned the land and paid no revenue', hi: 'किसान भूमि के मालिक थे और राजस्व नहीं देते थे' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Little incentive or security meant little improvement.', hi: 'प्रोत्साहन और सुरक्षा कम थी, इसलिए सुधार भी कम हुआ।' },
+                syllabusId: 'XII-B-U6-INDEPENDENCE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'British-built railways mainly…', hi: 'अंग्रेज़ों द्वारा बनाई रेलों ने मुख्यतः…' },
+                options: [
+                    { en: 'Served colonial interests by moving raw materials to ports and troops, though they also linked markets', hi: 'औपनिवेशिक हितों की सेवा की — कच्चा माल बंदरगाहों और सेना को पहुँचाया, यद्यपि बाज़ारों को भी जोड़ा' },
+                    { en: 'Were built to promote Indian manufacturing', hi: 'भारतीय विनिर्माण को बढ़ावा देने के लिए बनीं' },
+                    { en: 'Were free for Indian traders', hi: 'भारतीय व्यापारियों के लिए मुफ़्त थीं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Infrastructure was built for the colonial economy first.', hi: 'बुनियादी ढाँचा पहले औपनिवेशिक अर्थव्यवस्था के लिए बना।' },
+                syllabusId: 'XII-B-U6-INDEPENDENCE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Which describes India\'s demography at Independence?', hi: 'स्वतंत्रता के समय भारत की जनांकिकीय स्थिति का वर्णन कौन-सा है?' },
+                options: [
+                    { en: 'High birth and death rates, very high infant mortality and low literacy', hi: 'ऊँची जन्म और मृत्यु दरें, बहुत ऊँची शिशु मृत्यु दर और कम साक्षरता' },
+                    { en: 'Low birth rate and high literacy', hi: 'नीची जन्म दर और ऊँची साक्षरता' },
+                    { en: 'Low death rate and long life expectancy', hi: 'नीची मृत्यु दर और लंबी आयु-संभाव्यता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Health and education indicators were very poor.', hi: 'स्वास्थ्य और शिक्षा के संकेतक बहुत ख़राब थे।' },
+                syllabusId: 'XII-B-U6-INDEPENDENCE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Indian agriculture at Independence was…', hi: 'स्वतंत्रता के समय भारतीय कृषि थी…' },
+                options: [
+                    { en: 'Stagnant, with low productivity despite being the main livelihood', hi: 'मुख्य आजीविका होते हुए भी स्थिर और कम उत्पादकता वाली' },
+                    { en: 'Highly mechanised and growing fast', hi: 'अत्यधिक मशीनीकृत और तेज़ी से बढ़ती' },
+                    { en: 'Fully irrigated', hi: 'पूरी तरह सिंचित' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Low productivity and little investment kept it stagnant.', hi: 'कम उत्पादकता और कम निवेश ने इसे स्थिर रखा।' },
+                syllabusId: 'XII-B-U6-INDEPENDENCE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Modern industry at Independence was…', hi: 'स्वतंत्रता के समय आधुनिक उद्योग था…' },
+                options: [
+                    { en: 'Limited, with a weak capital-goods base', hi: 'सीमित, पूँजीगत माल का कमज़ोर आधार लिए' },
+                    { en: 'Strong in capital goods', hi: 'पूँजीगत माल में मज़बूत' },
+                    { en: 'Mostly state-owned', hi: 'अधिकांशतः राज्य-स्वामित्व वाला' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Later plans stressed heavy industry to correct this.', hi: 'बाद की योजनाओं ने इसे सुधारने के लिए भारी उद्योग पर बल दिया।' },
+                syllabusId: 'XII-B-U6-INDEPENDENCE'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['ied-system-planning'] = {
+        static: [
+            {
+                level: 'understand',
+                question: { en: 'An economy in which public and private sectors exist together is a…', hi: 'जिस अर्थव्यवस्था में सार्वजनिक और निजी क्षेत्र साथ-साथ हों, वह है…' },
+                options: [
+                    { en: 'Mixed economy', hi: 'मिश्रित अर्थव्यवस्था' },
+                    { en: 'Capitalist economy', hi: 'पूँजीवादी अर्थव्यवस्था' },
+                    { en: 'Socialist economy', hi: 'समाजवादी अर्थव्यवस्था' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'India adopted a mixed economy.', hi: 'भारत ने मिश्रित अर्थव्यवस्था अपनाई।' },
+                syllabusId: 'XII-B-U6-SYSTEM'
+            },
+            {
+                level: 'understand',
+                question: { en: 'India chose a mixed economy because it wanted…', hi: 'भारत ने मिश्रित अर्थव्यवस्था इसलिए चुनी क्योंकि वह चाहता था…' },
+                options: [
+                    { en: 'State-led development of basic industries and a role for private enterprise', hi: 'बुनियादी उद्योगों का राज्य-नेतृत्व में विकास और निजी उद्यम की भूमिका' },
+                    { en: 'No private firms', hi: 'कोई निजी फ़र्म नहीं' },
+                    { en: 'A free market with no government role', hi: 'सरकार की भूमिका के बिना मुक्त बाज़ार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It combined state direction with private initiative.', hi: 'इसमें राज्य के निर्देश और निजी पहल का मेल था।' },
+                syllabusId: 'XII-B-U6-SYSTEM'
+            },
+            {
+                level: 'understand',
+                question: { en: 'In a capitalist economy resources are mainly…', hi: 'पूँजीवादी अर्थव्यवस्था में संसाधन मुख्यतः…' },
+                options: [
+                    { en: 'Privately owned and allocated through markets', hi: 'निजी स्वामित्व में और बाज़ार द्वारा आवंटित' },
+                    { en: 'Owned by the state and allocated by planners', hi: 'राज्य के स्वामित्व में और योजनाकारों द्वारा आवंटित' },
+                    { en: 'Allocated by custom', hi: 'रीति-रिवाज से आवंटित' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Markets and prices guide allocation.', hi: 'बाज़ार और कीमतें आवंटन को दिशा देती हैं।' },
+                syllabusId: 'XII-B-U6-SYSTEM'
+            },
+            {
+                level: 'understand',
+                question: { en: 'In a socialist economy…', hi: 'समाजवादी अर्थव्यवस्था में…' },
+                options: [
+                    { en: 'The state owns the means of production and decides what, how and for whom to produce', hi: 'राज्य उत्पादन के साधनों का स्वामी है और तय करता है कि क्या, कैसे और किसके लिए उत्पादन हो' },
+                    { en: 'All production is for export', hi: 'सारा उत्पादन निर्यात के लिए होता है' },
+                    { en: 'Prices alone decide everything', hi: 'केवल कीमतें सब कुछ तय करती हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Central decisions replace market decisions.', hi: 'बाज़ार के निर्णयों की जगह केंद्रीय निर्णय लेते हैं।' },
+                syllabusId: 'XII-B-U6-SYSTEM'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The body set up in 1950 to prepare Five-Year Plans was the…', hi: '1950 में पंचवर्षीय योजनाएँ बनाने के लिए गठित निकाय था…' },
+                options: [
+                    { en: 'Planning Commission', hi: 'योजना आयोग' },
+                    { en: 'Finance Commission', hi: 'वित्त आयोग' },
+                    { en: 'Reserve Bank of India', hi: 'भारतीय रिज़र्व बैंक' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The Planning Commission designed the Plans.', hi: 'योजना आयोग योजनाएँ बनाता था।' },
+                syllabusId: 'XII-B-U6-PLANS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Raising the economy\'s capacity to produce goods and services is the goal of…', hi: 'अर्थव्यवस्था की वस्तुएँ और सेवाएँ उत्पादित करने की क्षमता बढ़ाना किस लक्ष्य का हिस्सा है?' },
+                options: [
+                    { en: 'Growth', hi: 'संवृद्धि' },
+                    { en: 'Modernisation', hi: 'आधुनिकीकरण' },
+                    { en: 'Self-reliance', hi: 'आत्मनिर्भरता' },
+                    { en: 'Equity', hi: 'समता (इक्विटी)' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Growth means rising productive capacity and output.', hi: 'संवृद्धि का अर्थ है उत्पादन-क्षमता और उत्पादन का बढ़ना।' },
+                syllabusId: 'XII-B-U6-PLANS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Adopting new technology and a changed social outlook, such as women\'s role in work, is…', hi: 'नई तकनीक अपनाना और सामाजिक दृष्टिकोण बदलना (जैसे महिलाओं की कार्य में भूमिका) है…' },
+                options: [
+                    { en: 'Modernisation', hi: 'आधुनिकीकरण' },
+                    { en: 'Growth', hi: 'संवृद्धि' },
+                    { en: 'Self-reliance', hi: 'आत्मनिर्भरता' },
+                    { en: 'Equity', hi: 'समता (इक्विटी)' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Modernisation covers both technology and social change.', hi: 'आधुनिकीकरण में तकनीक और सामाजिक परिवर्तन दोनों आते हैं।' },
+                syllabusId: 'XII-B-U6-PLANS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Reducing dependence on imports, especially of food and capital goods, is…', hi: 'आयात पर निर्भरता घटाना, विशेषकर खाद्यान्न और पूँजीगत माल के, है…' },
+                options: [
+                    { en: 'Self-reliance', hi: 'आत्मनिर्भरता' },
+                    { en: 'Growth', hi: 'संवृद्धि' },
+                    { en: 'Modernisation', hi: 'आधुनिकीकरण' },
+                    { en: 'Equity', hi: 'समता (इक्विटी)' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Self-reliance means producing key goods at home.', hi: 'आत्मनिर्भरता का अर्थ है ज़रूरी माल घर में बनाना।' },
+                syllabusId: 'XII-B-U6-PLANS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Ensuring that the benefits of growth reach the poor and inequality falls is…', hi: 'यह सुनिश्चित करना कि संवृद्धि का लाभ निर्धनों तक पहुँचे और असमानता घटे, है…' },
+                options: [
+                    { en: 'Equity', hi: 'समता (इक्विटी)' },
+                    { en: 'Growth', hi: 'संवृद्धि' },
+                    { en: 'Modernisation', hi: 'आधुनिकीकरण' },
+                    { en: 'Self-reliance', hi: 'आत्मनिर्भरता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Equity concerns the fair sharing of gains.', hi: 'समता का संबंध लाभों के न्यायसंगत बँटवारे से है।' },
+                syllabusId: 'XII-B-U6-PLANS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Heavy industry and basic infrastructure were mainly assigned to the…', hi: 'भारी उद्योग और बुनियादी ढाँचा मुख्यतः किसे सौंपा गया?' },
+                options: [
+                    { en: 'Public sector', hi: 'सार्वजनिक क्षेत्र' },
+                    { en: 'Private sector', hi: 'निजी क्षेत्र' },
+                    { en: 'Household sector', hi: 'परिवार क्षेत्र' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The state took the lead in heavy industry.', hi: 'भारी उद्योग में राज्य ने नेतृत्व किया।' },
+                syllabusId: 'XII-B-U6-PLANS'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why do planners pursue several goals together rather than only growth?', hi: 'योजनाकार केवल संवृद्धि नहीं, कई लक्ष्य एक साथ क्यों अपनाते हैं?' },
+                options: [
+                    { en: 'Growth alone may leave the poor behind; the goals are meant to support each other', hi: 'केवल संवृद्धि निर्धनों को पीछे छोड़ सकती है; लक्ष्य एक-दूसरे के पूरक होने चाहिए' },
+                    { en: 'Because growth is unimportant', hi: 'क्योंकि संवृद्धि महत्वहीन है' },
+                    { en: 'Because the law requires four goals', hi: 'क्योंकि क़ानून चार लक्ष्य माँगता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Balanced development needs more than output growth.', hi: 'संतुलित विकास के लिए केवल उत्पादन वृद्धि पर्याप्त नहीं।' },
+                syllabusId: 'XII-B-U6-PLANS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Which of these was NOT a goal of the Five-Year Plans?', hi: 'इनमें से कौन पंचवर्षीय योजनाओं का लक्ष्य नहीं था?' },
+                options: [
+                    { en: 'Maximising foreign debt', hi: 'विदेशी ऋण को अधिकतम करना' },
+                    { en: 'Growth', hi: 'संवृद्धि' },
+                    { en: 'Equity', hi: 'समता' },
+                    { en: 'Self-reliance', hi: 'आत्मनिर्भरता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Debt was never a goal; self-reliance aimed to avoid dependence.', hi: 'ऋण कभी लक्ष्य नहीं था; आत्मनिर्भरता का उद्देश्य निर्भरता से बचना था।' },
+                syllabusId: 'XII-B-U6-PLANS'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['ied-agriculture-reforms'] = {
+        static: [
+            {
+                level: 'understand',
+                question: { en: 'Abolition of zamindari (intermediaries) is a…', hi: 'ज़मींदारी (बिचौलियों) की समाप्ति है एक…' },
+                options: [
+                    { en: 'Land reform (institutional change)', hi: 'भूमि सुधार (संस्थागत परिवर्तन)' },
+                    { en: 'Green Revolution technology', hi: 'हरित क्रांति की तकनीक' },
+                    { en: 'Price support measure', hi: 'मूल्य समर्थन उपाय' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It changed who holds rights over land.', hi: 'इसने भूमि पर अधिकार रखने वाले को बदला।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A legal limit on how much land one person may own is a…', hi: 'एक व्यक्ति कितनी भूमि रख सकता है, उसकी क़ानूनी सीमा है…' },
+                options: [
+                    { en: 'Land ceiling', hi: 'भूमि की अधिकतम सीमा' },
+                    { en: 'Tenancy reform', hi: 'काश्तकारी सुधार' },
+                    { en: 'Consolidation of holdings', hi: 'जोतों की चकबंदी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Ceilings aim to spread land more evenly.', hi: 'अधिकतम सीमा भूमि को अधिक समान रूप से बाँटने का प्रयास है।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Giving tenants security of tenure and fair rent is…', hi: 'काश्तकारों को कार्यकाल की सुरक्षा और उचित लगान देना है…' },
+                options: [
+                    { en: 'Tenancy reform', hi: 'काश्तकारी सुधार' },
+                    { en: 'Land ceiling', hi: 'भूमि की अधिकतम सीमा' },
+                    { en: 'Consolidation of holdings', hi: 'जोतों की चकबंदी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Tenancy reform protects those who farm rented land.', hi: 'काश्तकारी सुधार किराये की भूमि जोतने वालों को सुरक्षा देता है।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Joining scattered small plots into a compact holding is…', hi: 'बिखरे छोटे खेतों को मिलाकर एक सघन जोत बनाना है…' },
+                options: [
+                    { en: 'Consolidation of holdings', hi: 'जोतों की चकबंदी' },
+                    { en: 'Land ceiling', hi: 'भूमि की अधिकतम सीमा' },
+                    { en: 'Tenancy reform', hi: 'काश्तकारी सुधार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Consolidation reduces fragmentation of land.', hi: 'चकबंदी भूमि के विखंडन को घटाती है।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Which of these is a technological, not an institutional, change?', hi: 'इनमें से कौन तकनीकी परिवर्तन है, संस्थागत नहीं?' },
+                options: [
+                    { en: 'High-yielding variety (HYV) seeds', hi: 'उच्च उपज किस्म (HYV) के बीज' },
+                    { en: 'Abolition of zamindari', hi: 'ज़मींदारी की समाप्ति' },
+                    { en: 'Land ceiling', hi: 'भूमि की अधिकतम सीमा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Seeds and inputs are technology; land rights are institutions.', hi: 'बीज और आगत तकनीक हैं; भूमि अधिकार संस्थाएँ।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The Green Revolution relied mainly on…', hi: 'हरित क्रांति मुख्यतः किस पर निर्भर थी?' },
+                options: [
+                    { en: 'HYV seeds, chemical fertilisers and assured irrigation', hi: 'HYV बीज, रासायनिक उर्वरक और सुनिश्चित सिंचाई' },
+                    { en: 'Textile mills', hi: 'कपड़ा मिलें' },
+                    { en: 'Foodgrain imports', hi: 'अनाज का आयात' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'New seeds needed fertiliser and water to deliver high yields.', hi: 'नए बीजों को ऊँची उपज के लिए उर्वरक और पानी चाहिए था।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The Green Revolution of the mid-1960s first succeeded mainly in…', hi: '1960 के दशक के मध्य की हरित क्रांति पहले मुख्यतः किसमें सफल हुई?' },
+                options: [
+                    { en: 'Wheat, in Punjab, Haryana and western Uttar Pradesh', hi: 'गेहूँ में, पंजाब, हरियाणा और पश्चिमी उत्तर प्रदेश में' },
+                    { en: 'Pulses everywhere', hi: 'हर जगह दालों में' },
+                    { en: 'Jute in Bengal', hi: 'बंगाल में जूट में' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Benefits were concentrated in certain crops and regions.', hi: 'लाभ कुछ फ़सलों और क्षेत्रों में केंद्रित रहे।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'An economic implication of the Green Revolution was…', hi: 'हरित क्रांति का एक आर्थिक निहितार्थ था…' },
+                options: [
+                    { en: 'Higher foodgrain output and marketable surplus, reducing food imports', hi: 'अनाज उत्पादन और विपणन योग्य अधिशेष में वृद्धि, खाद्य आयात में कमी' },
+                    { en: 'Lower food production', hi: 'खाद्य उत्पादन में कमी' },
+                    { en: 'Less fertiliser use', hi: 'उर्वरक उपयोग में कमी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'India moved towards self-sufficiency in foodgrains.', hi: 'भारत अनाज में आत्मनिर्भरता की ओर बढ़ा।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A criticism of the Green Revolution is that…', hi: 'हरित क्रांति की एक आलोचना यह है कि…' },
+                options: [
+                    { en: 'Benefits were uneven across regions, crops and farm sizes', hi: 'लाभ क्षेत्रों, फ़सलों और जोत-आकारों में असमान रहे' },
+                    { en: 'It raised no output', hi: 'इसने उत्पादन नहीं बढ़ाया' },
+                    { en: 'It abolished irrigation', hi: 'इसने सिंचाई समाप्त कर दी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Regional and farm-size inequalities widened.', hi: 'क्षेत्रीय और जोत-आकार की असमानताएँ बढ़ीं।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Marketable surplus is…', hi: 'विपणन योग्य अधिशेष है…' },
+                options: [
+                    { en: 'The part of farm output that farmers sell in the market', hi: 'कृषि उत्पादन का वह भाग जो किसान बाज़ार में बेचते हैं' },
+                    { en: 'Total farm output', hi: 'कुल कृषि उत्पादन' },
+                    { en: 'Output kept for own use', hi: 'अपने उपयोग के लिए रखा उत्पादन' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'More output per farm raises what reaches the market.', hi: 'प्रति खेत अधिक उत्पादन बाज़ार तक पहुँचने वाला भाग बढ़ाता है।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A Minimum Support Price (MSP) is…', hi: 'न्यूनतम समर्थन मूल्य (MSP) है…' },
+                options: [
+                    { en: 'A floor price at which the government buys specified crops', hi: 'वह न्यूनतम कीमत जिस पर सरकार निर्दिष्ट फ़सलें खरीदती है' },
+                    { en: 'A ceiling price', hi: 'अधिकतम कीमत' },
+                    { en: 'A free seed scheme', hi: 'मुफ़्त बीज योजना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It protects farmers from price falls.', hi: 'यह किसानों को कीमत गिरने से बचाता है।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Subsidies on fertiliser, power and credit were given to…', hi: 'उर्वरक, बिजली और ऋण पर सब्सिडी दी गई ताकि…' },
+                options: [
+                    { en: 'Encourage farmers to adopt new technology', hi: 'किसान नई तकनीक अपनाने को प्रोत्साहित हों' },
+                    { en: 'Discourage input use', hi: 'आगतों का उपयोग हतोत्साहित हो' },
+                    { en: 'Reduce output', hi: 'उत्पादन घटे' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Lower input costs made new methods affordable.', hi: 'आगत की लागत घटने से नई विधियाँ सुलभ हुईं।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why did the share of workers in agriculture fall only slowly while its GDP share fell fast?', hi: 'कृषि का GDP में हिस्सा तेज़ी से घटा पर कामगारों में हिस्सा धीरे-धीरे क्यों घटा?' },
+                options: [
+                    { en: 'Industry and services did not create enough jobs to absorb surplus farm labour', hi: 'उद्योग और सेवाएँ अतिरिक्त कृषि श्रम को खपाने जितने रोज़गार नहीं बना सके' },
+                    { en: 'Farm work became more productive for everyone', hi: 'कृषि कार्य सबके लिए अधिक उत्पादक हो गया' },
+                    { en: 'Workers preferred agriculture', hi: 'कामगार कृषि को पसंद करते थे' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Jobs outside agriculture grew too slowly.', hi: 'कृषि के बाहर रोज़गार बहुत धीरे बढ़े।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Land reforms had limited success in many states mainly because of…', hi: 'कई राज्यों में भूमि सुधार को सीमित सफलता मिली, मुख्यतः…' },
+                options: [
+                    { en: 'Weak implementation, landlord resistance and legal loopholes', hi: 'कमज़ोर क्रियान्वयन, भूस्वामियों के विरोध और क़ानूनी खामियों के कारण' },
+                    { en: 'Excellent implementation', hi: 'उत्कृष्ट क्रियान्वयन' },
+                    { en: 'An abundance of land', hi: 'भूमि की प्रचुरता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Laws existed but enforcement was uneven.', hi: 'क़ानून थे पर लागू करना असमान रहा।' },
+                syllabusId: 'XII-B-U6-AGRICULTURE'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['ied-industry-policy'] = {
+        static: [
+            {
+                level: 'understand',
+                question: { en: 'The Industrial Policy Resolution 1956 divided industries into…', hi: 'औद्योगिक नीति प्रस्ताव 1956 ने उद्योगों को बाँटा…' },
+                options: [
+                    { en: 'Three schedules (A, B and C)', hi: 'तीन अनुसूचियों (A, B और C) में' },
+                    { en: 'Two lists', hi: 'दो सूचियों में' },
+                    { en: 'No categories', hi: 'किसी श्रेणी में नहीं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The schedules set the roles of state and private sector.', hi: 'अनुसूचियों ने राज्य और निजी क्षेत्र की भूमिकाएँ तय कीं।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Industries in Schedule A of IPR 1956 were…', hi: 'IPR 1956 की अनुसूची A के उद्योग थे…' },
+                options: [
+                    { en: 'Reserved for the state (exclusive public sector)', hi: 'राज्य के लिए आरक्षित (विशुद्ध सार्वजनिक क्षेत्र)' },
+                    { en: 'Left to the private sector', hi: 'निजी क्षेत्र के लिए छोड़े गए' },
+                    { en: 'Open to all', hi: 'सबके लिए खुले' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Schedule A: state-owned industries.', hi: 'अनुसूची A: राज्य के स्वामित्व वाले उद्योग।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'In Schedule B industries the state would set up new units but…', hi: 'अनुसूची B के उद्योगों में राज्य नई इकाइयाँ लगाता, परंतु…' },
+                options: [
+                    { en: 'Private firms could supplement the state\'s effort', hi: 'निजी फ़र्में राज्य के प्रयास की पूरक हो सकती थीं' },
+                    { en: 'Only foreign firms could operate', hi: 'केवल विदेशी फ़र्में चल सकती थीं' },
+                    { en: 'Nobody else could join', hi: 'कोई और शामिल नहीं हो सकता था' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Schedule B was state-led with private supplementation.', hi: 'अनुसूची B राज्य-नेतृत्व वाली थी, निजी पूरकता के साथ।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Industries in Schedule C were…', hi: 'अनुसूची C के उद्योग थे…' },
+                options: [
+                    { en: 'Left to the private sector, subject to licensing and regulation', hi: 'निजी क्षेत्र के लिए छोड़े गए, लाइसेंस और नियमन के अधीन' },
+                    { en: 'Run only by the state', hi: 'केवल राज्य द्वारा संचालित' },
+                    { en: 'Banned', hi: 'प्रतिबंधित' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The rest of industry stayed private but regulated.', hi: 'शेष उद्योग निजी रहे पर नियंत्रित।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Industrial licensing required firms to…', hi: 'औद्योगिक लाइसेंसिंग के अनुसार फ़र्मों को…' },
+                options: [
+                    { en: 'Obtain government permission to start, expand or change products', hi: 'उद्योग शुरू करने, बढ़ाने या उत्पाद बदलने के लिए सरकारी अनुमति लेनी होती थी' },
+                    { en: 'Register their exports only', hi: 'केवल निर्यात पंजीकृत कराना होता था' },
+                    { en: 'Pay no taxes', hi: 'कोई कर नहीं देना होता था' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Licences controlled entry and capacity.', hi: 'लाइसेंस प्रवेश और क्षमता को नियंत्रित करते थे।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A small-scale industry is defined mainly by…', hi: 'लघु उद्योग की परिभाषा मुख्यतः किस पर आधारित थी?' },
+                options: [
+                    { en: 'A limit on investment in plant and machinery', hi: 'संयंत्र और मशीनरी में निवेश की सीमा' },
+                    { en: 'The number of customers', hi: 'ग्राहकों की संख्या' },
+                    { en: 'The owner\'s nationality', hi: 'स्वामी की राष्ट्रीयता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The investment ceiling decided the category.', hi: 'निवेश सीमा श्रेणी तय करती थी।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A key role of small-scale industries is…', hi: 'लघु उद्योगों की एक प्रमुख भूमिका है…' },
+                options: [
+                    { en: 'Generating employment, since they use more labour per unit of capital', hi: 'रोज़गार सृजन, क्योंकि वे प्रति इकाई पूँजी अधिक श्रम लगाते हैं' },
+                    { en: 'Capital-intensive mass production', hi: 'पूँजी-प्रधान बड़े पैमाने का उत्पादन' },
+                    { en: 'Creating monopolies', hi: 'एकाधिकार बनाना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'They are labour-intensive.', hi: 'वे श्रम-प्रधान होते हैं।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Certain products were reserved for small-scale producers to…', hi: 'कुछ उत्पाद लघु उत्पादकों के लिए आरक्षित किए गए ताकि…' },
+                options: [
+                    { en: 'Protect them from large-firm competition and promote employment', hi: 'उन्हें बड़ी फ़र्मों की प्रतिस्पर्धा से बचाया जाए और रोज़गार बढ़े' },
+                    { en: 'Discourage them', hi: 'उन्हें हतोत्साहित किया जाए' },
+                    { en: 'Increase imports', hi: 'आयात बढ़ें' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Reservation was a protective policy.', hi: 'आरक्षण एक संरक्षणात्मक नीति थी।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Import substitution protected domestic industry by…', hi: 'आयात प्रतिस्थापन ने घरेलू उद्योग को संरक्षण दिया…' },
+                options: [
+                    { en: 'Imposing tariffs and quotas on imports', hi: 'आयात पर शुल्क और कोटा लगाकर' },
+                    { en: 'Subsidising imports', hi: 'आयात पर सब्सिडी देकर' },
+                    { en: 'Removing all tariffs', hi: 'सभी शुल्क हटाकर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Imports became costlier or limited.', hi: 'आयात महँगे या सीमित हो गए।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A problem of the pre-1991 licensing regime was…', hi: '1991 से पहले की लाइसेंसिंग व्यवस्था की एक समस्या थी…' },
+                options: [
+                    { en: 'Delays, red tape and weak competition (the \'Licence-Permit-Quota Raj\')', hi: 'देरी, लालफ़ीताशाही और कमज़ोर प्रतिस्पर्धा (\'लाइसेंस-परमिट-कोटा राज\')' },
+                    { en: 'Too many exports', hi: 'बहुत अधिक निर्यात' },
+                    { en: 'Excess competition', hi: 'अत्यधिक प्रतिस्पर्धा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Controls slowed investment and efficiency.', hi: 'नियंत्रणों ने निवेश और कुशलता को धीमा किया।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The MRTP Act 1969 aimed to…', hi: 'MRTP अधिनियम 1969 का उद्देश्य था…' },
+                options: [
+                    { en: 'Prevent concentration of economic power in large business houses', hi: 'बड़े व्यावसायिक घरानों में आर्थिक शक्ति का संकेंद्रण रोकना' },
+                    { en: 'Promote monopolies', hi: 'एकाधिकार को बढ़ावा देना' },
+                    { en: 'Encourage imports', hi: 'आयात को प्रोत्साहित करना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It was meant to curb monopoly power.', hi: 'इसका उद्देश्य एकाधिकार शक्ति पर अंकुश था।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Public sector enterprises were expected to…', hi: 'सार्वजनिक क्षेत्र के उद्यमों से अपेक्षा थी कि वे…' },
+                options: [
+                    { en: 'Build basic and heavy industries and infrastructure that private firms might not undertake', hi: 'ऐसे बुनियादी और भारी उद्योग व ढाँचा बनाएँ जिन्हें निजी फ़र्में शायद न अपनाएँ' },
+                    { en: 'Make profit only', hi: 'केवल लाभ कमाएँ' },
+                    { en: 'Provide only consumer goods', hi: 'केवल उपभोक्ता माल दें' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The state filled gaps in capital and heavy industry.', hi: 'राज्य ने पूँजी और भारी उद्योग की कमी भरी।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A common criticism of public sector enterprises was…', hi: 'सार्वजनिक क्षेत्र के उद्यमों की एक आम आलोचना थी…' },
+                options: [
+                    { en: 'Many ran at a loss with poor efficiency', hi: 'कई घाटे में चलते थे और कुशलता कम थी' },
+                    { en: 'They were too profitable', hi: 'वे बहुत अधिक लाभकारी थे' },
+                    { en: 'They employed nobody', hi: 'वे किसी को रोज़गार नहीं देते थे' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Weak incentives hurt performance.', hi: 'कमज़ोर प्रोत्साहनों ने प्रदर्शन को नुक़सान पहुँचाया।' },
+                syllabusId: 'XII-B-U6-INDUSTRY'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['ied-foreign-trade-policy'] = {
+        static: [
+            {
+                level: 'understand',
+                question: { en: 'Import substitution means…', hi: 'आयात प्रतिस्थापन का अर्थ है…' },
+                options: [
+                    { en: 'Producing at home goods that would otherwise be imported', hi: 'जो माल अन्यथा आयात होता, उसे घर में बनाना' },
+                    { en: 'Importing everything', hi: 'सब कुछ आयात करना' },
+                    { en: 'Subsidising exports only', hi: 'केवल निर्यात को सब्सिडी देना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Domestic production replaces imports.', hi: 'घरेलू उत्पादन आयात की जगह लेता है।' },
+                syllabusId: 'XII-B-U6-TRADE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Which are tools of import substitution?', hi: 'आयात प्रतिस्थापन के उपकरण कौन-से हैं?' },
+                options: [
+                    { en: 'Tariffs and import quotas', hi: 'शुल्क और आयात कोटा' },
+                    { en: 'Free trade agreements', hi: 'मुक्त व्यापार समझौते' },
+                    { en: 'Export subsidies only', hi: 'केवल निर्यात सब्सिडी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Both restrict imports.', hi: 'दोनों आयात को सीमित करते हैं।' },
+                syllabusId: 'XII-B-U6-TRADE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A tariff is…', hi: 'शुल्क (टैरिफ़) है…' },
+                options: [
+                    { en: 'A tax on imports', hi: 'आयात पर कर' },
+                    { en: 'A limit on the quantity imported', hi: 'आयातित मात्रा की सीमा' },
+                    { en: 'A subsidy on exports', hi: 'निर्यात पर सब्सिडी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Tariffs raise the price of imports.', hi: 'शुल्क आयात की कीमत बढ़ाते हैं।' },
+                syllabusId: 'XII-B-U6-TRADE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A quota is…', hi: 'कोटा है…' },
+                options: [
+                    { en: 'A limit on the quantity of a good that may be imported', hi: 'किसी वस्तु की आयात योग्य मात्रा की सीमा' },
+                    { en: 'A tax on imports', hi: 'आयात पर कर' },
+                    { en: 'A gift from abroad', hi: 'विदेश से उपहार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Quotas cap physical quantities.', hi: 'कोटा भौतिक मात्रा सीमित करता है।' },
+                syllabusId: 'XII-B-U6-TRADE'
+            },
+            {
+                level: 'understand',
+                question: { en: '\'Export pessimism\' was the belief that…', hi: '\'निर्यात निराशावाद\' यह विश्वास था कि…' },
+                options: [
+                    { en: 'India\'s exports, mostly primary goods, had poor growth prospects, so growth should not depend on them', hi: 'भारत के निर्यात, जो अधिकतर प्राथमिक माल थे, की संभावनाएँ ख़राब हैं, इसलिए संवृद्धि उन पर निर्भर न हो' },
+                    { en: 'Exports would grow rapidly', hi: 'निर्यात तेज़ी से बढ़ेंगे' },
+                    { en: 'India should export nothing', hi: 'भारत को कुछ निर्यात नहीं करना चाहिए' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'This view supported inward-looking policy.', hi: 'इस दृष्टिकोण ने अंतर्मुखी नीति का समर्थन किया।' },
+                syllabusId: 'XII-B-U6-TRADE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A result of import substitution was…', hi: 'आयात प्रतिस्थापन का एक परिणाम था…' },
+                options: [
+                    { en: 'Protected domestic industries but weaker pressure to be efficient', hi: 'घरेलू उद्योग संरक्षित हुए पर कुशल बनने का दबाव कम हुआ' },
+                    { en: 'Rapidly rising exports', hi: 'निर्यात का तेज़ी से बढ़ना' },
+                    { en: 'No domestic industry', hi: 'घरेलू उद्योग का न होना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Protection reduced competition.', hi: 'संरक्षण ने प्रतिस्पर्धा घटाई।' },
+                syllabusId: 'XII-B-U6-TRADE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The 1991 BoP crisis was linked to…', hi: '1991 का BoP संकट जुड़ा था…' },
+                options: [
+                    { en: 'Low foreign exchange reserves, a large deficit and a rising oil import bill', hi: 'कम विदेशी मुद्रा भंडार, बड़े घाटे और बढ़ते तेल आयात बिल से' },
+                    { en: 'A big trade surplus', hi: 'बड़े व्यापार आधिक्य से' },
+                    { en: 'Excess foreign exchange', hi: 'अत्यधिक विदेशी मुद्रा से' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Reserves fell to a few weeks of imports.', hi: 'भंडार कुछ सप्ताह के आयात जितना रह गया।' },
+                syllabusId: 'XII-B-U6-TRADE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'India\'s imports in the 1950s and 60s included…', hi: '1950 और 60 के दशक में भारत के आयात में शामिल थे…' },
+                options: [
+                    { en: 'Foodgrains, machinery and capital goods', hi: 'अनाज, मशीनरी और पूँजीगत माल' },
+                    { en: 'Software services', hi: 'सॉफ़्टवेयर सेवाएँ' },
+                    { en: 'Only luxury goods', hi: 'केवल विलासिता का माल' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Development needed machinery, and food was short.', hi: 'विकास को मशीनरी चाहिए थी और अनाज की कमी थी।' },
+                syllabusId: 'XII-B-U6-TRADE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Protecting domestic industry from foreign competition is called…', hi: 'घरेलू उद्योग को विदेशी प्रतिस्पर्धा से बचाना कहलाता है…' },
+                options: [
+                    { en: 'Protectionism', hi: 'संरक्षणवाद' },
+                    { en: 'Liberalisation', hi: 'उदारीकरण' },
+                    { en: 'Globalisation', hi: 'वैश्वीकरण' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Protectionism uses tariffs, quotas and bans.', hi: 'संरक्षणवाद शुल्क, कोटा और प्रतिबंध अपनाता है।' },
+                syllabusId: 'XII-B-U6-TRADE'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why was foreign exchange scarcity a worry for planners?', hi: 'योजनाकारों के लिए विदेशी मुद्रा की कमी चिंता क्यों थी?' },
+                options: [
+                    { en: 'Essential imports such as oil and capital goods had to be paid for in foreign exchange', hi: 'तेल और पूँजीगत माल जैसे ज़रूरी आयातों का भुगतान विदेशी मुद्रा में करना पड़ता था' },
+                    { en: 'Because India had too much of it', hi: 'क्योंकि भारत के पास बहुत अधिक थी' },
+                    { en: 'Because the rupee was not used', hi: 'क्योंकि रुपया चलता नहीं था' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Scarcity limited what could be imported.', hi: 'कमी से आयात की सीमा तय होती थी।' },
+                syllabusId: 'XII-B-U6-TRADE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A feature of pre-1991 trade policy was…', hi: '1991 से पहले की व्यापार नीति की एक विशेषता थी…' },
+                options: [
+                    { en: 'Inward-looking, with state control over trade and foreign exchange', hi: 'अंतर्मुखी, व्यापार और विदेशी मुद्रा पर राज्य के नियंत्रण के साथ' },
+                    { en: 'Open and export-led', hi: 'खुली और निर्यात-प्रधान' },
+                    { en: 'No regulation at all', hi: 'कोई नियमन नहीं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Trade was tightly regulated.', hi: 'व्यापार पर कड़ा नियमन था।' },
+                syllabusId: 'XII-B-U6-TRADE'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['ied-reforms-lpg'] = {
+        static: [
+            {
+                level: 'understand',
+                question: { en: 'Abolishing industrial licensing for most industries is…', hi: 'अधिकांश उद्योगों के लिए औद्योगिक लाइसेंसिंग समाप्त करना है…' },
+                options: [
+                    { en: 'Liberalisation', hi: 'उदारीकरण' },
+                    { en: 'Privatisation', hi: 'निजीकरण' },
+                    { en: 'Globalisation', hi: 'वैश्वीकरण' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Licensing removal reduces government control over industry.', hi: 'लाइसेंस हटाने से उद्योग पर सरकारी नियंत्रण घटता है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The government sells part of its shares in a public sector company (disinvestment).', hi: 'सरकार किसी सार्वजनिक क्षेत्र की कंपनी के कुछ शेयर बेचती है (विनिवेश)।' },
+                options: [
+                    { en: 'Privatisation', hi: 'निजीकरण' },
+                    { en: 'Liberalisation', hi: 'उदारीकरण' },
+                    { en: 'Globalisation', hi: 'वैश्वीकरण' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Disinvestment reduces the public sector\'s role.', hi: 'विनिवेश सार्वजनिक क्षेत्र की भूमिका घटाता है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'An Indian company handles customer calls for a firm in the USA (outsourcing).', hi: 'एक भारतीय कंपनी अमेरिका की किसी फ़र्म के ग्राहक-कॉल सँभालती है (बाह्य स्रोतीकरण)।' },
+                options: [
+                    { en: 'Globalisation', hi: 'वैश्वीकरण' },
+                    { en: 'Liberalisation', hi: 'उदारीकरण' },
+                    { en: 'Privatisation', hi: 'निजीकरण' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Outsourcing links the economy with the world economy.', hi: 'बाह्य स्रोतीकरण अर्थव्यवस्था को विश्व अर्थव्यवस्था से जोड़ता है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Banks are allowed to fix many of their own interest rates (financial sector reform).', hi: 'बैंकों को अपनी कई ब्याज दरें स्वयं तय करने की अनुमति (वित्तीय क्षेत्र सुधार)।' },
+                options: [
+                    { en: 'Liberalisation', hi: 'उदारीकरण' },
+                    { en: 'Privatisation', hi: 'निजीकरण' },
+                    { en: 'Globalisation', hi: 'वैश्वीकरण' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Deregulation is liberalisation.', hi: 'नियंत्रण-मुक्ति उदारीकरण है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The list of industries reserved for the public sector is cut sharply.', hi: 'सार्वजनिक क्षेत्र के लिए आरक्षित उद्योगों की सूची में भारी कटौती।' },
+                options: [
+                    { en: 'Privatisation', hi: 'निजीकरण' },
+                    { en: 'Liberalisation', hi: 'उदारीकरण' },
+                    { en: 'Globalisation', hi: 'वैश्वीकरण' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Opening reserved areas to private firms is privatisation.', hi: 'आरक्षित क्षेत्र निजी फ़र्मों के लिए खोलना निजीकरण है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'India joins the World Trade Organization (1995).', hi: 'भारत विश्व व्यापार संगठन (1995) में शामिल होता है।' },
+                options: [
+                    { en: 'Globalisation', hi: 'वैश्वीकरण' },
+                    { en: 'Liberalisation', hi: 'उदारीकरण' },
+                    { en: 'Privatisation', hi: 'निजीकरण' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Joining the WTO integrates India into world trade rules.', hi: 'WTO में शामिल होना भारत को विश्व व्यापार नियमों से जोड़ता है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Entry restrictions and many price controls on firms are removed.', hi: 'फ़र्मों पर प्रवेश-प्रतिबंध और कई मूल्य नियंत्रण हटाए जाते हैं।' },
+                options: [
+                    { en: 'Liberalisation', hi: 'उदारीकरण' },
+                    { en: 'Privatisation', hi: 'निजीकरण' },
+                    { en: 'Globalisation', hi: 'वैश्वीकरण' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Removing controls is liberalisation.', hi: 'नियंत्रण हटाना उदारीकरण है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A majority stake in a public sector firm is sold to private investors.', hi: 'सार्वजनिक क्षेत्र की एक फ़र्म की बहुसंख्यक हिस्सेदारी निजी निवेशकों को बेची जाती है।' },
+                options: [
+                    { en: 'Privatisation', hi: 'निजीकरण' },
+                    { en: 'Liberalisation', hi: 'उदारीकरण' },
+                    { en: 'Globalisation', hi: 'वैश्वीकरण' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Ownership moves from the state to private hands.', hi: 'स्वामित्व राज्य से निजी हाथों में जाता है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The 1991 reforms were triggered mainly by…', hi: '1991 के सुधारों का तात्कालिक कारण मुख्यतः था…' },
+                options: [
+                    { en: 'A balance of payments crisis with very low forex reserves', hi: 'बहुत कम विदेशी मुद्रा भंडार के साथ भुगतान संतुलन संकट' },
+                    { en: 'A good harvest', hi: 'अच्छी फ़सल' },
+                    { en: 'A trade surplus', hi: 'व्यापार आधिक्य' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The crisis made reform urgent.', hi: 'संकट ने सुधारों को ज़रूरी बना दिया।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A merit claimed for the LPG reforms is…', hi: 'LPG सुधारों का एक दावा किया गया लाभ है…' },
+                options: [
+                    { en: 'Faster GDP growth, more foreign investment and larger forex reserves', hi: 'तेज़ GDP संवृद्धि, अधिक विदेशी निवेश और बड़ा विदेशी मुद्रा भंडार' },
+                    { en: 'A boom in agriculture', hi: 'कृषि में उछाल' },
+                    { en: 'The end of inequality', hi: 'असमानता का अंत' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Growth and external strength improved.', hi: 'संवृद्धि और बाह्य मज़बूती बढ़ी।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A criticism of the LPG reforms is…', hi: 'LPG सुधारों की एक आलोचना है…' },
+                options: [
+                    { en: 'Weak growth in agriculture, jobless growth and widening inequality', hi: 'कृषि में कमज़ोर संवृद्धि, रोज़गारविहीन संवृद्धि और बढ़ती असमानता' },
+                    { en: 'Slower growth', hi: 'धीमी संवृद्धि' },
+                    { en: 'Smaller forex reserves', hi: 'छोटा विदेशी मुद्रा भंडार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Gains were uneven across sectors and groups.', hi: 'लाभ क्षेत्रों और समूहों में असमान रहे।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Demonetisation (November 2016) withdrew…', hi: 'विमुद्रीकरण (नवंबर 2016) ने वापस लिए…' },
+                options: [
+                    { en: '₹500 and ₹1000 notes as legal tender', hi: '₹500 और ₹1000 के नोट वैध मुद्रा के रूप में' },
+                    { en: 'All coins', hi: 'सभी सिक्के' },
+                    { en: 'Only ₹10 notes', hi: 'केवल ₹10 के नोट' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'High-value notes ceased to be legal tender overnight.', hi: 'उच्च मूल्य के नोट रातोंरात वैध मुद्रा नहीं रहे।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A stated aim of demonetisation was to…', hi: 'विमुद्रीकरण का एक घोषित उद्देश्य था…' },
+                options: [
+                    { en: 'Curb black money and counterfeit currency and encourage digital payments', hi: 'काले धन और जाली मुद्रा पर अंकुश और डिजिटल भुगतान को बढ़ावा' },
+                    { en: 'Raise cash holdings', hi: 'नकदी धारण बढ़ाना' },
+                    { en: 'Cut income tax', hi: 'आयकर घटाना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It targeted cash-based illegality.', hi: 'इसका लक्ष्य नकदी-आधारित अवैधता थी।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'GST replaced…', hi: 'GST ने किसकी जगह ली?' },
+                options: [
+                    { en: 'A set of central and state indirect taxes with one destination-based tax', hi: 'केंद्र और राज्यों के अनेक अप्रत्यक्ष करों की जगह एक गंतव्य-आधारित कर' },
+                    { en: 'Income tax', hi: 'आयकर' },
+                    { en: 'Customs duty', hi: 'सीमा शुल्क' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Excise, VAT, service tax and others were merged.', hi: 'उत्पाद शुल्क, VAT, सेवा कर आदि मिला दिए गए।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'remember',
+                question: { en: 'GST is a…', hi: 'GST है एक…' },
+                options: [
+                    { en: 'Indirect tax', hi: 'अप्रत्यक्ष कर' },
+                    { en: 'Direct tax', hi: 'प्रत्यक्ष कर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The tax is collected from sellers but borne through prices by buyers.', hi: 'कर विक्रेताओं से वसूला जाता है पर कीमत के रूप में क्रेता वहन करते हैं।' },
+                syllabusId: 'XII-B-U6-LPG'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['ied-gst-cascade'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'Cascading of taxes means…', hi: 'करों के सोपानी प्रभाव का अर्थ है…' },
+                options: [
+                    { en: 'tax is charged on tax already paid at earlier stages', hi: 'पहले के चरणों में चुकाए कर पर भी कर लगना' },
+                    { en: 'tax is charged only once', hi: 'कर केवल एक बार लगना' },
+                    { en: 'taxes are cut at every stage', hi: 'हर चरण पर कर घटना' },
+                    { en: 'tax is paid only by the consumer', hi: 'कर केवल उपभोक्ता का चुकाना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Without credit, an earlier stage\'s tax is part of the next stage\'s cost and is taxed again.', hi: 'क्रेडिट के बिना पहले चरण का कर अगले चरण की लागत का भाग बनकर फिर कर-ग्रस्त होता है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'remember',
+                question: { en: 'GST is levied on…', hi: 'GST लगाया जाता है…' },
+                options: [
+                    { en: 'the value added at each stage, through input tax credit', hi: 'आगत-कर क्रेडिट के द्वारा हर चरण के मूल्यवर्धन पर' },
+                    { en: 'only the final price without credit', hi: 'क्रेडिट के बिना केवल अंतिम कीमत पर' },
+                    { en: 'profits only', hi: 'केवल लाभ पर' },
+                    { en: 'incomes of households', hi: 'परिवारों की आय पर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Input tax credit means each seller is taxed only on what it adds.', hi: 'आगत-कर क्रेडिट के कारण हर विक्रेता पर केवल उसके जोड़े मूल्य पर कर लगता है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Input tax credit allows a seller to…', hi: 'आगत-कर क्रेडिट विक्रेता को अनुमति देता है कि वह…' },
+                options: [
+                    { en: 'subtract the tax paid on purchases from the tax collected on sales', hi: 'बिक्री पर वसूले कर में से खरीद पर चुकाया कर घटा दे' },
+                    { en: 'avoid all tax', hi: 'सारा कर टाल दे' },
+                    { en: 'pay tax twice', hi: 'दो बार कर चुकाए' },
+                    { en: 'claim income tax refunds', hi: 'आयकर वापसी माँगे' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Only the net tax is paid to the government.', hi: 'सरकार को केवल शुद्ध कर चुकाया जाता है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Under GST the total tax on a good equals…', hi: 'GST में किसी वस्तु पर कुल कर बराबर है…' },
+                options: [
+                    { en: 'the rate × the sum of the value added at all stages', hi: 'दर × सभी चरणों के मूल्यवर्धन का योग' },
+                    { en: 'the rate × the final price including tax', hi: 'दर × कर सहित अंतिम कीमत' },
+                    { en: 'the rate × the first stage only', hi: 'दर × केवल पहला चरण' },
+                    { en: 'zero', hi: 'शून्य' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Summing rate × value added over the stages gives rate × the pre-tax price of the final good.', hi: 'चरणों पर दर × मूल्यवर्धन जोड़ने से दर × अंतिम वस्तु का कर-पूर्व मूल्य मिलता है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Values added are ₹100, ₹20 and ₹30 and the GST rate is 18%. Total GST is…', hi: 'मूल्यवर्धन ₹100, ₹20 और ₹30 हैं और GST दर 18% है। कुल GST है…' },
+                options: [
+                    { en: '₹27', hi: '₹27' },
+                    { en: '₹77.55', hi: '₹77.55' },
+                    { en: '₹150', hi: '₹150' },
+                    { en: '₹18', hi: '₹18' }
+                ],
+                correctIndex: 0,
+                explain: { en: '18% × 150 = ₹27.', hi: '18% × 150 = ₹27।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'apply',
+                question: { en: 'With no credit, the same chain at 18% collects about…', hi: 'क्रेडिट न होने पर वही शृंखला 18% पर लगभग वसूलेगी…' },
+                options: [
+                    { en: '₹77.55', hi: '₹77.55' },
+                    { en: '₹27', hi: '₹27' },
+                    { en: '₹150', hi: '₹150' },
+                    { en: '₹18', hi: '₹18' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Tax is charged at each stage on the tax-inclusive cost: 18 + 24.84 + 34.71 ≈ 77.55.', hi: 'हर चरण पर कर-सहित लागत पर कर लगता है: 18 + 24.84 + 34.71 ≈ 77.55।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Manufacturer\'s tax is ₹18 and it is added to the wholesaler\'s cost. With no credit the wholesaler\'s tax base includes…', hi: 'निर्माता का कर ₹18 है और थोक व्यापारी की लागत में जुड़ जाता है। क्रेडिट न होने पर थोक व्यापारी का कर-आधार शामिल करता है…' },
+                options: [
+                    { en: 'that ₹18 of earlier tax', hi: 'पहले के उस ₹18 कर को' },
+                    { en: 'nothing from the previous stage', hi: 'पिछले चरण का कुछ नहीं' },
+                    { en: 'only its own margin', hi: 'केवल अपना मार्जिन' },
+                    { en: 'only profits', hi: 'केवल लाभ' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'That is the tax-on-tax effect.', hi: 'यही कर-पर-कर प्रभाव है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why does cascading raise the consumer\'s price above the GST price for the same margins?', hi: 'समान मार्जिन पर सोपानी प्रभाव उपभोक्ता की कीमत GST कीमत से अधिक क्यों करता है?' },
+                options: [
+                    { en: 'Earlier-stage tax is taxed again at each later stage', hi: 'पहले चरण का कर हर आगामी चरण पर फिर कर-ग्रस्त होता है' },
+                    { en: 'Margins are larger', hi: 'मार्जिन बड़े होते हैं' },
+                    { en: 'The rate is higher', hi: 'दर अधिक होती है' },
+                    { en: 'Consumers pay income tax', hi: 'उपभोक्ता आयकर चुकाते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The compounding of tax on tax adds to the final price.', hi: 'कर पर कर का चक्रवृद्धि प्रभाव अंतिम कीमत में जुड़ता है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Which change widens the gap between the no-credit total tax and the GST total tax?', hi: 'कौन-सा परिवर्तन क्रेडिट-रहित कुल कर और GST कुल कर के अंतर को बढ़ाता है?' },
+                options: [
+                    { en: 'A higher tax rate', hi: 'ऊँची कर दर' },
+                    { en: 'A lower tax rate', hi: 'नीची कर दर' },
+                    { en: 'Removing a stage\'s margin', hi: 'किसी चरण का मार्जिन हटाना' },
+                    { en: 'Nothing — the gap is fixed', hi: 'कुछ नहीं — अंतर स्थिर है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Compounding grows faster at a higher rate.', hi: 'ऊँची दर पर चक्रवृद्धि तेज़ बढ़ती है।' },
+                syllabusId: 'XII-B-U6-LPG'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'The old tax system actually allowed some credits. So the lab\'s no-credit figures show…', hi: 'पुरानी कर व्यवस्था में कुछ क्रेडिट मिलता था। अतः लैब के क्रेडिट-रहित आँकड़े दिखाते हैं…' },
+                options: [
+                    { en: 'the worst case, giving the direction and logic of the problem', hi: 'सबसे बुरी स्थिति, जो समस्या की दिशा और तर्क देती है' },
+                    { en: 'the exact old tax bill', hi: 'पुराने कर का सटीक बिल' },
+                    { en: 'the exact GST bill', hi: 'GST का सटीक बिल' },
+                    { en: 'nothing useful', hi: 'कुछ उपयोगी नहीं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It is an illustrative upper bound, not a replica of the old regime.', hi: 'यह एक उदाहरणात्मक ऊपरी सीमा है, पुरानी व्यवस्था की प्रतिकृति नहीं।' },
+                syllabusId: 'XII-B-U6-LPG'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.taxGst !== 'number') return null;
+                    const correct = Math.round(metrics.taxGst * 100) / 100;
+                    const base = state.v1 + state.v2 + state.v3;
+                    const options = quizNumericOptions(correct, [base - correct, Math.round((metrics.taxOld - correct) * 100) / 100 || 10, 10], { round: 2 });
+                    return {
+                        question: { en: `Values added are ₹${state.v1}, ₹${state.v2} and ₹${state.v3} and the GST rate is ${state.rate}%. What is the total GST collected on the good?`, hi: `मूल्यवर्धन ₹${state.v1}, ₹${state.v2} और ₹${state.v3} हैं और GST दर ${state.rate}% है। वस्तु पर कुल GST क्या वसूला जाएगा?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `GST = ${state.rate}% × (${state.v1} + ${state.v2} + ${state.v3}) = ₹${correct}.`, hi: `GST = ${state.rate}% × (${state.v1} + ${state.v2} + ${state.v3}) = ₹${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
 }
