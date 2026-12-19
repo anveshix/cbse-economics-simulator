@@ -1554,6 +1554,15 @@ function extractNodePos(html, label) {
     approx(ixm.metrics.topContribution, 9, 1e-9, 'Index: biggest ΔP item contributes ΔP/ΣP₀×100 index points');
     ok(/not defined/.test(ix.calculate([{ commodity: 'A', p0: 0, p1: 5 }, { commodity: 'B', p0: 0, p1: 7 }, { commodity: 'C', p0: 0, p1: 1 }]).interpretation), 'Index: ΣP₀ = 0 says "not defined" instead of silently showing 100');
 
+    // 10d. PPF: schedule opportunity cost (2X+1)/C and a tangent whose slope is −MRT.
+    const ppfSim = findSim('micro-ppf');
+    const pm = ppfSim.compute({ resources: 20, x: 10, pointType: 'on' });
+    approx(pm.metrics.nextCost, (2 * 10 + 1) / 20, 1e-9, 'PPF: next-whole-unit cost = ΔY for ΔX = 1 = (2X+1)/C');
+    const tg = pm.traces.find(t => /MRT/.test(t.name));
+    ok(tg && Math.abs((tg.y[1] - tg.y[0]) / (tg.x[1] - tg.x[0]) + pm.metrics.mrt) < 1e-9, 'PPF: the drawn tangent has slope −MRT (opportunity cost is a visible slope)');
+    ok(ppfSim.compute({ resources: 20, x: 10, pointType: 'inefficient' }).metrics.nextCost === null && !ppfSim.compute({ resources: 20, x: 10, pointType: 'inefficient' }).traces.some(t => /MRT/.test(t.name)), 'PPF: no tangent / schedule cost for an inside point (idle resources: cost is 0)');
+    ok(ppfSim.compute({ resources: 20, x: 20, pointType: 'on' }).metrics.nextCost === null, 'PPF: no "next unit" at the end of the frontier (X = C)');
+
     // 11–12. No supply dead zones: every step of a supply-raising control moves the price.
     const sd = findSim('micro-supply-demand');
     let sdOk = true, prevP = Infinity;

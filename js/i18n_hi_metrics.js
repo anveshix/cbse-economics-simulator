@@ -46,7 +46,7 @@
             agri: 'कृषि (% रोज़गार)', industry: 'उद्योग (% रोज़गार)', services: 'सेवाएँ (% रोज़गार)',
             formal: 'औपचारिक क्षेत्र (%)', informal: 'अनौपचारिक क्षेत्र (%)'
         },
-        'micro-ppf': { oppCost: 'इस बिंदु पर अवसर लागत', X: 'बिंदु पर वस्तु X', Y: 'बिंदु पर वस्तु Y', Yfrontier: 'इस X पर सीमा का Y' },
+        'micro-ppf': { oppCost: 'इस बिंदु पर अवसर लागत', X: 'बिंदु पर वस्तु X', Y: 'बिंदु पर वस्तु Y', Yfrontier: 'इस X पर सीमा का Y', nextCost: 'X की अगली पूरी इकाई की लागत' },
         'micro-indifference-curve': { X: 'संतुलन पर वस्तु X', Y: 'संतुलन पर वस्तु Y', priceRatio: 'कीमत अनुपात (Px/Py)' },
         'micro-revenue-producer-equilibrium': { Qstar: 'संतुलन उत्पादन (Q*)', MRatQstar: 'Q* पर MR', MCatQstar: 'Q* पर MC', profit: 'लाभ' }
     };

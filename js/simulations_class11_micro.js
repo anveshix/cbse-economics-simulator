@@ -12,7 +12,7 @@ if (typeof SIMS !== 'undefined') {
     SIMS.push(
         {
             id: 'micro-ppf',
-            metricLabels: { oppCost: 'Opportunity cost at this point', X: 'Good X at the point', Y: 'Good Y at the point', Yfrontier: 'Frontier Y at this X' },
+            metricLabels: { oppCost: 'Opportunity cost at this point', X: 'Good X at the point', Y: 'Good Y at the point', Yfrontier: 'Frontier Y at this X', nextCost: 'Cost of the next whole unit of X' },
             module: 'micro',
             title: 'Production Possibility Frontier & Opportunity Cost',
             desc: 'Choose a point on, inside, or outside the PPF and see the opportunity cost of producing more of one good in terms of the other.',
@@ -84,6 +84,15 @@ if (typeof SIMS !== 'undefined') {
                 // it is the MRT; inside, more X needs no sacrifice of Y at all
                 // (idle resources); outside, the point cannot be produced.
                 const oppCost = v.pointType === 'on' ? mrt : v.pointType === 'inefficient' ? 0 : null;
+                // Textbook (schedule) opportunity cost: what the NEXT WHOLE unit of X costs
+                // in Y, ΔY/ΔX with ΔX = 1 — (2X+1)/C on this frontier. It differs a little
+                // from the instantaneous MRT (2X/C) because the curve bends within the unit.
+                const nextCost = v.pointType === 'on' && X0 + 1 <= C ? Yfrontier - Math.max(0, C - ((X0 + 1) * (X0 + 1)) / C) : null;
+                // The tangent at the chosen frontier point: its slope IS the MRT, so the
+                // opportunity cost is a visible slope on the curve, not only a number.
+                const tangent = v.pointType === 'on' && X0 > 0 && X0 < C
+                    ? [Math.max(0, X0 - 3), Math.min(C, X0 + 3)].map(x => ({ x, y: Math.max(0, Yfrontier - mrt * (x - X0)) }))
+                    : null;
                 return {
                     traces: [
                         // Shading the ATTAINABLE region (on or inside the frontier)
@@ -91,13 +100,15 @@ if (typeof SIMS !== 'undefined') {
                         // visible area distinction, not something inferred only
                         // from where one point happens to sit relative to a line.
                         { x: xsAxis, y: frontierY, mode: 'lines', name: 'PPF (Efficient Frontier)', line: { color: '#2563eb', width: 3 }, fill: 'tozeroy', fillcolor: 'rgba(37, 99, 235, 0.08)' },
+                        ...(tangent ? [{ x: tangent.map(t => t.x), y: tangent.map(t => t.y), mode: 'lines', name: 'Slope = opportunity cost (MRT)', line: { color: '#f59e0b', width: 2, dash: 'dash' } }] : []),
                         { x: [X], y: [Y], mode: 'markers', name: 'Chosen Point', marker: { color: v.pointType === 'unattainable' ? '#ef4444' : v.pointType === 'inefficient' ? '#f59e0b' : '#10b981', size: 12 } }
                     ],
                     layout: { xaxis: { title: 'Good X (units)', range: [0, 38] }, yaxis: { title: 'Good Y (units)', range: [0, 38] } },
-                    metrics: { pointType: v.pointType, mrt, oppCost, X, Y, Yfrontier },
+                    metrics: { pointType: v.pointType, mrt, oppCost, nextCost, X, Y, Yfrontier },
                     readings: `<div class="reading-row"><span>Point Status</span><b>${label}</b></div>
                                <div class="reading-row"><span>Point (X, Y)</span><b>(${fmt(X, 1)}, ${fmt(Y, 1)})</b></div>
                                <div class="reading-row"><span>Opportunity Cost of 1 more X (in Y)</span><b>${v.pointType === 'on' ? fmt(mrt) : v.pointType === 'inefficient' ? '0 — idle resources: more X costs no Y' : 'not defined — this point cannot be produced'}</b></div>
+                               ${nextCost !== null ? `<div class="reading-row"><span>Cost of the next whole unit of X (in Y)</span><b>${fmt(nextCost)}</b></div>` : ''}
                                ${xCapped ? `<div class="reading-row"><span>Note</span><b>X = ${v.x} is more than this economy can make — with all resources in X it makes at most ${C}, so X is taken as ${C}.</b></div>` : ''}
                                <div class="reading-row insight-row">💡 ${note} ${X0 >= C
                                    ? `ON the frontier at X=${X0}, every resource is already making X (Y = 0), so no more X can be made at all. The MRT here, ${fmt(mrt)}, is the slope at the very end of the curve — the highest opportunity cost on the whole PPF.`
@@ -486,6 +497,31 @@ if (typeof SIMS !== 'undefined') {
                 prompt: 'Find a Time Period + Price combination with Es > 1 (elastic supply).',
                 check(state, metrics) { return metrics && metrics.Es > 1; }
             }
+        }
+        ,{
+            id: 'micro-central-problems',
+            module: 'micro',
+            title: 'Central Problems of an Economy: What, How, For Whom',
+            desc: 'Classify real choices as the central problem they belong to — what, how or for whom to produce — and see why scarcity forces every economy to choose.',
+            class: 'XI', part: 'B', unit: 4, unitTitle: 'Introduction', topicLabel: 'Central Problems of an Economy',
+            syllabusIds: ['XI-B-U4-CENTRAL-PROBLEMS'],
+            mode: 'explorer',
+            concept: '<p>An <b>economy</b> is the system through which a society produces, distributes and consumes goods and services. Resources (land, labour, capital) are <b>scarce</b> relative to wants, and they have <b>alternative uses</b>. So every economy must <b>choose</b> — and every choice has an <b>opportunity cost</b> (the next best alternative given up).</p><p>These choices fall into three <b>central problems</b>: <b>What</b> to produce (which goods and services, and how much of each), <b>How</b> to produce (which technique: labour-intensive or capital-intensive) and <b>For whom</b> to produce (how the output is shared among people). Every economy faces them, because every economy faces scarcity.</p><p>💡 Scarcity does <b>not</b> mean poverty — even a rich economy has limited resources compared with its wants. The PPF lab shows the <b>what</b> problem as a trade-off along a curve.</p>',
+            formulas: [],
+            explorer: {
+                type: 'cards',
+                cards: [
+                    { prompt: '"A government has a limited budget and must choose between building more hospitals or more schools."', options: ['What to produce', 'How to produce', 'For whom to produce'], correctIndex: 0, explain: 'What to produce — it is a choice of WHICH goods/services (and how much of each) the scarce resources go to.' },
+                    { prompt: '"A garment maker chooses between stitching machines (capital-intensive) and hiring more tailors (labour-intensive)."', options: ['What to produce', 'How to produce', 'For whom to produce'], correctIndex: 1, explain: 'How to produce — it is a choice of technique: which combination of inputs (capital vs labour) to use.' },
+                    { prompt: '"A state gives subsidised grain through ration shops only to low-income households."', options: ['What to produce', 'How to produce', 'For whom to produce'], correctIndex: 2, explain: 'For whom to produce — it decides how the output is shared among different groups of people.' },
+                    { prompt: '"A farmer can grow either wheat or sugarcane on the same field this season."', options: ['What to produce', 'How to produce', 'For whom to produce'], correctIndex: 0, explain: 'What to produce — the same land cannot grow both at once, so one crop is chosen over the other.' },
+                    { prompt: '"A cement factory decides to run on solar power instead of coal."', options: ['What to produce', 'How to produce', 'For whom to produce'], correctIndex: 1, explain: 'How to produce — it changes the method (the inputs and technology) used to make the same good.' },
+                    { prompt: '"How the total output of the economy is shared between richer and poorer households."', options: ['What to produce', 'How to produce', 'For whom to produce'], correctIndex: 2, explain: 'For whom to produce — distribution of output among the members of society.' }
+                ]
+            },
+            practice: [
+                { prompt: 'Pick one decision in your own home (for example how to use this month\'s budget). Which central problem does it resemble, and what is the opportunity cost?', hint: 'Choosing between two uses of the same money is a "what" choice; its opportunity cost is the next best use you gave up.' }
+            ]
         }
     );
 }
