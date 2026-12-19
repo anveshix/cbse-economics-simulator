@@ -2042,6 +2042,22 @@ function extractNodePos(html, label) {
     ok(g({ situation: 'excess', size: 60, dm: 0 }).Ystar <= 200, 'Gap correction: output never exceeds Y_F under excess demand');
 })();
 
+(function testUnit4Budget() {
+    const bb = findSim('macro-budget-balance');
+    const b = o => bb.compute(Object.assign({ rec: 200, exp: 190, debt0: 500, rate: 7 }, o)).metrics;
+    approx(b({}).pd1, -10, 1e-9, 'Budget: primary deficit = non-interest expenditure − receipts');
+    approx(b({}).interest1, 35, 1e-9, 'Budget: interest = rate × debt');
+    approx(b({}).fd1, 25, 1e-9, 'Budget: fiscal deficit = primary deficit + interest');
+    let dd = 500; for (let t = 0; t < 10; t++) dd = dd + (-10) + 0.07 * dd; // D + primary deficit + r·D
+    approx(b({}).debt10, dd, 1e-6, 'Budget: debt path D(t+1) = D(t) + primary deficit + r·D(t) over ten years');
+    approx(b({ exp: 200 }).fd1, b({ exp: 200 }).interest1, 1e-9, 'Budget: with a zero primary deficit the fiscal deficit equals the interest bill');
+    ok(b({ exp: 200 }).debt10 > 500, 'Budget: zero primary deficit still lets debt rise');
+    approx(b({ rec: 225 }).fd1, 0, 1e-9, 'Budget: receipts = non-interest spending + interest give a balanced budget');
+    approx(b({ rec: 225 }).debt10, 500, 1e-6, 'Budget: a primary surplus equal to interest keeps debt constant');
+    ok(b({ rec: 300 }).debt10 < 500 && b({ rate: 10 }).fd1 > b({}).fd1, 'Budget: a big surplus lowers debt; a higher rate raises the fiscal deficit');
+    approx(b({ rate: 10 }).pd1, b({}).pd1, 1e-9, 'Budget: the interest rate does not change the primary deficit');
+})();
+
 (function testPropensity() {
     const sim = findSim('macro-propensity');
     // Perfectly linear C = 40 + 0.7Y — MPC must recover exactly 0.7.

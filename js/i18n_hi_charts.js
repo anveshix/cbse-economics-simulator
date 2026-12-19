@@ -201,6 +201,9 @@ const CHART_I18N_HI = {
         ['Full employment (Y_F)', 'पूर्ण रोज़गार (Y_F)'], ['Remaining inflationary gap', 'शेष स्फीतिक अंतराल'], ['Remaining deflationary gap', 'शेष अवस्फीतिक अंतराल'],
         ['Income / Output (Y, ₹ crore)', 'आय / उत्पादन (Y, ₹ करोड़)'], ['Aggregate Demand (₹ crore)', 'समग्र माँग (₹ करोड़)']
     ],
+    'macro-budget-balance': [
+        ['Public debt', 'सार्वजनिक ऋण'], ['Interest payments that year', 'उस वर्ष का ब्याज भुगतान'], ['Opening debt', 'प्रारंभिक ऋण'], ['Years from now', 'अब से वर्ष'], ['₹ thousand crore', '₹ हज़ार करोड़']
+    ],
     'macro-aggregates': [
         ['Aggregates', 'समुच्चय'], ['GDP at market price', 'बाज़ार कीमत पर GDP'], ['GNP at market price', 'बाज़ार कीमत पर GNP'], ['NDP at market price', 'बाज़ार कीमत पर NDP'],
         ['NNP at market price', 'बाज़ार कीमत पर NNP'], ['GDP at factor cost', 'साधन लागत पर GDP'], ['NNP at factor cost (National Income)', 'साधन लागत पर NNP (राष्ट्रीय आय)'],

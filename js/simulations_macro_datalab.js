@@ -658,5 +658,117 @@ if (typeof SIMS !== 'undefined') {
                 check(state, metrics) { return !!metrics && Math.abs(metrics.gapAfter) < 0.5 && [state.dg !== 0, state.dt !== 0, state.dm !== 0].filter(Boolean).length >= 2; }
             }
         }
+        ,{
+            id: 'macro-budget-objectives',
+            module: 'macro',
+            title: 'The Government Budget: Meaning, Objectives and Types',
+            desc: 'Cards on what a budget is, its three objectives (allocation, redistribution, stabilisation) and balanced, surplus and deficit budgets.',
+            class: 'XII', part: 'A', unit: 4, unitTitle: 'Government Budget and the Economy', topicLabel: 'Budget: Meaning, Objectives & Types',
+            syllabusIds: ['XII-A-U4-BUDGET', 'XII-A-U4-DEFICITS'],
+            mode: 'explorer',
+            concept: '<p>The <b>government budget</b> is the annual statement of the government\'s estimated receipts and expenditure for a financial year. It serves three objectives: <b>allocation</b> of resources (for example taxing demerit goods, providing public goods), <b>redistribution</b> of income (progressive taxes and transfers) and <b>stabilisation</b> of the economy (managing demand).</p><p>By comparing receipts with expenditure a budget is <b>balanced</b> (equal), in <b>surplus</b> (receipts exceed expenditure) or in <b>deficit</b> (expenditure exceeds receipts). The deficit is measured as revenue deficit, fiscal deficit and primary deficit.</p>',
+            formulas: ['Revenue deficit = Revenue expenditure − Revenue receipts', 'Fiscal deficit = Total expenditure − Total receipts excluding borrowing', 'Primary deficit = Fiscal deficit − Interest payments'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'The government budget is…', options: ['The annual statement of the government\'s expected receipts and expenditure', 'A record of past years\' taxes only', 'The RBI\'s monetary policy statement'], correctIndex: 0, explain: 'It is prepared for a financial year.' },
+                    { prompt: 'The government taxes tobacco heavily and provides free vaccines. Which budget objective is this?', options: ['Allocation', 'Redistribution', 'Stabilisation'], correctIndex: 0, explain: 'Allocation of resources — discouraging demerit goods and providing merit or public goods.' },
+                    { prompt: 'Progressive income tax with transfers to poor households. Which objective?', options: ['Allocation', 'Redistribution', 'Stabilisation'], correctIndex: 1, explain: 'Redistribution of income and wealth.' },
+                    { prompt: 'The government raises spending during a recession to support demand. Which objective?', options: ['Allocation', 'Redistribution', 'Stabilisation'], correctIndex: 2, explain: 'Economic stability — managing aggregate demand.' },
+                    { prompt: 'Receipts are equal to expenditure. This is a…', options: ['Balanced budget', 'Surplus budget', 'Deficit budget'], correctIndex: 0, explain: 'Balanced budget.' },
+                    { prompt: 'Receipts exceed expenditure. This is a…', options: ['Balanced budget', 'Surplus budget', 'Deficit budget'], correctIndex: 1, explain: 'Surplus budget.' },
+                    { prompt: 'Expenditure exceeds receipts. This is a…', options: ['Balanced budget', 'Surplus budget', 'Deficit budget'], correctIndex: 2, explain: 'Deficit budget — the gap must be financed, mainly by borrowing.' },
+                    { prompt: 'Fiscal deficit measures…', options: ['The total borrowing the government needs in the year', 'Revenue expenditure minus revenue receipts'], correctIndex: 0, explain: 'Fiscal deficit = total expenditure − total receipts excluding borrowing.' },
+                    { prompt: 'Revenue deficit shows that…', options: ['Current spending exceeds current receipts', 'The government is borrowing for new assets'], correctIndex: 0, explain: 'Revenue deficit = revenue expenditure − revenue receipts.' },
+                    { prompt: 'A primary deficit of zero means…', options: ['Borrowing is needed only to pay interest on past debt', 'The government does not borrow at all'], correctIndex: 0, explain: 'Primary deficit = fiscal deficit − interest payments.' }
+            ] },
+            practice: [
+                { prompt: 'Name one budget measure for each objective: allocation, redistribution, stabilisation.', hint: 'Allocation: tax on tobacco. Redistribution: progressive income tax. Stabilisation: higher spending in a recession.' }
+            ]
+        }
+        ,{
+            id: 'macro-receipts-classify',
+            module: 'macro',
+            title: 'Classify Government Receipts and Expenditure',
+            desc: 'Sort real budget items into revenue receipts, capital receipts, revenue expenditure and capital expenditure — and tax into direct and indirect.',
+            class: 'XII', part: 'A', unit: 4, unitTitle: 'Government Budget and the Economy', topicLabel: 'Classifying Receipts & Expenditure',
+            syllabusIds: ['XII-A-U4-RECEIPTS', 'XII-A-U4-EXPENDITURE'],
+            mode: 'explorer',
+            concept: '<p><b>Revenue receipts</b> neither create a liability nor reduce an asset — taxes (direct, such as income tax; indirect, such as GST) and non-tax revenue (interest, dividends, fees). <b>Capital receipts</b> do create a liability or reduce an asset — borrowings, recovery of loans, disinvestment.</p><p><b>Revenue expenditure</b> neither creates an asset nor reduces a liability — salaries, interest, subsidies, and grants to other governments. <b>Capital expenditure</b> does — building roads, buying assets, giving loans, repaying debt.</p>',
+            formulas: ['Revenue receipts: no new liability, no fall in assets', 'Capital receipts: create a liability or reduce an asset', 'Revenue expenditure: no new asset, no fall in liability', 'Capital expenditure: creates an asset or reduces a liability'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'The government collects GST. Classify it.', options: ['Revenue receipt', 'Capital receipt', 'Revenue expenditure', 'Capital expenditure'], correctIndex: 0, explain: 'Revenue receipt (tax revenue) — it creates no liability and reduces no asset.' },
+                    { prompt: 'A public sector company pays a dividend to the government.', options: ['Revenue receipt', 'Capital receipt', 'Revenue expenditure', 'Capital expenditure'], correctIndex: 0, explain: 'Revenue receipt (non-tax revenue).' },
+                    { prompt: 'The government raises money by issuing bonds.', options: ['Revenue receipt', 'Capital receipt', 'Revenue expenditure', 'Capital expenditure'], correctIndex: 1, explain: 'Capital receipt — it creates a liability (debt to be repaid).' },
+                    { prompt: 'The government sells part of its shareholding in a public sector company (disinvestment).', options: ['Revenue receipt', 'Capital receipt', 'Revenue expenditure', 'Capital expenditure'], correctIndex: 1, explain: 'Capital receipt — it reduces the government\'s assets.' },
+                    { prompt: 'A state government repays a loan it had taken earlier from the Centre.', options: ['Revenue receipt', 'Capital receipt', 'Revenue expenditure', 'Capital expenditure'], correctIndex: 1, explain: 'For the Centre this recovery of a loan is a capital receipt — it reduces an asset (the loan it had given).' },
+                    { prompt: 'The government pays salaries to its employees.', options: ['Revenue receipt', 'Capital receipt', 'Revenue expenditure', 'Capital expenditure'], correctIndex: 2, explain: 'Revenue expenditure — it creates no asset and reduces no liability.' },
+                    { prompt: 'The government pays interest on its past borrowing.', options: ['Revenue receipt', 'Capital receipt', 'Revenue expenditure', 'Capital expenditure'], correctIndex: 2, explain: 'Revenue expenditure — interest is a current payment.' },
+                    { prompt: 'The government gives a subsidy on cooking gas.', options: ['Revenue receipt', 'Capital receipt', 'Revenue expenditure', 'Capital expenditure'], correctIndex: 2, explain: 'Revenue expenditure.' },
+                    { prompt: 'The government builds a new highway.', options: ['Revenue receipt', 'Capital receipt', 'Revenue expenditure', 'Capital expenditure'], correctIndex: 3, explain: 'Capital expenditure — it creates an asset.' },
+                    { prompt: 'The government repays the principal of an earlier loan.', options: ['Revenue receipt', 'Capital receipt', 'Revenue expenditure', 'Capital expenditure'], correctIndex: 3, explain: 'Capital expenditure — it reduces a liability.' },
+                    { prompt: 'The Centre gives a grant to a state to run schools; the Centre owns no asset as a result.', options: ['Revenue receipt', 'Capital receipt', 'Revenue expenditure', 'Capital expenditure'], correctIndex: 2, explain: 'Revenue expenditure — grants given to other governments are treated as revenue expenditure.' },
+                    { prompt: 'The Centre gives a loan to a state government.', options: ['Revenue receipt', 'Capital receipt', 'Revenue expenditure', 'Capital expenditure'], correctIndex: 3, explain: 'Capital expenditure — the loan is an asset for the Centre.' },
+                    { prompt: 'Income tax is a…', options: ['Direct tax', 'Indirect tax'], correctIndex: 0, explain: 'Direct tax — the burden falls on the person who pays it.' },
+                    { prompt: 'Customs duty on imports is a…', options: ['Direct tax', 'Indirect tax'], correctIndex: 1, explain: 'Indirect tax — it can be passed on to buyers through the price.' },
+                    { prompt: 'Corporation tax is a…', options: ['Direct tax', 'Indirect tax'], correctIndex: 0, explain: 'Direct tax on company profits.' }
+            ] },
+            practice: [
+                { prompt: 'Why is a grant to a state for running schools revenue expenditure even though schools are assets?', hint: 'The giving government does not own the assets created; the test applies to its own balance sheet.' }
+            ]
+        }
+        ,{
+            id: 'macro-budget-balance',
+            module: 'macro',
+            title: 'Budget Balance, Deficit Types and the Debt Path',
+            desc: 'Set receipts, spending, debt and the interest rate: see the budget type, the revenue, fiscal and primary measures — and where public debt heads over ten years.',
+            class: 'XII', part: 'A', unit: 4, unitTitle: 'Government Budget and the Economy', topicLabel: 'Budget Types & Debt',
+            syllabusIds: ['XII-A-U4-DEFICITS', 'XII-A-U4-BUDGET'],
+            mode: 'simulator',
+            metricLabels: { fd1: 'Fiscal deficit (year 1)', pd1: 'Primary deficit (year 1)', interest1: 'Interest payments (year 1)', debt10: 'Public debt after 10 years' },
+            concept: '<p>A budget is in <b>surplus</b>, <b>balanced</b> or in <b>deficit</b> according to whether receipts (excluding borrowing) exceed, equal or fall short of total expenditure. The <b>fiscal deficit</b> is exactly what the government must borrow that year; borrowing adds to <b>public debt</b>.</p><p>Debt carries <b>interest</b>, which becomes part of next year\'s expenditure. So even with a primary deficit of zero, debt keeps rising by the interest bill: to stop debt from growing, the government needs a <b>primary surplus</b> at least equal to its interest payments (ignoring growth of the economy). This lab keeps spending (other than interest) and receipts the same every year to show the pure arithmetic.</p>',
+            formulas: ['Fiscal deficit = Non-interest expenditure + Interest − Receipts', 'Primary deficit = Fiscal deficit − Interest = Non-interest expenditure − Receipts', 'Interest = Interest rate × Debt', 'Debt next year = Debt + Fiscal deficit'],
+            controls: [
+                { id: 'rec', label: 'Receipts excluding borrowing (₹ thousand crore)', min: 100, max: 400, step: 10, value: 200, unit: '' },
+                { id: 'exp', label: 'Expenditure other than interest (₹ thousand crore)', min: 100, max: 400, step: 10, value: 190, unit: '' },
+                { id: 'debt0', label: 'Opening public debt (₹ thousand crore)', min: 200, max: 1500, step: 50, value: 500, unit: '' },
+                { id: 'rate', label: 'Average interest rate on debt (%)', min: 3, max: 12, step: 0.5, value: 7, unit: '%' }
+            ],
+            compute(v) {
+                const r = v.rate / 100;
+                const interest1 = r * v.debt0;
+                const pd1 = v.exp - v.rec;
+                const fd1 = pd1 + interest1;
+                const totalExp1 = v.exp + interest1;
+                const type = Math.abs(fd1) < 0.5 ? 'Balanced budget' : fd1 > 0 ? 'Deficit budget' : 'Surplus budget';
+                const years = range(11), debt = [v.debt0];
+                for (let t = 1; t <= 10; t++) debt.push(debt[t - 1] + pd1 + r * debt[t - 1]);
+                const debt10 = debt[10];
+                return {
+                    traces: [
+                        { x: years, y: debt, mode: 'lines+markers', name: 'Public debt', line: { color: '#ef4444', width: 3 } },
+                        { x: years, y: debt.map(d => r * d), mode: 'lines+markers', name: 'Interest payments that year', line: { color: '#f59e0b', width: 2 } },
+                        { x: years, y: debt.map(() => v.debt0), mode: 'lines', name: 'Opening debt', line: { color: '#94a3b8', dash: 'dash', width: 1 } }
+                    ],
+                    layout: { xaxis: { title: 'Years from now' }, yaxis: { title: '₹ thousand crore', rangemode: 'tozero' } },
+                    metrics: { fd1, pd1, interest1, debt10 },
+                    readings: `<div class="reading-row"><span>Receipts excluding borrowing</span><b>₹${fmt(v.rec, 0)}</b></div>
+                               <div class="reading-row"><span>Total expenditure (including interest)</span><b>₹${fmt(totalExp1, 1)}</b></div>
+                               <div class="reading-row"><span>Budget type</span><b>${type}</b></div>
+                               <div class="reading-row"><span>Fiscal deficit (borrowing needed)</span><b>${fd1 > 0.05 ? '₹' + fmt(fd1, 1) : fd1 < -0.05 ? 'Surplus ₹' + fmt(-fd1, 1) : '₹0'}</b></div>
+                               <div class="reading-row"><span>Primary deficit</span><b>${pd1 > 0.05 ? '₹' + fmt(pd1, 1) : pd1 < -0.05 ? 'Surplus ₹' + fmt(-pd1, 1) : '₹0'}</b></div>
+                               <div class="reading-row"><span>Interest payments (year 1)</span><b>₹${fmt(interest1, 1)}</b></div>
+                               <div class="reading-row"><span>Public debt after 10 years</span><b>₹${fmt(debt10, 0)}</b></div>
+                               <div class="reading-row insight-row">💡 ${pd1 <= 0 && -pd1 >= interest1 ? 'The primary surplus covers the interest bill, so debt does not grow.' : pd1 <= 0 ? 'There is a primary surplus, but it is smaller than the interest bill, so debt still grows — slower than with a primary deficit.' : 'A primary deficit plus interest on the growing debt makes the debt rise faster every year.'}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Set expenditure (other than interest) equal to receipts (primary deficit zero). Does debt stay constant?', hint: 'No: the fiscal deficit equals the interest bill, so debt still rises by interest each year.' },
+                { prompt: 'Find the receipts needed to keep debt exactly constant with the default settings.', hint: 'Primary surplus must equal interest: receipts = 190 + 0.07 × 500 = ₹225 thousand crore.' },
+                { prompt: 'Raise the interest rate from 7% to 10%. What happens to the fiscal deficit and 10-year debt?', hint: 'Interest rises from 35 to 50, so the fiscal deficit and debt both rise.' }
+            ],
+            challenge: {
+                prompt: 'Choose receipts and spending so that public debt after 10 years is lower than the opening debt.',
+                check(state, metrics) { return !!metrics && metrics.debt10 < state.debt0; }
+            }
+        }
     );
 }

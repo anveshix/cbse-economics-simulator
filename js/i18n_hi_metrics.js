@@ -27,6 +27,7 @@
         'macro-policy-rates': { reverse: 'रिवर्स रेपो दर', bankRate: 'बैंक दर', lending: 'बैंक की उधार दर', loanCost: '₹10 लाख के ऋण पर वार्षिक ब्याज', parkEarn: 'RBI के पास ₹100 करोड़ पर वार्षिक कमाई', borrowCost: 'RBI से ₹100 करोड़ उधार पर वार्षिक ब्याज' },
         'macro-equilibrium-si': { Ystar: 'संतुलन उत्पादन', adAtY: 'इस उत्पादन पर AD', saving: 'इस उत्पादन पर नियोजित बचत', inv: 'नियोजित निवेश', invChange: 'मालसूची में अनियोजित परिवर्तन' },
         'macro-gap-correction': { gapBefore: 'नीति से पहले अंतराल', gapAfter: 'नीति के बाद अंतराल', needG: 'आवश्यक G परिवर्तन', needT: 'आवश्यक कर परिवर्तन', Ystar: 'नीति के बाद संतुलन आय' },
+        'macro-budget-balance': { fd1: 'राजकोषीय घाटा (वर्ष 1)', pd1: 'प्राथमिक घाटा (वर्ष 1)', interest1: 'ब्याज भुगतान (वर्ष 1)', debt10: '10 वर्ष बाद सार्वजनिक ऋण' },
         'macro-aggregates': { gdpMP: 'बाज़ार कीमत पर GDP', gnpMP: 'बाज़ार कीमत पर GNP', ndpMP: 'बाज़ार कीमत पर NDP', nnpMP: 'बाज़ार कीमत पर NNP', gdpFC: 'साधन लागत पर GDP', nnpFC: 'साधन लागत पर NNP (राष्ट्रीय आय)' },
         'macro-multiplier': {
             k: 'व्यय गुणक (k)', kt: 'कर गुणक (kt)', dySpending: 'व्यय से ΔY', dyTax: 'कर से ΔY', Y0: 'पुरानी संतुलन आय', Y1: 'नई संतुलन आय'
