@@ -1097,6 +1097,13 @@ function extractNodePos(html, label) {
             if (mode === 'simulator' && typeof sim.compute === 'function') {
                 const base = collectDefaults(sim);
                 (sim.controls || []).forEach(c => sampleValues(c).forEach(v => { try { results.push(sim.compute(Object.assign({}, base, { [c.id]: v }))); } catch (e) { /* NaN sweep covers crashes */ } }));
+                // Second pass: inside every option of every select (a "view"/"type" switch),
+                // sweep the other controls too — corner / edge text that only exists in a
+                // non-default view (e.g. a two-good corner solution) must be covered as well.
+                (sim.controls || []).filter(c => c.type === 'select').forEach(sel => sel.options.forEach(o => {
+                    const inView = Object.assign({}, base, { [sel.id]: o.value });
+                    (sim.controls || []).filter(c => c.id !== sel.id && c.type !== 'select').forEach(c => sampleValues(c).forEach(v => { try { results.push(sim.compute(Object.assign({}, inView, { [c.id]: v }))); } catch (e) { /* covered by NaN sweep */ } }));
+                }));
             } else if (mode === 'datalab' && sim.dataLab) {
                 results.push(sim.dataLab.calculate(dataLabValidate(sim, rowsHi(sim))));
             } else if (typeof sim.customRender === 'function') {
@@ -1562,6 +1569,41 @@ function extractNodePos(html, label) {
     ok(tg && Math.abs((tg.y[1] - tg.y[0]) / (tg.x[1] - tg.x[0]) + pm.metrics.mrt) < 1e-9, 'PPF: the drawn tangent has slope −MRT (opportunity cost is a visible slope)');
     ok(ppfSim.compute({ resources: 20, x: 10, pointType: 'inefficient' }).metrics.nextCost === null && !ppfSim.compute({ resources: 20, x: 10, pointType: 'inefficient' }).traces.some(t => /MRT/.test(t.name)), 'PPF: no tangent / schedule cost for an inside point (idle resources: cost is 0)');
     ok(ppfSim.compute({ resources: 20, x: 20, pointType: 'on' }).metrics.nextCost === null, 'PPF: no "next unit" at the end of the frontier (X = C)');
+
+    // 10e. Unit 5 audit — MU analysis: TU peaks at MU = 0 then FALLS; corner solutions are named, not faked.
+    const ceSim = findSim('micro-consumer-equilibrium');
+    const mu20 = ceSim.compute({ view: 'single', q: 20, price: 5 }), mu24 = ceSim.compute({ view: 'single', q: 24, price: 5 });
+    approx(mu20.metrics.TU, 200, 1e-9, 'MU analysis: TU is at its maximum (200) where MU = 0 (Q = 20)');
+    ok(mu24.metrics.MU < 0 && mu24.metrics.TU < mu20.metrics.TU, 'MU analysis: beyond MU = 0, MU is negative and TU FALLS');
+    ok(/TU falls/.test(mu24.readings), 'MU analysis: the readings say "MU < 0: TU falls"');
+    const cnr = ceSim.compute({ view: 'twogood', income: 20, px: 5, py: 20, shareX: 50 });
+    ok(cnr.metrics.corner === true && /Corner solution/.test(cnr.readings) && cnr.traces.some(t => /corner/.test(t.name)), 'Equi-marginal: when MUx/Px > MUy/Py even at Qy = 0 it is reported as a corner solution, not an equality');
+    const eqm = ceSim.compute({ view: 'twogood', income: 60, px: 5, py: 5, shareX: 50 });
+    ok(eqm.metrics.corner === false && Math.abs(eqm.metrics.muxPerRupee - eqm.metrics.muyPerRupee) < 1e-9, 'Equi-marginal: equal prices → 50/50 split satisfies MUx/Px = MUy/Py exactly');
+    {   // Whenever it is NOT a corner, the reported bundle really satisfies the equality (within grid resolution).
+        let okAll = true;
+        for (const M of [20, 40, 60, 80, 100]) for (const px of [5, 8, 12, 20]) for (const py of [5, 8, 12, 20]) {
+            const m = ceSim.compute({ view: 'twogood', income: M, px, py, shareX: 50 }).metrics;
+            if (!m.corner && Math.abs((20 - m.bestQx) / px - (20 - m.bestQy) / py) > 0.1) okAll = false;
+        }
+        ok(okAll, 'Equi-marginal: every non-corner "equilibrium" satisfies MUx/Px = MUy/Py');
+    }
+
+    // 10f. Unit 5 — measuring elasticity: percentage method vs total-expenditure method (demand Q = 100 − P).
+    const emSim = findSim('micro-elasticity-methods');
+    const em1 = emSim.compute({ kind: 'linear', p0: 60, p1: 50 }).metrics;
+    approx(em1.pctQ, 25, 1e-9, 'Elasticity methods: 60→50 gives %ΔQ = +25 (40→50)');
+    approx(em1.pctP, -100 / 6, 1e-9, 'Elasticity methods: 60→50 gives %ΔP = −16.67');
+    approx(em1.Ed, -1.5, 1e-9, 'Elasticity methods: 60→50 gives Ed = −1.5');
+    ok(em1.TE0 === 2400 && em1.TE1 === 2500, 'Elasticity methods: TE rises 2400 → 2500 when price falls (elastic)');
+    ok(em1.verdictPct === 'elastic' && em1.agree === true, 'Elasticity methods: both methods say elastic for 60→50');
+    const em2 = emSim.compute({ kind: 'linear', p0: 50, p1: 40 }).metrics;
+    approx(Math.abs(em2.Ed), 1, 1e-9, 'Elasticity methods: 50→40 is unit elastic by the percentage method');
+    ok(em2.agree === false, 'Elasticity methods: 50→40 — the two methods disagree on a large change, and the sim says so');
+    const em3 = emSim.compute({ kind: 'linear', p0: 60, p1: 60 });
+    ok(em3.metrics.Ed === null && /not defined/i.test(em3.readings), 'Elasticity methods: no price change → Ed is "not defined", not 0');
+    const emIn = emSim.compute({ kind: 'inelastic', p0: 60, p1: 50 }).metrics, emEl = emSim.compute({ kind: 'elastic', p0: 60, p1: 50 }).metrics;
+    ok(emIn.Ed === 0 && emEl.Ed === null && emEl.EdInfinite === true, 'Elasticity methods: perfectly inelastic Ed = 0; perfectly elastic Ed = ∞ (reported as infinite, metric stays finite)');
 
     // 11–12. No supply dead zones: every step of a supply-raising control moves the price.
     const sd = findSim('micro-supply-demand');

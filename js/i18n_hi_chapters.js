@@ -52,6 +52,7 @@ const TOPIC_LABELS_HI = {
     'Human Capital Formation': 'मानव पूँजी निर्माण',
     'Employment: Workforce Participation & Formal/Informal Sector': 'रोज़गार: कार्यबल सहभागिता और औपचारिक/अनौपचारिक क्षेत्र',
     'PPF, Opportunity Cost & the Central Problems': 'उत्पादन संभावना वक्र, अवसर लागत और केंद्रीय समस्याएँ',
+    'Measurement of Price Elasticity': 'कीमत लोच का मापन',
     'Central Problems of an Economy': 'अर्थव्यवस्था की केंद्रीय समस्याएँ',
     'Positive vs Normative Economics; Micro vs Macro': 'वास्तविक बनाम आदर्शक अर्थशास्त्र; व्यष्टि बनाम समष्टि',
     'Indifference Curve Analysis': 'अनधिमान वक्र विश्लेषण',

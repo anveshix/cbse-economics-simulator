@@ -90,6 +90,27 @@ if (typeof SIM_I18N_HI !== 'undefined') {
             ]
         },
 
+        'micro-elasticity-methods': {
+            title: 'कीमत लोच का मापन: प्रतिशत-परिवर्तन और कुल-व्यय विधियाँ',
+            desc: 'माँग वक्र पर कीमत बदलें, फिर Ed को दो विधियों से मापें — प्रतिशत-परिवर्तन और कुल व्यय — और दो चरम स्थितियाँ देखें: पूर्णतः लोचदार और पूर्णतः बेलोचदार माँग।',
+            concept: '<p><b>माँग की कीमत लोच (Ed)</b> मापती है कि वस्तु की अपनी कीमत बदलने पर माँगी गई मात्रा कितनी प्रतिक्रिया करती है। पाठ्यक्रम इसे मापने की दो विधियाँ नामित करता है।</p><p><b>1. प्रतिशत-परिवर्तन विधि:</b> Ed = (माँगी गई मात्रा में प्रतिशत परिवर्तन) ÷ (कीमत में प्रतिशत परिवर्तन), जहाँ हर परिवर्तन <b>प्रारंभिक</b> मान से मापा जाता है। |Ed| &gt; 1 <b>लोचदार</b>, |Ed| = 1 <b>इकाई लोचदार</b>, |Ed| &lt; 1 <b>बेलोचदार</b> है।</p><p><b>2. कुल-व्यय विधि:</b> कीमत बदलने से पहले और बाद में क्रेताओं का व्यय (P × Q) तुलना करें। यदि कीमत घटने पर कुल व्यय <b>बढ़े</b> (या कीमत बढ़ने पर घटे), तो माँग लोचदार है; यदि कुल व्यय न बदले, तो Ed = 1; यदि कुल व्यय कीमत की <b>उसी</b> दिशा में चले, तो माँग बेलोचदार है।</p><p>दो <b>चरम</b> स्थितियाँ हैं: <b>पूर्णतः बेलोचदार</b> माँग (Ed = 0, ऊर्ध्वाधर रेखा: मात्रा बिल्कुल नहीं बदलती) और <b>पूर्णतः लोचदार</b> माँग (Ed = ∞, क्षैतिज रेखा: एक कीमत पर क्रेता कितनी भी मात्रा खरीदेंगे, उससे ऊपर कुछ नहीं)।</p><p>💡 <b>बड़े</b> कीमत परिवर्तन के लिए दोनों विधियाँ अलग निष्कर्ष दे सकती हैं, क्योंकि प्रतिशत परिवर्तन प्रारंभिक कीमत से मापा जाता है। परिवर्तन जितना छोटा होगा, दोनों उतनी ही सहमत होंगी।</p>',
+            formulas: ['Ed = (%ΔQ) / (%ΔP)', '%ΔQ = (Q₁ − Q₀) / Q₀ × 100 और %ΔP = (P₁ − P₀) / P₀ × 100', 'कुल व्यय: TE = P × Q', 'कीमत ↓ और TE ↑ (या कीमत ↑ और TE ↓) ⇒ लोचदार · TE अपरिवर्तित ⇒ Ed = 1 · TE कीमत के साथ चले ⇒ बेलोचदार', 'पूर्णतः बेलोचदार: Ed = 0 (ऊर्ध्वाधर) · पूर्णतः लोचदार: Ed = ∞ (क्षैतिज)', 'यहाँ प्रयुक्त माँग: Q = 100 − P (सरल रेखा, इसलिए Ed उस पर बदलती है)'],
+            controls: {
+                kind: {
+                    label: 'माँग वक्र',
+                    options: { linear: 'नीचे की ओर ढलान वाली सरल रेखा', inelastic: 'पूर्णतः बेलोचदार (Ed = 0)', elastic: 'पूर्णतः लोचदार (Ed = ∞)' }
+                },
+                p0: { label: 'प्रारंभिक कीमत (₹)' },
+                p1: { label: 'नई कीमत (₹)' }
+            },
+            practice: [
+                { prompt: 'प्रारंभिक कीमत ₹60 और नई कीमत ₹50 रखें। प्रतिशत विधि से Ed क्या है, और क्या कुल व्यय सहमत है?', hint: 'Q 40 से 50 होती है (+25%) जबकि P 16.7% घटती है, इसलिए Ed = −1.5 (लोचदार)। कीमत घटने पर कुल व्यय ₹2,400 से ₹2,500 हो जाता है — TE विधि भी लोचदार कहती है।' },
+                { prompt: 'अब ₹50 → ₹40 आज़माएँ। दोनों निष्कर्षों की तुलना करें।', hint: 'प्रतिशत विधि: +20% ÷ −20% = −1 (इकाई लोचदार)। पर TE ₹2,500 से ₹2,400 घटता है, जो बेलोचदार बताता है। प्रतिशत परिवर्तन प्रारंभिक कीमत से मापा जाता है, इसलिए बड़ा कदम विधियों को अलग कर सकता है — ₹50 → ₹45 आज़माएँ और दोनों अधिक सहमत होंगी।' },
+                { prompt: 'कीमत ₹30 से ₹40 बढ़ाएँ। माँग लोचदार है या बेलोचदार, और क्यों?', hint: 'Q 70 से 60 होती है (−14.3%) जबकि P 33.3% बढ़ती है, इसलिए |Ed| = 0.43 (बेलोचदार)। TE ₹2,100 से ₹2,400 हो जाता है — यह कीमत के साथ चलता है, यानी बेलोचदार।' }
+            ],
+            challenge: { prompt: 'सरल रेखा माँग वक्र पर ऐसा कीमत परिवर्तन खोजें जहाँ प्रतिशत विधि से माँग लोचदार हो।' }
+        },
+
         'micro-indifference-curve': {
             title: 'उपभोक्ता संतुलन: तटस्थता वक्र विश्लेषण',
             desc: 'बजट रेखा सबसे ऊँचे प्राप्य तटस्थता वक्र से मिलती है — आय और कीमतें खींचें और स्पर्शरेखा बिंदु को हिलते देखें।',
@@ -173,6 +194,37 @@ if (typeof SIM_I18N_HI !== 'undefined') {
 // js/sim-engine.js's translateReadings() doc comment.
 if (typeof READINGS_I18N_HI !== 'undefined') {
     Object.assign(READINGS_I18N_HI, {
+        'micro-elasticity-methods': [
+            ['Quantity demanded at any price', 'किसी भी कीमत पर माँगी गई मात्रा'],
+            ['50 (it never changes)', '50 (यह कभी नहीं बदलती)'],
+            ['Price Elasticity (Ed)', 'कीमत लोच (Ed)'],
+            ['Perfectly inelastic', 'पूर्णतः बेलोचदार'],
+            ['Perfectly elastic', 'पूर्णतः लोचदार'],
+            ['Classification', 'वर्गीकरण'],
+            ['Price buyers will pay', 'वह कीमत जो क्रेता देंगे'],
+            ['₹50 (only)', '₹50 (केवल)'],
+            ['∞ (infinite)', '∞ (अनंत)'],
+            ['Quantity before → after', 'मात्रा पहले → बाद में'],
+            ['% change in price', 'कीमत में % परिवर्तन'],
+            ['% change in quantity', 'मात्रा में % परिवर्तन'],
+            ['Price Elasticity (percentage method)', 'कीमत लोच (प्रतिशत विधि)'],
+            ['Verdict: percentage method', 'निष्कर्ष: प्रतिशत विधि'],
+            ['Total expenditure before → after', 'कुल व्यय पहले → बाद में'],
+            ['Verdict: total-expenditure method', 'निष्कर्ष: कुल-व्यय विधि'],
+            ['Unit elastic (Ed = 1)', 'इकाई लोचदार (Ed = 1)'],
+            ['Elastic (|Ed| > 1)', 'लोचदार (|Ed| > 1)'],
+            ['Inelastic (|Ed| < 1)', 'बेलोचदार (|Ed| < 1)'],
+            ['The demand curve is vertical: whatever happens to the price, buyers take the same quantity, so %ΔQ = 0 and Ed = 0. Total expenditure rises one-for-one with the price. Real goods only come close (life-saving medicine, for example).', 'माँग वक्र ऊर्ध्वाधर है: कीमत को कुछ भी हो, क्रेता उतनी ही मात्रा लेते हैं, इसलिए %ΔQ = 0 और Ed = 0। कुल व्यय कीमत के साथ एक-के-बदले-एक बढ़ता है। वास्तविक वस्तुएँ केवल इसके निकट आती हैं (जैसे जीवन-रक्षक दवा)।'],
+            ['The demand curve is horizontal: at ₹50 buyers will buy any quantity, but at even a slightly higher price they buy nothing. A tiny price change causes an unlimited change in quantity, so Ed = ∞. A seller in a perfectly competitive market faces a demand curve like this.', 'माँग वक्र क्षैतिज है: ₹50 पर क्रेता कितनी भी मात्रा खरीदेंगे, पर थोड़ी ऊँची कीमत पर कुछ नहीं खरीदेंगे। कीमत में बहुत छोटा परिवर्तन मात्रा में असीमित परिवर्तन लाता है, इसलिए Ed = ∞। पूर्ण प्रतिस्पर्धी बाज़ार का विक्रेता ऐसे ही माँग वक्र का सामना करता है।'],
+            ['The price did not change, so there is no percentage change in price and Ed is not defined. Move the new price away from the initial price.', 'कीमत नहीं बदली, इसलिए कीमत में कोई प्रतिशत परिवर्तन नहीं है और Ed परिभाषित नहीं है। नई कीमत को प्रारंभिक कीमत से अलग करें।'],
+            ['Both methods agree: demand is unit elastic over this price change.', 'दोनों विधियाँ सहमत हैं: इस कीमत परिवर्तन पर माँग इकाई लोचदार है।'],
+            ['Both methods agree: demand is elastic over this price change.', 'दोनों विधियाँ सहमत हैं: इस कीमत परिवर्तन पर माँग लोचदार है।'],
+            ['Both methods agree: demand is inelastic over this price change.', 'दोनों विधियाँ सहमत हैं: इस कीमत परिवर्तन पर माँग बेलोचदार है।'],
+            ['The two methods give different verdicts here. The percentage change is measured from the starting price, so for a large price change it can differ from the total-expenditure test; make the price change smaller and the two agree.', 'यहाँ दोनों विधियाँ अलग निष्कर्ष देती हैं। प्रतिशत परिवर्तन प्रारंभिक कीमत से मापा जाता है, इसलिए बड़े कीमत परिवर्तन पर यह कुल-व्यय परीक्षण से भिन्न हो सकता है; कीमत परिवर्तन छोटा करें तो दोनों सहमत होंगी।'],
+            // Short words LAST so they cannot split the longer sentences above.
+            ['Not defined', 'परिभाषित नहीं'],
+            ['not defined', 'परिभाषित नहीं']
+        ],
         'micro-ppf': [
             ['Point Status', 'बिंदु स्थिति'],
             ['Good Y at this point', 'इस बिंदु पर वस्तु Y'],
