@@ -221,6 +221,10 @@ const CHART_I18N_HI = {
         ['GDP deflator (base = 100)', 'GDP अपस्फीतिक (आधार = 100)'], ['GDP (₹ thousand crore)', 'GDP (₹ हज़ार करोड़)'], ['Year', 'वर्ष']
     ],
     'macro-propensity': [['Fitted Consumption Line', 'आसंजित उपभोग रेखा']],
+    'ied-gst-cascade': [
+        ['Manufacturer', 'निर्माता'], ['Wholesaler', 'थोक व्यापारी'], ['Retailer', 'खुदरा विक्रेता'],
+        ['Without input credit (tax on tax)', 'आगत क्रेडिट के बिना (कर पर कर)'], ['GST (value added only)', 'GST (केवल मूल्यवर्धन)'], ['₹ tax paid at the stage', '₹ उस चरण पर चुकाया कर']
+    ],
     'ied-comparison-neighbours': [
         ['GDP Growth Rate', 'GDP संवृद्धि दर'], ['Value (% or HDI × 100)', 'मान (% या HDI × 100)'], ['Agriculture Share of GDP', 'GDP में कृषि का हिस्सा'],
         ['Country', 'देश'], ['Agriculture Share', 'कृषि का हिस्सा']

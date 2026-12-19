@@ -44,6 +44,7 @@
         'micro-market-structures': { P: 'बाज़ार कीमत', Q: 'बाज़ार मात्रा', N: 'फ़र्मों की संख्या' },
         'macro-money-creation': { totalMoney: 'कुल सृजित मुद्रा', creditCreated: 'सृजित साख (ऋण)' },
         'macro-govt-budget': { revenueDeficit: 'राजस्व घाटा', fiscalDeficit: 'राजकोषीय घाटा', primaryDeficit: 'प्राथमिक घाटा' },
+        'ied-gst-cascade': { taxOld: 'क्रेडिट के बिना कुल कर', taxGst: 'GST में कुल कर', priceOld: 'क्रेडिट के बिना उपभोक्ता कीमत', priceGst: 'GST में उपभोक्ता कीमत' },
         'macro-forex': { P: 'विनिमय दर (₹/$)', Q: 'व्यापारित US$ की मात्रा' },
         'macro-inflation-gap': {
             Ystar: 'संतुलन आय (AD = AS)', gapSize: 'अंतराल का आकार (Yfe पर ऊर्ध्वाधर)', adAtYfe: 'पूर्ण रोज़गार पर AD', output: 'उत्पादन'
