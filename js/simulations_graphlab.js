@@ -595,7 +595,7 @@ SIMS.push({
     module: 'micro',
     title: 'Market Equilibrium: Drag DD & SS',
     desc: 'Drag either curve and read off the new equilibrium, plus excess demand / excess supply at any price you set.',
-    class: 'XI', part: 'B', unit: 7, unitTitle: 'Forms of Market and Price Determination', topicLabel: 'Equilibrium & Shifts',
+    class: 'XI', part: 'B', unit: 7, unitTitle: 'Perfect Competition — Price Determination and Simple Applications', topicLabel: 'Equilibrium & Shifts',
     syllabusIds: ['XI-B-U7-MARKET-EQ', 'XI-B-U7-APPLICATIONS'],
     mode: 'graphlab',
     concept: '<p>Equilibrium is where DD cuts SS — one price at which quantity demanded equals quantity supplied. Set the market price <i>away</i> from it and the diagram shows the gap the textbook calls <b>excess demand</b> (shortage, price is pushed up) or <b>excess supply</b> (surplus, price is pushed down).</p><p>Then drag a curve. The four standard cases the exam asks for: <b>DD right</b> ⇒ P↑ Q↑ · <b>DD left</b> ⇒ P↓ Q↓ · <b>SS right</b> ⇒ P↓ Q↑ · <b>SS left</b> ⇒ P↑ Q↓. Shift both together and one of price or quantity becomes <i>indeterminate</i> — which is itself a standard exam answer.</p>',

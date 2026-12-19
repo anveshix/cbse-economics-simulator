@@ -200,6 +200,60 @@ if (typeof QUIZ_BANK !== 'undefined') {
                 ],
                 correctIndex: 0,
                 explain: { en: 'This is the classic ceiling trade-off: those who secure housing at the controlled rent benefit, but the resulting shortage leaves others unable to find housing at all.', hi: 'यह एक क्लासिक मूल्य-सीमा व्यापार-बंद (trade-off) है: नियंत्रित किराए पर आवास पाने वालों को लाभ होता है, लेकिन परिणामी कमी के कारण अन्य लोगों को आवास बिल्कुल नहीं मिल पाता।' }
+            },
+            {
+                level: 'understand',
+                question: { en: 'A price ceiling is fixed ABOVE the free-market equilibrium price. What happens?', hi: 'मुक्त-बाज़ार संतुलन कीमत से ऊपर मूल्य सीमा तय की जाती है। क्या होता है?' },
+                options: [
+                    { en: 'Nothing changes — the ceiling is not binding', hi: 'कुछ नहीं बदलता — सीमा प्रभावी नहीं है' },
+                    { en: 'A shortage appears', hi: 'कमी उत्पन्न होती है' },
+                    { en: 'A surplus appears', hi: 'अधिशेष उत्पन्न होता है' },
+                    { en: 'Price rises to the ceiling', hi: 'कीमत बढ़कर सीमा तक पहुँच जाती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The market already clears at a price below the ceiling, so the ceiling forbids nothing. Only a ceiling BELOW equilibrium is binding.', hi: 'बाज़ार पहले ही सीमा से नीचे की कीमत पर साफ़ हो जाता है, इसलिए सीमा कुछ वर्जित नहीं करती। केवल संतुलन से नीचे की सीमा ही प्रभावी होती है।' },
+                syllabusId: 'XI-B-U7-APPLICATIONS',
+                misconceptions: { 1: { en: 'A shortage needs the ceiling to be BELOW equilibrium.', hi: 'कमी के लिए सीमा का संतुलन से नीचे होना आवश्यक है।' } }
+            },
+            {
+                level: 'apply',
+                question: { en: 'Which of these is an example of a price FLOOR?', hi: 'इनमें से कौन मूल्य तल (Price Floor) का उदाहरण है?' },
+                options: [
+                    { en: 'Minimum Support Price for wheat', hi: 'गेहूँ का न्यूनतम समर्थन मूल्य' },
+                    { en: 'Rent control on city flats', hi: 'शहरी फ़्लैटों पर किराया नियंत्रण' },
+                    { en: 'A maximum retail price on essential medicines', hi: 'आवश्यक दवाओं पर अधिकतम खुदरा मूल्य' },
+                    { en: 'A cap on cooking-gas prices', hi: 'रसोई गैस कीमतों पर सीमा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'MSP and minimum wages set a minimum price above equilibrium (floors). Rent control and maximum prices are ceilings.', hi: 'MSP और न्यूनतम मज़दूरी संतुलन से ऊपर न्यूनतम कीमत तय करते हैं (तल)। किराया नियंत्रण और अधिकतम मूल्य सीमाएँ हैं।' },
+                syllabusId: 'XI-B-U7-APPLICATIONS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Demand is Qd = 100 − P and supply is Qs = P − 20. A ceiling of ₹40 is imposed. How many units are actually traded?', hi: 'माँग Qd = 100 − P और पूर्ति Qs = P − 20 है। ₹40 की मूल्य सीमा लगाई जाती है। वास्तव में कितनी इकाइयाँ बिकती हैं?' },
+                options: [
+                    { en: '20 units', hi: '20 इकाई' },
+                    { en: '60 units', hi: '60 इकाई' },
+                    { en: '40 units', hi: '40 इकाई' },
+                    { en: '80 units', hi: '80 इकाई' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'At ₹40: Qd = 60, Qs = 20. Only the short side trades, so 20 units are traded and there is a shortage of 40.', hi: '₹40 पर: Qd = 60, Qs = 20। केवल छोटा पक्ष लेन-देन करता है, इसलिए 20 इकाइयाँ बिकती हैं और 40 इकाई की कमी है।' },
+                syllabusId: 'XI-B-U7-APPLICATIONS',
+                misconceptions: { 1: { en: '60 is only the quantity buyers WANT; they cannot buy more than sellers supply (20).', hi: '60 केवल वह मात्रा है जो क्रेता चाहते हैं; वे विक्रेताओं की पूर्ति (20) से अधिक नहीं खरीद सकते।' } }
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Under a binding price floor, which side of the market determines the quantity traded?', hi: 'बाध्यकारी मूल्य तल में, लेन-देन की मात्रा बाज़ार का कौन-सा पक्ष तय करता है?' },
+                options: [
+                    { en: 'Buyers (Qd), the smaller of the two', hi: 'क्रेता (Qd), जो दोनों में छोटा है' },
+                    { en: 'Sellers (Qs), the smaller of the two', hi: 'विक्रेता (Qs), जो दोनों में छोटा है' },
+                    { en: 'Neither — it equals the equilibrium quantity', hi: 'कोई नहीं — यह संतुलन मात्रा के बराबर है' },
+                    { en: 'The government', hi: 'सरकार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Above equilibrium Qs > Qd, so sellers cannot find more buyers than Qd. The quantity traded is Qd, and the unsold surplus is Qs − Qd.', hi: 'संतुलन से ऊपर Qs > Qd है, इसलिए विक्रेताओं को Qd से अधिक क्रेता नहीं मिलते। बेची गई मात्रा Qd है और अनबिका अधिशेष Qs − Qd है।' },
+                syllabusId: 'XI-B-U7-APPLICATIONS'
             }
         ],
         applyTemplates: [

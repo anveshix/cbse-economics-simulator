@@ -69,6 +69,7 @@ const CHART_I18N_HI = {
         ['Labour Units', 'श्रम इकाइयाँ'], ['AP and MP (units)', 'AP और MP (इकाइयाँ)'], ['Total Product (units)', 'कुल उत्पाद (इकाइयाँ)'], ['(AP at its maximum)', '(AP अधिकतम)'], ['Phase', 'अवस्था']
     ],
     'micro-price-controls': [
+        ['Quantity actually traded (the short side)', 'वास्तव में बेची-खरीदी गई मात्रा (छोटा पक्ष)'], ['Price Floor (not binding)', 'न्यूनतम कीमत सीमा (प्रभावी नहीं)'], ['Price Ceiling (not binding)', 'उच्चतम कीमत सीमा (प्रभावी नहीं)'],
         ['Price Floor', 'न्यूनतम कीमत सीमा'], ['Price Ceiling', 'उच्चतम कीमत सीमा'], ['Free-Market', 'मुक्त-बाज़ार'],
         ['Surplus', 'अधिशेष'], ['Shortage', 'कमी']
     ],
@@ -119,6 +120,13 @@ const CHART_I18N_HI = {
         ['Average Revenue (AR = price)', 'औसत आगम (AR = कीमत)'], ['Marginal Revenue (MR)', 'सीमांत आगम (MR)'], ['Zero', 'शून्य'],
         ['Total Revenue (TR, right axis)', 'कुल आगम (TR, दायाँ अक्ष)'], ['Current TR', 'वर्तमान TR'], ['Current AR', 'वर्तमान AR'], ['Current MR', 'वर्तमान MR'],
         ['AR and MR (₹ per unit)', 'AR और MR (₹ प्रति इकाई)'], ['Total Revenue (₹)', 'कुल आगम (₹)']
+    ],
+    'micro-price-taker': [
+        ['Market demand', 'बाज़ार माँग'], ['Market supply', 'बाज़ार पूर्ति'], ['Supply if one firm doubles its output', 'यदि एक फ़र्म उत्पादन दुगुना करे तो पूर्ति'],
+        ['Market equilibrium', 'बाज़ार संतुलन'], ["Firm's demand curve (horizontal at the market price)", 'फ़र्म का माँग वक्र (बाज़ार कीमत पर क्षैतिज)'],
+        ["Firm's output at the market price", 'बाज़ार कीमत पर फ़र्म का उत्पादन'], ['Price asked: no buyers', 'माँगी कीमत: कोई क्रेता नहीं'],
+        ['Price asked: below the market price', 'माँगी कीमत: बाज़ार कीमत से नीचे'], ['Price asked = market price', 'माँगी कीमत = बाज़ार कीमत'],
+        ['Market quantity', 'बाज़ार मात्रा'], ["Firm's output (units)", 'फ़र्म का उत्पादन (इकाई)']
     ],
     'micro-total-costs': [
         ['Total Fixed Cost (TFC)', 'कुल स्थिर लागत (TFC)'], ['Total Variable Cost (TVC)', 'कुल परिवर्ती लागत (TVC)'], ['Total Cost (TC)', 'कुल लागत (TC)'],

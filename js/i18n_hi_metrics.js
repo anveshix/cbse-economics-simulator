@@ -31,7 +31,7 @@
             diff: 'MUx/Px − MUy/Py का अंतर', bestQx: 'समसीमांत Qx', bestQy: 'समसीमांत Qy'
         },
         'micro-producer-costs': { qStar: 'न्यूनतम-AC उत्पादन (Q*)', acStar: 'न्यूनतम बिंदु पर AC', phase: 'अवस्था (साधन के प्रतिफल)' },
-        'micro-price-controls': { gap: 'कमी / अधिशेष' },
+        'micro-price-controls': { gap: 'कमी / अधिशेष', traded: 'वास्तव में बेची-खरीदी गई मात्रा' },
         'micro-market-structures': { P: 'बाज़ार कीमत', Q: 'बाज़ार मात्रा', N: 'फ़र्मों की संख्या' },
         'macro-money-creation': { totalMoney: 'कुल सृजित मुद्रा' },
         'macro-govt-budget': { revenueDeficit: 'राजस्व घाटा', fiscalDeficit: 'राजकोषीय घाटा', primaryDeficit: 'प्राथमिक घाटा' },
@@ -47,6 +47,7 @@
             formal: 'औपचारिक क्षेत्र (%)', informal: 'अनौपचारिक क्षेत्र (%)'
         },
         'micro-revenue-curves': { TR: 'कुल आगम', AR: 'औसत आगम', MR: 'सीमांत आगम' },
+        'micro-price-taker': { P: 'बाज़ार कीमत', Q: 'बाज़ार मात्रा', firmQ: 'एक फ़र्म का उत्पादन', priceEffect: 'फ़र्म उत्पादन दुगुना करे तो कीमत में गिरावट', priceEffectPct: 'कीमत में गिरावट (बाज़ार कीमत का %)', sold: 'बेची गई इकाइयाँ', revenue: 'इस माँगी कीमत पर आगम', revenueMkt: 'बाज़ार कीमत पर आगम' },
         'micro-total-costs': { TFC: 'कुल स्थिर लागत', TVC: 'कुल परिवर्ती लागत', TC: 'कुल लागत', MC: 'सीमांत लागत', gap: 'TC और TVC के बीच अंतर' },
         'micro-elasticity-supply-methods': { Es: 'पूर्ति की कीमत लोच (प्रतिशत विधि)', pctQ: 'पूर्ति की मात्रा में % परिवर्तन', pctP: 'कीमत में % परिवर्तन' },
         'micro-elasticity-methods': { Ed: 'कीमत लोच (प्रतिशत विधि)', pctQ: 'मात्रा में % परिवर्तन', pctP: 'कीमत में % परिवर्तन', TE0: 'पहले कुल व्यय', TE1: 'बाद में कुल व्यय' },

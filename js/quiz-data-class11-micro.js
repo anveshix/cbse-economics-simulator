@@ -1282,4 +1282,264 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+    QUIZ_BANK['micro-price-taker'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'Which of these is a feature of perfect competition?', hi: 'इनमें से कौन पूर्ण प्रतियोगिता की विशेषता है?' },
+                options: [
+                    { en: 'A large number of buyers and sellers', hi: 'क्रेताओं और विक्रेताओं की बड़ी संख्या' },
+                    { en: 'A single seller', hi: 'एक ही विक्रेता' },
+                    { en: 'Differentiated products', hi: 'विभेदित उत्पाद' },
+                    { en: 'Barriers to entry', hi: 'प्रवेश में बाधाएँ' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Perfect competition has many buyers and sellers, identical products, free entry and exit and perfect information.', hi: 'पूर्ण प्रतियोगिता में बहुत क्रेता-विक्रेता, एकसमान उत्पाद, प्रवेश-निकास की स्वतंत्रता और पूर्ण जानकारी होती है।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            },
+            {
+                level: 'remember',
+                question: { en: 'A firm in perfect competition is called a price-taker because…', hi: 'पूर्ण प्रतियोगिता की फ़र्म को कीमत-स्वीकारक इसलिए कहते हैं क्योंकि…' },
+                options: [
+                    { en: 'the market price is set by market demand and supply and it must accept it', hi: 'बाज़ार कीमत बाज़ार माँग और पूर्ति से तय होती है और उसे वही माननी पड़ती है' },
+                    { en: 'the government fixes its price', hi: 'सरकार उसकी कीमत तय करती है' },
+                    { en: 'it can charge any price it likes', hi: 'वह जो चाहे कीमत ले सकती है' },
+                    { en: 'it has no costs', hi: 'उसकी कोई लागत नहीं होती' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'No single firm is big enough to influence the price, so each takes the market price as given.', hi: 'कोई एक फ़र्म इतनी बड़ी नहीं कि कीमत को प्रभावित कर सके, इसलिए हर फ़र्म बाज़ार कीमत को दिया हुआ मानती है।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The demand curve facing a single firm in perfect competition is…', hi: 'पूर्ण प्रतियोगिता में एक फ़र्म के सामने माँग वक्र होता है…' },
+                options: [
+                    { en: 'a horizontal line at the market price', hi: 'बाज़ार कीमत पर क्षैतिज रेखा' },
+                    { en: 'a vertical line', hi: 'ऊर्ध्वाधर रेखा' },
+                    { en: 'downward sloping', hi: 'नीचे की ओर ढलान वाला' },
+                    { en: 'upward sloping', hi: 'ऊपर की ओर ढलान वाला' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The firm can sell any quantity at the market price and none at a higher price: a perfectly elastic (horizontal) demand curve.', hi: 'फ़र्म बाज़ार कीमत पर कोई भी मात्रा बेच सकती है और ऊँची कीमत पर कुछ नहीं: पूर्णतः लोचदार (क्षैतिज) माँग वक्र।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP',
+                misconceptions: { 1: { en: 'A vertical line is perfectly inelastic demand.', hi: 'ऊर्ध्वाधर रेखा पूर्णतः बेलोचदार माँग है।' } }
+            },
+            {
+                level: 'understand',
+                question: { en: 'Why does a perfectly competitive firm that asks a price above the market price sell nothing?', hi: 'बाज़ार कीमत से ऊपर कीमत माँगने वाली पूर्ण प्रतियोगी फ़र्म कुछ क्यों नहीं बेच पाती?' },
+                options: [
+                    { en: 'Products are identical and buyers are informed, so buyers go to rivals', hi: 'उत्पाद एकसमान हैं और क्रेता जानकार हैं, इसलिए क्रेता प्रतिद्वंद्वियों के पास चले जाते हैं' },
+                    { en: 'The law forbids it', hi: 'कानून इसे मना करता है' },
+                    { en: 'Its costs are too high', hi: 'उसकी लागत बहुत अधिक है' },
+                    { en: 'Demand is inelastic', hi: 'माँग बेलोचदार है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Identical products and perfect information mean buyers can get the same good at the market price from many other sellers.', hi: 'एकसमान उत्पाद और पूर्ण जानकारी का अर्थ है कि क्रेता वही वस्तु बाज़ार कीमत पर बहुत से अन्य विक्रेताओं से पा सकते हैं।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            },
+            {
+                level: 'apply',
+                question: { en: 'A government licence limits a town to five pharmacies. Which feature of perfect competition is missing?', hi: 'सरकारी लाइसेंस किसी कस्बे को पाँच दवा दुकानों तक सीमित करता है। पूर्ण प्रतियोगिता की कौन-सी विशेषता अनुपस्थित है?' },
+                options: [
+                    { en: 'Free entry and exit', hi: 'प्रवेश और निकास की स्वतंत्रता' },
+                    { en: 'Identical products', hi: 'एकसमान उत्पाद' },
+                    { en: 'Perfect information', hi: 'पूर्ण जानकारी' },
+                    { en: 'Many buyers', hi: 'बहुत से क्रेता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The licence is a barrier to entry.', hi: 'लाइसेंस प्रवेश में बाधा है।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            },
+            {
+                level: 'apply',
+                question: { en: 'A firm in perfect competition faces a market price of ₹50. What are its AR and MR?', hi: 'पूर्ण प्रतियोगिता की एक फ़र्म के सामने बाज़ार कीमत ₹50 है। उसका AR और MR क्या है?' },
+                options: [
+                    { en: 'AR = ₹50 and MR = ₹50', hi: 'AR = ₹50 और MR = ₹50' },
+                    { en: 'AR = ₹50 and MR < ₹50', hi: 'AR = ₹50 और MR < ₹50' },
+                    { en: 'AR = ₹25 and MR = ₹50', hi: 'AR = ₹25 और MR = ₹50' },
+                    { en: 'AR = ₹0 and MR = ₹50', hi: 'AR = ₹0 और MR = ₹50' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Every extra unit sells at ₹50, so MR = AR = price = ₹50.', hi: 'हर अतिरिक्त इकाई ₹50 पर बिकती है, इसलिए MR = AR = कीमत = ₹50।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'As the number of firms in a market rises, what happens to the price effect of ONE firm doubling its output?', hi: 'बाज़ार में फ़र्मों की संख्या बढ़ने पर एक फ़र्म द्वारा उत्पादन दुगुना करने का कीमत पर असर कैसे बदलता है?' },
+                options: [
+                    { en: 'It becomes smaller and smaller, approaching zero', hi: 'यह छोटा होता जाता है और शून्य के निकट पहुँचता है' },
+                    { en: 'It becomes larger', hi: 'यह बड़ा होता है' },
+                    { en: 'It does not change', hi: 'यह नहीं बदलता' },
+                    { en: 'It becomes negative', hi: 'यह ऋणात्मक हो जाता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'One firm\'s output is about 1/N of the market, so the shift in supply it causes — and the price fall — shrinks as N grows. That is why many small firms are price-takers.', hi: 'एक फ़र्म का उत्पादन बाज़ार का लगभग 1/N है, इसलिए उसके कारण पूर्ति में खिसकाव — और कीमत में गिरावट — N बढ़ने पर घटती है। इसीलिए बहुत सी छोटी फ़र्में कीमत-स्वीकारक होती हैं।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why is it said that perfect competition is a benchmark rather than a description of most real markets?', hi: 'यह क्यों कहा जाता है कि पूर्ण प्रतियोगिता अधिकांश वास्तविक बाज़ारों का वर्णन नहीं, बल्कि एक मानक है?' },
+                options: [
+                    { en: 'Few real markets meet all four conditions at once', hi: 'कम ही वास्तविक बाज़ार एक साथ चारों शर्तें पूरी करते हैं' },
+                    { en: 'Because it only applies to the long run', hi: 'क्योंकि यह केवल दीर्घकाल पर लागू है' },
+                    { en: 'Because firms never earn profit in it', hi: 'क्योंकि इसमें फ़र्में कभी लाभ नहीं कमातीं' },
+                    { en: 'Because the government runs it', hi: 'क्योंकि सरकार इसे चलाती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Real markets usually have some branding, barriers or imperfect information. Perfect competition is the clean case used to analyse price determination.', hi: 'वास्तविक बाज़ारों में प्रायः कुछ ब्रांडिंग, बाधाएँ या अपूर्ण जानकारी होती है। पूर्ण प्रतियोगिता कीमत निर्धारण के विश्लेषण के लिए प्रयुक्त शुद्ध स्थिति है।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || metrics.view !== 'market') return null;
+                    const correct = Math.round(metrics.firmQ * 100) / 100;
+                    const options = quizNumericOptions(correct, [metrics.Q, correct * 2, correct / 2], { round: 2 });
+                    return {
+                        question: { en: `The market quantity is ${Math.round(metrics.Q * 10) / 10} units and there are ${state.n} equal firms. What is each firm's output?`, hi: `बाज़ार मात्रा ${Math.round(metrics.Q * 10) / 10} इकाई है और ${state.n} समान फ़र्में हैं। हर फ़र्म का उत्पादन क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Q* ÷ N = ${Math.round(metrics.Q * 10) / 10} ÷ ${state.n} = ${correct} units — a tiny share, which is why one firm cannot move the price.`, hi: `Q* ÷ N = ${Math.round(metrics.Q * 10) / 10} ÷ ${state.n} = ${correct} इकाई — बहुत छोटा हिस्सा, इसीलिए एक फ़र्म कीमत नहीं हिला सकती।` }
+                    };
+                }
+            }
+        ]
+    };
+
+    QUIZ_BANK['micro-pc-features'] = {
+        static: [
+            {
+                level: 'understand',
+                question: { en: "Why must products be homogeneous (identical) in perfect competition?", hi: "पूर्ण प्रतियोगिता में उत्पाद समरूप (एकसमान) क्यों होने चाहिए?" },
+                options: [
+                    { en: "So buyers have no reason to prefer one seller, and no firm can charge more than the rest", hi: "ताकि क्रेताओं के पास किसी एक विक्रेता को चुनने का कारण न रहे, और कोई फ़र्म दूसरों से अधिक कीमत न ले सके" },
+                    { en: "So all firms have the same costs", hi: "ताकि सभी फ़र्मों की लागत समान हो" },
+                    { en: "So the government can fix the price", hi: "ताकि सरकार कीमत तय कर सके" },
+                    { en: "So there is only one seller", hi: "ताकि केवल एक विक्रेता रहे" }
+                ],
+                correctIndex: 0,
+                explain: { en: "With identical goods, a seller asking even slightly more loses every buyer to rivals.", hi: "एकसमान वस्तुओं में थोड़ी भी ऊँची कीमत माँगने वाला विक्रेता सारे क्रेता प्रतिद्वंद्वियों के हाथों खो देता है।" }
+            },
+            {
+                level: 'analyse',
+                question: { en: "If abnormal profits are earned in a perfectly competitive market, what does free entry lead to in the long run?", hi: "यदि पूर्ण प्रतियोगी बाज़ार में असामान्य लाभ हो, तो प्रवेश की स्वतंत्रता दीर्घकाल में क्या करती है?" },
+                options: [
+                    { en: "New firms enter, supply rises and the price falls until abnormal profit disappears", hi: "नई फ़र्में आती हैं, पूर्ति बढ़ती है और कीमत तब तक गिरती है जब तक असामान्य लाभ समाप्त नहीं हो जाता" },
+                    { en: "The price rises further", hi: "कीमत और बढ़ती है" },
+                    { en: "Existing firms leave", hi: "मौजूदा फ़र्में बाहर चली जाती हैं" },
+                    { en: "Nothing changes", hi: "कुछ नहीं बदलता" }
+                ],
+                correctIndex: 0,
+                explain: { en: "Profits attract entrants; more supply pushes the price down until only normal profit remains.", hi: "लाभ नई फ़र्मों को खींचता है; अधिक पूर्ति कीमत को तब तक गिराती है जब तक केवल सामान्य लाभ नहीं बचता।" }
+            },
+            {
+                level: 'remember',
+                question: { en: 'Which of these is a feature of perfect competition?', hi: 'इनमें से कौन पूर्ण प्रतियोगिता की विशेषता है?' },
+                options: [
+                    { en: 'A large number of buyers and sellers', hi: 'क्रेताओं और विक्रेताओं की बड़ी संख्या' },
+                    { en: 'A single seller', hi: 'एक ही विक्रेता' },
+                    { en: 'Differentiated products', hi: 'विभेदित उत्पाद' },
+                    { en: 'Barriers to entry', hi: 'प्रवेश में बाधाएँ' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Perfect competition has many buyers and sellers, identical products, free entry and exit and perfect information.', hi: 'पूर्ण प्रतियोगिता में बहुत क्रेता-विक्रेता, एकसमान उत्पाद, प्रवेश-निकास की स्वतंत्रता और पूर्ण जानकारी होती है।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            },
+            {
+                level: 'remember',
+                question: { en: 'A firm in perfect competition is called a price-taker because…', hi: 'पूर्ण प्रतियोगिता की फ़र्म को कीमत-स्वीकारक इसलिए कहते हैं क्योंकि…' },
+                options: [
+                    { en: 'the market price is set by market demand and supply and it must accept it', hi: 'बाज़ार कीमत बाज़ार माँग और पूर्ति से तय होती है और उसे वही माननी पड़ती है' },
+                    { en: 'the government fixes its price', hi: 'सरकार उसकी कीमत तय करती है' },
+                    { en: 'it can charge any price it likes', hi: 'वह जो चाहे कीमत ले सकती है' },
+                    { en: 'it has no costs', hi: 'उसकी कोई लागत नहीं होती' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'No single firm is big enough to influence the price, so each takes the market price as given.', hi: 'कोई एक फ़र्म इतनी बड़ी नहीं कि कीमत को प्रभावित कर सके, इसलिए हर फ़र्म बाज़ार कीमत को दिया हुआ मानती है।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The demand curve facing a single firm in perfect competition is…', hi: 'पूर्ण प्रतियोगिता में एक फ़र्म के सामने माँग वक्र होता है…' },
+                options: [
+                    { en: 'a horizontal line at the market price', hi: 'बाज़ार कीमत पर क्षैतिज रेखा' },
+                    { en: 'a vertical line', hi: 'ऊर्ध्वाधर रेखा' },
+                    { en: 'downward sloping', hi: 'नीचे की ओर ढलान वाला' },
+                    { en: 'upward sloping', hi: 'ऊपर की ओर ढलान वाला' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The firm can sell any quantity at the market price and none at a higher price: a perfectly elastic (horizontal) demand curve.', hi: 'फ़र्म बाज़ार कीमत पर कोई भी मात्रा बेच सकती है और ऊँची कीमत पर कुछ नहीं: पूर्णतः लोचदार (क्षैतिज) माँग वक्र।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP',
+                misconceptions: { 1: { en: 'A vertical line is perfectly inelastic demand.', hi: 'ऊर्ध्वाधर रेखा पूर्णतः बेलोचदार माँग है।' } }
+            },
+            {
+                level: 'understand',
+                question: { en: 'Why does a perfectly competitive firm that asks a price above the market price sell nothing?', hi: 'बाज़ार कीमत से ऊपर कीमत माँगने वाली पूर्ण प्रतियोगी फ़र्म कुछ क्यों नहीं बेच पाती?' },
+                options: [
+                    { en: 'Products are identical and buyers are informed, so buyers go to rivals', hi: 'उत्पाद एकसमान हैं और क्रेता जानकार हैं, इसलिए क्रेता प्रतिद्वंद्वियों के पास चले जाते हैं' },
+                    { en: 'The law forbids it', hi: 'कानून इसे मना करता है' },
+                    { en: 'Its costs are too high', hi: 'उसकी लागत बहुत अधिक है' },
+                    { en: 'Demand is inelastic', hi: 'माँग बेलोचदार है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Identical products and perfect information mean buyers can get the same good at the market price from many other sellers.', hi: 'एकसमान उत्पाद और पूर्ण जानकारी का अर्थ है कि क्रेता वही वस्तु बाज़ार कीमत पर बहुत से अन्य विक्रेताओं से पा सकते हैं।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            },
+            {
+                level: 'apply',
+                question: { en: 'A government licence limits a town to five pharmacies. Which feature of perfect competition is missing?', hi: 'सरकारी लाइसेंस किसी कस्बे को पाँच दवा दुकानों तक सीमित करता है। पूर्ण प्रतियोगिता की कौन-सी विशेषता अनुपस्थित है?' },
+                options: [
+                    { en: 'Free entry and exit', hi: 'प्रवेश और निकास की स्वतंत्रता' },
+                    { en: 'Identical products', hi: 'एकसमान उत्पाद' },
+                    { en: 'Perfect information', hi: 'पूर्ण जानकारी' },
+                    { en: 'Many buyers', hi: 'बहुत से क्रेता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The licence is a barrier to entry.', hi: 'लाइसेंस प्रवेश में बाधा है।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            },
+            {
+                level: 'apply',
+                question: { en: 'A firm in perfect competition faces a market price of ₹50. What are its AR and MR?', hi: 'पूर्ण प्रतियोगिता की एक फ़र्म के सामने बाज़ार कीमत ₹50 है। उसका AR और MR क्या है?' },
+                options: [
+                    { en: 'AR = ₹50 and MR = ₹50', hi: 'AR = ₹50 और MR = ₹50' },
+                    { en: 'AR = ₹50 and MR < ₹50', hi: 'AR = ₹50 और MR < ₹50' },
+                    { en: 'AR = ₹25 and MR = ₹50', hi: 'AR = ₹25 और MR = ₹50' },
+                    { en: 'AR = ₹0 and MR = ₹50', hi: 'AR = ₹0 और MR = ₹50' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Every extra unit sells at ₹50, so MR = AR = price = ₹50.', hi: 'हर अतिरिक्त इकाई ₹50 पर बिकती है, इसलिए MR = AR = कीमत = ₹50।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'As the number of firms in a market rises, what happens to the price effect of ONE firm doubling its output?', hi: 'बाज़ार में फ़र्मों की संख्या बढ़ने पर एक फ़र्म द्वारा उत्पादन दुगुना करने का कीमत पर असर कैसे बदलता है?' },
+                options: [
+                    { en: 'It becomes smaller and smaller, approaching zero', hi: 'यह छोटा होता जाता है और शून्य के निकट पहुँचता है' },
+                    { en: 'It becomes larger', hi: 'यह बड़ा होता है' },
+                    { en: 'It does not change', hi: 'यह नहीं बदलता' },
+                    { en: 'It becomes negative', hi: 'यह ऋणात्मक हो जाता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'One firm\'s output is about 1/N of the market, so the shift in supply it causes — and the price fall — shrinks as N grows. That is why many small firms are price-takers.', hi: 'एक फ़र्म का उत्पादन बाज़ार का लगभग 1/N है, इसलिए उसके कारण पूर्ति में खिसकाव — और कीमत में गिरावट — N बढ़ने पर घटती है। इसीलिए बहुत सी छोटी फ़र्में कीमत-स्वीकारक होती हैं।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why is it said that perfect competition is a benchmark rather than a description of most real markets?', hi: 'यह क्यों कहा जाता है कि पूर्ण प्रतियोगिता अधिकांश वास्तविक बाज़ारों का वर्णन नहीं, बल्कि एक मानक है?' },
+                options: [
+                    { en: 'Few real markets meet all four conditions at once', hi: 'कम ही वास्तविक बाज़ार एक साथ चारों शर्तें पूरी करते हैं' },
+                    { en: 'Because it only applies to the long run', hi: 'क्योंकि यह केवल दीर्घकाल पर लागू है' },
+                    { en: 'Because firms never earn profit in it', hi: 'क्योंकि इसमें फ़र्में कभी लाभ नहीं कमातीं' },
+                    { en: 'Because the government runs it', hi: 'क्योंकि सरकार इसे चलाती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Real markets usually have some branding, barriers or imperfect information. Perfect competition is the clean case used to analyse price determination.', hi: 'वास्तविक बाज़ारों में प्रायः कुछ ब्रांडिंग, बाधाएँ या अपूर्ण जानकारी होती है। पूर्ण प्रतियोगिता कीमत निर्धारण के विश्लेषण के लिए प्रयुक्त शुद्ध स्थिति है।' },
+                syllabusId: 'XI-B-U7-PERFECT-COMP'
+            }
+        ],
+        applyTemplates: []
+    };
 }
