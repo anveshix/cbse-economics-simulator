@@ -2011,6 +2011,37 @@ function extractNodePos(html, label) {
     approx(mc.creditCreated, 20000, 1e-9, 'Money creation: credit created = D0/LRR − D0 = 20,000');
 })();
 
+(function testUnit3EquilibriumAndGaps() {
+    const eq = findSim('macro-equilibrium-si');
+    const e = o => eq.compute(Object.assign({ cbar: 60, mpc: 0.6, inv: 40, y: 350 }, o)).metrics;
+    approx(e({}).Ystar, 250, 1e-9, 'Equilibrium S=I: Y* = (C̄ + I) ÷ (1 − MPC) = 250');
+    approx(e({ y: 250 }).invChange, 0, 1e-9, 'Equilibrium S=I: at Y* there is no unplanned inventory change');
+    approx(e({}).saving, 80, 1e-9, 'Equilibrium S=I: S(350) = −60 + 0.4×350 = 80');
+    approx(e({}).invChange, e({}).saving - e({}).inv, 1e-9, 'Equilibrium S=I: unplanned inventory change = S − I');
+    approx(e({}).invChange, 350 - e({}).adAtY, 1e-9, 'Equilibrium S=I: unplanned inventory change = Y − AD');
+    ok(e({ y: 150 }).invChange < 0 && e({ y: 450 }).invChange > 0, 'Equilibrium S=I: stocks fall below Y*, rise above Y*');
+    approx(e({ inv: 60 }).Ystar - e({}).Ystar, 20 / 0.4, 1e-9, 'Equilibrium S=I: ΔI = 20 raises Y* by the multiplier 2.5 × 20');
+    let agree = true;
+    for (const mpc of [0.5, 0.6, 0.75, 0.9]) for (const inv of [20, 60, 120]) {
+        const m = e({ mpc, inv, y: 0 }); const y = m.Ystar;
+        const at = e({ mpc, inv, y }); if (Math.abs(at.saving - inv) > 1e-9 || Math.abs(at.adAtY - y) > 1e-9) agree = false;
+    }
+    ok(agree, 'Equilibrium S=I: at Y*, S = I and AD = Y for every MPC and I tried');
+    const gc = findSim('macro-gap-correction');
+    const g = o => gc.compute(Object.assign({ situation: 'deficient', size: 30, dg: 0, dt: 0, dm: 0 }, o)).metrics;
+    approx(g({}).gapBefore, -30, 1e-9, 'Gap correction: deficient demand of 30 is a gap of −30');
+    approx(g({ dg: 30 }).gapAfter, 0, 1e-9, 'Gap correction: ΔG = gap closes it');
+    approx(g({ dt: -50 }).gapAfter, 0, 1e-9, 'Gap correction: tax cut of gap ÷ MPC = 50 closes it');
+    approx(g({}).needT, -50, 1e-9, 'Gap correction: reported tax change needed = gap ÷ MPC');
+    approx(g({ dm: 30 }).gapAfter, 0, 1e-9, 'Gap correction: monetary investment change = gap closes it');
+    approx(g({ dg: 15, dt: -25 }).gapAfter, 0, 1e-9, 'Gap correction: a mix (ΔG 15 + tax cut 25 → 15 + 15) closes it');
+    approx(g({ situation: 'excess' }).gapBefore, 30, 1e-9, 'Gap correction: excess demand of 30 is a gap of +30');
+    approx(g({ situation: 'excess', dg: -30 }).gapAfter, 0, 1e-9, 'Gap correction: cutting G by the gap closes excess demand');
+    approx(g({ dg: 30 }).Ystar, 200, 1e-9, 'Gap correction: once closed, equilibrium income equals Y_F = 200');
+    approx(g({ dg: 10 }).Ystar, (80 - 30 + 10) / 0.4, 1e-9, 'Gap correction: income after a partial fix = A ÷ (1 − MPC)');
+    ok(g({ situation: 'excess', size: 60, dm: 0 }).Ystar <= 200, 'Gap correction: output never exceeds Y_F under excess demand');
+})();
+
 (function testPropensity() {
     const sim = findSim('macro-propensity');
     // Perfectly linear C = 40 + 0.7Y — MPC must recover exactly 0.7.

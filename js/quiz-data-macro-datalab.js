@@ -1455,4 +1455,442 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+    QUIZ_BANK['macro-employment-demand'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'Aggregate demand in an open economy is…', hi: 'खुली अर्थव्यवस्था में समग्र माँग है…' },
+                options: [
+                    { en: 'C + I + G + (X − M)', hi: 'C + I + G + (X − M)' },
+                    { en: 'C + S + T', hi: 'C + S + T' },
+                    { en: 'Y − C', hi: 'Y − C' },
+                    { en: 'S + T + M', hi: 'S + T + M' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Consumption + investment + government spending + net exports.', hi: 'उपभोग + निवेश + सरकारी व्यय + निवल निर्यात।' },
+                syllabusId: 'XII-A-U3-EMPLOYMENT'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Involuntary unemployment means people who…', hi: 'अनैच्छिक बेरोज़गारी का अर्थ वे लोग हैं जो…' },
+                options: [
+                    { en: 'are willing to work at the going wage but cannot find jobs', hi: 'प्रचलित मज़दूरी पर काम करने को तैयार हैं पर नौकरी नहीं पा रहे' },
+                    { en: 'do not want to work', hi: 'काम नहीं करना चाहते' },
+                    { en: 'are changing jobs', hi: 'नौकरी बदल रहे हैं' },
+                    { en: 'are retired', hi: 'सेवानिवृत्त हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The key is willingness to work at the existing wage.', hi: 'मुख्य बात प्रचलित मज़दूरी पर काम करने की इच्छा है।' },
+                syllabusId: 'XII-A-U3-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'At full employment, which kind of unemployment is zero?', hi: 'पूर्ण रोज़गार पर किस प्रकार की बेरोज़गारी शून्य होती है?' },
+                options: [
+                    { en: 'Involuntary', hi: 'अनैच्छिक' },
+                    { en: 'Voluntary', hi: 'स्वैच्छिक' },
+                    { en: 'Frictional', hi: 'संघर्षात्मक' },
+                    { en: 'All kinds', hi: 'सभी प्रकार की' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Full employment rules out involuntary unemployment; some frictional or voluntary unemployment may remain.', hi: 'पूर्ण रोज़गार में अनैच्छिक बेरोज़गारी नहीं होती; कुछ संघर्षात्मक या स्वैच्छिक रह सकती है।' },
+                syllabusId: 'XII-A-U3-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Excess demand arises when…', hi: 'अधिक माँग तब उत्पन्न होती है जब…' },
+                options: [
+                    { en: 'AD at full employment exceeds full-employment output', hi: 'पूर्ण रोज़गार पर AD, पूर्ण रोज़गार उत्पादन से अधिक हो' },
+                    { en: 'AD is below full-employment output', hi: 'AD पूर्ण रोज़गार उत्पादन से कम हो' },
+                    { en: 'saving is zero', hi: 'बचत शून्य हो' },
+                    { en: 'exports fall', hi: 'निर्यात घटें' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Spending plans exceed what the economy can supply.', hi: 'व्यय योजनाएँ अर्थव्यवस्था की पूर्ति से अधिक होती हैं।' },
+                syllabusId: 'XII-A-U3-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Deficient demand leads mainly to…', hi: 'अपर्याप्त माँग मुख्यतः किस ओर ले जाती है…' },
+                options: [
+                    { en: 'fall in output and employment', hi: 'उत्पादन और रोज़गार में गिरावट' },
+                    { en: 'rise in prices', hi: 'कीमतों में वृद्धि' },
+                    { en: 'rise in exports', hi: 'निर्यात में वृद्धि' },
+                    { en: 'higher full-employment output', hi: 'ऊँचा पूर्ण रोज़गार उत्पादन' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Firms produce less when demand is short.', hi: 'माँग कम होने पर फ़र्में कम उत्पादन करती हैं।' },
+                syllabusId: 'XII-A-U3-EMPLOYMENT'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Which measure corrects excess demand?', hi: 'अधिक माँग को कौन-सा उपाय ठीक करता है?' },
+                options: [
+                    { en: 'Raise taxes', hi: 'कर बढ़ाना' },
+                    { en: 'Raise government spending', hi: 'सरकारी व्यय बढ़ाना' },
+                    { en: 'Cut taxes', hi: 'कर घटाना' },
+                    { en: 'Cut CRR', hi: 'CRR घटाना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Higher taxes reduce disposable income and consumption.', hi: 'ऊँचे कर प्रयोज्य आय और उपभोग घटाते हैं।' },
+                syllabusId: 'XII-A-U3-EMPLOYMENT'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Which measure corrects deficient demand?', hi: 'अपर्याप्त माँग को कौन-सा उपाय ठीक करता है?' },
+                options: [
+                    { en: 'Lower the repo rate and raise government spending', hi: 'रेपो दर घटाना और सरकारी व्यय बढ़ाना' },
+                    { en: 'Raise CRR', hi: 'CRR बढ़ाना' },
+                    { en: 'Raise taxes', hi: 'कर बढ़ाना' },
+                    { en: 'Sell securities', hi: 'प्रतिभूतियाँ बेचना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Both raise aggregate demand.', hi: 'दोनों समग्र माँग बढ़ाते हैं।' },
+                syllabusId: 'XII-A-U3-EMPLOYMENT'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Government cuts income tax in a recession. This is…', hi: 'मंदी में सरकार आयकर घटाती है। यह है…' },
+                options: [
+                    { en: 'a fiscal measure', hi: 'राजकोषीय उपाय' },
+                    { en: 'a monetary measure', hi: 'मौद्रिक उपाय' },
+                    { en: 'a trade measure', hi: 'व्यापार उपाय' },
+                    { en: 'a banking measure', hi: 'बैंकिंग उपाय' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Taxes belong to fiscal policy.', hi: 'कर राजकोषीय नीति का भाग हैं।' },
+                syllabusId: 'XII-A-U3-EMPLOYMENT'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why can an economy have unemployment even though there are plenty of jobs it could do?', hi: 'अर्थव्यवस्था में करने को काम होने पर भी बेरोज़गारी क्यों हो सकती है?' },
+                options: [
+                    { en: 'Because demand is too low for firms to hire', hi: 'क्योंकि माँग इतनी कम है कि फ़र्में भर्ती नहीं करतीं' },
+                    { en: 'Because workers refuse all wages', hi: 'क्योंकि कामगार हर मज़दूरी ठुकराते हैं' },
+                    { en: 'Because taxes are zero', hi: 'क्योंकि कर शून्य हैं' },
+                    { en: 'Because prices fall', hi: 'क्योंकि कीमतें गिरती हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Employment depends on aggregate demand in the short run.', hi: 'अल्पकाल में रोज़गार समग्र माँग पर निर्भर है।' },
+                syllabusId: 'XII-A-U3-EMPLOYMENT'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why does the RBI raise the repo rate when there is excess demand?', hi: 'अधिक माँग होने पर RBI रेपो दर क्यों बढ़ाता है?' },
+                options: [
+                    { en: 'To make credit costlier and reduce spending', hi: 'साख महँगी कर व्यय घटाने के लिए' },
+                    { en: 'To raise government spending', hi: 'सरकारी व्यय बढ़ाने के लिए' },
+                    { en: 'To raise exports', hi: 'निर्यात बढ़ाने के लिए' },
+                    { en: 'To create jobs directly', hi: 'सीधे रोज़गार बनाने के लिए' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Higher interest rates discourage borrowing and spending.', hi: 'ऊँची ब्याज दरें उधार और व्यय को हतोत्साहित करती हैं।' },
+                syllabusId: 'XII-A-U3-EMPLOYMENT'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['macro-equilibrium-si'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'Short-run equilibrium output in a two-sector economy is where…', hi: 'द्वि-क्षेत्रक अर्थव्यवस्था में अल्पकालिक संतुलन उत्पादन वहाँ है जहाँ…' },
+                options: [
+                    { en: 'planned saving equals planned investment', hi: 'नियोजित बचत = नियोजित निवेश' },
+                    { en: 'saving is zero', hi: 'बचत शून्य' },
+                    { en: 'investment is zero', hi: 'निवेश शून्य' },
+                    { en: 'consumption is zero', hi: 'उपभोग शून्य' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'S = I is equivalent to AD = AS.', hi: 'S = I, AD = AS के समतुल्य है।' },
+                syllabusId: 'XII-A-U3-EQUILIBRIUM'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Equilibrium income with C̄ = 60, MPC = 0.6, I = 40 is…', hi: 'C̄ = 60, MPC = 0.6, I = 40 के साथ संतुलन आय है…' },
+                options: [
+                    { en: '₹250 crore', hi: '₹250 करोड़' },
+                    { en: '₹100 crore', hi: '₹100 करोड़' },
+                    { en: '₹167 crore', hi: '₹167 करोड़' },
+                    { en: '₹400 crore', hi: '₹400 करोड़' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Y* = (60 + 40) ÷ (1 − 0.6) = 250.', hi: 'Y* = (60 + 40) ÷ (1 − 0.6) = 250।' },
+                syllabusId: 'XII-A-U3-EQUILIBRIUM'
+            },
+            {
+                level: 'understand',
+                question: { en: 'If output is above equilibrium, unplanned inventories…', hi: 'यदि उत्पादन संतुलन से ऊपर है, तो अनियोजित मालसूची…' },
+                options: [
+                    { en: 'rise', hi: 'बढ़ती है' },
+                    { en: 'fall', hi: 'घटती है' },
+                    { en: 'stay zero', hi: 'शून्य रहती है' },
+                    { en: 'become negative', hi: 'ऋणात्मक हो जाती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'AD is less than output, so goods go unsold.', hi: 'AD उत्पादन से कम है, इसलिए माल बिना बिके रहता है।' },
+                syllabusId: 'XII-A-U3-EQUILIBRIUM'
+            },
+            {
+                level: 'understand',
+                question: { en: 'If output is below equilibrium, firms will…', hi: 'यदि उत्पादन संतुलन से नीचे है, तो फ़र्में…' },
+                options: [
+                    { en: 'increase output', hi: 'उत्पादन बढ़ाएँगी' },
+                    { en: 'decrease output', hi: 'उत्पादन घटाएँगी' },
+                    { en: 'leave output unchanged', hi: 'उत्पादन नहीं बदलेंगी' },
+                    { en: 'close down', hi: 'बंद हो जाएँगी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'AD exceeds output and stocks fall below plan.', hi: 'AD उत्पादन से अधिक है और माल योजना से नीचे गिरता है।' },
+                syllabusId: 'XII-A-U3-EQUILIBRIUM'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Why do the AD = AS and S = I approaches give the same equilibrium?', hi: 'AD = AS और S = I के तरीके एक ही संतुलन क्यों देते हैं?' },
+                options: [
+                    { en: 'Because Y = C + S, so Y = C + I exactly when S = I', hi: 'क्योंकि Y = C + S, इसलिए Y = C + I ठीक तब है जब S = I' },
+                    { en: 'Because I is always equal to S', hi: 'क्योंकि I सदा S के बराबर है' },
+                    { en: 'Because C is zero', hi: 'क्योंकि C शून्य है' },
+                    { en: 'They do not', hi: 'वे नहीं देते' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Income is either consumed or saved.', hi: 'आय या तो उपभोग होती है या बचत।' },
+                syllabusId: 'XII-A-U3-EQUILIBRIUM'
+            },
+            {
+                level: 'apply',
+                question: { en: 'At output ₹350 crore planned saving is ₹80 crore and planned investment is ₹40 crore. Unplanned inventory change is…', hi: '₹350 करोड़ उत्पादन पर नियोजित बचत ₹80 करोड़ और नियोजित निवेश ₹40 करोड़ है। मालसूची में अनियोजित परिवर्तन है…' },
+                options: [
+                    { en: '+₹40 crore', hi: '+₹40 करोड़' },
+                    { en: '−₹40 crore', hi: '−₹40 करोड़' },
+                    { en: '₹80 crore', hi: '₹80 करोड़' },
+                    { en: 'zero', hi: 'शून्य' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Y − AD = S − I = 80 − 40 = 40 of unsold goods.', hi: 'Y − AD = S − I = 80 − 40 = 40 का अनबिका माल।' },
+                syllabusId: 'XII-A-U3-EQUILIBRIUM'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Planned investment rises by ₹20 crore and MPC = 0.6. Equilibrium output rises by…', hi: 'नियोजित निवेश ₹20 करोड़ बढ़ता है और MPC = 0.6 है। संतुलन उत्पादन बढ़ता है…' },
+                options: [
+                    { en: '₹50 crore', hi: '₹50 करोड़' },
+                    { en: '₹20 crore', hi: '₹20 करोड़' },
+                    { en: '₹12 crore', hi: '₹12 करोड़' },
+                    { en: '₹80 crore', hi: '₹80 करोड़' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Multiplier = 1 ÷ 0.4 = 2.5; 20 × 2.5 = 50.', hi: 'गुणक = 1 ÷ 0.4 = 2.5; 20 × 2.5 = 50।' },
+                syllabusId: 'XII-A-U3-EQUILIBRIUM'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Planned investment exceeds planned saving at the current output. What will happen?', hi: 'वर्तमान उत्पादन पर नियोजित निवेश नियोजित बचत से अधिक है। क्या होगा?' },
+                options: [
+                    { en: 'Inventories fall and output will rise', hi: 'मालसूची घटेगी और उत्पादन बढ़ेगा' },
+                    { en: 'Inventories rise and output will fall', hi: 'मालसूची बढ़ेगी और उत्पादन घटेगा' },
+                    { en: 'Nothing', hi: 'कुछ नहीं' },
+                    { en: 'Saving will be zero', hi: 'बचत शून्य होगी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'AD exceeds output.', hi: 'AD उत्पादन से अधिक है।' },
+                syllabusId: 'XII-A-U3-EQUILIBRIUM'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Which statement is correct about equilibrium output?', hi: 'संतुलन उत्पादन के बारे में कौन-सा कथन सही है?' },
+                options: [
+                    { en: 'Planned S = planned I, and there is no unplanned change in inventories', hi: 'नियोजित S = नियोजित I, और मालसूची में कोई अनियोजित परिवर्तन नहीं' },
+                    { en: 'Actual saving exceeds investment', hi: 'वास्तविक बचत निवेश से अधिक है' },
+                    { en: 'Firms always hold zero stock', hi: 'फ़र्मों के पास सदा शून्य माल रहता है' },
+                    { en: 'It is always at full employment', hi: 'यह सदा पूर्ण रोज़गार पर होता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Equilibrium need not be at full employment.', hi: 'संतुलन का पूर्ण रोज़गार पर होना ज़रूरी नहीं।' },
+                syllabusId: 'XII-A-U3-EQUILIBRIUM'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'If MPC rises (with the same C̄ and I), equilibrium output…', hi: 'यदि MPC बढ़े (C̄ और I समान), तो संतुलन उत्पादन…' },
+                options: [
+                    { en: 'rises, because the multiplier is larger', hi: 'बढ़ता है, क्योंकि गुणक बड़ा है' },
+                    { en: 'falls', hi: 'घटता है' },
+                    { en: 'is unchanged', hi: 'अपरिवर्तित रहता है' },
+                    { en: 'becomes zero', hi: 'शून्य हो जाता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Y* = (C̄ + I) ÷ (1 − MPC).', hi: 'Y* = (C̄ + I) ÷ (1 − MPC)।' },
+                syllabusId: 'XII-A-U3-EQUILIBRIUM'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.Ystar !== 'number') return null;
+                    const correct = Math.round(metrics.Ystar);
+                    const options = quizNumericOptions(correct, [Math.round(correct * 0.8), Math.round(correct * 1.25), state.cbar + state.inv], { round: 0, prefix: '₹' });
+                    return {
+                        question: { en: `C̄ = ${state.cbar}, MPC = ${state.mpc}, planned investment = ${state.inv} (₹ crore). What is equilibrium output?`, hi: `C̄ = ${state.cbar}, MPC = ${state.mpc}, नियोजित निवेश = ${state.inv} (₹ करोड़)। संतुलन उत्पादन क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Y* = (${state.cbar} + ${state.inv}) ÷ (1 − ${state.mpc}) = ${correct}.`, hi: `Y* = (${state.cbar} + ${state.inv}) ÷ (1 − ${state.mpc}) = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
+
+    QUIZ_BANK['macro-gap-correction'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'A deflationary gap is the amount by which…', hi: 'अवस्फीतिक अंतराल वह राशि है जिससे…' },
+                options: [
+                    { en: 'AD at full employment falls short of full-employment output', hi: 'पूर्ण रोज़गार पर AD पूर्ण रोज़गार उत्पादन से कम है' },
+                    { en: 'AD exceeds full-employment output', hi: 'AD पूर्ण रोज़गार उत्पादन से अधिक है' },
+                    { en: 'prices fall', hi: 'कीमतें गिरती हैं' },
+                    { en: 'exports fall', hi: 'निर्यात घटता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It is measured vertically at full-employment income.', hi: 'यह पूर्ण रोज़गार आय पर ऊर्ध्वाधर मापा जाता है।' },
+                syllabusId: 'XII-A-U3-GAPS'
+            },
+            {
+                level: 'remember',
+                question: { en: 'An inflationary gap is another name for…', hi: 'स्फीतिक अंतराल दूसरा नाम है…' },
+                options: [
+                    { en: 'excess demand', hi: 'अधिक माँग' },
+                    { en: 'deficient demand', hi: 'अपर्याप्त माँग' },
+                    { en: 'involuntary unemployment', hi: 'अनैच्छिक बेरोज़गारी' },
+                    { en: 'a budget surplus', hi: 'बजट अधिशेष' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'AD above full-employment output.', hi: 'पूर्ण रोज़गार उत्पादन से ऊपर AD।' },
+                syllabusId: 'XII-A-U3-GAPS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A rise in government spending of ₹30 crore changes AD (first round) by…', hi: '₹30 करोड़ की सरकारी व्यय वृद्धि AD को (पहले चरण में) बदलती है…' },
+                options: [
+                    { en: '₹30 crore', hi: '₹30 करोड़' },
+                    { en: '₹18 crore', hi: '₹18 करोड़' },
+                    { en: '₹50 crore', hi: '₹50 करोड़' },
+                    { en: 'zero', hi: 'शून्य' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Government spending is a direct component of AD.', hi: 'सरकारी व्यय AD का सीधा घटक है।' },
+                syllabusId: 'XII-A-U3-GAPS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A tax cut of ₹50 crore with MPC = 0.6 raises AD (first round) by…', hi: 'MPC = 0.6 के साथ ₹50 करोड़ की कर कटौती AD को (पहले चरण में) बढ़ाती है…' },
+                options: [
+                    { en: '₹30 crore', hi: '₹30 करोड़' },
+                    { en: '₹50 crore', hi: '₹50 करोड़' },
+                    { en: '₹20 crore', hi: '₹20 करोड़' },
+                    { en: '₹83 crore', hi: '₹83 करोड़' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Only MPC × 50 = 30 is spent; the rest is saved.', hi: 'केवल MPC × 50 = 30 खर्च होता है; बाकी बचता है।' },
+                syllabusId: 'XII-A-U3-GAPS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'To close a gap, why must a tax change be larger than a government-spending change?', hi: 'अंतराल भरने के लिए कर परिवर्तन सरकारी व्यय परिवर्तन से बड़ा क्यों होना चाहिए?' },
+                options: [
+                    { en: 'Only the MPC share of a tax change reaches consumption', hi: 'कर परिवर्तन का केवल MPC भाग उपभोग तक पहुँचता है' },
+                    { en: 'Taxes are always larger', hi: 'कर सदा बड़े होते हैं' },
+                    { en: 'Spending affects only prices', hi: 'व्यय केवल कीमतों को प्रभावित करता है' },
+                    { en: 'There is no difference', hi: 'कोई अंतर नहीं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'ΔT needed = gap ÷ MPC.', hi: 'आवश्यक ΔT = अंतराल ÷ MPC।' },
+                syllabusId: 'XII-A-U3-GAPS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Deficient demand of ₹30 crore, MPC = 0.6. Government spending needed to close the gap is…', hi: '₹30 करोड़ की अपर्याप्त माँग, MPC = 0.6। अंतराल भरने के लिए आवश्यक सरकारी व्यय है…' },
+                options: [
+                    { en: '₹30 crore', hi: '₹30 करोड़' },
+                    { en: '₹50 crore', hi: '₹50 करोड़' },
+                    { en: '₹75 crore', hi: '₹75 करोड़' },
+                    { en: '₹18 crore', hi: '₹18 करोड़' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The gap measured vertically equals the required rise in AD.', hi: 'ऊर्ध्वाधर मापा अंतराल AD में आवश्यक वृद्धि के बराबर है।' },
+                syllabusId: 'XII-A-U3-GAPS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Excess demand of ₹30 crore, MPC = 0.6. Using taxes alone, the tax rise needed is…', hi: '₹30 करोड़ की अधिक माँग, MPC = 0.6। केवल करों से आवश्यक कर वृद्धि है…' },
+                options: [
+                    { en: '₹50 crore', hi: '₹50 करोड़' },
+                    { en: '₹30 crore', hi: '₹30 करोड़' },
+                    { en: '₹18 crore', hi: '₹18 करोड़' },
+                    { en: '₹75 crore', hi: '₹75 करोड़' }
+                ],
+                correctIndex: 0,
+                explain: { en: '30 ÷ 0.6 = 50.', hi: '30 ÷ 0.6 = 50।' },
+                syllabusId: 'XII-A-U3-GAPS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Which combination corrects excess demand?', hi: 'कौन-सा मेल अधिक माँग को ठीक करता है?' },
+                options: [
+                    { en: 'Cut G and raise CRR', hi: 'G घटाना और CRR बढ़ाना' },
+                    { en: 'Raise G and cut CRR', hi: 'G बढ़ाना और CRR घटाना' },
+                    { en: 'Cut taxes and buy securities', hi: 'कर घटाना और प्रतिभूतियाँ खरीदना' },
+                    { en: 'Raise G and cut taxes', hi: 'G बढ़ाना और कर घटाना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'All the first-listed measures cut AD.', hi: 'पहले-सूचीबद्ध सभी उपाय AD घटाते हैं।' },
+                syllabusId: 'XII-A-U3-GAPS'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'With an inflationary gap, why does output not rise beyond full employment?', hi: 'स्फीतिक अंतराल में उत्पादन पूर्ण रोज़गार से आगे क्यों नहीं बढ़ता?' },
+                options: [
+                    { en: 'The economy has no spare resources; excess demand pushes up prices instead', hi: 'अर्थव्यवस्था के पास अतिरिक्त संसाधन नहीं; अधिक माँग इसके बजाय कीमतें बढ़ाती है' },
+                    { en: 'Firms refuse to produce', hi: 'फ़र्में उत्पादन से मना करती हैं' },
+                    { en: 'Taxes are too low', hi: 'कर बहुत कम हैं' },
+                    { en: 'Imports are zero', hi: 'आयात शून्य हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Real output is capped by capacity.', hi: 'वास्तविक उत्पादन क्षमता से सीमित है।' },
+                syllabusId: 'XII-A-U3-GAPS'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Monetary policy to fight deficient demand works by…', hi: 'अपर्याप्त माँग से लड़ने वाली मौद्रिक नीति कैसे काम करती है…' },
+                options: [
+                    { en: 'making credit cheaper so investment and consumption rise', hi: 'साख सस्ती कर निवेश और उपभोग बढ़ाकर' },
+                    { en: 'raising taxes', hi: 'कर बढ़ाकर' },
+                    { en: 'cutting government spending', hi: 'सरकारी व्यय घटाकर' },
+                    { en: 'raising CRR', hi: 'CRR बढ़ाकर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Easy money raises borrowing and spending.', hi: 'सस्ता धन उधार और व्यय बढ़ाता है।' },
+                syllabusId: 'XII-A-U3-GAPS'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.needT !== 'number') return null;
+                    const correct = Math.round(Math.abs(metrics.needT));
+                    const options = quizNumericOptions(correct, [Math.round(correct * 0.6), Math.round(correct * 1.6), Math.round(correct * 0.4)], { round: 0, prefix: '₹' });
+                    const what = state.situation === 'excess' ? ['excess demand', 'raised', 'अधिक माँग', 'बढ़ाए'] : ['deficient demand', 'cut', 'अपर्याप्त माँग', 'घटाए'];
+                    return {
+                        question: { en: `The economy has ${what[0]} of ₹${state.size} crore and MPC = 0.6. By how much (₹ crore) must taxes be ${what[1]} to close it using taxes alone?`, hi: `अर्थव्यवस्था में ₹${state.size} करोड़ की ${what[2]} है और MPC = 0.6। केवल करों से इसे भरने के लिए करों को कितना (₹ करोड़) ${what[3]} जाना चाहिए?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Tax change = gap ÷ MPC = ${state.size} ÷ 0.6 = ${correct}.`, hi: `कर परिवर्तन = अंतराल ÷ MPC = ${state.size} ÷ 0.6 = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
 }
