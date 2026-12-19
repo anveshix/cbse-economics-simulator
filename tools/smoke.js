@@ -50,6 +50,7 @@ function ok(cond, label) {
     return cond;
 }
 
+const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NODES.length;
 (async () => {
     const server = await startServer();
     const executablePath = fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined;
@@ -715,6 +716,16 @@ function ok(cond, label) {
     await noQuizPage.locator('#sim-back').click();
     ok(await noQuizPage.locator('#screen-home').isVisible(), 'without the quiz engine, the simulation Back button still works');
     await noQuizPage.close();
+
+    // Economics Book: every syllabus node is a page; a lab opens from it.
+    await page.goto(`http://localhost:${PORT}/index.html`, { waitUntil: 'load' });
+    await page.locator('#book-nav-btn').click();
+    ok(await page.locator('#screen-book').isVisible(), 'book: nav button opens the book screen');
+    ok(await page.locator('.book-toc-topic').count() === CURRICULUM_NODES_COUNT, `book: contents list every syllabus node (${CURRICULUM_NODES_COUNT})`);
+    await page.locator('.book-toc-topic[data-node="XI-B-U5-IC"]').click();
+    ok(await page.locator('.book-lab').count() >= 1, 'book: a topic page shows its lab(s)');
+    await page.locator('.book-open').first().click();
+    ok(await page.locator('#screen-sim').isVisible(), 'book: "Open this lab" opens the simulation screen');
 
     await browser.close();
     server.close();
