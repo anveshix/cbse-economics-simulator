@@ -492,7 +492,7 @@ if (typeof SIMS !== 'undefined') {
             title: 'Government Budget',
             desc: 'Compare government receipts and expenditure and see the resulting deficits.',
             class: 'XII', part: 'A', unit: 4, unitTitle: 'Government Budget and the Economy', topicLabel: 'Receipts, Expenditure & Deficits',
-            syllabusIds: ['XII-A-U4-RECEIPTS', 'XII-A-U4-EXPENDITURE', 'XII-A-U4-DEFICITS', 'XII-A-U4-BUDGET'],
+            syllabusIds: ['XII-A-U4-DEFICITS'],
             mode: 'simulator',
             concept: '<p>The government budget is the government\'s annual statement of expected receipts and expenditure, presented with several objectives in mind — reallocating resources (e.g. taxing polluting activity, subsidising merit goods), redistributing income (progressive taxes, welfare spending), maintaining economic stability, and managing public enterprises. It records planned receipts (revenue + capital) and expenditure (revenue + capital) for the year. When expenditure exceeds receipts, the shortfall shows up as a deficit. The NCERT chapter names three: <b>Revenue Deficit</b> (routine expenses exceeding routine receipts), <b>Fiscal Deficit</b> (total borrowing requirement), and <b>Primary Deficit</b> (fiscal deficit excluding interest on past borrowing — showing the deficit from this year\'s policy alone).</p>',
             formulas: ['Revenue Deficit = Revenue Expenditure − Revenue Receipts', 'Fiscal Deficit = Total Expenditure − Total Receipts (excl. borrowings)', 'Primary Deficit = Fiscal Deficit − Interest Payments'],

@@ -1893,4 +1893,426 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+    QUIZ_BANK['macro-budget-objectives'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'The government budget is…', hi: 'सरकारी बजट है…' },
+                options: [
+                    { en: 'an annual statement of estimated receipts and expenditure', hi: 'अनुमानित प्राप्तियों और व्ययों का वार्षिक विवरण' },
+                    { en: 'a record of past profits only', hi: 'केवल पिछले लाभ का रिकॉर्ड' },
+                    { en: 'a list of bank rates', hi: 'बैंक दरों की सूची' },
+                    { en: 'a trade agreement', hi: 'एक व्यापार समझौता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It is prepared for one financial year.', hi: 'यह एक वित्तीय वर्ष के लिए तैयार होता है।' },
+                syllabusId: 'XII-A-U4-BUDGET'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Which is NOT an objective of the government budget?', hi: 'इनमें से बजट का उद्देश्य कौन-सा नहीं है?' },
+                options: [
+                    { en: 'Setting the repo rate', hi: 'रेपो दर तय करना' },
+                    { en: 'Allocation of resources', hi: 'संसाधनों का आवंटन' },
+                    { en: 'Redistribution of income', hi: 'आय का पुनर्वितरण' },
+                    { en: 'Economic stability', hi: 'आर्थिक स्थिरता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The repo rate is set by the RBI, not the budget.', hi: 'रेपो दर RBI तय करता है, बजट नहीं।' },
+                syllabusId: 'XII-A-U4-BUDGET'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A surplus budget is one in which…', hi: 'आधिक्य बजट वह है जिसमें…' },
+                options: [
+                    { en: 'receipts exceed expenditure', hi: 'प्राप्तियाँ व्यय से अधिक हैं' },
+                    { en: 'expenditure exceeds receipts', hi: 'व्यय प्राप्तियों से अधिक है' },
+                    { en: 'receipts equal expenditure', hi: 'प्राप्तियाँ व्यय के बराबर हैं' },
+                    { en: 'there is no expenditure', hi: 'कोई व्यय नहीं है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Receipts > expenditure.', hi: 'प्राप्तियाँ > व्यय।' },
+                syllabusId: 'XII-A-U4-BUDGET'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Revenue deficit equals…', hi: 'राजस्व घाटा बराबर है…' },
+                options: [
+                    { en: 'revenue expenditure − revenue receipts', hi: 'राजस्व व्यय − राजस्व प्राप्तियाँ' },
+                    { en: 'total expenditure − total receipts', hi: 'कुल व्यय − कुल प्राप्तियाँ' },
+                    { en: 'fiscal deficit − interest', hi: 'राजकोषीय घाटा − ब्याज' },
+                    { en: 'capital receipts − capital expenditure', hi: 'पूँजीगत प्राप्तियाँ − पूँजीगत व्यय' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It compares current spending with current receipts.', hi: 'यह चालू व्यय की तुलना चालू प्राप्तियों से करता है।' },
+                syllabusId: 'XII-A-U4-BUDGET'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Fiscal deficit equals…', hi: 'राजकोषीय घाटा बराबर है…' },
+                options: [
+                    { en: 'total expenditure − total receipts excluding borrowing', hi: 'कुल व्यय − उधार छोड़कर कुल प्राप्तियाँ' },
+                    { en: 'revenue expenditure − revenue receipts', hi: 'राजस्व व्यय − राजस्व प्राप्तियाँ' },
+                    { en: 'interest payments', hi: 'ब्याज भुगतान' },
+                    { en: 'capital expenditure', hi: 'पूँजीगत व्यय' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It equals the government\'s borrowing requirement.', hi: 'यह सरकार की उधार आवश्यकता के बराबर है।' },
+                syllabusId: 'XII-A-U4-BUDGET'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Total expenditure = ₹500, total receipts excluding borrowing = ₹420. Fiscal deficit is…', hi: 'कुल व्यय = ₹500, उधार छोड़कर कुल प्राप्तियाँ = ₹420। राजकोषीय घाटा है…' },
+                options: [
+                    { en: '₹80', hi: '₹80' },
+                    { en: '₹920', hi: '₹920' },
+                    { en: '₹420', hi: '₹420' },
+                    { en: '₹500', hi: '₹500' }
+                ],
+                correctIndex: 0,
+                explain: { en: '500 − 420 = 80.', hi: '500 − 420 = 80।' },
+                syllabusId: 'XII-A-U4-BUDGET'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Fiscal deficit = ₹80 and interest payments = ₹30. Primary deficit is…', hi: 'राजकोषीय घाटा = ₹80 और ब्याज भुगतान = ₹30। प्राथमिक घाटा है…' },
+                options: [
+                    { en: '₹50', hi: '₹50' },
+                    { en: '₹110', hi: '₹110' },
+                    { en: '₹80', hi: '₹80' },
+                    { en: '₹30', hi: '₹30' }
+                ],
+                correctIndex: 0,
+                explain: { en: '80 − 30 = 50.', hi: '80 − 30 = 50।' },
+                syllabusId: 'XII-A-U4-BUDGET'
+            },
+            {
+                level: 'apply',
+                question: { en: 'A government cuts taxes on essential medicines and taxes tobacco more. This reflects the objective of…', hi: 'एक सरकार आवश्यक दवाओं पर कर घटाती है और तंबाकू पर बढ़ाती है। यह किस उद्देश्य को दर्शाता है…' },
+                options: [
+                    { en: 'allocation', hi: 'आवंटन' },
+                    { en: 'redistribution only', hi: 'केवल पुनर्वितरण' },
+                    { en: 'stabilisation only', hi: 'केवल स्थिरीकरण' },
+                    { en: 'none of these', hi: 'इनमें से कोई नहीं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It steers resources towards merit goods and away from demerit goods.', hi: 'यह संसाधनों को योग्य वस्तुओं की ओर और हानिकारक वस्तुओं से दूर ले जाता है।' },
+                syllabusId: 'XII-A-U4-BUDGET'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'A primary deficit of zero with outstanding debt means the fiscal deficit equals…', hi: 'बकाया ऋण के साथ शून्य प्राथमिक घाटे का अर्थ है कि राजकोषीय घाटा बराबर है…' },
+                options: [
+                    { en: 'the interest payments', hi: 'ब्याज भुगतान के' },
+                    { en: 'zero', hi: 'शून्य के' },
+                    { en: 'revenue receipts', hi: 'राजस्व प्राप्तियों के' },
+                    { en: 'capital expenditure', hi: 'पूँजीगत व्यय के' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Fiscal deficit = primary deficit + interest.', hi: 'राजकोषीय घाटा = प्राथमिक घाटा + ब्याज।' },
+                syllabusId: 'XII-A-U4-BUDGET'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why does the fiscal deficit matter for future budgets?', hi: 'राजकोषीय घाटा भावी बजटों के लिए क्यों मायने रखता है?' },
+                options: [
+                    { en: 'Borrowing adds to debt, and interest on it adds to future expenditure', hi: 'उधार ऋण बढ़ाता है और उस पर ब्याज भावी व्यय बढ़ाता है' },
+                    { en: 'It reduces interest', hi: 'यह ब्याज घटाता है' },
+                    { en: 'It lowers taxes automatically', hi: 'यह अपने-आप कर घटाता है' },
+                    { en: 'It does not matter', hi: 'यह मायने नहीं रखता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Deficits feed debt and interest.', hi: 'घाटे ऋण और ब्याज को बढ़ाते हैं।' },
+                syllabusId: 'XII-A-U4-BUDGET'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['macro-receipts-classify'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'Which of these is a revenue receipt?', hi: 'इनमें से कौन राजस्व प्राप्ति है?' },
+                options: [
+                    { en: 'Income tax collected', hi: 'वसूला गया आयकर' },
+                    { en: 'Money from selling bonds', hi: 'बॉन्ड बेचने से मिला धन' },
+                    { en: 'Sale of public sector shares', hi: 'सार्वजनिक क्षेत्र के शेयरों की बिक्री' },
+                    { en: 'Recovery of a loan', hi: 'ऋण की वसूली' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Taxes create no liability and reduce no asset.', hi: 'कर न दायित्व बनाते हैं न संपत्ति घटाते हैं।' },
+                syllabusId: 'XII-A-U4-RECEIPTS'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Which of these is a capital receipt?', hi: 'इनमें से कौन पूँजीगत प्राप्ति है?' },
+                options: [
+                    { en: 'Borrowing from the public', hi: 'जनता से उधार' },
+                    { en: 'GST collection', hi: 'GST वसूली' },
+                    { en: 'Dividend from a PSU', hi: 'PSU से लाभांश' },
+                    { en: 'Fees for a passport', hi: 'पासपोर्ट शुल्क' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Borrowing creates a liability.', hi: 'उधार दायित्व बनाता है।' },
+                syllabusId: 'XII-A-U4-RECEIPTS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A capital receipt is one that…', hi: 'पूँजीगत प्राप्ति वह है जो…' },
+                options: [
+                    { en: 'creates a liability or reduces an asset', hi: 'दायित्व बनाती है या संपत्ति घटाती है' },
+                    { en: 'creates an asset', hi: 'संपत्ति बनाती है' },
+                    { en: 'is a tax', hi: 'एक कर है' },
+                    { en: 'is spent on salaries', hi: 'वेतन पर खर्च होती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'This is the standard test.', hi: 'यह मानक कसौटी है।' },
+                syllabusId: 'XII-A-U4-RECEIPTS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Revenue expenditure is expenditure that…', hi: 'राजस्व व्यय वह है जो…' },
+                options: [
+                    { en: 'neither creates an asset nor reduces a liability', hi: 'न संपत्ति बनाता है न दायित्व घटाता है' },
+                    { en: 'creates an asset', hi: 'संपत्ति बनाता है' },
+                    { en: 'repays debt', hi: 'ऋण चुकाता है' },
+                    { en: 'gives a loan', hi: 'ऋण देता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Examples: salaries, interest, subsidies.', hi: 'उदाहरण: वेतन, ब्याज, सब्सिडी।' },
+                syllabusId: 'XII-A-U4-RECEIPTS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Payment of pensions is…', hi: 'पेंशन का भुगतान है…' },
+                options: [
+                    { en: 'revenue expenditure', hi: 'राजस्व व्यय' },
+                    { en: 'capital expenditure', hi: 'पूँजीगत व्यय' },
+                    { en: 'a capital receipt', hi: 'पूँजीगत प्राप्ति' },
+                    { en: 'a revenue receipt', hi: 'राजस्व प्राप्ति' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It creates no asset.', hi: 'इससे कोई संपत्ति नहीं बनती।' },
+                syllabusId: 'XII-A-U4-RECEIPTS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Construction of a dam is…', hi: 'बाँध का निर्माण है…' },
+                options: [
+                    { en: 'capital expenditure', hi: 'पूँजीगत व्यय' },
+                    { en: 'revenue expenditure', hi: 'राजस्व व्यय' },
+                    { en: 'a revenue receipt', hi: 'राजस्व प्राप्ति' },
+                    { en: 'a subsidy', hi: 'सब्सिडी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It creates an asset.', hi: 'इससे संपत्ति बनती है।' },
+                syllabusId: 'XII-A-U4-RECEIPTS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Disinvestment of a PSU is a…', hi: 'किसी PSU का विनिवेश है…' },
+                options: [
+                    { en: 'capital receipt', hi: 'पूँजीगत प्राप्ति' },
+                    { en: 'revenue receipt', hi: 'राजस्व प्राप्ति' },
+                    { en: 'revenue expenditure', hi: 'राजस्व व्यय' },
+                    { en: 'capital expenditure', hi: 'पूँजीगत व्यय' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It reduces the government\'s assets.', hi: 'इससे सरकार की संपत्ति घटती है।' },
+                syllabusId: 'XII-A-U4-RECEIPTS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Customs duty is a…', hi: 'सीमा शुल्क है…' },
+                options: [
+                    { en: 'revenue receipt (indirect tax)', hi: 'राजस्व प्राप्ति (अप्रत्यक्ष कर)' },
+                    { en: 'capital receipt', hi: 'पूँजीगत प्राप्ति' },
+                    { en: 'direct tax', hi: 'प्रत्यक्ष कर' },
+                    { en: 'capital expenditure', hi: 'पूँजीगत व्यय' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Customs duty is an indirect tax and so a revenue receipt.', hi: 'सीमा शुल्क अप्रत्यक्ष कर है, इसलिए राजस्व प्राप्ति।' },
+                syllabusId: 'XII-A-U4-RECEIPTS'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why is repayment of a loan\'s principal capital expenditure and not revenue expenditure?', hi: 'ऋण के मूलधन का चुकाना पूँजीगत व्यय क्यों है, राजस्व व्यय क्यों नहीं?' },
+                options: [
+                    { en: 'It reduces a liability', hi: 'इससे दायित्व घटता है' },
+                    { en: 'It creates an asset', hi: 'इससे संपत्ति बनती है' },
+                    { en: 'It is a tax', hi: 'यह एक कर है' },
+                    { en: 'It is a grant', hi: 'यह एक अनुदान है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Revenue expenditure must not reduce a liability.', hi: 'राजस्व व्यय दायित्व नहीं घटाता।' },
+                syllabusId: 'XII-A-U4-RECEIPTS'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Interest payments are revenue expenditure because…', hi: 'ब्याज भुगतान राजस्व व्यय है क्योंकि…' },
+                options: [
+                    { en: 'they create no asset and reduce no liability', hi: 'इनसे न संपत्ति बनती है न दायित्व घटता है' },
+                    { en: 'they repay debt', hi: 'ये ऋण चुकाते हैं' },
+                    { en: 'they build roads', hi: 'ये सड़कें बनाते हैं' },
+                    { en: 'they are taxes', hi: 'ये कर हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Interest is the cost of using borrowed money; the principal is separate.', hi: 'ब्याज उधार धन के उपयोग की लागत है; मूलधन अलग है।' },
+                syllabusId: 'XII-A-U4-RECEIPTS'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['macro-budget-balance'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'Fiscal deficit equals…', hi: 'राजकोषीय घाटा बराबर है…' },
+                options: [
+                    { en: 'non-interest spending + interest − receipts', hi: 'ब्याज-भिन्न व्यय + ब्याज − प्राप्तियाँ' },
+                    { en: 'receipts − spending', hi: 'प्राप्तियाँ − व्यय' },
+                    { en: 'debt ÷ GDP', hi: 'ऋण ÷ GDP' },
+                    { en: 'taxes only', hi: 'केवल कर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It is what the government must borrow.', hi: 'यह वही है जो सरकार को उधार लेना पड़ता है।' },
+                syllabusId: 'XII-A-U4-DEFICITS'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Debt next year equals…', hi: 'अगले वर्ष का ऋण बराबर है…' },
+                options: [
+                    { en: 'debt this year + fiscal deficit', hi: 'इस वर्ष का ऋण + राजकोषीय घाटा' },
+                    { en: 'debt this year − fiscal deficit', hi: 'इस वर्ष का ऋण − राजकोषीय घाटा' },
+                    { en: 'fiscal deficit only', hi: 'केवल राजकोषीय घाटा' },
+                    { en: 'interest only', hi: 'केवल ब्याज' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Borrowing adds to debt.', hi: 'उधार ऋण बढ़ाता है।' },
+                syllabusId: 'XII-A-U4-DEFICITS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Primary deficit equals…', hi: 'प्राथमिक घाटा बराबर है…' },
+                options: [
+                    { en: 'fiscal deficit − interest payments', hi: 'राजकोषीय घाटा − ब्याज भुगतान' },
+                    { en: 'fiscal deficit + interest payments', hi: 'राजकोषीय घाटा + ब्याज भुगतान' },
+                    { en: 'revenue deficit', hi: 'राजस्व घाटा' },
+                    { en: 'capital expenditure', hi: 'पूँजीगत व्यय' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It removes interest to show the deficit from this year\'s own choices.', hi: 'यह ब्याज हटाकर इस वर्ष के अपने निर्णयों से बना घाटा दिखाता है।' },
+                syllabusId: 'XII-A-U4-DEFICITS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'If receipts exceed all expenditure including interest, the budget is in…', hi: 'यदि प्राप्तियाँ ब्याज सहित सभी व्यय से अधिक हैं, तो बजट है…' },
+                options: [
+                    { en: 'surplus', hi: 'आधिक्य' },
+                    { en: 'deficit', hi: 'घाटे में' },
+                    { en: 'balance', hi: 'संतुलन में' },
+                    { en: 'default', hi: 'चूक में' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'No borrowing is needed.', hi: 'उधार की आवश्यकता नहीं।' },
+                syllabusId: 'XII-A-U4-DEFICITS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Receipts = 200, non-interest spending = 190, debt = 500, interest rate = 7%. Fiscal deficit is…', hi: 'प्राप्तियाँ = 200, ब्याज-भिन्न व्यय = 190, ऋण = 500, ब्याज दर = 7%। राजकोषीय घाटा है…' },
+                options: [
+                    { en: '25', hi: '25' },
+                    { en: '−10', hi: '−10' },
+                    { en: '35', hi: '35' },
+                    { en: '0', hi: '0' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Primary deficit = 190 − 200 = −10; interest = 35; fiscal deficit = 25.', hi: 'प्राथमिक घाटा = 190 − 200 = −10; ब्याज = 35; राजकोषीय घाटा = 25।' },
+                syllabusId: 'XII-A-U4-DEFICITS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'With the same figures, debt after one year is…', hi: 'उन्हीं आँकड़ों के साथ एक वर्ष बाद ऋण है…' },
+                options: [
+                    { en: '525', hi: '525' },
+                    { en: '490', hi: '490' },
+                    { en: '535', hi: '535' },
+                    { en: '500', hi: '500' }
+                ],
+                correctIndex: 0,
+                explain: { en: '500 + 25 = 525.', hi: '500 + 25 = 525।' },
+                syllabusId: 'XII-A-U4-DEFICITS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Which change reduces the fiscal deficit?', hi: 'कौन-सा परिवर्तन राजकोषीय घाटा घटाता है?' },
+                options: [
+                    { en: 'Higher tax receipts', hi: 'ऊँची कर प्राप्तियाँ' },
+                    { en: 'A higher interest rate', hi: 'ऊँची ब्याज दर' },
+                    { en: 'More subsidies', hi: 'अधिक सब्सिडी' },
+                    { en: 'More salaries', hi: 'अधिक वेतन' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Higher receipts reduce the gap.', hi: 'ऊँची प्राप्तियाँ अंतर घटाती हैं।' },
+                syllabusId: 'XII-A-U4-DEFICITS'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'With a primary deficit of zero and positive debt, debt…', hi: 'शून्य प्राथमिक घाटे और धनात्मक ऋण के साथ, ऋण…' },
+                options: [
+                    { en: 'still rises by the interest bill', hi: 'फिर भी ब्याज के बिल जितना बढ़ता है' },
+                    { en: 'stays constant', hi: 'स्थिर रहता है' },
+                    { en: 'falls', hi: 'घटता है' },
+                    { en: 'becomes zero', hi: 'शून्य हो जाता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Fiscal deficit = interest.', hi: 'राजकोषीय घाटा = ब्याज।' },
+                syllabusId: 'XII-A-U4-DEFICITS'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'To keep debt constant (ignoring GDP growth) the government needs…', hi: 'ऋण स्थिर रखने के लिए (GDP वृद्धि छोड़कर) सरकार को चाहिए…' },
+                options: [
+                    { en: 'a primary surplus equal to interest', hi: 'ब्याज के बराबर प्राथमिक आधिक्य' },
+                    { en: 'a primary deficit equal to interest', hi: 'ब्याज के बराबर प्राथमिक घाटा' },
+                    { en: 'zero receipts', hi: 'शून्य प्राप्तियाँ' },
+                    { en: 'a revenue deficit', hi: 'राजस्व घाटा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Fiscal deficit must be zero.', hi: 'राजकोषीय घाटा शून्य होना चाहिए।' },
+                syllabusId: 'XII-A-U4-DEFICITS'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'A rise in the interest rate on existing debt, with everything else unchanged, will…', hi: 'मौजूदा ऋण पर ब्याज दर बढ़ने से, बाकी सब समान रहने पर…' },
+                options: [
+                    { en: 'raise the fiscal deficit but not the primary deficit', hi: 'राजकोषीय घाटा बढ़ेगा, प्राथमिक नहीं' },
+                    { en: 'raise both equally', hi: 'दोनों समान बढ़ेंगे' },
+                    { en: 'raise only the primary deficit', hi: 'केवल प्राथमिक घाटा बढ़ेगा' },
+                    { en: 'lower both', hi: 'दोनों घटेंगे' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Primary deficit excludes interest.', hi: 'प्राथमिक घाटे में ब्याज शामिल नहीं।' },
+                syllabusId: 'XII-A-U4-DEFICITS'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.fd1 !== 'number') return null;
+                    const correct = Math.round(metrics.fd1 * 10) / 10;
+                    const options = quizNumericOptions(correct, [Math.round(metrics.pd1 * 10) / 10, Math.round(state.rate / 100 * state.debt0 * 10) / 10, correct + 20], { round: 1 });
+                    return {
+                        question: { en: `Receipts = ${state.rec}, non-interest expenditure = ${state.exp}, debt = ${state.debt0}, interest rate = ${state.rate}%. What is the fiscal deficit (negative = surplus)?`, hi: `प्राप्तियाँ = ${state.rec}, ब्याज-भिन्न व्यय = ${state.exp}, ऋण = ${state.debt0}, ब्याज दर = ${state.rate}%। राजकोषीय घाटा क्या है (ऋणात्मक = आधिक्य)?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Fiscal deficit = ${state.exp} − ${state.rec} + ${state.rate}% × ${state.debt0} = ${correct}.`, hi: `राजकोषीय घाटा = ${state.exp} − ${state.rec} + ${state.rate}% × ${state.debt0} = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
 }
