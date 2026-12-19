@@ -514,5 +514,149 @@ if (typeof SIMS !== 'undefined') {
                 check(state, metrics) { return !!metrics && metrics.loanCost >= 100000; }
             }
         }
+        ,{
+            id: 'macro-employment-demand',
+            module: 'macro',
+            title: 'Aggregate Demand, Employment and Demand Problems',
+            desc: 'Cards on aggregate demand, full employment, involuntary unemployment, excess and deficient demand, and the fiscal and monetary cures.',
+            class: 'XII', part: 'A', unit: 3, unitTitle: 'Determination of Income and Employment', topicLabel: 'Employment & Demand Problems',
+            syllabusIds: ['XII-A-U3-AD', 'XII-A-U3-EMPLOYMENT', 'XII-A-U3-GAPS'],
+            mode: 'explorer',
+            concept: '<p><b>Aggregate demand</b> is total planned spending: C + I + G + (X − M). <b>Full employment</b> exists when everyone willing and able to work at the going wage has a job — <b>involuntary unemployment</b> is zero (frictional or voluntary unemployment can remain).</p><p><b>Excess demand</b>: AD at full employment is above the output the economy can produce, so prices rise. <b>Deficient demand</b>: AD at full employment is too low, so output and employment fall and involuntary unemployment appears. <b>Fiscal</b> cures change government spending and taxes; <b>monetary</b> cures change money supply and credit.</p>',
+            formulas: ['AD = C + I + G + (X − M)', 'Excess demand ⇒ inflation: cut G, raise taxes, tighten money', 'Deficient demand ⇒ unemployment: raise G, cut taxes, ease money'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'Aggregate demand (AD) is…', options: ['Total planned spending on final goods and services in the economy', 'Total production of the economy', 'Total saving of households'], correctIndex: 0, explain: 'AD is the planned spending of households, firms, government and the foreign sector.' },
+                    { prompt: 'In an open economy, aggregate demand equals…', options: ['C + I + G + (X − M)', 'C + S + T + M'], correctIndex: 0, explain: 'Consumption + investment + government spending + net exports.' },
+                    { prompt: 'Full employment means…', options: ['Everyone willing and able to work at the going wage gets work — no involuntary unemployment', 'Every person in the population has a job', 'Nobody ever changes jobs'], correctIndex: 0, explain: 'Full employment allows frictional and voluntary unemployment, but not involuntary unemployment.' },
+                    { prompt: 'A skilled worker is ready to work at the going wage but finds no job because demand is too low. This is…', options: ['Involuntary unemployment', 'Voluntary unemployment', 'Full employment'], correctIndex: 0, explain: 'Willing and able to work at the going wage but without work: involuntary unemployment.' },
+                    { prompt: 'Excess demand means that AD at full employment is…', options: ['more than the output the economy can produce', 'less than full-employment output', 'equal to zero'], correctIndex: 0, explain: 'Output cannot rise past full employment, so the excess demand shows up as higher prices.' },
+                    { prompt: 'The main effect of excess demand is…', options: ['Rising prices (inflation)', 'Rising unemployment', 'Falling prices'], correctIndex: 0, explain: 'With output at its ceiling, extra demand pulls prices up.' },
+                    { prompt: 'The main effect of deficient demand is…', options: ['Output and employment fall below the full-employment level', 'Rapidly rising prices', 'Rising exports'], correctIndex: 0, explain: 'Firms cut output when demand is short, so involuntary unemployment appears.' },
+                    { prompt: 'Which pair of fiscal measures corrects EXCESS demand?', options: ['Cut government spending and raise taxes', 'Raise government spending and cut taxes'], correctIndex: 0, explain: 'Both reduce aggregate demand.' },
+                    { prompt: 'Which pair of fiscal measures corrects DEFICIENT demand?', options: ['Raise government spending and cut taxes', 'Cut government spending and raise taxes'], correctIndex: 0, explain: 'Both raise aggregate demand.' },
+                    { prompt: 'The RBI raises the repo rate and CRR. It is trying to correct…', options: ['Excess demand', 'Deficient demand'], correctIndex: 0, explain: 'Tight monetary policy reduces credit and spending.' },
+                    { prompt: 'In a recession the government builds rural roads to create jobs. This is a…', options: ['Fiscal measure', 'Monetary measure'], correctIndex: 0, explain: 'Government spending and taxes are fiscal tools; money supply and interest rates are monetary tools.' }
+            ] },
+            practice: [
+                { prompt: 'State one fiscal and one monetary measure for each of excess demand and deficient demand.', hint: 'Excess: cut G / raise CRR. Deficient: raise G / cut the repo rate.' }
+            ]
+        }
+        ,{
+            id: 'macro-equilibrium-si',
+            module: 'macro',
+            title: 'Equilibrium Output: Saving = Investment and Unplanned Inventories',
+            desc: 'Pick an output level and see planned saving against planned investment. Where they are equal, output is in equilibrium; elsewhere inventories change and firms adjust.',
+            class: 'XII', part: 'A', unit: 3, unitTitle: 'Determination of Income and Employment', topicLabel: 'Equilibrium Output (S = I)',
+            syllabusIds: ['XII-A-U3-EQUILIBRIUM'],
+            mode: 'simulator',
+            metricLabels: { Ystar: 'Equilibrium output', adAtY: 'AD at this output', saving: 'Planned saving at this output', inv: 'Planned investment', invChange: 'Unplanned change in inventories' },
+            concept: '<p>In a two-sector economy short-run equilibrium output can be found in two equivalent ways. <b>AD = AS:</b> planned spending C + I equals output Y. <b>S = I:</b> planned saving (a leakage) equals planned investment (an injection). They agree because Y = C + S.</p><p>If output is <b>above</b> equilibrium, planned saving exceeds planned investment, AD is less than output and firms are left with <b>unsold goods</b> (unplanned inventory rises), so they cut output. If output is <b>below</b> equilibrium, AD exceeds output, inventories fall unintentionally and firms raise output.</p>',
+            formulas: ['Y* = (C̄ + I) ÷ (1 − MPC)', 'Equilibrium: AD = Y  ⇔  S = I', 'S = −C̄ + (1 − MPC)Y', 'Unplanned change in inventories = Y − AD = S − I'],
+            controls: [
+                { id: 'cbar', label: 'Autonomous consumption (C̄)', min: 20, max: 120, step: 10, value: 60, unit: '' },
+                { id: 'mpc', label: 'Marginal propensity to consume (MPC)', min: 0.5, max: 0.9, step: 0.05, value: 0.6, unit: '' },
+                { id: 'inv', label: 'Planned investment (I)', min: 20, max: 120, step: 10, value: 40, unit: '' },
+                { id: 'y', label: 'Output level chosen (Y)', min: 100, max: 700, step: 10, value: 350, unit: '' }
+            ],
+            compute(v) {
+                const b = v.mpc;
+                const Ystar = (v.cbar + v.inv) / (1 - b);
+                const S = y => -v.cbar + (1 - b) * y;
+                const saving = S(v.y), adAtY = v.cbar + b * v.y + v.inv;
+                const invChange = v.y - adAtY;
+                const ys = [0, 700];
+                const state = Math.abs(invChange) < 0.5 ? 'at equilibrium' : invChange > 0 ? 'output too high: unsold stock builds up' : 'output too low: stock runs down';
+                return {
+                    traces: [
+                        { x: ys, y: ys.map(S), mode: 'lines', name: 'Saving (S)', line: { color: '#2563eb', width: 3 } },
+                        { x: ys, y: [v.inv, v.inv], mode: 'lines', name: 'Planned investment (I)', line: { color: '#f59e0b', width: 3 } },
+                        { x: [Ystar], y: [v.inv], mode: 'markers', name: 'Equilibrium (S = I)', marker: { color: '#10b981', size: 12 } },
+                        { x: [v.y, v.y], y: [-120, 250], mode: 'lines', name: 'Output chosen', line: { color: '#94a3b8', dash: 'dot', width: 2 } },
+                        { x: [v.y, v.y], y: [saving, v.inv], mode: 'lines+markers', name: 'Gap = unplanned inventory change', line: { color: '#7c3aed', width: 6 }, marker: { size: 8, color: '#7c3aed' } }
+                    ],
+                    layout: { xaxis: { title: 'Output / Income (Y, ₹ crore)', range: [0, 700] }, yaxis: { title: 'Saving / Investment (₹ crore)', range: [-120, 250] } },
+                    metrics: { Ystar, adAtY, saving, inv: v.inv, invChange },
+                    readings: `<div class="reading-row"><span>Equilibrium output (S = I)</span><b>₹${fmt(Ystar, 0)} cr</b></div>
+                               <div class="reading-row"><span>AD at the chosen output</span><b>₹${fmt(adAtY, 0)} cr</b></div>
+                               <div class="reading-row"><span>Planned saving at the chosen output</span><b>₹${fmt(saving, 0)} cr</b></div>
+                               <div class="reading-row"><span>Planned investment</span><b>₹${fmt(v.inv, 0)} cr</b></div>
+                               <div class="reading-row"><span>Unplanned change in inventories = Y − AD</span><b>${invChange >= 0 ? '+' : '−'}₹${fmt(Math.abs(invChange), 0)} cr</b></div>
+                               <div class="reading-row"><span>Situation</span><b>${state}</b></div>
+                               <div class="reading-row insight-row">💡 ${Math.abs(invChange) < 0.5 ? 'Planned saving equals planned investment and AD equals output: no unplanned change in stocks, so firms have no reason to change output.' : invChange > 0 ? 'Planned saving is above planned investment, so AD falls short of output. Unsold goods pile up and firms will cut output towards the equilibrium.' : 'Planned investment is above planned saving, so AD exceeds output. Stocks fall below plan and firms will raise output towards the equilibrium.'}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Set output at 350 with the default settings. Is planned saving above or below planned investment? What happens to inventories?', hint: 'Saving = −60 + 0.4×350 = 80 > I = 40: AD (310) < output (350), so unplanned inventories rise by 40 and firms cut output.' },
+                { prompt: 'Raise planned investment by 20. By how much does equilibrium output rise? Compare with the multiplier.', hint: 'It rises by 20 × 1/(1 − 0.6) = 50: the investment multiplier.' },
+                { prompt: 'Find the output level at which planned saving equals planned investment.', hint: 'Y* = (60 + 40) ÷ 0.4 = 250.' }
+            ],
+            challenge: {
+                prompt: 'Set the output level exactly at equilibrium (unplanned change in inventories = 0).',
+                check(state, metrics) { return !!metrics && Math.abs(metrics.invChange) < 0.5; }
+            }
+        }
+        ,{
+            id: 'macro-gap-correction',
+            module: 'macro',
+            title: 'Correcting Excess and Deficient Demand: Fiscal and Monetary Measures',
+            desc: 'Create excess or deficient demand, then use government spending, taxes and monetary policy to close the gap.',
+            class: 'XII', part: 'A', unit: 3, unitTitle: 'Determination of Income and Employment', topicLabel: 'Corrective Policy Measures',
+            syllabusIds: ['XII-A-U3-GAPS'],
+            mode: 'simulator',
+            metricLabels: { gapBefore: 'Gap before policy', gapAfter: 'Gap after policy', needG: 'Change in G needed', needT: 'Change in taxes needed', Ystar: 'Equilibrium income after policy' },
+            concept: '<p>A <b>deflationary gap</b> (deficient demand) is the shortfall of AD below the level that gives full employment; an <b>inflationary gap</b> (excess demand) is the excess. Both are measured <b>vertically at the full-employment income</b>.</p><p>Policy shifts the AD line. <b>Government spending</b> changes AD by the same amount, so closing a gap needs ΔG = the gap. A <b>tax</b> change works only through consumption: AD changes by −MPC × ΔT, so the tax change needed is the gap ÷ MPC — larger than the spending change. <b>Monetary policy</b> (money supply, repo rate, CRR) changes credit and so investment (in this lab you set that investment change directly; how much it responds in real life varies).</p>',
+            formulas: ['Gap at Y_F = AD at Y_F − Y_F  (+ inflationary, − deflationary)', 'ΔAD from policy = ΔG − MPC × ΔT + ΔI (monetary)', 'To close with G alone: ΔG = −gap', 'To close with taxes alone: ΔT = gap ÷ MPC', 'Income change = multiplier × ΔAD = ΔAD ÷ (1 − MPC)'],
+            controls: [
+                { id: 'situation', label: 'Situation', type: 'select', value: 'deficient', options: [
+                    { value: 'deficient', label: 'Deficient demand (AD too low)' },
+                    { value: 'excess', label: 'Excess demand (AD too high)' }
+                ] },
+                { id: 'size', label: 'Size of the gap before policy', min: 10, max: 60, step: 5, value: 30, unit: '' },
+                { id: 'dg', label: 'Change in government spending (ΔG)', min: -60, max: 60, step: 5, value: 0, unit: '' },
+                { id: 'dt', label: 'Change in taxes (ΔT, + = raise)', min: -100, max: 100, step: 5, value: 0, unit: '' },
+                { id: 'dm', label: 'Investment change from monetary policy (+ easy money, − tight)', min: -60, max: 60, step: 5, value: 0, unit: '' }
+            ],
+            compute(v) {
+                const Yf = 200, b = 0.6, A0 = 80;
+                const shock = v.situation === 'excess' ? v.size : -v.size;
+                const policy = v.dg - b * v.dt + v.dm;
+                const gapBefore = shock, gapAfter = shock + policy;
+                const A1 = A0 + shock + policy;
+                const Ystar = A1 / (1 - b);
+                const ys = range(61).map(i => i * 5);
+                const kind = g => g > 0.5 ? 'inflationary' : g < -0.5 ? 'deflationary' : 'none';
+                const kb = kind(gapBefore), ka = kind(gapAfter);
+                const needG = -gapBefore, needT = gapBefore / b;
+                const adAtYf = A1 + b * Yf;
+                return {
+                    traces: [
+                        { x: [0, 300], y: [0, 300], mode: 'lines', name: 'Aggregate Supply (45° line)', line: { color: '#f59e0b', width: 3 } },
+                        { x: ys, y: ys.map(y => A0 + shock + b * y), mode: 'lines', name: 'AD before policy', line: { color: '#94a3b8', width: 2, dash: 'dash' } },
+                        { x: ys, y: ys.map(y => A1 + b * y), mode: 'lines', name: 'AD after policy', line: { color: '#2563eb', width: 3 } },
+                        { x: ys, y: ys.map(y => A0 + b * y), mode: 'lines', name: 'AD that gives full employment', line: { color: '#10b981', width: 2, dash: 'dot' } },
+                        { x: [Yf, Yf], y: [0, 300], mode: 'lines', name: 'Full employment (Y_F)', line: { color: '#10b981', dash: 'dash' } },
+                        ...(ka !== 'none' ? [{ x: [Yf, Yf], y: [Yf, adAtYf], mode: 'lines+markers', name: ka === 'inflationary' ? 'Remaining inflationary gap' : 'Remaining deflationary gap', line: { color: '#7c3aed', width: 7 }, marker: { color: '#7c3aed', size: 8 } }] : [])
+                    ],
+                    layout: { xaxis: { title: 'Income / Output (Y, ₹ crore)', range: [0, 300] }, yaxis: { title: 'Aggregate Demand (₹ crore)', range: [0, 300] } },
+                    metrics: { gapBefore, gapAfter, needG, needT, Ystar: Math.min(Ystar, Yf) },
+                    readings: `<div class="reading-row"><span>Gap before policy (at Y_F)</span><b>${kb === 'none' ? 'none' : (kb === 'inflationary' ? 'Inflationary' : 'Deflationary') + ' ₹' + fmt(Math.abs(gapBefore), 0) + ' cr'}</b></div>
+                               <div class="reading-row"><span>Net effect of your policy on AD</span><b>${policy >= 0 ? '+' : '−'}₹${fmt(Math.abs(policy), 1)} cr</b></div>
+                               <div class="reading-row"><span>Gap after policy</span><b>${ka === 'none' ? 'closed' : (ka === 'inflationary' ? 'Inflationary' : 'Deflationary') + ' ₹' + fmt(Math.abs(gapAfter), 1) + ' cr'}</b></div>
+                               <div class="reading-row"><span>Government spending alone would need</span><b>${needG >= 0 ? '+' : '−'}₹${fmt(Math.abs(needG), 0)} cr</b></div>
+                               <div class="reading-row"><span>Taxes alone would need</span><b>${needT >= 0 ? '+' : '−'}₹${fmt(Math.abs(needT), 1)} cr</b></div>
+                               <div class="reading-row"><span>Equilibrium income after policy</span><b>${ka === 'inflationary' ? 'output stays at Y_F; prices rise' : '₹' + fmt(Ystar, 0) + ' cr'}</b></div>
+                               <div class="reading-row insight-row">💡 ${ka === 'none' ? 'The policy exactly offsets the gap: AD at full employment equals full-employment output.' : ka === 'inflationary' ? 'Excess demand remains. Cut government spending, raise taxes or tighten money further.' : 'Deficient demand remains. Raise government spending, cut taxes or ease money further.'} A tax change needs to be larger than a spending change because only the MPC share of it reaches consumption.</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Deficient demand of 30. How much must government spending rise to close it?', hint: 'ΔG = ₹30 crore, the size of the gap.' },
+                { prompt: 'Close the same gap with a tax cut alone. How big must it be?', hint: 'ΔT = −30 ÷ 0.6 = −₹50 crore: a tax cut raises AD by only MPC × the cut.' },
+                { prompt: 'Switch to excess demand of 30 and close it with a mix of a spending cut and tight money.', hint: 'For example ΔG = −15 and monetary investment change −15.' }
+            ],
+            challenge: {
+                prompt: 'Close the gap completely using at least two different measures.',
+                check(state, metrics) { return !!metrics && Math.abs(metrics.gapAfter) < 0.5 && [state.dg !== 0, state.dt !== 0, state.dm !== 0].filter(Boolean).length >= 2; }
+            }
+        }
     );
 }

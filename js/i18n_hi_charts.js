@@ -192,6 +192,15 @@ const CHART_I18N_HI = {
         ['Baseline (repo 6.5%)', 'आधार-रेखा (रेपो 6.5%)'], ['With your settings', 'आपकी सेटिंग के साथ'], ['Reverse repo rate', 'रिवर्स रेपो दर'], ['Repo rate', 'रेपो दर'],
         ['Bank rate', 'बैंक दर'], ['Bank lending rate', 'बैंक की उधार दर'], ['Interest rate (% per year)', 'ब्याज दर (% प्रति वर्ष)'], ['Rate', 'दर']
     ],
+    'macro-equilibrium-si': [
+        ['Saving (S)', 'बचत (S)'], ['Planned investment (I)', 'नियोजित निवेश (I)'], ['Equilibrium (S = I)', 'संतुलन (S = I)'], ['Output chosen', 'चुना गया उत्पादन'],
+        ['Gap = unplanned inventory change', 'अंतर = मालसूची में अनियोजित परिवर्तन'], ['Output / Income (Y, ₹ crore)', 'उत्पादन / आय (Y, ₹ करोड़)'], ['Saving / Investment (₹ crore)', 'बचत / निवेश (₹ करोड़)']
+    ],
+    'macro-gap-correction': [
+        ['Aggregate Supply (45° line)', 'समग्र पूर्ति (45° रेखा)'], ['AD before policy', 'नीति से पहले AD'], ['AD after policy', 'नीति के बाद AD'], ['AD that gives full employment', 'पूर्ण रोज़गार देने वाली AD'],
+        ['Full employment (Y_F)', 'पूर्ण रोज़गार (Y_F)'], ['Remaining inflationary gap', 'शेष स्फीतिक अंतराल'], ['Remaining deflationary gap', 'शेष अवस्फीतिक अंतराल'],
+        ['Income / Output (Y, ₹ crore)', 'आय / उत्पादन (Y, ₹ करोड़)'], ['Aggregate Demand (₹ crore)', 'समग्र माँग (₹ करोड़)']
+    ],
     'macro-aggregates': [
         ['Aggregates', 'समुच्चय'], ['GDP at market price', 'बाज़ार कीमत पर GDP'], ['GNP at market price', 'बाज़ार कीमत पर GNP'], ['NDP at market price', 'बाज़ार कीमत पर NDP'],
         ['NNP at market price', 'बाज़ार कीमत पर NNP'], ['GDP at factor cost', 'साधन लागत पर GDP'], ['NNP at factor cost (National Income)', 'साधन लागत पर NNP (राष्ट्रीय आय)'],
