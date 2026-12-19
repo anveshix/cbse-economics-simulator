@@ -63,10 +63,10 @@ const CHART_I18N_HI = {
     ],
     'micro-producer-costs': [
         ['Average Cost', 'औसत लागत'], ['Marginal Cost', 'सीमांत लागत'], ['(Minimum Average Cost)', '(न्यूनतम औसत लागत)'],
-        ['Average Product', 'औसत उत्पाद'], ['Marginal Product', 'सीमांत उत्पाद'], ['Zero', 'शून्य'],
+        ['Total Product (TP, right axis)', 'कुल उत्पाद (TP, दायाँ अक्ष)'], ['TP at L', 'L पर TP'], ['Average Product', 'औसत उत्पाद'], ['Marginal Product', 'सीमांत उत्पाद'], ['Zero', 'शून्य'],
         ['Phase I / II boundary (MP at its maximum)', 'अवस्था I / II की सीमा (MP अधिकतम)'],
         ['Phase II / III boundary (MP = 0, TP max)', 'अवस्था II / III की सीमा (MP = 0, TP अधिकतम)'],
-        ['Labour Units', 'श्रम इकाइयाँ'], ['Product (units)', 'उत्पाद (इकाइयाँ)'], ['(AP at its maximum)', '(AP अधिकतम)'], ['Phase', 'अवस्था']
+        ['Labour Units', 'श्रम इकाइयाँ'], ['AP and MP (units)', 'AP और MP (इकाइयाँ)'], ['Total Product (units)', 'कुल उत्पाद (इकाइयाँ)'], ['(AP at its maximum)', '(AP अधिकतम)'], ['Phase', 'अवस्था']
     ],
     'micro-price-controls': [
         ['Price Floor', 'न्यूनतम कीमत सीमा'], ['Price Ceiling', 'उच्चतम कीमत सीमा'], ['Free-Market', 'मुक्त-बाज़ार'],
@@ -115,6 +115,25 @@ const CHART_I18N_HI = {
         ['Formal Sector', 'औपचारिक क्षेत्र'], ['Informal now', 'अभी अनौपचारिक'], ['Formal now', 'अभी औपचारिक'],
         ['Share of Workforce', 'कार्यबल में हिस्सा']
     ],
+    'micro-revenue-curves': [
+        ['Average Revenue (AR = price)', 'औसत आगम (AR = कीमत)'], ['Marginal Revenue (MR)', 'सीमांत आगम (MR)'], ['Zero', 'शून्य'],
+        ['Total Revenue (TR, right axis)', 'कुल आगम (TR, दायाँ अक्ष)'], ['Current TR', 'वर्तमान TR'], ['Current AR', 'वर्तमान AR'], ['Current MR', 'वर्तमान MR'],
+        ['AR and MR (₹ per unit)', 'AR और MR (₹ प्रति इकाई)'], ['Total Revenue (₹)', 'कुल आगम (₹)']
+    ],
+    'micro-total-costs': [
+        ['Total Fixed Cost (TFC)', 'कुल स्थिर लागत (TFC)'], ['Total Variable Cost (TVC)', 'कुल परिवर्ती लागत (TVC)'], ['Total Cost (TC)', 'कुल लागत (TC)'],
+        ['TC − TVC = TFC (the gap never changes)', 'TC − TVC = TFC (अंतर कभी नहीं बदलता)'], ['Slope of TC at this output = MC', 'इस उत्पादन पर TC की ढलान = MC'],
+        ['Slope of TVC at this output = MC (parallel)', 'इस उत्पादन पर TVC की ढलान = MC (समानांतर)'], ['Inflexion of TVC and TC (MC at its minimum)', 'TVC और TC का विभंग (MC न्यूनतम)'],
+        ['Current TC', 'वर्तमान TC'], ['Current TVC', 'वर्तमान TVC']
+    ],
+    'micro-elasticity-supply-methods': [
+        ['Supply cutting the quantity axis (Es < 1)', 'मात्रा अक्ष को काटती पूर्ति (Es < 1)'], ['Supply through the origin (Es = 1)', 'मूल बिंदु से गुज़रती पूर्ति (Es = 1)'],
+        ['Supply cutting the price axis (Es > 1)', 'कीमत अक्ष को काटती पूर्ति (Es > 1)'], ['Perfectly inelastic supply (Es = 0)', 'पूर्णतः बेलोचदार पूर्ति (Es = 0)'],
+        ['Perfectly elastic supply (Es = ∞)', 'पूर्णतः लोचदार पूर्ति (Es = ∞)'], ['Meets the quantity axis ⇒ Es < 1', 'मात्रा अक्ष से मिलती है ⇒ Es < 1'],
+        ['Meets the price axis ⇒ Es > 1', 'कीमत अक्ष से मिलती है ⇒ Es > 1'], ['Passes through the origin ⇒ Es = 1', 'मूल बिंदु से गुज़रती है ⇒ Es = 1'],
+        ['Same quantity at every price', 'हर कीमत पर वही मात्रा'], ['Any quantity at this price', 'इस कीमत पर कोई भी मात्रा'],
+        ['Before → after', 'पहले → बाद में'], ['Before', 'पहले'], ['After', 'बाद में'], ['Quantity supplied', 'पूर्ति की मात्रा']
+    ],
     'micro-elasticity-methods': [
         ['Perfectly inelastic demand (Ed = 0)', 'पूर्णतः बेलोचदार माँग (Ed = 0)'], ['Perfectly elastic demand (Ed = ∞)', 'पूर्णतः लोचदार माँग (Ed = ∞)'],
         ['Demand (Q = 100 − P)', 'माँग (Q = 100 − P)'], ['Total expenditure before (P₀ × Q₀)', 'कुल व्यय पहले (P₀ × Q₀)'],
@@ -124,6 +143,10 @@ const CHART_I18N_HI = {
     'micro-indifference-curve': [
         ['Lower IC (attainable, not chosen)', 'निचला IC (प्राप्य, पर चुना नहीं गया)'], ['IC through Equilibrium', 'संतुलन से गुज़रता IC'],
         ['Higher IC (unattainable)', 'ऊँचा IC (अप्राप्य)'], ['Same IC: MRS falls as X rises', 'उसी IC पर: X बढ़ने पर MRS घटता है'], ['Budget Line (shaded = budget set)', 'बजट रेखा (छायांकित = बजट समुच्चय)'], ['Budget Line', 'बजट रेखा'], ['Consumer Equilibrium', 'उपभोक्ता संतुलन']
+    ],
+    'micro-market-supply': [
+        ['Firm A (SS)', 'फ़र्म A (SS)'], ['Firm B (SS)', 'फ़र्म B (SS)'], ['Firm C (SS)', 'फ़र्म C (SS)'],
+        ['Market supply (sum)', 'बाज़ार पूर्ति (योग)'], ['Quantity supplied', 'पूर्ति की मात्रा'], ['₹ per unit', '₹ प्रति इकाई']
     ],
     'micro-market-demand': [
         ['Household A (DD)', 'परिवार A (DD)'], ['Household B (DD)', 'परिवार B (DD)'], ['Household C (DD)', 'परिवार C (DD)'],
