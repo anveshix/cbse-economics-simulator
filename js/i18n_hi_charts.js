@@ -176,8 +176,16 @@ const CHART_I18N_HI = {
     ],
     'stats-data-presentation': [['Bar Diagram', 'दंड आरेख'], ['Pie Diagram', 'वृत्त आरेख'], ['Category', 'श्रेणी']],
     'macro-national-income-methods': [
-        ['Value Added Method', 'मूल्य वर्धित विधि'], ['Income Method', 'आय विधि'], ['Expenditure Method', 'व्यय विधि'],
-        ['(illustrative split)', '(उदाहरणात्मक विभाजन)'], ['Method', 'विधि']
+        ['Value Added Method', 'मूल्य वर्धित विधि'], ['Income Method', 'आय विधि'], ['Method', 'विधि']
+    ],
+    'macro-aggregates': [
+        ['Aggregates', 'समुच्चय'], ['GDP at market price', 'बाज़ार कीमत पर GDP'], ['GNP at market price', 'बाज़ार कीमत पर GNP'], ['NDP at market price', 'बाज़ार कीमत पर NDP'],
+        ['NNP at market price', 'बाज़ार कीमत पर NNP'], ['GDP at factor cost', 'साधन लागत पर GDP'], ['NNP at factor cost (National Income)', 'साधन लागत पर NNP (राष्ट्रीय आय)'],
+        ['Aggregate', 'समुच्चय'], ['Value (₹ crore)', 'मूल्य (₹ करोड़)']
+    ],
+    'macro-real-nominal': [
+        ['Nominal GDP', 'मौद्रिक GDP'], ['Real GDP (base-year prices)', 'वास्तविक GDP (आधार-वर्ष कीमतें)'], ['GDP deflator (right axis)', 'GDP अपस्फीतिक (दायाँ अक्ष)'],
+        ['GDP deflator (base = 100)', 'GDP अपस्फीतिक (आधार = 100)'], ['GDP (₹ thousand crore)', 'GDP (₹ हज़ार करोड़)'], ['Year', 'वर्ष']
     ],
     'macro-propensity': [['Fitted Consumption Line', 'आसंजित उपभोग रेखा']],
     'ied-comparison-neighbours': [

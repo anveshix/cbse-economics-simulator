@@ -1954,6 +1954,35 @@ function extractNodePos(html, label) {
     approx(r.metrics.diff, 0, 1e-9, 'National Income: Value Added and Income methods match exactly (profit is a residual)');
 })();
 
+(function testUnit1Aggregates() {
+    const ag = findSim('macro-aggregates');
+    const base = { c: 600, inv: 200, g: 150, x: 100, m: 120, nfia: 20, dep: 80, nit: 70 };
+    const m = o => ag.compute(Object.assign({}, base, o)).metrics;
+    const b = m({});
+    approx(b.gdpMP, 930, 1e-9, 'Aggregates: GDP_MP = C + I + G + (X − M) = 930');
+    approx(b.gnpMP, 950, 1e-9, 'Aggregates: GNP_MP = GDP_MP + NFIA');
+    approx(b.ndpMP, 850, 1e-9, 'Aggregates: NDP_MP = GDP_MP − depreciation');
+    approx(b.nnpMP, 870, 1e-9, 'Aggregates: NNP_MP = GNP_MP − depreciation');
+    approx(b.gdpFC, 860, 1e-9, 'Aggregates: GDP_FC = GDP_MP − NIT');
+    approx(b.nnpFC, 800, 1e-9, 'Aggregates: National Income = NNP_FC = GDP_MP + NFIA − dep − NIT');
+    ok(m({ nfia: -40 }).gnpMP < m({ nfia: -40 }).gdpMP && m({ nfia: 40 }).gnpMP > m({ nfia: 40 }).gdpMP, 'Aggregates: GNP < GDP when NFIA < 0, GNP > GDP when NFIA > 0');
+    approx(m({ dep: 130 }).nnpFC, b.nnpFC - 50, 1e-9, 'Aggregates: +50 depreciation lowers every net aggregate by exactly 50');
+    approx(m({ dep: 130 }).gdpMP, b.gdpMP, 1e-9, 'Aggregates: depreciation does not change gross aggregates');
+    ok(m({ nit: -30 }).gdpFC > m({ nit: -30 }).gdpMP, 'Aggregates: net indirect taxes < 0 (subsidies exceed taxes) ⇒ factor cost above market price');
+    approx(m({ m: 160 }).gdpMP, b.gdpMP - 40, 1e-9, 'Aggregates: +40 imports lowers GDP by 40');
+    const rn = findSim('macro-real-nominal');
+    const rows = [{ year: 'B', nominal: 1000, real: 1000, pop: 100 }, { year: 'N', nominal: 1320, real: 1100, pop: 110 }];
+    const r = rn.dataLab.calculate(rows).metrics;
+    approx(r.deflator, 120, 1e-9, 'Real/Nominal: deflator = nominal ÷ real × 100 = 120');
+    approx(r.nominalGrowth, 32, 1e-9, 'Real/Nominal: nominal growth 32%');
+    approx(r.realGrowth, 10, 1e-9, 'Real/Nominal: real growth 10%');
+    approx(r.inflation, 20, 1e-9, 'Real/Nominal: inflation = % change in deflator = 20%');
+    approx(r.perCapita, 10, 1e-9, 'Real/Nominal: real GDP per person = 1100 ÷ 110 = 10');
+    approx((1 + r.realGrowth / 100) * (1 + r.inflation / 100) - 1, r.nominalGrowth / 100, 1e-9, 'Real/Nominal: (1 + real growth)(1 + inflation) = 1 + nominal growth');
+    const d0 = rn.dataLab.calculate([{ year: 'a', nominal: 100, real: 100, pop: 10 }, { year: 'b', nominal: 100, real: 100, pop: 10 }]).metrics;
+    ok(d0.deflator === 100 && d0.inflation === 0, 'Real/Nominal: base-year-style row gives deflator 100');
+})();
+
 (function testPropensity() {
     const sim = findSim('macro-propensity');
     // Perfectly linear C = 40 + 0.7Y — MPC must recover exactly 0.7.

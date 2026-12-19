@@ -22,6 +22,7 @@
             g: 'सरकारी व्यय (G)', nx: 'निवल निर्यात (X − M)', taxes: 'कर (T)', exportsVal: 'निर्यात (X)',
             imports: 'आयात (M)', totalInjections: 'कुल इंजेक्शन', totalLeakages: 'कुल लीकेज', gdpExp: 'GDP (व्यय विधि)'
         },
+        'macro-aggregates': { gdpMP: 'बाज़ार कीमत पर GDP', gnpMP: 'बाज़ार कीमत पर GNP', ndpMP: 'बाज़ार कीमत पर NDP', nnpMP: 'बाज़ार कीमत पर NNP', gdpFC: 'साधन लागत पर GDP', nnpFC: 'साधन लागत पर NNP (राष्ट्रीय आय)' },
         'macro-multiplier': {
             k: 'व्यय गुणक (k)', kt: 'कर गुणक (kt)', dySpending: 'व्यय से ΔY', dyTax: 'कर से ΔY', Y0: 'पुरानी संतुलन आय', Y1: 'नई संतुलन आय'
         },

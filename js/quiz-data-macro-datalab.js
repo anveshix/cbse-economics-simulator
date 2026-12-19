@@ -279,4 +279,456 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+    QUIZ_BANK['macro-meaning'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'Macroeconomics studies…', hi: 'स्थूल अर्थशास्त्र अध्ययन करता है…' },
+                options: [
+                    { en: 'the economy as a whole — aggregates such as total output, price level and employment', hi: 'पूरी अर्थव्यवस्था का — कुल उत्पादन, कीमत स्तर और रोज़गार जैसे समुच्चयों का' },
+                    { en: 'a single consumer\'s choices', hi: 'एक अकेले उपभोक्ता के चुनावों का' },
+                    { en: 'the price of one commodity in one market', hi: 'एक बाज़ार में एक वस्तु की कीमत का' },
+                    { en: 'the costs of one firm', hi: 'एक फ़र्म की लागतों का' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Macroeconomics deals with economy-wide aggregates; individual units belong to microeconomics.', hi: 'स्थूल अर्थशास्त्र अर्थव्यवस्था-स्तर के समुच्चयों से जुड़ा है; व्यक्तिगत इकाइयाँ सूक्ष्म अर्थशास्त्र की हैं।' },
+                syllabusId: 'XII-A-U1-MACRO-MEANING'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Which of these is a macroeconomic variable?', hi: 'इनमें से कौन-सा स्थूल आर्थिक चर है?' },
+                options: [
+                    { en: 'The general price level', hi: 'सामान्य कीमत स्तर' },
+                    { en: 'The price of tea in one shop', hi: 'एक दुकान में चाय की कीमत' },
+                    { en: 'One firm\'s profit', hi: 'एक फ़र्म का लाभ' },
+                    { en: 'One household\'s budget', hi: 'एक परिवार का बजट' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The general price level is an aggregate for the whole economy.', hi: 'सामान्य कीमत स्तर पूरी अर्थव्यवस्था का समुच्चय है।' },
+                syllabusId: 'XII-A-U1-MACRO-MEANING'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The question "Why did the price of onions rise in one mandi this week?" belongs to…', hi: 'प्रश्न "इस सप्ताह एक मंडी में प्याज़ की कीमत क्यों बढ़ी?" किससे संबंधित है…' },
+                options: [
+                    { en: 'Microeconomics', hi: 'सूक्ष्म अर्थशास्त्र' },
+                    { en: 'Macroeconomics', hi: 'स्थूल अर्थशास्त्र' },
+                    { en: 'Both equally', hi: 'दोनों समान रूप से' },
+                    { en: 'Neither', hi: 'किसी से नहीं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It concerns one market and one price — microeconomics.', hi: 'यह एक बाज़ार और एक कीमत से जुड़ा है — सूक्ष्म अर्थशास्त्र।' },
+                syllabusId: 'XII-A-U1-MACRO-MEANING'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Why is GDP not a complete measure of welfare?', hi: 'GDP कल्याण का पूर्ण माप क्यों नहीं है?' },
+                options: [
+                    { en: 'It ignores income distribution, unpaid work and environmental damage', hi: 'वह आय वितरण, अवैतनिक काम और पर्यावरण को हुए नुकसान को नहीं देखती' },
+                    { en: 'It counts only exports', hi: 'वह केवल निर्यात गिनती है' },
+                    { en: 'It is always falling', hi: 'वह सदा गिरती रहती है' },
+                    { en: 'It is measured only once a decade', hi: 'वह दशक में केवल एक बार मापी जाती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'GDP measures the value of production, not how it is shared or what it costs society.', hi: 'GDP उत्पादन का मूल्य मापती है, यह नहीं कि वह कैसे बँटा है या समाज को क्या कीमत चुकानी पड़ी।' },
+                syllabusId: 'XII-A-U1-MACRO-MEANING'
+            },
+            {
+                level: 'apply',
+                question: { en: 'An economy\'s output rises but a river is badly polluted by the factories. GDP will…', hi: 'एक अर्थव्यवस्था का उत्पादन बढ़ता है पर कारख़ानों से एक नदी बुरी तरह प्रदूषित हो जाती है। GDP…' },
+                options: [
+                    { en: 'rise, without subtracting the damage', hi: 'बढ़ेगी, नुकसान घटाए बिना' },
+                    { en: 'fall by the value of the damage', hi: 'नुकसान के मूल्य जितनी घटेगी' },
+                    { en: 'stay unchanged', hi: 'अपरिवर्तित रहेगी' },
+                    { en: 'become negative', hi: 'ऋणात्मक हो जाएगी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Negative externalities are not deducted from GDP.', hi: 'ऋणात्मक बाह्यताएँ GDP से घटाई नहीं जातीं।' },
+                syllabusId: 'XII-A-U1-MACRO-MEANING'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Two countries have the same GDP per head. Why might welfare still differ?', hi: 'दो देशों की प्रति व्यक्ति GDP समान है। फिर भी कल्याण भिन्न क्यों हो सकता है?' },
+                options: [
+                    { en: 'Distribution of income, health, education and environment can differ', hi: 'आय का वितरण, स्वास्थ्य, शिक्षा और पर्यावरण भिन्न हो सकते हैं' },
+                    { en: 'GDP per head cannot be the same', hi: 'प्रति व्यक्ति GDP समान हो ही नहीं सकती' },
+                    { en: 'Welfare depends only on exports', hi: 'कल्याण केवल निर्यात पर निर्भर है' },
+                    { en: 'It cannot differ', hi: 'भिन्न नहीं हो सकता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'GDP per head is only an average; other aspects of well-being are not captured.', hi: 'प्रति व्यक्ति GDP केवल औसत है; कल्याण के अन्य पहलू उसमें नहीं आते।' },
+                syllabusId: 'XII-A-U1-MACRO-MEANING'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Which of these is a macroeconomic question?', hi: 'इनमें से कौन-सा स्थूल आर्थिक प्रश्न है?' },
+                options: [
+                    { en: 'What causes unemployment in the whole country?', hi: 'पूरे देश में बेरोज़गारी का कारण क्या है?' },
+                    { en: 'How much should a baker charge for bread?', hi: 'एक नानबाई को ब्रेड की कीमत कितनी रखनी चाहिए?' },
+                    { en: 'Which brand of shoes should Ravi buy?', hi: 'रवि को कौन-सा जूते का ब्रांड खरीदना चाहिए?' },
+                    { en: 'How many workers should one shop hire?', hi: 'एक दुकान को कितने कर्मचारी रखने चाहिए?' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Unemployment for the whole country is an aggregate, so it is a macro question.', hi: 'पूरे देश की बेरोज़गारी एक समुच्चय है, इसलिए यह स्थूल प्रश्न है।' },
+                syllabusId: 'XII-A-U1-MACRO-MEANING'
+            },
+            {
+                level: 'understand',
+                question: { en: 'An \'aggregate\' in macroeconomics means…', hi: 'स्थूल अर्थशास्त्र में \'समुच्चय\' का अर्थ है…' },
+                options: [
+                    { en: 'a total or average for the whole economy', hi: 'पूरी अर्थव्यवस्था का कुल या औसत' },
+                    { en: 'a single firm\'s data', hi: 'एक फ़र्म का आँकड़ा' },
+                    { en: 'a government rule', hi: 'एक सरकारी नियम' },
+                    { en: 'a type of tax', hi: 'एक प्रकार का कर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Aggregates sum up the many individual units into an economy-wide figure.', hi: 'समुच्चय अनेक व्यक्तिगत इकाइयों को अर्थव्यवस्था-स्तर के एक आँकड़े में जोड़ते हैं।' },
+                syllabusId: 'XII-A-U1-MACRO-MEANING'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Which of these is NOT counted in GDP?', hi: 'इनमें से क्या GDP में नहीं गिना जाता?' },
+                options: [
+                    { en: 'Unpaid housework done by family members', hi: 'परिवार के सदस्यों द्वारा किया गया अवैतनिक घरेलू काम' },
+                    { en: 'A car sold to a household', hi: 'परिवार को बेची गई कार' },
+                    { en: 'Wages of a school teacher', hi: 'स्कूल शिक्षक की मज़दूरी' },
+                    { en: 'Government spending on roads', hi: 'सड़कों पर सरकारी व्यय' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Non-market, unpaid work is not recorded, which is one limitation of GDP.', hi: 'बाज़ार से बाहर का अवैतनिक काम दर्ज नहीं होता — यह GDP की एक सीमा है।' },
+                syllabusId: 'XII-A-U1-MACRO-MEANING'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'GDP per head rises 6% while the top 1% receive nearly all the gain. This shows that…', hi: 'प्रति व्यक्ति GDP 6% बढ़ती है जबकि शीर्ष 1% को लगभग सारा लाभ मिलता है। इससे पता चलता है कि…' },
+                options: [
+                    { en: 'a higher average does not guarantee higher welfare for most people', hi: 'ऊँचा औसत अधिकांश लोगों के ऊँचे कल्याण की गारंटी नहीं है' },
+                    { en: 'GDP cannot be measured', hi: 'GDP मापी नहीं जा सकती' },
+                    { en: 'welfare must have risen for all', hi: 'सबका कल्याण अवश्य बढ़ा होगा' },
+                    { en: 'inflation fell', hi: 'मुद्रास्फीति घटी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Averages hide distribution.', hi: 'औसत वितरण को छिपा देते हैं।' },
+                syllabusId: 'XII-A-U1-MACRO-MEANING'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['macro-aggregates'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'GDP at market price by the Expenditure Method is…', hi: 'व्यय विधि से बाज़ार कीमत पर GDP है…' },
+                options: [
+                    { en: 'C + I + G + (X − M)', hi: 'C + I + G + (X − M)' },
+                    { en: 'C + I + G + (M − X)', hi: 'C + I + G + (M − X)' },
+                    { en: 'C + S + T', hi: 'C + S + T' },
+                    { en: 'Wages + Rent + Interest + Profit', hi: 'मज़दूरी + किराया + ब्याज + लाभ' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Add consumption, gross investment, government spending and net exports (exports minus imports).', hi: 'उपभोग, सकल निवेश, सरकारी व्यय और निवल निर्यात (निर्यात − आयात) जोड़ें।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'remember',
+                question: { en: 'GNP at market price equals…', hi: 'बाज़ार कीमत पर GNP बराबर है…' },
+                options: [
+                    { en: 'GDP + net factor income from abroad', hi: 'GDP + विदेशों से निवल कारक आय' },
+                    { en: 'GDP − depreciation', hi: 'GDP − मूल्यह्रास' },
+                    { en: 'GDP − net indirect taxes', hi: 'GDP − निवल अप्रत्यक्ष कर' },
+                    { en: 'GDP + imports', hi: 'GDP + आयात' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Domestic product becomes national product by adding NFIA.', hi: 'घरेलू उत्पाद में NFIA जोड़ने पर राष्ट्रीय उत्पाद बनता है।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'remember',
+                question: { en: 'National Income is the same as…', hi: 'राष्ट्रीय आय के समान है…' },
+                options: [
+                    { en: 'NNP at factor cost', hi: 'साधन लागत पर NNP' },
+                    { en: 'GDP at market price', hi: 'बाज़ार कीमत पर GDP' },
+                    { en: 'GNP at market price', hi: 'बाज़ार कीमत पर GNP' },
+                    { en: 'NDP at market price', hi: 'बाज़ार कीमत पर NDP' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'National Income = NNP at factor cost: net, national and valued at factor cost.', hi: 'राष्ट्रीय आय = साधन लागत पर NNP: निवल, राष्ट्रीय और साधन लागत पर मूल्यांकित।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'understand',
+                question: { en: 'What separates a \'gross\' aggregate from the corresponding \'net\' one?', hi: '\'सकल\' समुच्चय को संबंधित \'निवल\' समुच्चय से क्या अलग करता है?' },
+                options: [
+                    { en: 'Depreciation', hi: 'मूल्यह्रास' },
+                    { en: 'Net indirect taxes', hi: 'निवल अप्रत्यक्ष कर' },
+                    { en: 'Net factor income from abroad', hi: 'विदेशों से निवल कारक आय' },
+                    { en: 'Exports', hi: 'निर्यात' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Net = Gross − depreciation (consumption of fixed capital).', hi: 'निवल = सकल − मूल्यह्रास (स्थिर पूँजी का उपभोग)।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'understand',
+                question: { en: 'To convert from market price to factor cost we…', hi: 'बाज़ार कीमत से साधन लागत पर आने के लिए हम…' },
+                options: [
+                    { en: 'subtract net indirect taxes (indirect taxes − subsidies)', hi: 'निवल अप्रत्यक्ष कर (अप्रत्यक्ष कर − सब्सिडी) घटाते हैं' },
+                    { en: 'add net indirect taxes', hi: 'निवल अप्रत्यक्ष कर जोड़ते हैं' },
+                    { en: 'subtract depreciation', hi: 'मूल्यह्रास घटाते हैं' },
+                    { en: 'add NFIA', hi: 'NFIA जोड़ते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Factor cost = Market price − NIT.', hi: 'साधन लागत = बाज़ार कीमत − NIT।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'apply',
+                question: { en: 'C = 400, I = 100, G = 80, X = 50, M = 70. GDP at market price is…', hi: 'C = 400, I = 100, G = 80, X = 50, M = 70। बाज़ार कीमत पर GDP है…' },
+                options: [
+                    { en: '₹560', hi: '₹560' },
+                    { en: '₹700', hi: '₹700' },
+                    { en: '₹600', hi: '₹600' },
+                    { en: '₹520', hi: '₹520' }
+                ],
+                correctIndex: 0,
+                explain: { en: '400 + 100 + 80 + (50 − 70) = 560.', hi: '400 + 100 + 80 + (50 − 70) = 560।' },
+                syllabusId: 'XII-A-U1-AGGREGATES',
+                misconceptions: { 1: { en: '₹700 forgets to subtract imports.', hi: '₹700 में आयात घटाना छूट गया।' } }
+            },
+            {
+                level: 'apply',
+                question: { en: 'GDP at market price is ₹500 and NFIA is −₹20. GNP at market price is…', hi: 'बाज़ार कीमत पर GDP ₹500 और NFIA −₹20 है। बाज़ार कीमत पर GNP है…' },
+                options: [
+                    { en: '₹480', hi: '₹480' },
+                    { en: '₹520', hi: '₹520' },
+                    { en: '₹500', hi: '₹500' },
+                    { en: '₹460', hi: '₹460' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'GNP = GDP + NFIA = 500 − 20 = 480.', hi: 'GNP = GDP + NFIA = 500 − 20 = 480।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'apply',
+                question: { en: 'GNP at market price = ₹1000, depreciation = ₹100, net indirect taxes = ₹80. National Income is…', hi: 'बाज़ार कीमत पर GNP = ₹1000, मूल्यह्रास = ₹100, निवल अप्रत्यक्ष कर = ₹80। राष्ट्रीय आय है…' },
+                options: [
+                    { en: '₹820', hi: '₹820' },
+                    { en: '₹900', hi: '₹900' },
+                    { en: '₹920', hi: '₹920' },
+                    { en: '₹1,180', hi: '₹1,180' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'NNP at factor cost = GNP − depreciation − NIT = 1000 − 100 − 80 = 820.', hi: 'साधन लागत पर NNP = GNP − मूल्यह्रास − NIT = 1000 − 100 − 80 = 820।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'If NFIA is negative, which is true?', hi: 'यदि NFIA ऋणात्मक है, तो कौन-सा सही है?' },
+                options: [
+                    { en: 'GDP is greater than GNP', hi: 'GDP, GNP से अधिक है' },
+                    { en: 'GNP is greater than GDP', hi: 'GNP, GDP से अधिक है' },
+                    { en: 'GDP equals GNP', hi: 'GDP = GNP' },
+                    { en: 'NDP is greater than GDP', hi: 'NDP, GDP से अधिक है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'A negative NFIA means foreigners earn more in the country than its residents earn abroad, so GNP = GDP + NFIA < GDP.', hi: 'ऋणात्मक NFIA का अर्थ है कि विदेशी देश में निवासियों की विदेशी कमाई से अधिक कमाते हैं, इसलिए GNP = GDP + NFIA < GDP।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'When subsidies exceed indirect taxes, factor cost is…', hi: 'जब सब्सिडी अप्रत्यक्ष करों से अधिक हो, तो साधन लागत…' },
+                options: [
+                    { en: 'higher than market price', hi: 'बाज़ार कीमत से अधिक होती है' },
+                    { en: 'lower than market price', hi: 'बाज़ार कीमत से कम होती है' },
+                    { en: 'equal to market price', hi: 'बाज़ार कीमत के बराबर होती है' },
+                    { en: 'zero', hi: 'शून्य होती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'NIT is negative, so subtracting it raises the figure: factor cost > market price.', hi: 'NIT ऋणात्मक है, इसलिए उसे घटाने से आँकड़ा बढ़ता है: साधन लागत > बाज़ार कीमत।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why is GDP not a perfect measure of welfare?', hi: 'GDP कल्याण का पूर्ण माप क्यों नहीं है?' },
+                options: [
+                    { en: 'It ignores distribution, unpaid work and externalities', hi: 'वह वितरण, अवैतनिक काम और बाह्यताओं को नहीं देखती' },
+                    { en: 'It includes depreciation', hi: 'उसमें मूल्यह्रास शामिल है' },
+                    { en: 'It is only about exports', hi: 'वह केवल निर्यात की है' },
+                    { en: 'It is always equal to NNP', hi: 'वह सदा NNP के बराबर होती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'GDP measures output value, not how it is shared or its side-effects.', hi: 'GDP उत्पादन का मूल्य मापती है, उसका बँटवारा या दुष्प्रभाव नहीं।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.nnpFC !== 'number') return null;
+                    const correct = Math.round(metrics.nnpFC);
+                    const options = quizNumericOptions(correct, [Math.round(metrics.nnpMP), Math.round(metrics.gnpMP), Math.round(metrics.gdpMP)], { round: 0, prefix: '₹' });
+                    return {
+                        question: { en: `C = ${state.c}, I = ${state.inv}, G = ${state.g}, X = ${state.x}, M = ${state.m}, NFIA = ${state.nfia}, depreciation = ${state.dep}, net indirect taxes = ${state.nit}. What is National Income (NNP at factor cost)?`, hi: `C = ${state.c}, I = ${state.inv}, G = ${state.g}, X = ${state.x}, M = ${state.m}, NFIA = ${state.nfia}, मूल्यह्रास = ${state.dep}, निवल अप्रत्यक्ष कर = ${state.nit}। राष्ट्रीय आय (साधन लागत पर NNP) क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `GDP = C + I + G + (X − M) = ${Math.round(metrics.gdpMP)}; + NFIA − depreciation − NIT = ${correct}.`, hi: `GDP = C + I + G + (X − M) = ${Math.round(metrics.gdpMP)}; + NFIA − मूल्यह्रास − NIT = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
+
+    QUIZ_BANK['macro-real-nominal'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'Nominal GDP is measured at…', hi: 'मौद्रिक GDP किन कीमतों पर मापी जाती है…' },
+                options: [
+                    { en: 'current-year prices', hi: 'चालू वर्ष की कीमतों पर' },
+                    { en: 'base-year prices', hi: 'आधार-वर्ष कीमतों पर' },
+                    { en: 'factor cost only', hi: 'केवल साधन लागत पर' },
+                    { en: 'world prices', hi: 'विश्व कीमतों पर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Nominal GDP uses each year\'s own prices.', hi: 'मौद्रिक GDP हर वर्ष की अपनी कीमतें प्रयोग करती है।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Real GDP is measured at…', hi: 'वास्तविक GDP किन कीमतों पर मापी जाती है…' },
+                options: [
+                    { en: 'base-year prices', hi: 'आधार-वर्ष कीमतों पर' },
+                    { en: 'current-year prices', hi: 'चालू वर्ष की कीमतों पर' },
+                    { en: 'future prices', hi: 'भविष्य की कीमतों पर' },
+                    { en: 'zero prices', hi: 'शून्य कीमतों पर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Fixing prices at the base year removes the effect of price changes.', hi: 'कीमतें आधार वर्ष पर स्थिर रखने से कीमत परिवर्तन का प्रभाव हट जाता है।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'remember',
+                question: { en: 'The GDP deflator is…', hi: 'GDP अपस्फीतिक है…' },
+                options: [
+                    { en: '(Nominal GDP ÷ Real GDP) × 100', hi: '(मौद्रिक GDP ÷ वास्तविक GDP) × 100' },
+                    { en: '(Real GDP ÷ Nominal GDP) × 100', hi: '(वास्तविक GDP ÷ मौद्रिक GDP) × 100' },
+                    { en: 'Nominal GDP − Real GDP', hi: 'मौद्रिक GDP − वास्तविक GDP' },
+                    { en: 'Real GDP × Population', hi: 'वास्तविक GDP × जनसंख्या' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It is the ratio of nominal to real GDP, expressed as an index.', hi: 'यह मौद्रिक और वास्तविक GDP का अनुपात है, सूचकांक के रूप में।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'understand',
+                question: { en: 'In the base year the GDP deflator equals…', hi: 'आधार वर्ष में GDP अपस्फीतिक बराबर होता है…' },
+                options: [
+                    { en: '100', hi: '100' },
+                    { en: '0', hi: '0' },
+                    { en: '1,000', hi: '1,000' },
+                    { en: 'Nominal GDP', hi: 'मौद्रिक GDP' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Nominal and real GDP are the same in the base year, so the ratio × 100 is 100.', hi: 'आधार वर्ष में मौद्रिक और वास्तविक GDP समान हैं, इसलिए अनुपात × 100 = 100।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Why can nominal GDP rise even when output does not?', hi: 'उत्पादन न बढ़ने पर भी मौद्रिक GDP क्यों बढ़ सकती है?' },
+                options: [
+                    { en: 'Because prices rose', hi: 'क्योंकि कीमतें बढ़ीं' },
+                    { en: 'Because population fell', hi: 'क्योंकि जनसंख्या घटी' },
+                    { en: 'Because depreciation rose', hi: 'क्योंकि मूल्यह्रास बढ़ा' },
+                    { en: 'It cannot', hi: 'ऐसा नहीं हो सकता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Nominal GDP = prices × quantities; higher prices raise it even with the same quantities.', hi: 'मौद्रिक GDP = कीमतें × मात्राएँ; वही मात्राओं पर भी ऊँची कीमतें इसे बढ़ाती हैं।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Nominal GDP = ₹1,200 and real GDP = ₹1,000. The GDP deflator is…', hi: 'मौद्रिक GDP = ₹1,200 और वास्तविक GDP = ₹1,000। GDP अपस्फीतिक है…' },
+                options: [
+                    { en: '120', hi: '120' },
+                    { en: '83.3', hi: '83.3' },
+                    { en: '200', hi: '200' },
+                    { en: '1.2', hi: '1.2' }
+                ],
+                correctIndex: 0,
+                explain: { en: '(1,200 ÷ 1,000) × 100 = 120.', hi: '(1,200 ÷ 1,000) × 100 = 120।' },
+                syllabusId: 'XII-A-U1-AGGREGATES',
+                misconceptions: { 1: { en: '83.3 inverts the ratio.', hi: '83.3 अनुपात को उलट देता है।' } }
+            },
+            {
+                level: 'apply',
+                question: { en: 'Nominal GDP is ₹2,000 and the deflator is 125. Real GDP is…', hi: 'मौद्रिक GDP ₹2,000 और अपस्फीतिक 125 है। वास्तविक GDP है…' },
+                options: [
+                    { en: '₹1,600', hi: '₹1,600' },
+                    { en: '₹2,500', hi: '₹2,500' },
+                    { en: '₹2,125', hi: '₹2,125' },
+                    { en: '₹1,875', hi: '₹1,875' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Real GDP = Nominal ÷ Deflator × 100 = 2,000 ÷ 125 × 100 = 1,600.', hi: 'वास्तविक GDP = मौद्रिक ÷ अपस्फीतिक × 100 = 2,000 ÷ 125 × 100 = 1,600।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Nominal GDP grows 12% and the deflator rises 8%. Real GDP growth is about…', hi: 'मौद्रिक GDP 12% बढ़ती है और अपस्फीतिक 8% बढ़ता है। वास्तविक GDP वृद्धि लगभग है…' },
+                options: [
+                    { en: '4%', hi: '4%' },
+                    { en: '20%', hi: '20%' },
+                    { en: '8%', hi: '8%' },
+                    { en: '12%', hi: '12%' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Real growth ≈ nominal growth − inflation.', hi: 'वास्तविक वृद्धि ≈ मौद्रिक वृद्धि − मुद्रास्फीति।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Which is a better indicator of average living standards over time?', hi: 'समय के साथ औसत जीवन-स्तर का बेहतर सूचक कौन-सा है?' },
+                options: [
+                    { en: 'Real GDP per person', hi: 'प्रति व्यक्ति वास्तविक GDP' },
+                    { en: 'Nominal GDP', hi: 'मौद्रिक GDP' },
+                    { en: 'Nominal GDP deflator', hi: 'मौद्रिक GDP अपस्फीतिक' },
+                    { en: 'Total exports', hi: 'कुल निर्यात' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It removes the effect of price changes and of population growth — though it still misses distribution.', hi: 'यह कीमत परिवर्तन और जनसंख्या वृद्धि का प्रभाव हटाता है — पर वितरण फिर भी छूट जाता है।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Real GDP per person doubles. Can we conclude that everyone is twice as well off?', hi: 'प्रति व्यक्ति वास्तविक GDP दुगुनी हो गई। क्या हम निष्कर्ष निकाल सकते हैं कि सब दुगुने खुशहाल हैं?' },
+                options: [
+                    { en: 'No — it is an average and ignores distribution and non-market aspects', hi: 'नहीं — यह औसत है और वितरण तथा गैर-बाज़ार पहलुओं को नहीं देखता' },
+                    { en: 'Yes, always', hi: 'हाँ, सदा' },
+                    { en: 'Yes, but only for the rich', hi: 'हाँ, पर केवल अमीरों के लिए' },
+                    { en: 'Only if prices fall', hi: 'केवल यदि कीमतें घटें' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'GDP per head is only a partial welfare indicator.', hi: 'प्रति व्यक्ति GDP कल्याण का केवल आंशिक सूचक है।' },
+                syllabusId: 'XII-A-U1-AGGREGATES'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(rows, metrics) {
+                    if (!metrics || typeof metrics.deflator !== 'number') return null;
+                    const correct = Math.round(metrics.deflator * 10) / 10;
+                    const options = quizNumericOptions(correct, [10, -10, 25], { round: 1 });
+                    return {
+                        question: { en: 'For the data currently shown, what is the GDP deflator in the latest year?', hi: 'वर्तमान में दिखाए गए आँकड़ों के लिए नवीनतम वर्ष में GDP अपस्फीतिक क्या है?' },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Deflator = (Nominal ÷ Real) × 100 for the latest row = ${correct}.`, hi: `अपस्फीतिक = (मौद्रिक ÷ वास्तविक) × 100, नवीनतम पंक्ति के लिए = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
 }
