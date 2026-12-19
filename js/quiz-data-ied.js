@@ -1594,4 +1594,1099 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+    QUIZ_BANK['ied-human-capital-concepts'] = {
+        static: [
+            {
+                level: 'understand',
+                question: { en: 'Human capital is…', hi: 'मानव पूँजी है…' },
+                options: [
+                    { en: 'The skills, knowledge and health embodied in people that raise their productivity', hi: 'लोगों में निहित कौशल, ज्ञान और स्वास्थ्य जो उनकी उत्पादकता बढ़ाते हैं' },
+                    { en: 'Machinery and buildings used in production', hi: 'उत्पादन में प्रयुक्त मशीनें और इमारतें' },
+                    { en: 'Money held by households', hi: 'परिवारों के पास रखा धन' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'People become a resource when investment raises their productive ability.', hi: 'निवेश से लोगों की उत्पादन-क्षमता बढ़ने पर वे संसाधन बनते हैं।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Human capital differs from physical capital because it…', hi: 'मानव पूँजी भौतिक पूँजी से इस प्रकार भिन्न है कि वह…' },
+                options: [
+                    { en: 'Is embodied in people and cannot be separated from the person', hi: 'लोगों में निहित है और व्यक्ति से अलग नहीं की जा सकती' },
+                    { en: 'Is made of machines', hi: 'मशीनों से बनी है' },
+                    { en: 'Can be sold separately from its owner', hi: 'अपने स्वामी से अलग बेची जा सकती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Skills travel with the person, unlike a machine.', hi: 'कौशल व्यक्ति के साथ चलते हैं, मशीन की तरह नहीं।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Which is a source of human capital formation?', hi: 'इनमें से मानव पूँजी निर्माण का स्रोत कौन-सा है?' },
+                options: [
+                    { en: 'Spending on education', hi: 'शिक्षा पर व्यय' },
+                    { en: 'Spending on luxury cars', hi: 'विलासिता की कारों पर व्यय' },
+                    { en: 'Hoarding gold', hi: 'सोना जमा करना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Education builds knowledge and skills.', hi: 'शिक्षा ज्ञान और कौशल बनाती है।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Spending on health raises human capital by…', hi: 'स्वास्थ्य पर व्यय मानव पूँजी बढ़ाता है…' },
+                options: [
+                    { en: 'Increasing workers\' efficiency and productive years', hi: 'कामगारों की कुशलता और उत्पादक वर्ष बढ़ाकर' },
+                    { en: 'Reducing the population', hi: 'जनसंख्या घटाकर' },
+                    { en: 'Reducing demand', hi: 'माँग घटाकर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Healthier people work better and longer.', hi: 'स्वस्थ लोग बेहतर और अधिक समय काम करते हैं।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'On-the-job training raises human capital by…', hi: 'कार्य पर प्रशिक्षण मानव पूँजी बढ़ाता है…' },
+                options: [
+                    { en: 'Adding job-specific skills', hi: 'कार्य-विशिष्ट कौशल जोड़कर' },
+                    { en: 'Reducing the workforce', hi: 'कार्यबल घटाकर' },
+                    { en: 'Raising rents', hi: 'किराया बढ़ाकर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Training builds skills while working.', hi: 'काम करते हुए प्रशिक्षण कौशल बनाता है।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A person moves from a village to a city to earn more. Which source of human capital formation is this?', hi: 'एक व्यक्ति अधिक कमाने के लिए गाँव से शहर जाता है। यह मानव पूँजी निर्माण का कौन-सा स्रोत है?' },
+                options: [
+                    { en: 'Migration', hi: 'प्रवास' },
+                    { en: 'Education', hi: 'शिक्षा' },
+                    { en: 'Health', hi: 'स्वास्थ्य' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Migration costs are an investment for higher earnings.', hi: 'प्रवास की लागत ऊँची आय के लिए एक निवेश है।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Spending on finding out about jobs, wages and courses is…', hi: 'नौकरियों, वेतन और पाठ्यक्रमों की जानकारी पाने पर व्यय है…' },
+                options: [
+                    { en: 'Investment in information', hi: 'सूचना में निवेश' },
+                    { en: 'Investment in health', hi: 'स्वास्थ्य में निवेश' },
+                    { en: 'Investment in migration', hi: 'प्रवास में निवेश' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Better information helps people use their skills well.', hi: 'बेहतर सूचना लोगों को अपने कौशल का अच्छा उपयोग करने में मदद देती है।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Brain drain means…', hi: 'प्रतिभा पलायन (ब्रेन ड्रेन) का अर्थ है…' },
+                options: [
+                    { en: 'Emigration of highly skilled people to other countries', hi: 'अत्यधिक कुशल लोगों का अन्य देशों में प्रवास' },
+                    { en: 'Arrival of unskilled workers', hi: 'अकुशल कामगारों का आना' },
+                    { en: 'A rise in student numbers', hi: 'छात्रों की संख्या बढ़ना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The home country loses the skills it paid to build.', hi: 'देश उन कौशलों को खो देता है जिन्हें बनाने में उसने व्यय किया।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Human capital formation raises growth mainly by…', hi: 'मानव पूँजी निर्माण संवृद्धि को मुख्यतः बढ़ाता है…' },
+                options: [
+                    { en: 'Raising labour productivity and enabling new technology to be used', hi: 'श्रम उत्पादकता बढ़ाकर और नई तकनीक के उपयोग को संभव बनाकर' },
+                    { en: 'Lowering savings', hi: 'बचत घटाकर' },
+                    { en: 'Cutting the workforce', hi: 'कार्यबल घटाकर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Skilled workers produce more and adopt technology.', hi: 'कुशल कामगार अधिक उत्पादन करते हैं और तकनीक अपनाते हैं।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Education can be both consumption and investment because it…', hi: 'शिक्षा उपभोग और निवेश दोनों हो सकती है क्योंकि वह…' },
+                options: [
+                    { en: 'Gives satisfaction now and raises earning capacity later', hi: 'अभी संतुष्टि देती है और आगे आय-क्षमता बढ़ाती है' },
+                    { en: 'Never raises earnings', hi: 'आय कभी नहीं बढ़ाती' },
+                    { en: 'Is only a cost', hi: 'केवल एक लागत है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Both benefits arise from the same spending.', hi: 'दोनों लाभ एक ही व्यय से मिलते हैं।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The two most emphasised sources of human capital are…', hi: 'मानव पूँजी के दो सर्वाधिक ज़ोर दिए जाने वाले स्रोत हैं…' },
+                options: [
+                    { en: 'Education and health', hi: 'शिक्षा और स्वास्थ्य' },
+                    { en: 'Gold and land', hi: 'सोना और भूमि' },
+                    { en: 'Transport and storage', hi: 'परिवहन और भंडारण' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'They raise skills and the capacity to work.', hi: 'वे कौशल और काम करने की क्षमता बढ़ाते हैं।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The Right to Education Act (2009) provides…', hi: 'शिक्षा का अधिकार अधिनियम (2009) प्रदान करता है…' },
+                options: [
+                    { en: 'Free and compulsory elementary education for children aged 6–14', hi: '6–14 वर्ष के बच्चों के लिए निःशुल्क और अनिवार्य प्रारंभिक शिक्षा' },
+                    { en: 'Free college education for all', hi: 'सबके लिए निःशुल्क महाविद्यालय शिक्षा' },
+                    { en: 'The closing of private schools', hi: 'निजी स्कूलों को बंद करना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It made elementary education a legal right.', hi: 'इसने प्रारंभिक शिक्षा को क़ानूनी अधिकार बनाया।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The growth of India\'s education sector since Independence has been marked by…', hi: 'स्वतंत्रता के बाद भारत के शिक्षा क्षेत्र की वृद्धि की विशेषता है…' },
+                options: [
+                    { en: 'A large expansion in schools, colleges and enrolment, with gaps in quality and access remaining', hi: 'विद्यालयों, महाविद्यालयों और नामांकन में बड़ा विस्तार, गुणवत्ता और पहुँच में कमियाँ शेष' },
+                    { en: 'No change in enrolment', hi: 'नामांकन में कोई परिवर्तन नहीं' },
+                    { en: 'Closure of universities', hi: 'विश्वविद्यालयों का बंद होना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Quantity grew faster than quality in many places.', hi: 'कई जगह मात्रा गुणवत्ता से तेज़ बढ़ी।' },
+                syllabusId: 'XII-B-U7-HUMAN-CAPITAL'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['ied-employment-types'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'A worker in a registered firm with a regular wage and social security is in the…', hi: 'पंजीकृत फ़र्म में नियमित वेतन और सामाजिक सुरक्षा वाला कामगार है…' },
+                options: [
+                    { en: 'Formal sector', hi: 'औपचारिक क्षेत्र में' },
+                    { en: 'Informal sector', hi: 'अनौपचारिक क्षेत्र में' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Formal work has registration, regular pay and protection.', hi: 'औपचारिक कार्य में पंजीकरण, नियमित वेतन और सुरक्षा होती है।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'remember',
+                question: { en: 'A street vendor with no social security is in the…', hi: 'बिना सामाजिक सुरक्षा वाला रेहड़ी-विक्रेता है…' },
+                options: [
+                    { en: 'Informal sector', hi: 'अनौपचारिक क्षेत्र में' },
+                    { en: 'Formal sector', hi: 'औपचारिक क्षेत्र में' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Informal workers lack job security and legal protection.', hi: 'अनौपचारिक कामगारों को रोज़गार-सुरक्षा और क़ानूनी संरक्षण नहीं मिलता।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A construction labourer hired by the day is a…', hi: 'दिहाड़ी पर रखा निर्माण-मज़दूर है…' },
+                options: [
+                    { en: 'Casual wage labourer', hi: 'आकस्मिक मज़दूर' },
+                    { en: 'Regular salaried employee', hi: 'नियमित वेतनभोगी कर्मचारी' },
+                    { en: 'Self-employed', hi: 'स्व-नियोजित' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Casual workers are hired for short periods.', hi: 'आकस्मिक कामगार थोड़े समय के लिए रखे जाते हैं।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A farmer cultivating his own land is…', hi: 'अपनी भूमि जोतने वाला किसान है…' },
+                options: [
+                    { en: 'Self-employed', hi: 'स्व-नियोजित' },
+                    { en: 'Regular salaried employee', hi: 'नियमित वेतनभोगी कर्मचारी' },
+                    { en: 'Casual wage labourer', hi: 'आकस्मिक मज़दूर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Self-employed people run their own enterprise.', hi: 'स्व-नियोजित लोग अपना उद्यम स्वयं चलाते हैं।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A teacher in a government school paid a monthly salary is a…', hi: 'मासिक वेतन पाने वाला सरकारी स्कूल का शिक्षक है…' },
+                options: [
+                    { en: 'Regular salaried employee', hi: 'नियमित वेतनभोगी कर्मचारी' },
+                    { en: 'Casual wage labourer', hi: 'आकस्मिक मज़दूर' },
+                    { en: 'Self-employed', hi: 'स्व-नियोजित' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Regular salaried work has a fixed wage and continuity.', hi: 'नियमित वेतनभोगी कार्य में निश्चित वेतन और निरंतरता होती है।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The workforce participation rate (WPR) is…', hi: 'कार्यबल सहभागिता दर (WPR) है…' },
+                options: [
+                    { en: 'Workers as a percentage of the population', hi: 'जनसंख्या के प्रतिशत के रूप में कामगार' },
+                    { en: 'Workers as a percentage of the labour force', hi: 'श्रम बल के प्रतिशत के रूप में कामगार' },
+                    { en: 'Unemployed as a percentage of the labour force', hi: 'श्रम बल के प्रतिशत के रूप में बेरोज़गार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'WPR = workers ÷ population × 100.', hi: 'WPR = कामगार ÷ जनसंख्या × 100।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'remember',
+                question: { en: 'The unemployment rate is…', hi: 'बेरोज़गारी दर है…' },
+                options: [
+                    { en: 'Unemployed as a percentage of the labour force', hi: 'श्रम बल के प्रतिशत के रूप में बेरोज़गार' },
+                    { en: 'Unemployed as a percentage of the population', hi: 'जनसंख्या के प्रतिशत के रूप में बेरोज़गार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The labour force is employed plus unemployed.', hi: 'श्रम बल = नियोजित + बेरोज़गार।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A full-time student who is not looking for work is…', hi: 'काम न ढूँढने वाला पूर्णकालिक विद्यार्थी है…' },
+                options: [
+                    { en: 'Outside the labour force', hi: 'श्रम बल से बाहर' },
+                    { en: 'Unemployed', hi: 'बेरोज़गार' },
+                    { en: 'Employed', hi: 'नियोजित' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Only those working or seeking work are in the labour force.', hi: 'केवल काम करने या काम ढूँढने वाले श्रम बल में आते हैं।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Jobless growth means…', hi: 'रोज़गारविहीन संवृद्धि का अर्थ है…' },
+                options: [
+                    { en: 'Output grows without a matching rise in employment', hi: 'उत्पादन बढ़ता है पर रोज़गार उसी अनुपात में नहीं बढ़ता' },
+                    { en: 'Employment grows faster than output', hi: 'रोज़गार उत्पादन से तेज़ बढ़ता है' },
+                    { en: 'Output falls', hi: 'उत्पादन घटता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Growth does not automatically create jobs.', hi: 'संवृद्धि अपने-आप रोज़गार नहीं बनाती।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Casualisation of the workforce means…', hi: 'कार्यबल के आकस्मिकीकरण का अर्थ है…' },
+                options: [
+                    { en: 'A shift from regular salaried jobs to casual wage work', hi: 'नियमित वेतनभोगी नौकरियों से आकस्मिक मज़दूरी की ओर बदलाव' },
+                    { en: 'More regular jobs', hi: 'अधिक नियमित नौकरियाँ' },
+                    { en: 'Only more self-employment', hi: 'केवल अधिक स्व-नियोजन' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Job quality can fall even when jobs exist.', hi: 'नौकरियाँ होने पर भी रोज़गार की गुणवत्ता गिर सकती है।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Most Indian workers being in the informal sector means…', hi: 'अधिकांश भारतीय कामगार अनौपचारिक क्षेत्र में होने का अर्थ है…' },
+                options: [
+                    { en: 'Many lack job security, social security and legal protection', hi: 'कई को रोज़गार-सुरक्षा, सामाजिक सुरक्षा और क़ानूनी संरक्षण नहीं मिलता' },
+                    { en: 'Most receive pensions', hi: 'अधिकांश को पेंशन मिलती है' },
+                    { en: 'All work in registered firms', hi: 'सभी पंजीकृत फ़र्मों में काम करते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Informality is a quality-of-work problem.', hi: 'अनौपचारिकता कार्य की गुणवत्ता की समस्या है।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Disguised unemployment means…', hi: 'प्रच्छन्न बेरोज़गारी का अर्थ है…' },
+                options: [
+                    { en: 'More people work on a task than needed, so removing some would not reduce output', hi: 'काम में ज़रूरत से अधिक लोग लगे हैं, कुछ हटाने से उत्पादन नहीं घटेगा' },
+                    { en: 'Workers are paid nothing', hi: 'कामगारों को कुछ नहीं मिलता' },
+                    { en: 'Unemployed workers are clearly visible', hi: 'बेरोज़गार कामगार साफ़ दिखते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It is common in over-crowded agriculture.', hi: 'यह भीड़-भरी कृषि में आम है।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'An example of a rural employment policy is…', hi: 'ग्रामीण रोज़गार नीति का एक उदाहरण है…' },
+                options: [
+                    { en: 'A scheme guaranteeing days of wage work to rural households (MGNREGA)', hi: 'ग्रामीण परिवारों को मज़दूरी वाले कार्य-दिवस की गारंटी देने वाली योजना (मनरेगा)' },
+                    { en: 'A ban on farm work', hi: 'खेती के काम पर प्रतिबंध' },
+                    { en: 'A tax on farming', hi: 'खेती पर कर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The state can create work directly.', hi: 'राज्य सीधे काम सृजित कर सकता है।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Skill development programmes aim to…', hi: 'कौशल विकास कार्यक्रमों का उद्देश्य है…' },
+                options: [
+                    { en: 'Raise the employability of the workforce', hi: 'कार्यबल की रोज़गार-योग्यता बढ़ाना' },
+                    { en: 'Reduce education', hi: 'शिक्षा घटाना' },
+                    { en: 'Raise prices', hi: 'कीमतें बढ़ाना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Skills match workers to available jobs.', hi: 'कौशल कामगारों को उपलब्ध रोज़गार से जोड़ते हैं।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['ied-rural-levers'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'A farmer borrows from a village moneylender at a very high interest rate. This is…', hi: 'एक किसान गाँव के साहूकार से बहुत ऊँची ब्याज दर पर उधार लेता है। यह है…' },
+                options: [
+                    { en: 'Informal (non-institutional) credit', hi: 'अनौपचारिक (गैर-संस्थागत) ऋण' },
+                    { en: 'Institutional credit', hi: 'संस्थागत ऋण' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Moneylenders are the main informal source.', hi: 'साहूकार अनौपचारिक स्रोत हैं।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Regional Rural Banks and NABARD are sources of…', hi: 'क्षेत्रीय ग्रामीण बैंक और नाबार्ड हैं…' },
+                options: [
+                    { en: 'Institutional rural credit', hi: 'संस्थागत ग्रामीण ऋण के स्रोत' },
+                    { en: 'Moneylender credit', hi: 'साहूकार ऋण के स्रोत' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Formal institutions lend at regulated, lower rates.', hi: 'औपचारिक संस्थाएँ नियंत्रित, कम दर पर उधार देती हैं।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Self-help groups (SHGs) are…', hi: 'स्वयं सहायता समूह (SHG) हैं…' },
+                options: [
+                    { en: 'Small groups of poor people, often women, who pool savings and lend to members', hi: 'निर्धन लोगों, प्रायः महिलाओं, के छोटे समूह जो बचत जोड़ते और सदस्यों को उधार देते हैं' },
+                    { en: 'Large commercial banks', hi: 'बड़े वाणिज्यिक बैंक' },
+                    { en: 'Government departments', hi: 'सरकारी विभाग' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'SHGs bring small loans within reach.', hi: 'SHG छोटे ऋण सुलभ बनाते हैं।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Regulated markets (mandis) aim to…', hi: 'विनियमित बाज़ार (मंडी) का उद्देश्य है…' },
+                options: [
+                    { en: 'Ensure fair, transparent prices and curb exploitation by traders', hi: 'उचित, पारदर्शी कीमतें सुनिश्चित करना और व्यापारियों के शोषण पर अंकुश' },
+                    { en: 'Ban sales of crops', hi: 'फ़सलों की बिक्री पर रोक' },
+                    { en: 'Raise middlemen\'s margins', hi: 'बिचौलियों का मार्जिन बढ़ाना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Regulation improves the farmer\'s bargaining position.', hi: 'नियमन किसान की सौदेबाज़ी की स्थिति सुधारता है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Lack of storage forces many farmers to…', hi: 'भंडारण की कमी कई किसानों को बाध्य करती है…' },
+                options: [
+                    { en: 'Sell immediately after harvest at low prices', hi: 'कटाई के तुरंत बाद कम कीमत पर बेचने को' },
+                    { en: 'Hold the crop until prices rise', hi: 'कीमत बढ़ने तक फ़सल रोके रखने को' },
+                    { en: 'Export directly', hi: 'सीधे निर्यात करने को' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Distress sales depress farm incomes.', hi: 'मजबूरी की बिक्री कृषि आय घटाती है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A cooperative is…', hi: 'सहकारी समिति है…' },
+                options: [
+                    { en: 'A voluntary association where members pool resources for a common benefit', hi: 'स्वैच्छिक संगठन जिसमें सदस्य साझा लाभ के लिए संसाधन जोड़ते हैं' },
+                    { en: 'A government department', hi: 'सरकारी विभाग' },
+                    { en: 'A private monopoly', hi: 'निजी एकाधिकार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Collective action gives small producers bargaining power.', hi: 'सामूहिक कार्य छोटे उत्पादकों को सौदेबाज़ी की शक्ति देता है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Operation Flood is associated with…', hi: 'ऑपरेशन फ़्लड जुड़ा है…' },
+                options: [
+                    { en: 'Dairy cooperatives (AMUL)', hi: 'दुग्ध सहकारी समितियों (अमूल) से' },
+                    { en: 'Flood relief', hi: 'बाढ़ राहत से' },
+                    { en: 'Fisheries', hi: 'मत्स्य पालन से' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It is the flagship cooperative success story.', hi: 'यह सहकारिता की प्रमुख सफलता-कथा है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Agricultural diversification means…', hi: 'कृषि विविधीकरण का अर्थ है…' },
+                options: [
+                    { en: 'Moving some resources into allied and non-farm activities, away from dependence on crops alone', hi: 'कुछ संसाधनों को केवल फ़सलों पर निर्भरता से हटाकर संबद्ध और गैर-कृषि गतिविधियों में लगाना' },
+                    { en: 'Growing only one crop', hi: 'केवल एक फ़सल उगाना' },
+                    { en: 'Abandoning farming completely', hi: 'खेती पूरी तरह छोड़ देना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It spreads risk and raises income.', hi: 'यह जोखिम बाँटता और आय बढ़ाता है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Which is an allied activity?', hi: 'इनमें से संबद्ध गतिविधि कौन-सी है?' },
+                options: [
+                    { en: 'Animal husbandry', hi: 'पशुपालन' },
+                    { en: 'A textile mill', hi: 'कपड़ा मिल' },
+                    { en: 'Software services', hi: 'सॉफ़्टवेयर सेवाएँ' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Dairy, poultry and fisheries are allied activities.', hi: 'डेयरी, मुर्गीपालन और मत्स्य पालन संबद्ध गतिविधियाँ हैं।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Non-farm activities help reduce rural poverty by…', hi: 'गैर-कृषि गतिविधियाँ ग्रामीण निर्धनता घटाती हैं…' },
+                options: [
+                    { en: 'Giving alternative income and absorbing surplus farm labour', hi: 'वैकल्पिक आय देकर और अतिरिक्त कृषि श्रम को खपाकर' },
+                    { en: 'Raising crop prices', hi: 'फ़सलों की कीमत बढ़ाकर' },
+                    { en: 'Banning migration', hi: 'प्रवास पर रोक लगाकर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'They relieve pressure on agriculture.', hi: 'वे कृषि पर दबाव घटाती हैं।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Organic farming avoids…', hi: 'जैविक खेती से बचती है…' },
+                options: [
+                    { en: 'Synthetic chemical fertilisers and pesticides', hi: 'कृत्रिम रासायनिक उर्वरकों और कीटनाशकों से' },
+                    { en: 'All inputs', hi: 'सभी आगतों से' },
+                    { en: 'Water', hi: 'पानी से' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It relies on natural inputs.', hi: 'यह प्राकृतिक आगतों पर निर्भर है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A challenge for organic farmers is…', hi: 'जैविक किसानों के लिए एक चुनौती है…' },
+                options: [
+                    { en: 'Lower yields in the transition period and the cost of certification', hi: 'संक्रमण काल में कम उपज और प्रमाणन की लागत' },
+                    { en: 'Excessive profit', hi: 'अत्यधिक लाभ' },
+                    { en: 'No possible market', hi: 'कोई संभव बाज़ार न होना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Benefits take time to arrive.', hi: 'लाभ आने में समय लगता है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A Minimum Support Price helps farmers by…', hi: 'न्यूनतम समर्थन मूल्य किसानों की मदद करता है…' },
+                options: [
+                    { en: 'Guaranteeing a floor price for specified crops', hi: 'निर्दिष्ट फ़सलों के लिए न्यूनतम कीमत की गारंटी देकर' },
+                    { en: 'Fixing a maximum price', hi: 'अधिकतम कीमत तय करके' },
+                    { en: 'Banning sales', hi: 'बिक्री पर रोक लगाकर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It is a price floor.', hi: 'यह एक मूल्य-तल (प्राइस फ़्लोर) है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['ied-sustainability-concepts'] = {
+        static: [
+            {
+                level: 'understand',
+                question: { en: 'Sustainable development meets the needs of the present generation…', hi: 'सतत विकास वर्तमान पीढ़ी की आवश्यकताएँ पूरी करता है…' },
+                options: [
+                    { en: 'Without compromising the ability of future generations to meet theirs', hi: 'भावी पीढ़ियों की अपनी आवश्यकताएँ पूरी करने की क्षमता को क्षति पहुँचाए बिना' },
+                    { en: 'By using up all resources quickly', hi: 'सब संसाधन शीघ्र खपाकर' },
+                    { en: 'Only in rich countries', hi: 'केवल धनी देशों में' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'This is the core definition.', hi: 'यही मूल परिभाषा है।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Which is a renewable resource?', hi: 'इनमें से नवीकरणीय संसाधन कौन-सा है?' },
+                options: [
+                    { en: 'Solar energy', hi: 'सौर ऊर्जा' },
+                    { en: 'Coal', hi: 'कोयला' },
+                    { en: 'Petroleum', hi: 'पेट्रोलियम' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Solar energy is replenished continuously.', hi: 'सौर ऊर्जा लगातार पुनः उपलब्ध होती है।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Which is a non-renewable resource?', hi: 'इनमें से अनवीकरणीय संसाधन कौन-सा है?' },
+                options: [
+                    { en: 'Coal', hi: 'कोयला' },
+                    { en: 'Solar energy', hi: 'सौर ऊर्जा' },
+                    { en: 'Wind', hi: 'पवन' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Coal takes millions of years to form.', hi: 'कोयला बनने में करोड़ों वर्ष लगते हैं।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Excessive irrigation can lead to…', hi: 'अत्यधिक सिंचाई से हो सकता है…' },
+                options: [
+                    { en: 'Groundwater depletion', hi: 'भूजल का क्षय' },
+                    { en: 'More rainfall', hi: 'अधिक वर्षा' },
+                    { en: 'Larger forests', hi: 'बड़े वन' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Water is withdrawn faster than it is recharged.', hi: 'पानी पुनर्भरण से तेज़ निकाला जाता है।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A cost of industrial growth that market prices often ignore is…', hi: 'औद्योगिक संवृद्धि की वह लागत जिसे बाज़ार कीमतें प्रायः अनदेखा करती हैं…' },
+                options: [
+                    { en: 'Pollution borne by others (a negative externality)', hi: 'दूसरों द्वारा सहा जाने वाला प्रदूषण (ऋणात्मक बाह्यता)' },
+                    { en: 'Higher wages', hi: 'ऊँची मज़दूरी' },
+                    { en: 'Lower taxes', hi: 'कम कर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Those harmed are often not those who gain.', hi: 'जिन्हें हानि होती है वे प्रायः लाभ पाने वाले नहीं होते।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Global warming is mainly driven by…', hi: 'भूमंडलीय तापन मुख्यतः चलता है…' },
+                options: [
+                    { en: 'Rising greenhouse-gas concentrations from burning fossil fuels', hi: 'जीवाश्म ईंधन जलाने से बढ़ती ग्रीनहाउस गैस सांद्रता से' },
+                    { en: 'Declining population', hi: 'घटती जनसंख्या से' },
+                    { en: 'Cooler oceans', hi: 'ठंडे महासागरों से' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Burning fossil fuels adds heat-trapping gases.', hi: 'जीवाश्म ईंधन जलाने से ऊष्मा रोकने वाली गैसें बढ़ती हैं।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A consequence of global warming is…', hi: 'भूमंडलीय तापन का एक परिणाम है…' },
+                options: [
+                    { en: 'Rising sea levels and more extreme weather', hi: 'समुद्र-स्तर में वृद्धि और अधिक चरम मौसम' },
+                    { en: 'Falling sea levels', hi: 'समुद्र-स्तर में गिरावट' },
+                    { en: 'Fewer storms', hi: 'कम तूफ़ान' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Heat changes ice cover and weather patterns.', hi: 'ऊष्मा बर्फ़ की परत और मौसम के ढर्रे बदलती है।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Switching from coal to solar power helps sustainability because…', hi: 'कोयले से सौर ऊर्जा की ओर जाना सतत विकास में सहायक है क्योंकि…' },
+                options: [
+                    { en: 'It reduces fossil-fuel depletion and emissions', hi: 'इससे जीवाश्म ईंधन का क्षय और उत्सर्जन घटता है' },
+                    { en: 'It increases pollution', hi: 'इससे प्रदूषण बढ़ता है' },
+                    { en: 'It ends all energy use', hi: 'इससे सारा ऊर्जा उपयोग समाप्त हो जाता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It addresses depletion and warming together.', hi: 'यह क्षय और तापन दोनों को संबोधित करता है।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why can one country not solve global warming alone?', hi: 'एक देश अकेले भूमंडलीय तापन क्यों नहीं सुलझा सकता?' },
+                options: [
+                    { en: 'Emissions anywhere affect the whole atmosphere', hi: 'कहीं का भी उत्सर्जन पूरे वायुमंडल को प्रभावित करता है' },
+                    { en: 'It is a purely local problem', hi: 'यह पूरी तरह स्थानीय समस्या है' },
+                    { en: 'It is not real', hi: 'यह वास्तविक नहीं है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The atmosphere is a shared resource.', hi: 'वायुमंडल एक साझा संसाधन है।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Using a renewable resource faster than it regenerates leads to…', hi: 'नवीकरणीय संसाधन को पुनर्जनन से तेज़ उपयोग करने पर…' },
+                options: [
+                    { en: 'A falling stock and eventually depletion', hi: 'भंडार घटता है और अंततः समाप्त हो जाता है' },
+                    { en: 'A rising stock', hi: 'भंडार बढ़ता है' },
+                    { en: 'No change', hi: 'कोई परिवर्तन नहीं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Stock falls whenever harvest exceeds growth.', hi: 'जब कटाई वृद्धि से अधिक हो तो भंडार घटता है।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Organic farming and cleaner cooking fuels (LPG/CNG) are examples of…', hi: 'जैविक खेती और स्वच्छ खाना पकाने के ईंधन (LPG/CNG) उदाहरण हैं…' },
+                options: [
+                    { en: 'Strategies for sustainable development', hi: 'सतत विकास की रणनीतियों के' },
+                    { en: 'Causes of deforestation', hi: 'वन-कटाई के कारणों के' },
+                    { en: 'Non-economic activities', hi: 'अ-आर्थिक गतिविधियों के' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'They reduce pressure on resources and the environment.', hi: 'वे संसाधनों और पर्यावरण पर दबाव घटाते हैं।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Rapid urban growth worsens environmental pressure through…', hi: 'तेज़ शहरी वृद्धि पर्यावरणीय दबाव बढ़ाती है…' },
+                options: [
+                    { en: 'Waste and pollution that outpace disposal capacity', hi: 'अपशिष्ट और प्रदूषण से जो निपटान-क्षमता से आगे निकल जाते हैं' },
+                    { en: 'Fewer vehicles', hi: 'कम वाहनों से' },
+                    { en: 'Lower water demand', hi: 'पानी की कम माँग से' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Cities concentrate waste and emissions.', hi: 'शहर अपशिष्ट और उत्सर्जन केंद्रित करते हैं।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['ied-wpr-labour'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'The workforce participation rate (WPR) is…', hi: 'कार्यबल सहभागिता दर (WPR) है…' },
+                options: [
+                    { en: 'workers as a percentage of the population', hi: 'जनसंख्या के प्रतिशत के रूप में कामगार' },
+                    { en: 'unemployed as a percentage of the labour force', hi: 'श्रम बल के प्रतिशत के रूप में बेरोज़गार' },
+                    { en: 'workers as a percentage of the labour force', hi: 'श्रम बल के प्रतिशत के रूप में कामगार' },
+                    { en: 'the share of informal workers', hi: 'अनौपचारिक कामगारों का हिस्सा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'WPR = workers ÷ population × 100.', hi: 'WPR = कामगार ÷ जनसंख्या × 100।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'remember',
+                question: { en: 'The labour force consists of…', hi: 'श्रम बल में शामिल हैं…' },
+                options: [
+                    { en: 'workers and the unemployed who are looking for work', hi: 'कामगार और काम ढूँढ रहे बेरोज़गार' },
+                    { en: 'all people in the population', hi: 'जनसंख्या के सभी लोग' },
+                    { en: 'only formal workers', hi: 'केवल औपचारिक कामगार' },
+                    { en: 'only students', hi: 'केवल विद्यार्थी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Labour force = employed + unemployed.', hi: 'श्रम बल = नियोजित + बेरोज़गार।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The unemployment rate is calculated by dividing the unemployed by…', hi: 'बेरोज़गारी दर निकालने के लिए बेरोज़गारों को भाग दिया जाता है…' },
+                options: [
+                    { en: 'the labour force', hi: 'श्रम बल से' },
+                    { en: 'the population', hi: 'जनसंख्या से' },
+                    { en: 'the number of workers', hi: 'कामगारों की संख्या से' },
+                    { en: 'the informal sector', hi: 'अनौपचारिक क्षेत्र से' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Only people in the labour force can be unemployed.', hi: 'केवल श्रम बल के लोग ही बेरोज़गार हो सकते हैं।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A homemaker not looking for paid work is counted…', hi: 'वेतन वाला काम न ढूँढने वाली गृहिणी गिनी जाती है…' },
+                options: [
+                    { en: 'outside the labour force', hi: 'श्रम बल से बाहर' },
+                    { en: 'as unemployed', hi: 'बेरोज़गार' },
+                    { en: 'as a worker', hi: 'कामगार' },
+                    { en: 'as informal labour', hi: 'अनौपचारिक श्रमिक' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'She is neither working for pay nor seeking work.', hi: 'वह न वेतन पर काम कर रही है, न काम ढूँढ रही है।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Out of 1,000 people, 400 are workers. WPR is…', hi: '1,000 लोगों में 400 कामगार हैं। WPR है…' },
+                options: [
+                    { en: '40%', hi: '40%' },
+                    { en: '60%', hi: '60%' },
+                    { en: '4%', hi: '4%' },
+                    { en: '400%', hi: '400%' }
+                ],
+                correctIndex: 0,
+                explain: { en: '400 ÷ 1,000 × 100 = 40%.', hi: '400 ÷ 1,000 × 100 = 40%।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'apply',
+                question: { en: '400 workers and 25 unemployed per 1,000 people. The unemployment rate is about…', hi: 'प्रति 1,000 लोगों में 400 कामगार और 25 बेरोज़गार। बेरोज़गारी दर लगभग है…' },
+                options: [
+                    { en: '5.9%', hi: '5.9%' },
+                    { en: '2.5%', hi: '2.5%' },
+                    { en: '25%', hi: '25%' },
+                    { en: '6.25%', hi: '6.25%' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Labour force = 425; 25 ÷ 425 × 100 ≈ 5.9%.', hi: 'श्रम बल = 425; 25 ÷ 425 × 100 ≈ 5.9%।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'apply',
+                question: { en: 'If 80% of 400 workers are informal, the number of informal workers is…', hi: 'यदि 400 कामगारों में 80% अनौपचारिक हैं, तो अनौपचारिक कामगारों की संख्या है…' },
+                options: [
+                    { en: '320', hi: '320' },
+                    { en: '80', hi: '80' },
+                    { en: '400', hi: '400' },
+                    { en: '20', hi: '20' }
+                ],
+                correctIndex: 0,
+                explain: { en: '80% × 400 = 320.', hi: '80% × 400 = 320।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'The unemployment rate falls when jobless people stop looking for work. Employment has not changed. What happens to the labour force participation rate?', hi: 'जब बेरोज़गार लोग काम ढूँढना छोड़ देते हैं तो बेरोज़गारी दर घटती है। रोज़गार नहीं बदला। श्रम बल सहभागिता दर का क्या होता है?' },
+                options: [
+                    { en: 'It falls', hi: 'वह घटती है' },
+                    { en: 'It rises', hi: 'वह बढ़ती है' },
+                    { en: 'It is unchanged', hi: 'वह नहीं बदलती' },
+                    { en: 'It becomes 100%', hi: 'वह 100% हो जाती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Those people leave the labour force, so the participation rate falls.', hi: 'वे लोग श्रम बल से निकल जाते हैं, इसलिए सहभागिता दर घटती है।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why is the unemployment rate alone a poor measure of job quality?', hi: 'केवल बेरोज़गारी दर रोज़गार की गुणवत्ता का कमज़ोर माप क्यों है?' },
+                options: [
+                    { en: 'It counts informal and insecure jobs as employed', hi: 'यह अनौपचारिक और असुरक्षित रोज़गार को भी नियोजित गिनती है' },
+                    { en: 'It counts everyone as unemployed', hi: 'यह सबको बेरोज़गार गिनती है' },
+                    { en: 'It ignores the labour force', hi: 'यह श्रम बल को अनदेखा करती है' },
+                    { en: 'It includes only formal workers', hi: 'यह केवल औपचारिक कामगारों को गिनती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'A worker in a poor, insecure job still counts as employed.', hi: 'ख़राब, असुरक्षित नौकरी वाला कामगार भी नियोजित गिना जाता है।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'A rise in WPR together with a rising informal share suggests…', hi: 'WPR का बढ़ना और साथ में अनौपचारिक हिस्से का बढ़ना सुझाता है…' },
+                options: [
+                    { en: 'more people working, but in jobs with less security', hi: 'अधिक लोग काम कर रहे हैं, पर कम सुरक्षा वाले रोज़गारों में' },
+                    { en: 'better jobs for everyone', hi: 'सबके लिए बेहतर रोज़गार' },
+                    { en: 'falling population', hi: 'घटती जनसंख्या' },
+                    { en: 'a fall in the labour force', hi: 'श्रम बल में गिरावट' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Quantity of work can rise while its quality falls.', hi: 'काम की मात्रा बढ़ सकती है जबकि उसकी गुणवत्ता गिरे।' },
+                syllabusId: 'XII-B-U7-EMPLOYMENT'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.ur !== 'number') return null;
+                    const correct = Math.round(metrics.ur * 10) / 10;
+                    const options = quizNumericOptions(correct, [metrics.wpr - correct, state.unemp / 10, 4], { round: 1 });
+                    return {
+                        question: { en: `Per 1,000 people there are ${state.emp} workers and ${state.unemp} unemployed people looking for work. What is the unemployment rate (%)?`, hi: `प्रति 1,000 लोगों में ${state.emp} कामगार और ${state.unemp} काम ढूँढ रहे बेरोज़गार हैं। बेरोज़गारी दर (%) क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Labour force = ${state.emp} + ${state.unemp}; rate = ${state.unemp} ÷ ${state.emp + state.unemp} × 100 = ${correct}%.`, hi: `श्रम बल = ${state.emp} + ${state.unemp}; दर = ${state.unemp} ÷ ${state.emp + state.unemp} × 100 = ${correct}%।` }
+                    };
+                }
+            }
+        ]
+    };
+
+    QUIZ_BANK['ied-rural-credit-debt'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'In a debt trap the debt grows because…', hi: 'ऋण-जाल में ऋण इसलिए बढ़ता है क्योंकि…' },
+                options: [
+                    { en: 'the repayment is smaller than the interest', hi: 'भुगतान ब्याज से कम है' },
+                    { en: 'the interest rate is zero', hi: 'ब्याज दर शून्य है' },
+                    { en: 'the loan is large', hi: 'ऋण बड़ा है' },
+                    { en: 'the farmer repays too much', hi: 'किसान बहुत अधिक चुकाता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The unpaid interest is added to the balance.', hi: 'न चुकाया ब्याज शेष में जुड़ जाता है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Next year\'s balance equals…', hi: 'अगले वर्ष का शेष बराबर है…' },
+                options: [
+                    { en: 'balance × (1 + rate) − repayment', hi: 'शेष × (1 + दर) − भुगतान' },
+                    { en: 'balance + repayment', hi: 'शेष + भुगतान' },
+                    { en: 'balance × rate', hi: 'शेष × दर' },
+                    { en: 'repayment ÷ rate', hi: 'भुगतान ÷ दर' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Interest is added and the repayment subtracted.', hi: 'ब्याज जुड़ता है और भुगतान घटता है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Why does access to institutional credit matter to a small farmer?', hi: 'छोटे किसान के लिए संस्थागत ऋण तक पहुँच क्यों मायने रखती है?' },
+                options: [
+                    { en: 'It is cheaper, so debt is easier to repay', hi: 'यह सस्ता है, इसलिए ऋण चुकाना आसान है' },
+                    { en: 'It never has to be repaid', hi: 'इसे कभी चुकाना नहीं पड़ता' },
+                    { en: 'It is free', hi: 'यह मुफ़्त है' },
+                    { en: 'It has no interest ever', hi: 'इसमें कभी ब्याज नहीं लगता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Lower rates leave more of each repayment for the principal.', hi: 'कम दर से हर भुगतान का अधिक भाग मूलधन घटाता है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A moneylender charges 36% on ₹50 thousand. The first-year interest is…', hi: 'साहूकार ₹50 हज़ार पर 36% लेता है। प्रथम वर्ष का ब्याज है…' },
+                options: [
+                    { en: '₹18 thousand', hi: '₹18 हज़ार' },
+                    { en: '₹36 thousand', hi: '₹36 हज़ार' },
+                    { en: '₹1.8 thousand', hi: '₹1.8 हज़ार' },
+                    { en: '₹86 thousand', hi: '₹86 हज़ार' }
+                ],
+                correctIndex: 0,
+                explain: { en: '36% × 50 = 18.', hi: '36% × 50 = 18।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'apply',
+                question: { en: 'With 36% interest, ₹50 thousand loan and ₹12 thousand repaid in the year, the balance after one year is…', hi: '36% ब्याज, ₹50 हज़ार ऋण और वर्ष में ₹12 हज़ार भुगतान पर, एक वर्ष बाद शेष है…' },
+                options: [
+                    { en: '₹56 thousand', hi: '₹56 हज़ार' },
+                    { en: '₹38 thousand', hi: '₹38 हज़ार' },
+                    { en: '₹68 thousand', hi: '₹68 हज़ार' },
+                    { en: '₹50 thousand', hi: '₹50 हज़ार' }
+                ],
+                correctIndex: 0,
+                explain: { en: '50 × 1.36 − 12 = 56.', hi: '50 × 1.36 − 12 = 56।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'apply',
+                question: { en: 'At 7% on ₹50 thousand with ₹12 thousand repaid, the balance after one year is…', hi: '₹50 हज़ार पर 7% और ₹12 हज़ार भुगतान पर एक वर्ष बाद शेष है…' },
+                options: [
+                    { en: '₹41.5 thousand', hi: '₹41.5 हज़ार' },
+                    { en: '₹38 thousand', hi: '₹38 हज़ार' },
+                    { en: '₹53.5 thousand', hi: '₹53.5 हज़ार' },
+                    { en: '₹44 thousand', hi: '₹44 हज़ार' }
+                ],
+                correctIndex: 0,
+                explain: { en: '50 × 1.07 − 12 = 41.5.', hi: '50 × 1.07 − 12 = 41.5।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'apply',
+                question: { en: 'What repayment is needed just to stop a ₹50 thousand loan at 36% from growing?', hi: '₹50 हज़ार के 36% ऋण को बढ़ने से रोकने के लिए कम से कम कितना भुगतान चाहिए?' },
+                options: [
+                    { en: '₹18 thousand', hi: '₹18 हज़ार' },
+                    { en: '₹12 thousand', hi: '₹12 हज़ार' },
+                    { en: '₹36 thousand', hi: '₹36 हज़ार' },
+                    { en: '₹50 thousand', hi: '₹50 हज़ार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Repayment must equal the interest: 36% × 50 = 18.', hi: 'भुगतान ब्याज के बराबर होना चाहिए: 36% × 50 = 18।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Same loan and repayment, but the rate is lower. Which statement is true?', hi: 'ऋण और भुगतान वही, पर दर कम। कौन-सा कथन सत्य है?' },
+                options: [
+                    { en: 'The debt is repaid sooner', hi: 'ऋण जल्दी चुकता होता है' },
+                    { en: 'The debt is repaid later', hi: 'ऋण देर से चुकता होता है' },
+                    { en: 'The debt grows faster', hi: 'ऋण तेज़ बढ़ता है' },
+                    { en: 'Nothing changes', hi: 'कुछ नहीं बदलता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Less of each payment goes to interest.', hi: 'हर भुगतान का कम भाग ब्याज में जाता है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Which measure would help a farmer escape a moneylender\'s debt trap?', hi: 'साहूकार के ऋण-जाल से निकलने में किसान की कौन-सा उपाय मदद करेगा?' },
+                options: [
+                    { en: 'Cheaper institutional credit and better prices for his crop', hi: 'सस्ता संस्थागत ऋण और फ़सल का बेहतर दाम' },
+                    { en: 'A higher moneylender rate', hi: 'साहूकार की ऊँची दर' },
+                    { en: 'Selling immediately after harvest at a low price', hi: 'कटाई के तुरंत बाद कम दाम पर बेचना' },
+                    { en: 'Borrowing more from the moneylender', hi: 'साहूकार से और उधार लेना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Lower borrowing cost and higher income both help.', hi: 'कम उधार-लागत और ऊँची आय दोनों मदद करती हैं।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why do borrowers often turn to moneylenders even when institutional credit exists?', hi: 'संस्थागत ऋण होने पर भी उधार लेने वाले प्रायः साहूकार के पास क्यों जाते हैं?' },
+                options: [
+                    { en: 'Easy access and no paperwork, though at a very high cost', hi: 'आसान पहुँच और कागज़ी कार्रवाई नहीं, यद्यपि बहुत ऊँची लागत पर' },
+                    { en: 'Moneylenders charge less', hi: 'साहूकार कम लेते हैं' },
+                    { en: 'Institutions are illegal', hi: 'संस्थाएँ अवैध हैं' },
+                    { en: 'Banks never lend', hi: 'बैंक कभी उधार नहीं देते' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Reach and awareness of institutional credit remain uneven.', hi: 'संस्थागत ऋण की पहुँच और जागरूकता असमान है।' },
+                syllabusId: 'XII-B-U7-RURAL'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.interestM !== 'number') return null;
+                    const correct = Math.round(metrics.interestM * 10) / 10;
+                    const options = quizNumericOptions(correct, [metrics.interestF - correct, 10, -correct / 2], { round: 1 });
+                    return {
+                        question: { en: `A moneylender charges ${state.mrate}% a year on a loan of ₹${state.loan} thousand. What is the first-year interest (₹ thousand)?`, hi: `साहूकार ₹${state.loan} हज़ार के ऋण पर ${state.mrate}% वार्षिक लेता है। प्रथम वर्ष का ब्याज (₹ हज़ार) क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `${state.mrate}% × ${state.loan} = ${correct}.`, hi: `${state.mrate}% × ${state.loan} = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
+
+    QUIZ_BANK['ied-resource-sustainability'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'The carrying capacity of a resource is…', hi: 'किसी संसाधन की वहन-क्षमता है…' },
+                options: [
+                    { en: 'the largest stock the environment can maintain', hi: 'पर्यावरण जो सबसे बड़ा भंडार बनाए रख सके' },
+                    { en: 'the amount harvested each year', hi: 'हर वर्ष की कटाई' },
+                    { en: 'the growth rate', hi: 'वृद्धि दर' },
+                    { en: 'zero stock', hi: 'शून्य भंडार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'At that level natural growth stops.', hi: 'उस स्तर पर प्राकृतिक वृद्धि रुक जाती है।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'remember',
+                question: { en: 'The maximum sustainable harvest in this model is…', hi: 'इस मॉडल में अधिकतम टिकाऊ कटाई है…' },
+                options: [
+                    { en: 'r × K ÷ 4', hi: 'r × K ÷ 4' },
+                    { en: 'r × K', hi: 'r × K' },
+                    { en: 'K ÷ r', hi: 'K ÷ r' },
+                    { en: 'r + K', hi: 'r + K' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Growth r·S(1 − S/K) is largest at S = K/2, giving rK/4.', hi: 'वृद्धि r·S(1 − S/K) S = K/2 पर सबसे अधिक है, जो rK/4 देती है।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A harvest below the maximum sustainable harvest…', hi: 'अधिकतम टिकाऊ कटाई से कम कटाई…' },
+                options: [
+                    { en: 'lets the stock settle at a steady level', hi: 'भंडार को स्थिर स्तर पर टिकने देती है' },
+                    { en: 'always exhausts the stock', hi: 'भंडार को सदा समाप्त कर देती है' },
+                    { en: 'makes the stock grow forever', hi: 'भंडार को सदा बढ़ाती है' },
+                    { en: 'has no effect', hi: 'कोई प्रभाव नहीं डालती' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Regrowth can match the harvest.', hi: 'पुनर्वृद्धि कटाई के बराबर हो सकती है।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A harvest above the maximum sustainable harvest…', hi: 'अधिकतम टिकाऊ कटाई से अधिक कटाई…' },
+                options: [
+                    { en: 'cannot be kept up; the stock keeps falling', hi: 'बनाए नहीं रखी जा सकती; भंडार घटता रहता है' },
+                    { en: 'is always safe', hi: 'सदा सुरक्षित है' },
+                    { en: 'raises regrowth', hi: 'पुनर्वृद्धि बढ़ाती है' },
+                    { en: 'is required for growth', hi: 'वृद्धि के लिए आवश्यक है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Regrowth can never match it.', hi: 'पुनर्वृद्धि कभी उसके बराबर नहीं हो सकती।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'apply',
+                question: { en: 'r = 20% and K = 100. The maximum sustainable harvest is…', hi: 'r = 20% और K = 100। अधिकतम टिकाऊ कटाई है…' },
+                options: [
+                    { en: '5', hi: '5' },
+                    { en: '20', hi: '20' },
+                    { en: '10', hi: '10' },
+                    { en: '25', hi: '25' }
+                ],
+                correctIndex: 0,
+                explain: { en: '0.2 × 100 ÷ 4 = 5.', hi: '0.2 × 100 ÷ 4 = 5।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'apply',
+                question: { en: 'r = 40% and K = 100. The maximum sustainable harvest is…', hi: 'r = 40% और K = 100। अधिकतम टिकाऊ कटाई है…' },
+                options: [
+                    { en: '10', hi: '10' },
+                    { en: '40', hi: '40' },
+                    { en: '20', hi: '20' },
+                    { en: '25', hi: '25' }
+                ],
+                correctIndex: 0,
+                explain: { en: '0.4 × 100 ÷ 4 = 10.', hi: '0.4 × 100 ÷ 4 = 10।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'apply',
+                question: { en: 'With r = 20%, a harvest of 7 a year is…', hi: 'r = 20% पर 7 प्रति वर्ष की कटाई…' },
+                options: [
+                    { en: 'above the sustainable limit', hi: 'टिकाऊ सीमा से ऊपर है' },
+                    { en: 'below the sustainable limit', hi: 'टिकाऊ सीमा से नीचे है' },
+                    { en: 'exactly sustainable', hi: 'ठीक टिकाऊ है' },
+                    { en: 'impossible', hi: 'असंभव है' }
+                ],
+                correctIndex: 0,
+                explain: { en: '7 > 5.', hi: '7 > 5।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'A resource that regrows quickly can support a larger sustainable harvest because…', hi: 'तेज़ी से पुनः बढ़ने वाला संसाधन बड़ी टिकाऊ कटाई सह सकता है क्योंकि…' },
+                options: [
+                    { en: 'the maximum sustainable harvest rises with r', hi: 'अधिकतम टिकाऊ कटाई r के साथ बढ़ती है' },
+                    { en: 'it never needs regrowth', hi: 'उसे पुनर्वृद्धि की कभी ज़रूरत नहीं' },
+                    { en: 'its carrying capacity is zero', hi: 'उसकी वहन-क्षमता शून्य है' },
+                    { en: 'harvest has no effect', hi: 'कटाई का कोई प्रभाव नहीं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'MSY = rK/4.', hi: 'MSY = rK/4।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why can a harvest slightly above the sustainable limit look safe for years?', hi: 'सतत सीमा से थोड़ी ऊपर कटाई वर्षों तक सुरक्षित क्यों दिख सकती है?' },
+                options: [
+                    { en: 'The large initial stock hides the slow decline until it collapses', hi: 'बड़ा प्रारंभिक भंडार धीमी गिरावट को तब तक छिपाता है जब तक वह ढह न जाए' },
+                    { en: 'Because the stock is rising', hi: 'क्योंकि भंडार बढ़ रहा है' },
+                    { en: 'Because growth is infinite', hi: 'क्योंकि वृद्धि अनंत है' },
+                    { en: 'Because harvest is free', hi: 'क्योंकि कटाई मुफ़्त है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Depletion is gradual at first, then fast.', hi: 'क्षय पहले धीमा, फिर तेज़ होता है।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'This simple model connects to the idea of sustainable development because it shows…', hi: 'यह सरल मॉडल सतत विकास के विचार से इसलिए जुड़ता है क्योंकि यह दिखाता है…' },
+                options: [
+                    { en: 'that use today must stay within regrowth to leave a resource for the future', hi: 'कि आज का उपयोग पुनर्वृद्धि के भीतर रहना चाहिए ताकि भविष्य के लिए संसाधन बचे' },
+                    { en: 'that resources are infinite', hi: 'कि संसाधन अनंत हैं' },
+                    { en: 'that harvest has no cost', hi: 'कि कटाई की कोई लागत नहीं' },
+                    { en: 'that growth is always negative', hi: 'कि वृद्धि सदा ऋणात्मक है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Staying within the sustainable limit leaves the stock for future generations.', hi: 'टिकाऊ सीमा के भीतर रहना भावी पीढ़ियों के लिए भंडार छोड़ता है।' },
+                syllabusId: 'XII-B-U7-SUSTAINABLE'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.msy !== 'number') return null;
+                    const correct = Math.round(metrics.msy * 10) / 10;
+                    const options = quizNumericOptions(correct, [correct, -correct / 2 || 1, 10], { round: 1 });
+                    return {
+                        question: { en: `A resource has a natural growth rate of ${state.r}% a year and a carrying capacity of 100. What is the maximum sustainable harvest per year?`, hi: `एक संसाधन की प्राकृतिक वृद्धि दर ${state.r}% वार्षिक और वहन-क्षमता 100 है। अधिकतम टिकाऊ वार्षिक कटाई क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `r × K ÷ 4 = ${state.r / 100} × 100 ÷ 4 = ${correct}.`, hi: `r × K ÷ 4 = ${state.r / 100} × 100 ÷ 4 = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
 }

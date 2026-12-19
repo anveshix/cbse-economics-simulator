@@ -465,5 +465,283 @@ if (typeof SIMS !== 'undefined') {
                 check(state, metrics) { return !!metrics && metrics.taxOld - metrics.taxGst > 50; }
             }
         }
+        ,{
+            id: 'ied-human-capital-concepts',
+            module: 'india',
+            title: 'Human Capital Formation: Meaning, Sources and Role',
+            desc: 'Cards on what human capital is, how it differs from physical capital, its sources (education, health, training, migration, information), brain drain and the education sector.',
+            class: 'XII', part: 'B', unit: 7, unitTitle: 'Current Challenges facing Indian Economy', topicLabel: 'Human Capital: Sources & Role',
+            syllabusIds: ['XII-B-U7-HUMAN-CAPITAL'],
+            mode: 'explorer',
+            concept: '<p><b>Human capital</b> is the stock of skills, knowledge and health embodied in people that raises their productivity. Unlike <b>physical capital</b> (machines, buildings) it cannot be separated from its owner. People become a resource through investment in <b>education</b>, <b>health</b>, <b>on-the-job training</b>, <b>migration</b> and <b>information</b>. Human capital raises growth by lifting labour productivity and allowing new technology to be used. The <b>education sector</b> in India has expanded greatly since Independence, though gaps in quality and access remain, and <b>brain drain</b> can take skills abroad.</p>',
+            formulas: ['Sources: education, health, on-the-job training, migration, information', 'Human capital is embodied in people; physical capital is not'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'Human capital is…', options: ['The skills, knowledge and health embodied in people that raise their productivity', 'Machinery and buildings used in production', 'Money held by households'], correctIndex: 0, explain: 'People become a resource when investment raises their productive ability.' },
+                    { prompt: 'Human capital differs from physical capital because it…', options: ['Is embodied in people and cannot be separated from the person', 'Is made of machines', 'Can be sold separately from its owner'], correctIndex: 0, explain: 'Skills travel with the person, unlike a machine.' },
+                    { prompt: 'Which is a source of human capital formation?', options: ['Spending on education', 'Spending on luxury cars', 'Hoarding gold'], correctIndex: 0, explain: 'Education builds knowledge and skills.' },
+                    { prompt: 'Spending on health raises human capital by…', options: ['Increasing workers\' efficiency and productive years', 'Reducing the population', 'Reducing demand'], correctIndex: 0, explain: 'Healthier people work better and longer.' },
+                    { prompt: 'On-the-job training raises human capital by…', options: ['Adding job-specific skills', 'Reducing the workforce', 'Raising rents'], correctIndex: 0, explain: 'Training builds skills while working.' },
+                    { prompt: 'A person moves from a village to a city to earn more. Which source of human capital formation is this?', options: ['Migration', 'Education', 'Health'], correctIndex: 0, explain: 'Migration costs are an investment for higher earnings.' },
+                    { prompt: 'Spending on finding out about jobs, wages and courses is…', options: ['Investment in information', 'Investment in health', 'Investment in migration'], correctIndex: 0, explain: 'Better information helps people use their skills well.' },
+                    { prompt: 'Brain drain means…', options: ['Emigration of highly skilled people to other countries', 'Arrival of unskilled workers', 'A rise in student numbers'], correctIndex: 0, explain: 'The home country loses the skills it paid to build.' },
+                    { prompt: 'Human capital formation raises growth mainly by…', options: ['Raising labour productivity and enabling new technology to be used', 'Lowering savings', 'Cutting the workforce'], correctIndex: 0, explain: 'Skilled workers produce more and adopt technology.' },
+                    { prompt: 'Education can be both consumption and investment because it…', options: ['Gives satisfaction now and raises earning capacity later', 'Never raises earnings', 'Is only a cost'], correctIndex: 0, explain: 'Both benefits arise from the same spending.' },
+                    { prompt: 'The two most emphasised sources of human capital are…', options: ['Education and health', 'Gold and land', 'Transport and storage'], correctIndex: 0, explain: 'They raise skills and the capacity to work.' },
+                    { prompt: 'The Right to Education Act (2009) provides…', options: ['Free and compulsory elementary education for children aged 6–14', 'Free college education for all', 'The closing of private schools'], correctIndex: 0, explain: 'It made elementary education a legal right.' },
+                    { prompt: 'The growth of India\'s education sector since Independence has been marked by…', options: ['A large expansion in schools, colleges and enrolment, with gaps in quality and access remaining', 'No change in enrolment', 'Closure of universities'], correctIndex: 0, explain: 'Quantity grew faster than quality in many places.' }
+            ] },
+            practice: [
+                { prompt: 'Why is spending on a child\'s education called an investment and not only consumption?', hint: 'It gives satisfaction now and raises the child\'s productivity and earnings later.' }
+            ]
+        }
+        ,{
+            id: 'ied-employment-types',
+            module: 'india',
+            title: 'Employment: Formal and Informal Work, Problems and Policies',
+            desc: 'Classify workers (self-employed, regular salaried, casual), formal vs informal, and test yourself on WPR, unemployment, jobless growth and employment policy.',
+            class: 'XII', part: 'B', unit: 7, unitTitle: 'Current Challenges facing Indian Economy', topicLabel: 'Employment: Types, Problems & Policies',
+            syllabusIds: ['XII-B-U7-EMPLOYMENT'],
+            mode: 'explorer',
+            concept: '<p>Workers are <b>self-employed</b>, <b>regular salaried employees</b> or <b>casual wage labourers</b>. The <b>formal (organised) sector</b> has registered firms, regular pay and legal and social protection; the <b>informal sector</b> does not. Most Indian workers are informal. Problems include <b>jobless growth</b>, <b>casualisation</b> and <b>disguised unemployment</b> in agriculture. Policy responses include public works guaranteeing wage work and <b>skill development</b> to raise employability. The <b>workforce participation rate</b> is workers as a percentage of the population; the <b>unemployment rate</b> is the unemployed as a percentage of the labour force.</p>',
+            formulas: ['WPR = Workers ÷ Population × 100', 'Unemployment rate = Unemployed ÷ Labour force × 100', 'Labour force = Employed + Unemployed'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'A worker in a registered firm with a regular wage and social security is in the…', options: ['Formal sector', 'Informal sector'], correctIndex: 0, explain: 'Formal work has registration, regular pay and protection.' },
+                    { prompt: 'A street vendor with no social security is in the…', options: ['Formal sector', 'Informal sector'], correctIndex: 1, explain: 'Informal workers lack job security and legal protection.' },
+                    { prompt: 'A construction labourer hired by the day is a…', options: ['Casual wage labourer', 'Regular salaried employee', 'Self-employed'], correctIndex: 0, explain: 'Casual workers are hired for short periods.' },
+                    { prompt: 'A farmer cultivating his own land is…', options: ['Regular salaried employee', 'Casual wage labourer', 'Self-employed'], correctIndex: 2, explain: 'Self-employed people run their own enterprise.' },
+                    { prompt: 'A teacher in a government school paid a monthly salary is a…', options: ['Regular salaried employee', 'Casual wage labourer', 'Self-employed'], correctIndex: 0, explain: 'Regular salaried work has a fixed wage and continuity.' },
+                    { prompt: 'The workforce participation rate (WPR) is…', options: ['Workers as a percentage of the population', 'Workers as a percentage of the labour force', 'Unemployed as a percentage of the labour force'], correctIndex: 0, explain: 'WPR = workers ÷ population × 100.' },
+                    { prompt: 'The unemployment rate is…', options: ['Unemployed as a percentage of the labour force', 'Unemployed as a percentage of the population'], correctIndex: 0, explain: 'The labour force is employed plus unemployed.' },
+                    { prompt: 'A full-time student who is not looking for work is…', options: ['Outside the labour force', 'Unemployed', 'Employed'], correctIndex: 0, explain: 'Only those working or seeking work are in the labour force.' },
+                    { prompt: 'Jobless growth means…', options: ['Output grows without a matching rise in employment', 'Employment grows faster than output', 'Output falls'], correctIndex: 0, explain: 'Growth does not automatically create jobs.' },
+                    { prompt: 'Casualisation of the workforce means…', options: ['A shift from regular salaried jobs to casual wage work', 'More regular jobs', 'Only more self-employment'], correctIndex: 0, explain: 'Job quality can fall even when jobs exist.' },
+                    { prompt: 'Most Indian workers being in the informal sector means…', options: ['Many lack job security, social security and legal protection', 'Most receive pensions', 'All work in registered firms'], correctIndex: 0, explain: 'Informality is a quality-of-work problem.' },
+                    { prompt: 'Disguised unemployment means…', options: ['More people work on a task than needed, so removing some would not reduce output', 'Workers are paid nothing', 'Unemployed workers are clearly visible'], correctIndex: 0, explain: 'It is common in over-crowded agriculture.' },
+                    { prompt: 'An example of a rural employment policy is…', options: ['A scheme guaranteeing days of wage work to rural households (MGNREGA)', 'A ban on farm work', 'A tax on farming'], correctIndex: 0, explain: 'The state can create work directly.' },
+                    { prompt: 'Skill development programmes aim to…', options: ['Raise the employability of the workforce', 'Reduce education', 'Raise prices'], correctIndex: 0, explain: 'Skills match workers to available jobs.' }
+            ] },
+            practice: [
+                { prompt: 'Why can employment rise while the quality of jobs falls?', hint: 'If the new jobs are casual or informal, more people work but with less security and protection.' }
+            ]
+        }
+        ,{
+            id: 'ied-rural-levers',
+            module: 'india',
+            title: 'Rural Development Levers: Credit, Marketing, Cooperatives, Diversification, Organic Farming',
+            desc: 'Match each rural problem to the lever that addresses it — informal vs institutional credit, regulated markets, cooperatives, allied activities and organic farming.',
+            class: 'XII', part: 'B', unit: 7, unitTitle: 'Current Challenges facing Indian Economy', topicLabel: 'Rural Development: Levers Compared',
+            syllabusIds: ['XII-B-U7-RURAL'],
+            mode: 'explorer',
+            concept: '<p>Rural development needs several levers at once. <b>Credit</b>: institutional sources (cooperatives, regional rural banks, NABARD, self-help groups) are cheaper and safer than moneylenders. <b>Marketing</b>: regulated markets, storage and a minimum support price protect farmers from distress sales. <b>Cooperatives</b> pool resources for bargaining power (dairy cooperatives are the flagship). <b>Diversification</b> moves resources into allied and non-farm activities to spread risk and absorb surplus labour. <b>Organic farming</b> avoids chemical inputs, protects the environment and can earn a premium, but yields may dip during transition.</p>',
+            formulas: ['Credit → cheaper institutional loans; Marketing → fair prices; Cooperatives → bargaining power', 'Diversification → spread risk; Organic farming → sustainable method'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'A farmer borrows from a village moneylender at a very high interest rate. This is…', options: ['Informal (non-institutional) credit', 'Institutional credit'], correctIndex: 0, explain: 'Moneylenders are the main informal source.' },
+                    { prompt: 'Regional Rural Banks and NABARD are sources of…', options: ['Institutional rural credit', 'Moneylender credit'], correctIndex: 0, explain: 'Formal institutions lend at regulated, lower rates.' },
+                    { prompt: 'Self-help groups (SHGs) are…', options: ['Small groups of poor people, often women, who pool savings and lend to members', 'Large commercial banks', 'Government departments'], correctIndex: 0, explain: 'SHGs bring small loans within reach.' },
+                    { prompt: 'Regulated markets (mandis) aim to…', options: ['Ensure fair, transparent prices and curb exploitation by traders', 'Ban sales of crops', 'Raise middlemen\'s margins'], correctIndex: 0, explain: 'Regulation improves the farmer\'s bargaining position.' },
+                    { prompt: 'Lack of storage forces many farmers to…', options: ['Sell immediately after harvest at low prices', 'Hold the crop until prices rise', 'Export directly'], correctIndex: 0, explain: 'Distress sales depress farm incomes.' },
+                    { prompt: 'A cooperative is…', options: ['A voluntary association where members pool resources for a common benefit', 'A government department', 'A private monopoly'], correctIndex: 0, explain: 'Collective action gives small producers bargaining power.' },
+                    { prompt: 'Operation Flood is associated with…', options: ['Dairy cooperatives (AMUL)', 'Flood relief', 'Fisheries'], correctIndex: 0, explain: 'It is the flagship cooperative success story.' },
+                    { prompt: 'Agricultural diversification means…', options: ['Moving some resources into allied and non-farm activities, away from dependence on crops alone', 'Growing only one crop', 'Abandoning farming completely'], correctIndex: 0, explain: 'It spreads risk and raises income.' },
+                    { prompt: 'Which is an allied activity?', options: ['Animal husbandry', 'A textile mill', 'Software services'], correctIndex: 0, explain: 'Dairy, poultry and fisheries are allied activities.' },
+                    { prompt: 'Non-farm activities help reduce rural poverty by…', options: ['Giving alternative income and absorbing surplus farm labour', 'Raising crop prices', 'Banning migration'], correctIndex: 0, explain: 'They relieve pressure on agriculture.' },
+                    { prompt: 'Organic farming avoids…', options: ['Synthetic chemical fertilisers and pesticides', 'All inputs', 'Water'], correctIndex: 0, explain: 'It relies on natural inputs.' },
+                    { prompt: 'A challenge for organic farmers is…', options: ['Lower yields in the transition period and the cost of certification', 'Excessive profit', 'No possible market'], correctIndex: 0, explain: 'Benefits take time to arrive.' },
+                    { prompt: 'A Minimum Support Price helps farmers by…', options: ['Guaranteeing a floor price for specified crops', 'Fixing a maximum price', 'Banning sales'], correctIndex: 0, explain: 'It is a price floor.' }
+            ] },
+            practice: [
+                { prompt: 'Which lever best helps a dairy farmer with one cow get a fair price for milk?', hint: 'A dairy cooperative: pooled collection and processing give small producers bargaining power.' }
+            ]
+        }
+        ,{
+            id: 'ied-sustainability-concepts',
+            module: 'india',
+            title: 'Sustainable Development: Resources, Environment and Global Warming',
+            desc: 'Cards on the meaning of sustainable development, renewable and non-renewable resources, environmental costs, global warming and strategies.',
+            class: 'XII', part: 'B', unit: 7, unitTitle: 'Current Challenges facing Indian Economy', topicLabel: 'Sustainable Development: Concepts',
+            syllabusIds: ['XII-B-U7-SUSTAINABLE'],
+            mode: 'explorer',
+            concept: '<p><b>Sustainable development</b> meets the needs of the present without compromising the ability of future generations to meet theirs. Growth uses <b>renewable</b> resources (solar energy, forests within regrowth limits) and <b>non-renewable</b> ones (coal, petroleum). Pressure on resources shows up as groundwater depletion and deforestation; pressure on the environment as air, water and waste pollution — often a <b>negative externality</b>. <b>Global warming</b>, driven by greenhouse gases from fossil fuels, brings rising seas and extreme weather and cannot be solved by one country alone. Strategies include renewable energy, cleaner fuels and organic farming.</p>',
+            formulas: ['Sustainable: use resources no faster than they regenerate', 'Renewable: solar, wind; Non-renewable: coal, petroleum'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'Sustainable development meets the needs of the present generation…', options: ['Without compromising the ability of future generations to meet theirs', 'By using up all resources quickly', 'Only in rich countries'], correctIndex: 0, explain: 'This is the core definition.' },
+                    { prompt: 'Which is a renewable resource?', options: ['Solar energy', 'Coal', 'Petroleum'], correctIndex: 0, explain: 'Solar energy is replenished continuously.' },
+                    { prompt: 'Which is a non-renewable resource?', options: ['Solar energy', 'Coal', 'Wind'], correctIndex: 1, explain: 'Coal takes millions of years to form.' },
+                    { prompt: 'Excessive irrigation can lead to…', options: ['Groundwater depletion', 'More rainfall', 'Larger forests'], correctIndex: 0, explain: 'Water is withdrawn faster than it is recharged.' },
+                    { prompt: 'A cost of industrial growth that market prices often ignore is…', options: ['Pollution borne by others (a negative externality)', 'Higher wages', 'Lower taxes'], correctIndex: 0, explain: 'Those harmed are often not those who gain.' },
+                    { prompt: 'Global warming is mainly driven by…', options: ['Rising greenhouse-gas concentrations from burning fossil fuels', 'Declining population', 'Cooler oceans'], correctIndex: 0, explain: 'Burning fossil fuels adds heat-trapping gases.' },
+                    { prompt: 'A consequence of global warming is…', options: ['Rising sea levels and more extreme weather', 'Falling sea levels', 'Fewer storms'], correctIndex: 0, explain: 'Heat changes ice cover and weather patterns.' },
+                    { prompt: 'Switching from coal to solar power helps sustainability because…', options: ['It reduces fossil-fuel depletion and emissions', 'It increases pollution', 'It ends all energy use'], correctIndex: 0, explain: 'It addresses depletion and warming together.' },
+                    { prompt: 'Why can one country not solve global warming alone?', options: ['Emissions anywhere affect the whole atmosphere', 'It is a purely local problem', 'It is not real'], correctIndex: 0, explain: 'The atmosphere is a shared resource.' },
+                    { prompt: 'Using a renewable resource faster than it regenerates leads to…', options: ['A falling stock and eventually depletion', 'A rising stock', 'No change'], correctIndex: 0, explain: 'Stock falls whenever harvest exceeds growth.' },
+                    { prompt: 'Organic farming and cleaner cooking fuels (LPG/CNG) are examples of…', options: ['Strategies for sustainable development', 'Causes of deforestation', 'Non-economic activities'], correctIndex: 0, explain: 'They reduce pressure on resources and the environment.' },
+                    { prompt: 'Rapid urban growth worsens environmental pressure through…', options: ['Waste and pollution that outpace disposal capacity', 'Fewer vehicles', 'Lower water demand'], correctIndex: 0, explain: 'Cities concentrate waste and emissions.' }
+            ] },
+            practice: [
+                { prompt: 'Why is pollution called a negative externality of growth?', hint: 'Its cost falls on people who did not take part in the activity and is not in the market price.' }
+            ]
+        }
+        ,{
+            id: 'ied-wpr-labour',
+            module: 'india',
+            title: 'Workforce Participation, Unemployment and Informal Work',
+            desc: 'Split 1,000 people into formal workers, informal workers, unemployed and outside the labour force — and read WPR, the labour force participation rate and the unemployment rate.',
+            class: 'XII', part: 'B', unit: 7, unitTitle: 'Current Challenges facing Indian Economy', topicLabel: 'Workforce Participation Rate & Informal Work',
+            syllabusIds: ['XII-B-U7-EMPLOYMENT'],
+            mode: 'simulator',
+            metricLabels: { wpr: 'Workforce participation rate (%)', lfpr: 'Labour force participation rate (%)', ur: 'Unemployment rate (%)', informalW: 'Informal workers (per 1,000 people)' },
+            concept: '<p>Take a population of 1,000 people. The <b>workforce participation rate (WPR)</b> is the number of <b>workers</b> as a percentage of the population. The <b>labour force</b> is workers plus the <b>unemployed</b> (people without work who are looking for it); everyone else is <b>outside the labour force</b> (students, homemakers, the retired). The <b>unemployment rate</b> divides the unemployed by the labour force, not by the population — so it can fall because people stop looking, even when no jobs are created. Workers are further split into <b>formal</b> and <b>informal</b>.</p>',
+            formulas: ['WPR = Workers ÷ Population × 100', 'Labour force = Workers + Unemployed', 'Labour force participation rate = Labour force ÷ Population × 100', 'Unemployment rate = Unemployed ÷ Labour force × 100'],
+            controls: [
+                { id: 'emp', label: 'Workers (per 1,000 people)', min: 200, max: 600, step: 10, value: 400, unit: '' },
+                { id: 'unemp', label: 'Unemployed — looking for work (per 1,000 people)', min: 0, max: 100, step: 5, value: 25, unit: '' },
+                { id: 'inf', label: 'Share of workers in the informal sector (%)', min: 10, max: 95, step: 5, value: 80, unit: '%' }
+            ],
+            compute(v) {
+                const lf = v.emp + v.unemp;
+                const wpr = v.emp / 10, lfpr = lf / 10;
+                const ur = lf > 0 ? v.unemp / lf * 100 : 0;
+                const informalW = v.emp * v.inf / 100, formalW = v.emp - informalW;
+                const outside = 1000 - lf;
+                return {
+                    traces: [
+                        { type: 'bar', x: ['Per 1,000 people'], y: [formalW], name: 'Formal workers', marker: { color: '#2563eb' } },
+                        { type: 'bar', x: ['Per 1,000 people'], y: [informalW], name: 'Informal workers', marker: { color: '#f59e0b' } },
+                        { type: 'bar', x: ['Per 1,000 people'], y: [v.unemp], name: 'Unemployed', marker: { color: '#ef4444' } },
+                        { type: 'bar', x: ['Per 1,000 people'], y: [outside], name: 'Outside the labour force', marker: { color: '#94a3b8' } }
+                    ],
+                    layout: { barmode: 'stack', xaxis: { title: '' }, yaxis: { title: 'People per 1,000', range: [0, 1000] } },
+                    metrics: { wpr, lfpr, ur, informalW },
+                    readings: `<div class="reading-row"><span>Workforce participation rate (WPR)</span><b>${fmt(wpr, 1)}%</b></div>
+                               <div class="reading-row"><span>Labour force participation rate</span><b>${fmt(lfpr, 1)}%</b></div>
+                               <div class="reading-row"><span>Unemployment rate</span><b>${fmt(ur, 1)}%</b></div>
+                               <div class="reading-row"><span>Formal workers</span><b>${fmt(formalW, 0)}</b></div>
+                               <div class="reading-row"><span>Informal workers</span><b>${fmt(informalW, 0)}</b></div>
+                               <div class="reading-row"><span>Outside the labour force</span><b>${fmt(outside, 0)}</b></div>
+                               <div class="reading-row insight-row">💡 ${v.inf >= 50 ? 'Most workers are informal: they work, but without job security or social protection — the unemployment rate does not show this.' : 'Most workers are formal, with regular pay and protection.'}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'With the defaults, calculate WPR and the unemployment rate by hand and check the readings.', hint: 'WPR = 400 ÷ 1,000 = 40%. Labour force = 425; unemployment rate = 25 ÷ 425 ≈ 5.9%.' },
+                { prompt: 'Lower the number of unemployed to 0 without changing workers. What happens to the labour force participation rate and WPR?', hint: 'LFPR falls (from 42.5% to 40%) while WPR is unchanged — fewer people are counted as looking for work, but no one found a job.' },
+                { prompt: 'Raise the informal share to 95%. Which of the three rates changes?', hint: 'None — the three rates ignore job quality. The informal share shows quality, which is why the unemployment rate alone is not enough.' }
+            ],
+            challenge: {
+                prompt: 'Make the unemployment rate lower than 3% while keeping the workforce participation rate below 40%.',
+                check(state, metrics) { return !!metrics && metrics.ur < 3 && metrics.wpr < 40; }
+            }
+        }
+        ,{
+            id: 'ied-rural-credit-debt',
+            module: 'india',
+            title: 'Rural Credit: Moneylender Versus Institutional Loan',
+            desc: 'Borrow the same amount from a moneylender and from a formal lender, repay the same each year, and see which debt shrinks and which becomes a trap.',
+            class: 'XII', part: 'B', unit: 7, unitTitle: 'Current Challenges facing Indian Economy', topicLabel: 'Rural Credit: Debt Trap',
+            syllabusIds: ['XII-B-U7-RURAL'],
+            mode: 'simulator',
+            metricLabels: { debtM: 'Debt to moneylender after 10 years', debtF: 'Debt to formal lender after 10 years', interestM: 'First-year interest, moneylender', interestF: 'First-year interest, formal lender' },
+            concept: '<p>A farmer needs a loan for seeds and equipment. Each year the unpaid balance grows by the interest rate and falls by what is repaid: <b>next balance = balance × (1 + rate) − repayment</b>. If the repayment is smaller than the interest, the debt <b>grows</b> even though the farmer keeps paying — a <b>debt trap</b>. Moneylenders charge far higher rates than institutional lenders (cooperatives, regional rural banks, NABARD-backed schemes), which is why access to institutional credit matters. Rates here are illustrative.</p>',
+            formulas: ['Interest in a year = Rate × Balance', 'Next balance = Balance × (1 + Rate) − Repayment', 'Debt trap when Repayment < Interest'],
+            controls: [
+                { id: 'loan', label: 'Loan taken (₹ thousand)', min: 20, max: 150, step: 10, value: 50, unit: '' },
+                { id: 'mrate', label: 'Moneylender interest rate (% a year)', min: 24, max: 48, step: 2, value: 36, unit: '%' },
+                { id: 'frate', label: 'Institutional interest rate (% a year)', min: 4, max: 12, step: 1, value: 7, unit: '%' },
+                { id: 'pay', label: 'Repayment each year (₹ thousand)', min: 5, max: 60, step: 1, value: 12, unit: '' }
+            ],
+            compute(v) {
+                const path = (rate) => {
+                    const r = rate / 100, b = [v.loan];
+                    let cleared = 0;
+                    for (let t = 1; t <= 10; t++) {
+                        const prev = b[t - 1];
+                        if (prev <= 0) { b.push(0); continue; }
+                        const next = prev * (1 + r) - v.pay;
+                        if (next <= 0) { b.push(0); if (!cleared) cleared = t; } else b.push(next);
+                    }
+                    return { b, cleared };
+                };
+                const m = path(v.mrate), f = path(v.frate);
+                const interestM = v.loan * v.mrate / 100, interestF = v.loan * v.frate / 100;
+                const years = range(11);
+                const show = (p) => p.cleared ? p.cleared + ' years to clear' : 'Not cleared in 10 years';
+                return {
+                    traces: [
+                        { x: years, y: m.b, mode: 'lines+markers', name: 'Moneylender loan', line: { color: '#ef4444', width: 3 } },
+                        { x: years, y: f.b, mode: 'lines+markers', name: 'Institutional loan', line: { color: '#16a34a', width: 3 } }
+                    ],
+                    layout: { xaxis: { title: 'Years from now' }, yaxis: { title: '₹ thousand owed', rangemode: 'tozero' } },
+                    metrics: { debtM: m.b[10], debtF: f.b[10], interestM, interestF },
+                    readings: `<div class="reading-row"><span>First-year interest, moneylender</span><b>₹${fmt(interestM, 1)} thousand</b></div>
+                               <div class="reading-row"><span>First-year interest, institutional</span><b>₹${fmt(interestF, 1)} thousand</b></div>
+                               <div class="reading-row"><span>Moneylender loan</span><b>${show(m)}</b></div>
+                               <div class="reading-row"><span>Institutional loan</span><b>${show(f)}</b></div>
+                               <div class="reading-row"><span>Debt to moneylender after 10 years</span><b>₹${fmt(m.b[10], 0)} thousand</b></div>
+                               <div class="reading-row"><span>Debt to institutional lender after 10 years</span><b>₹${fmt(f.b[10], 0)} thousand</b></div>
+                               <div class="reading-row insight-row">💡 ${v.pay < interestM ? 'The yearly repayment is smaller than the moneylender\'s interest, so that debt keeps growing — a debt trap.' : 'The repayment covers the moneylender\'s interest, so that loan can be repaid.'}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'With the defaults, does the moneylender debt grow or shrink? Compare the interest and the repayment.', hint: 'Interest ₹18 thousand against repayment ₹12 thousand: the debt grows every year.' },
+                { prompt: 'Find the smallest repayment that stops the moneylender debt from growing.', hint: 'It must at least equal the first-year interest: 36% × 50 = ₹18 thousand.' },
+                { prompt: 'Keep the repayment at ₹12 thousand and lower the moneylender rate to 24%. What changes?', hint: 'Interest falls to ₹12 thousand, equal to the repayment, so the debt stops growing but is not repaid.' }
+            ],
+            challenge: {
+                prompt: 'Choose a repayment so that the institutional loan is cleared but the moneylender debt is still larger than the original loan after 10 years.',
+                check(state, metrics) { return !!metrics && metrics.debtF === 0 && metrics.debtM > state.loan; }
+            }
+        }
+        ,{
+            id: 'ied-resource-sustainability',
+            module: 'india',
+            title: 'Using a Renewable Resource: Sustainable or Not?',
+            desc: 'Harvest a renewable resource (water, fish, forest) every year: stay below its maximum sustainable harvest and the stock holds; go above it and the stock collapses.',
+            class: 'XII', part: 'B', unit: 7, unitTitle: 'Current Challenges facing Indian Economy', topicLabel: 'Resource Use & Sustainability',
+            syllabusIds: ['XII-B-U7-SUSTAINABLE'],
+            mode: 'simulator',
+            metricLabels: { msy: 'Maximum sustainable harvest', stock40: 'Stock after 40 years' },
+            concept: '<p>A renewable resource regrows, but growth depends on the stock: a small stock grows slowly, a stock at its natural limit (the <b>carrying capacity</b>) does not grow at all. Growth in a year is <b>r × S × (1 − S ÷ K)</b>. Each year the stock changes by growth minus harvest. The largest harvest that can be taken year after year is the <b>maximum sustainable yield</b>, <b>r × K ÷ 4</b>. A harvest above it cannot be kept up: the stock keeps shrinking until the resource is exhausted. This is a simple illustrative model, in percent of the original stock.</p>',
+            formulas: ['Growth = r × S × (1 − S ÷ K)', 'Next stock = S + Growth − Harvest', 'Maximum sustainable harvest = r × K ÷ 4'],
+            controls: [
+                { id: 'r', label: 'Natural growth rate (% a year)', min: 5, max: 40, step: 1, value: 20, unit: '%' },
+                { id: 'h', label: 'Harvest each year (% of the original stock)', min: 0, max: 12, step: 0.5, value: 4, unit: '' }
+            ],
+            compute(v) {
+                const K = 100, r = v.r / 100;
+                const msy = r * K / 4;
+                const years = range(41), s = [K];
+                let exhausted = 0;
+                for (let t = 1; t <= 40; t++) {
+                    const prev = s[t - 1];
+                    const next = Math.max(0, prev + r * prev * (1 - prev / K) - v.h);
+                    s.push(next);
+                    if (next === 0 && !exhausted) exhausted = t;
+                }
+                const stock40 = s[40];
+                const ok = v.h <= msy;
+                return {
+                    traces: [
+                        { x: years, y: s, mode: 'lines', name: 'Resource stock', line: { color: ok ? '#16a34a' : '#ef4444', width: 3 } },
+                        { x: [0, 40], y: [K, K], mode: 'lines', name: 'Carrying capacity', line: { color: '#94a3b8', dash: 'dash', width: 1 } }
+                    ],
+                    layout: { xaxis: { title: 'Years from now' }, yaxis: { title: 'Stock (% of the original)', range: [0, 110] } },
+                    metrics: { msy, stock40 },
+                    readings: `<div class="reading-row"><span>Maximum sustainable harvest</span><b>${fmt(msy, 1)} a year</b></div>
+                               <div class="reading-row"><span>Harvest</span><b>${fmt(v.h, 1)} a year</b></div>
+                               <div class="reading-row"><span>Resource stock after 40 years</span><b>${fmt(stock40, 1)}</b></div>
+                               <div class="reading-row"><span>Verdict</span><b>${ok ? 'Within the sustainable limit' : 'Above the sustainable limit'}</b></div>
+                               <div class="reading-row"><span>Stock exhausted</span><b>${exhausted ? 'In year ' + exhausted : 'Not within 40 years'}</b></div>
+                               <div class="reading-row insight-row">💡 ${ok ? 'Harvest does not exceed what the resource can regrow at its best, so the stock settles at a steady level and future generations can still use it.' : 'The harvest is more than the resource can ever regrow, so the stock keeps falling. Even if it lasts a while, it cannot be sustained.'}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'With the defaults, what is the maximum sustainable harvest and does the stock survive?', hint: 'r × K ÷ 4 = 0.2 × 100 ÷ 4 = 5. A harvest of 4 is below it, so the stock settles near 72.' },
+                { prompt: 'Raise the harvest to 6. What happens, and why?', hint: '6 is above the maximum sustainable harvest of 5, so there is no steady level: the stock falls below half its capacity and keeps falling. Try 10 to see it exhausted quickly.' },
+                { prompt: 'A faster-growing resource: raise r to 30%. How does the sustainable limit change?', hint: 'It rises to 0.3 × 100 ÷ 4 = 7.5 a year.' }
+            ],
+            challenge: {
+                prompt: 'Find the largest harvest (in steps of 0.5) that keeps the stock above 40 after 40 years with r = 20%.',
+                check(state, metrics) { return state.r === 20 && !!metrics && state.h >= 4.5 && state.h <= 5 && metrics.stock40 > 40; }
+            }
+        }
     );
 }
