@@ -46,8 +46,9 @@
             agri: 'कृषि (% रोज़गार)', industry: 'उद्योग (% रोज़गार)', services: 'सेवाएँ (% रोज़गार)',
             formal: 'औपचारिक क्षेत्र (%)', informal: 'अनौपचारिक क्षेत्र (%)'
         },
+        'micro-elasticity-methods': { Ed: 'कीमत लोच (प्रतिशत विधि)', pctQ: 'मात्रा में % परिवर्तन', pctP: 'कीमत में % परिवर्तन', TE0: 'पहले कुल व्यय', TE1: 'बाद में कुल व्यय' },
         'micro-ppf': { oppCost: 'इस बिंदु पर अवसर लागत', X: 'बिंदु पर वस्तु X', Y: 'बिंदु पर वस्तु Y', Yfrontier: 'इस X पर सीमा का Y', nextCost: 'X की अगली पूरी इकाई की लागत' },
-        'micro-indifference-curve': { X: 'संतुलन पर वस्तु X', Y: 'संतुलन पर वस्तु Y', priceRatio: 'कीमत अनुपात (Px/Py)' },
+        'micro-indifference-curve': { X: 'संतुलन पर वस्तु X', Y: 'संतुलन पर वस्तु Y', priceRatio: 'कीमत अनुपात (Px/Py)', mrsLeft: 'आधे X पर MRS', mrsRight: '1.5 गुना X पर MRS' },
         'micro-revenue-producer-equilibrium': { Qstar: 'संतुलन उत्पादन (Q*)', MRatQstar: 'Q* पर MR', MCatQstar: 'Q* पर MC', profit: 'लाभ' }
     };
     Object.keys(LABELS).forEach(id => {

@@ -23,7 +23,7 @@ if (typeof SIMS !== 'undefined') {
                     { value: 'single', label: 'Single Good (MU = Price)' },
                     { value: 'twogood', label: 'Two Goods (Equi-Marginal)' }
                 ], value: 'single' },
-                { id: 'q', label: 'Units Consumed (Q)', min: 0, max: 20, step: 1, value: 5, unit: '', showWhen: { id: 'view', equals: 'single' } },
+                { id: 'q', label: 'Units Consumed (Q)', min: 0, max: 24, step: 1, value: 5, unit: '', showWhen: { id: 'view', equals: 'single' } },
                 { id: 'price', label: 'Price per Unit (₹)', min: 2, max: 20, step: 1, value: 5, unit: '', showWhen: { id: 'view', equals: 'single' } },
                 { id: 'income', label: 'Money Income (M, ₹)', min: 20, max: 100, step: 10, value: 60, unit: '', showWhen: { id: 'view', equals: 'twogood' } },
                 { id: 'px', label: 'Price of X (₹)', min: 5, max: 20, step: 1, value: 5, unit: '', showWhen: { id: 'view', equals: 'twogood' } },
@@ -57,9 +57,18 @@ if (typeof SIMS !== 'undefined') {
                     });
                     const bestQy = Math.max((M - Px * bestQx) / Py, 0);
                     const bestMuPerRupee = (a - b * bestQx) / Px;
+                    // If even the best split leaves MUx/Px ≠ MUy/Py, there is NO interior
+                    // equi-marginal point: the consumer spends everything on one good
+                    // (a corner solution). Say so instead of calling it an equality.
+                    const corner = bestGap > 0.1;
+                    const cornerGood = bestQx >= qxMax - 1e-9 ? 'X' : 'Y';
 
                     const TU = (a * Qx - (b * Qx * Qx) / 2) + (a * Qy - (b * Qy * Qy) / 2);
-                    const verdict = Math.abs(diff) < 0.4
+                    const verdict = corner
+                        ? (cornerGood === 'X'
+                            ? 'Corner solution: even when all income goes to X, MUx/Px stays above MUy/Py, so the equality MUx/Px = MUy/Py cannot be reached — the best bundle spends the whole income on X'
+                            : 'Corner solution: even when all income goes to Y, MUy/Py stays above MUx/Px, so the equality MUx/Px = MUy/Py cannot be reached — the best bundle spends the whole income on Y')
+                        : Math.abs(diff) < 0.4
                         ? '✔ At (or very near) equilibrium — MUx/Px ≈ MUy/Py'
                         : diff > 0 ? '→ MUx/Px is higher: shift budget from Y to X'
                             : '→ MUy/Py is higher: shift budget from X to Y';
@@ -68,16 +77,16 @@ if (typeof SIMS !== 'undefined') {
                         traces: [
                             { x: qxs, y: muxSeries, mode: 'lines', name: 'MUx / Px', line: { color: '#2563eb', width: 3 } },
                             { x: qxs, y: muySeries, mode: 'lines', name: 'MUy / Py', line: { color: '#f59e0b', width: 3 } },
-                            { x: [bestQx], y: [bestMuPerRupee], mode: 'markers', name: 'Equi-Marginal Equilibrium', marker: { color: '#10b981', size: 13, symbol: 'star' } },
+                            { x: [bestQx], y: [bestMuPerRupee], mode: 'markers', name: corner ? 'Best affordable bundle (corner solution)' : 'Equi-Marginal Equilibrium', marker: { color: '#10b981', size: 13, symbol: 'star' } },
                             { x: [Qx], y: [muxPerRupee], mode: 'markers', name: 'Your MUx/Px', marker: { color: '#2563eb', size: 10 } },
                             { x: [Qx], y: [muyPerRupee], mode: 'markers', name: 'Your MUy/Py', marker: { color: '#f59e0b', size: 10 } }
                         ],
                         layout: { xaxis: { title: 'Units of X purchased (Qx)', range: [0, qxMax] }, yaxis: { title: 'Marginal Utility per Rupee' } },
-                        metrics: { Qx, Qy, muxPerRupee, muyPerRupee, diff, bestQx, bestQy, TU },
+                        metrics: { Qx, Qy, muxPerRupee, muyPerRupee, diff, bestQx, bestQy, TU, corner },
                         readings: `<div class="reading-row"><span>Your bundle</span><b>Qx = ${fmt(Qx, 1)}, Qy = ${fmt(Qy, 1)}</b></div>
                                    <div class="reading-row"><span>MUx / Px</span><b>${fmt(muxPerRupee)}</b></div>
                                    <div class="reading-row"><span>MUy / Py</span><b>${fmt(muyPerRupee)}</b></div>
-                                   <div class="reading-row"><span>Equi-Marginal Bundle</span><b>Qx = ${fmt(bestQx, 1)}, Qy = ${fmt(bestQy, 1)}</b></div>
+                                   <div class="reading-row"><span>${corner ? 'Best bundle (corner)' : 'Equi-Marginal Bundle'}</span><b>Qx = ${fmt(bestQx, 1)}, Qy = ${fmt(bestQy, 1)}</b></div>
                                    <div class="reading-row"><span>Total Utility (your bundle)</span><b>${fmt(TU)}</b></div>
                                    <div class="reading-row insight-row">💡 ${verdict}. Both goods together always spend the full ₹${M} income (Px·Qx + Py·Qy = M) — the question is only how to SPLIT it. The consumer maximizes total satisfaction exactly where the two MU-per-Rupee curves cross, because moving even ₹1 away from that split takes a rupee from the good giving MORE utility per rupee and gives it to the one giving less.</div>`
                     };
@@ -88,8 +97,11 @@ if (typeof SIMS !== 'undefined') {
                 // goes on until MU = 0 — true only for a FREE good; MU = 0 is where
                 // TOTAL utility peaks, and the price slider changed nothing.
                 const Q = v.q, P = v.price;
-                const qs = range(21);
+                // Run to Q = 24 so the part AFTER MU = 0 is visible: MU turns negative
+                // and total utility FALLS (the TU–MU relation the syllabus names).
+                const qs = range(25);
                 const mus = qs.map(q => a - b * q);
+                const tus = qs.map(q => a * q - (b * q * q) / 2);
                 const MU = a - b * Q;
                 const TU = a * Q - (b * Q * Q) / 2;
                 const muPerRupee = MU / P;
@@ -103,19 +115,22 @@ if (typeof SIMS !== 'undefined') {
                 return {
                     traces: [
                         { x: qs, y: mus, mode: 'lines', name: 'Marginal Utility (in ₹)', line: { color: '#2563eb', width: 3 } },
-                        { x: [0, 20], y: [P, P], mode: 'lines', name: `Price = ₹${P}`, line: { color: '#dc2626', width: 2.5, dash: 'dash' } },
+                        { x: [0, 24], y: [P, P], mode: 'lines', name: `Price = ₹${P}`, line: { color: '#dc2626', width: 2.5, dash: 'dash' } },
                         { x: [Qstar], y: [P], mode: 'markers', name: 'Equilibrium (MU = Price)', marker: { color: '#16a34a', size: 13, symbol: 'star' } },
                         { x: [20], y: [0], mode: 'markers', name: 'MU = 0 (TU at its maximum — you would stop here only if the good were free)', marker: { color: '#94a3b8', size: 9 } },
                         { x: [Q], y: [MU], mode: 'markers', name: 'Current MU', marker: { color: '#ef4444', size: 10 } },
-                        { x: qs, y: qs.map(() => 0), mode: 'lines', name: 'Zero Utility', line: { color: '#9ca3af', dash: 'dot' }, showlegend: false }
+                        { x: qs, y: tus, mode: 'lines', name: 'Total Utility (right axis)', yaxis: 'y2', line: { color: '#7c3aed', width: 2.5, dash: 'dot' } },
+                        { x: [Q], y: [TU], mode: 'markers', name: 'Current TU', yaxis: 'y2', showlegend: false, marker: { color: '#7c3aed', size: 9, symbol: 'diamond' } },
+                        { x: [0, 24], y: [0, 0], mode: 'lines', name: 'Zero Utility', line: { color: '#9ca3af', dash: 'dot' }, showlegend: false }
                     ],
-                    layout: { xaxis: { title: 'Units Consumed (Q)' }, yaxis: { title: 'Marginal Utility (₹ worth)', range: [-5, 22] } },
+                    layout: { xaxis: { title: 'Units Consumed (Q)', range: [0, 24] }, yaxis: { title: 'Marginal Utility (₹ worth)', range: [-5, 22] }, yaxis2: { title: 'Total Utility (₹ worth)', overlaying: 'y', side: 'right', range: [0, 230] } },
                     metrics: { MU, muPerRupee, TU, Qstar },
                     readings: `<div class="reading-row"><span>Marginal Utility at Q</span><b>₹${fmt(MU)}</b></div>
                                <div class="reading-row"><span>Price</span><b>₹${fmt(P)}</b></div>
                                <div class="reading-row"><span>Equilibrium Q* (where MU = Price)</span><b>${fmt(Qstar, 0)} units</b></div>
                                <div class="reading-row"><span>MU per Rupee (MU/P)</span><b>${fmt(muPerRupee)}</b></div>
                                <div class="reading-row"><span>Total Utility</span><b>${fmt(TU)}</b></div>
+                               <div class="reading-row"><span>What the next unit does to TU</span><b>${MU > 0 ? 'MU > 0: TU rises (at a falling rate)' : MU === 0 ? 'MU = 0: TU is at its maximum' : 'MU < 0: TU falls'}</b></div>
                                <div class="reading-row insight-row">💡 ${verdict} Total utility keeps rising until MU = 0 (Q = 20), but that is only where a consumer would stop if the good were free.</div>`
                 };
             },

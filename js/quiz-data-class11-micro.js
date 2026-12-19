@@ -639,4 +639,130 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+    QUIZ_BANK['micro-elasticity-methods'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'The percentage-change method measures price elasticity of demand as…', hi: 'प्रतिशत-परिवर्तन विधि से माँग की कीमत लोच मापी जाती है…' },
+                options: [
+                    { en: '%ΔQ ÷ %ΔP', hi: '%ΔQ ÷ %ΔP' },
+                    { en: '%ΔP ÷ %ΔQ', hi: '%ΔP ÷ %ΔQ' },
+                    { en: 'ΔQ × ΔP', hi: 'ΔQ × ΔP' },
+                    { en: 'P × Q', hi: 'P × Q' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Ed = (percentage change in quantity demanded) ÷ (percentage change in price).', hi: 'Ed = (माँगी गई मात्रा में प्रतिशत परिवर्तन) ÷ (कीमत में प्रतिशत परिवर्तन)।' },
+                syllabusId: 'XI-B-U5-ELASTICITY'
+            },
+            {
+                level: 'remember',
+                question: { en: 'A perfectly inelastic demand curve is…', hi: 'पूर्णतः बेलोचदार माँग वक्र होता है…' },
+                options: [
+                    { en: 'a vertical straight line (Ed = 0)', hi: 'ऊर्ध्वाधर सरल रेखा (Ed = 0)' },
+                    { en: 'a horizontal straight line (Ed = ∞)', hi: 'क्षैतिज सरल रेखा (Ed = ∞)' },
+                    { en: 'a rectangular hyperbola (Ed = 1)', hi: 'आयताकार अतिपरवलय (Ed = 1)' },
+                    { en: 'a line through the origin', hi: 'मूल बिंदु से गुज़रती रेखा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Quantity does not change at all when price changes, so the curve is vertical and Ed = 0.', hi: 'कीमत बदलने पर मात्रा बिल्कुल नहीं बदलती, इसलिए वक्र ऊर्ध्वाधर है और Ed = 0।' },
+                syllabusId: 'XI-B-U5-ELASTICITY',
+                misconceptions: { 1: { en: 'A horizontal demand curve is perfectly ELASTIC (Ed = ∞), not inelastic.', hi: 'क्षैतिज माँग वक्र पूर्णतः लोचदार (Ed = ∞) होता है, बेलोचदार नहीं।' } }
+            },
+            {
+                level: 'remember',
+                question: { en: 'A perfectly elastic demand curve is…', hi: 'पूर्णतः लोचदार माँग वक्र होता है…' },
+                options: [
+                    { en: 'a horizontal straight line (Ed = ∞)', hi: 'क्षैतिज सरल रेखा (Ed = ∞)' },
+                    { en: 'a vertical straight line (Ed = 0)', hi: 'ऊर्ध्वाधर सरल रेखा (Ed = 0)' },
+                    { en: 'a downward-sloping line with Ed = 1', hi: 'Ed = 1 वाली नीचे ढलान वाली रेखा' },
+                    { en: 'an upward-sloping line', hi: 'ऊपर ढलान वाली रेखा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'At one price buyers will buy any quantity, but at a higher price nothing — a horizontal line with Ed = ∞.', hi: 'एक कीमत पर क्रेता कितनी भी मात्रा खरीदेंगे, पर उससे ऊँची कीमत पर कुछ नहीं — क्षैतिज रेखा, Ed = ∞।' },
+                syllabusId: 'XI-B-U5-ELASTICITY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'When the price falls and total expenditure rises, demand is…', hi: 'जब कीमत घटती है और कुल व्यय बढ़ता है, तो माँग है…' },
+                options: [
+                    { en: 'elastic (Ed > 1)', hi: 'लोचदार (Ed > 1)' },
+                    { en: 'inelastic (Ed < 1)', hi: 'बेलोचदार (Ed < 1)' },
+                    { en: 'unit elastic (Ed = 1)', hi: 'इकाई लोचदार (Ed = 1)' },
+                    { en: 'perfectly inelastic', hi: 'पूर्णतः बेलोचदार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Quantity rose by a bigger percentage than price fell, so spending went up: elastic.', hi: 'मात्रा कीमत घटने के प्रतिशत से अधिक प्रतिशत बढ़ी, इसलिए व्यय बढ़ा: लोचदार।' },
+                syllabusId: 'XI-B-U5-ELASTICITY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'If total expenditure stays the same when the price changes, then Ed is…', hi: 'यदि कीमत बदलने पर कुल व्यय वही रहता है, तो Ed है…' },
+                options: [
+                    { en: 'equal to 1', hi: '1 के बराबर' },
+                    { en: 'greater than 1', hi: '1 से अधिक' },
+                    { en: 'less than 1', hi: '1 से कम' },
+                    { en: 'equal to 0', hi: '0 के बराबर' }
+                ],
+                correctIndex: 0,
+                explain: { en: '%ΔQ exactly offsets %ΔP, so P × Q is unchanged: unit elastic demand.', hi: '%ΔQ, %ΔP को ठीक संतुलित करता है, इसलिए P × Q अपरिवर्तित रहता है: इकाई लोचदार माँग।' },
+                syllabusId: 'XI-B-U5-ELASTICITY'
+            },
+            {
+                level: 'apply',
+                question: { en: 'The price rises from ₹20 to ₹25 and quantity demanded falls from 100 to 90. By the percentage method, |Ed| is…', hi: 'कीमत ₹20 से ₹25 होती है और माँगी गई मात्रा 100 से 90 हो जाती है। प्रतिशत विधि से |Ed| है…' },
+                options: [
+                    { en: '0.4 (inelastic)', hi: '0.4 (बेलोचदार)' },
+                    { en: '2.5 (elastic)', hi: '2.5 (लोचदार)' },
+                    { en: '1 (unit elastic)', hi: '1 (इकाई लोचदार)' },
+                    { en: '4 (elastic)', hi: '4 (लोचदार)' }
+                ],
+                correctIndex: 0,
+                explain: { en: '%ΔQ = −10/100 = −10%; %ΔP = 5/20 = +25%; Ed = −10 ÷ 25 = −0.4, so |Ed| = 0.4 < 1: inelastic.', hi: '%ΔQ = −10/100 = −10%; %ΔP = 5/20 = +25%; Ed = −10 ÷ 25 = −0.4, अतः |Ed| = 0.4 < 1: बेलोचदार।' },
+                syllabusId: 'XI-B-U5-ELASTICITY',
+                misconceptions: { 1: { en: 'This is the ratio the wrong way round: Ed = %ΔQ ÷ %ΔP, not %ΔP ÷ %ΔQ.', hi: 'यह अनुपात उल्टा है: Ed = %ΔQ ÷ %ΔP, न कि %ΔP ÷ %ΔQ।' } }
+            },
+            {
+                level: 'analyse',
+                question: { en: 'The price of a good rises and total expenditure on it also rises. What does this show?', hi: 'किसी वस्तु की कीमत बढ़ती है और उस पर कुल व्यय भी बढ़ता है। यह क्या दर्शाता है?' },
+                options: [
+                    { en: 'Demand is inelastic', hi: 'माँग बेलोचदार है' },
+                    { en: 'Demand is elastic', hi: 'माँग लोचदार है' },
+                    { en: 'Demand is unit elastic', hi: 'माँग इकाई लोचदार है' },
+                    { en: 'Demand is perfectly elastic', hi: 'माँग पूर्णतः लोचदार है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Spending moved in the same direction as price, so quantity fell by a smaller percentage than price rose: inelastic.', hi: 'व्यय कीमत की उसी दिशा में चला, अतः मात्रा कीमत बढ़ने से कम प्रतिशत घटी: बेलोचदार।' },
+                syllabusId: 'XI-B-U5-ELASTICITY'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why can the percentage method and the total-expenditure method give different verdicts for a large price change?', hi: 'बड़े कीमत परिवर्तन पर प्रतिशत विधि और कुल-व्यय विधि अलग निष्कर्ष क्यों दे सकती हैं?' },
+                options: [
+                    { en: 'The percentage change is measured from the starting price and quantity', hi: 'प्रतिशत परिवर्तन प्रारंभिक कीमत और मात्रा से मापा जाता है' },
+                    { en: 'Total expenditure ignores quantity', hi: 'कुल व्यय मात्रा की उपेक्षा करता है' },
+                    { en: 'One method is wrong for every good', hi: 'एक विधि हर वस्तु के लिए गलत है' },
+                    { en: 'Demand curves change shape with price', hi: 'कीमत के साथ माँग वक्र का आकार बदल जाता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Ed uses the starting price as the base while TE compares the actual before and after spending; for a small change they agree.', hi: 'Ed प्रारंभिक कीमत को आधार लेता है जबकि TE पहले और बाद के वास्तविक व्यय की तुलना करता है; छोटे परिवर्तन पर दोनों सहमत होती हैं।' },
+                syllabusId: 'XI-B-U5-ELASTICITY'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || metrics.kind !== 'linear' || typeof metrics.Ed !== 'number') return null;
+                    const correct = Math.round(Math.abs(metrics.Ed) * 100) / 100;
+                    const options = quizNumericOptions(correct, [0.5, 1.5, 2.5], { round: 2 });
+                    return {
+                        question: { en: `The price changes from ₹${state.p0} to ₹${state.p1} on the demand curve Q = 100 − P. By the percentage method, what is |Ed|?`, hi: `माँग वक्र Q = 100 − P पर कीमत ₹${state.p0} से ₹${state.p1} हो जाती है। प्रतिशत विधि से |Ed| क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `%ΔQ ÷ %ΔP = ${Math.round(metrics.pctQ * 10) / 10}% ÷ ${Math.round(metrics.pctP * 10) / 10}%, so |Ed| = ${correct}.`, hi: `%ΔQ ÷ %ΔP = ${Math.round(metrics.pctQ * 10) / 10}% ÷ ${Math.round(metrics.pctP * 10) / 10}%, अतः |Ed| = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
 }

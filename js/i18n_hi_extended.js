@@ -241,6 +241,13 @@ if (typeof SIM_I18N_HI !== 'undefined') {
 if (typeof READINGS_I18N_HI !== 'undefined') {
     Object.assign(READINGS_I18N_HI, {
         'micro-consumer-equilibrium': [
+            ['What the next unit does to TU', 'अगली इकाई TU पर क्या असर डालती है'],
+            ['MU > 0: TU rises (at a falling rate)', 'MU > 0: TU बढ़ती है (घटती दर से)'],
+            ['MU = 0: TU is at its maximum', 'MU = 0: TU अधिकतम है'],
+            ['MU < 0: TU falls', 'MU < 0: TU घटती है'],
+            ['Best bundle (corner)', 'सर्वोत्तम बंडल (कोने का हल)'],
+            ['Corner solution: even when all income goes to X, MUx/Px stays above MUy/Py, so the equality MUx/Px = MUy/Py cannot be reached — the best bundle spends the whole income on X', 'कोने का हल: पूरी आय X पर लगाने पर भी MUx/Px, MUy/Py से ऊपर रहता है, इसलिए MUx/Px = MUy/Py की समानता प्राप्त नहीं हो सकती — सर्वोत्तम बंडल पूरी आय X पर खर्च करता है'],
+            ['Corner solution: even when all income goes to Y, MUy/Py stays above MUx/Px, so the equality MUx/Px = MUy/Py cannot be reached — the best bundle spends the whole income on Y', 'कोने का हल: पूरी आय Y पर लगाने पर भी MUy/Py, MUx/Px से ऊपर रहता है, इसलिए MUx/Px = MUy/Py की समानता प्राप्त नहीं हो सकती — सर्वोत्तम बंडल पूरी आय Y पर खर्च करता है'],
             ['Marginal Utility at Q', 'Q पर सीमांत उपयोगिता'],
             ['MU per Rupee (MU/P)', 'प्रति रुपया MU (MU/P)'],
             ['Total Utility', 'कुल उपयोगिता'],

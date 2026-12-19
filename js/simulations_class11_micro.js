@@ -178,7 +178,7 @@ if (typeof SIMS !== 'undefined') {
         },
         {
             id: 'micro-indifference-curve',
-            metricLabels: { X: 'Good X at Equilibrium', Y: 'Good Y at Equilibrium', priceRatio: 'Price Ratio (Px/Py)' },
+            metricLabels: { X: 'Good X at Equilibrium', Y: 'Good Y at Equilibrium', priceRatio: 'Price Ratio (Px/Py)', mrsLeft: 'MRS with half the X', mrsRight: 'MRS with 1.5× the X' },
             module: 'micro',
             title: "Consumer Equilibrium: Indifference Curve Analysis",
             desc: 'Budget line meets the highest attainable indifference curve — drag Income and Prices and watch the tangency point move.',
@@ -200,6 +200,12 @@ if (typeof SIMS !== 'undefined') {
                 const Ustar = Math.pow(Xstar, a) * Math.pow(Ystar, 1 - a);
                 const mrs = (a / (1 - a)) * (Ystar / Xstar);
                 const priceRatio = Px / Py;
+                // Second condition: MRS must FALL as X rises along the IC (convexity).
+                // Read the MRS at two other bundles on the SAME curve, one with
+                // half as much X and one with 1.5 times as much.
+                const mrsAt = x => (a / (1 - a)) * (Math.pow(Ustar / Math.pow(x, a), 1 / (1 - a)) / x);
+                const xL = Xstar * 0.5, xR = Xstar * 1.5;
+                const mrsLeft = mrsAt(xL), mrsRight = mrsAt(xR);
 
                 const xMaxBudget = M / Px;
                 const xsBudget = range(41).map(i => (i / 40) * xMaxBudget);
@@ -220,15 +226,18 @@ if (typeof SIMS !== 'undefined') {
                         { x: icLow.xs, y: icLow.ys, mode: 'lines', name: 'Lower IC (attainable, not chosen)', line: { color: '#a5b4fc', width: 2, dash: 'dot' } },
                         { x: icMid.xs, y: icMid.ys, mode: 'lines', name: 'IC through Equilibrium', line: { color: '#6366f1', width: 3 } },
                         { x: icHigh.xs, y: icHigh.ys, mode: 'lines', name: 'Higher IC (unattainable)', line: { color: '#c4b5fd', width: 2, dash: 'dash' } },
-                        { x: xsBudget, y: ysBudget, mode: 'lines', name: 'Budget Line', line: { color: '#f59e0b', width: 3 } },
-                        { x: [Xstar], y: [Ystar], mode: 'markers', name: 'Consumer Equilibrium', marker: { color: '#ef4444', size: 12 } }
+                        { x: xsBudget, y: ysBudget, mode: 'lines', name: 'Budget Line (shaded = budget set)', fill: 'tozeroy', fillcolor: 'rgba(245, 158, 11, 0.10)', line: { color: '#f59e0b', width: 3 } },
+                        { x: [Xstar], y: [Ystar], mode: 'markers', name: 'Consumer Equilibrium', marker: { color: '#ef4444', size: 12 } },
+                        { x: [xL, xR], y: [xL, xR].map(x => Math.pow(Ustar / Math.pow(x, a), 1 / (1 - a))), mode: 'markers+text', name: 'Same IC: MRS falls as X rises', text: [`MRS ${fmt(mrsLeft)}`, `MRS ${fmt(mrsRight)}`], textposition: 'top right', marker: { color: '#6366f1', size: 8, symbol: 'diamond' } }
                     ],
                     layout: { xaxis: { title: 'Good X', range: [0, xMaxBudget * 1.3] }, yaxis: { title: 'Good Y', range: [0, yAxisMax] } },
-                    metrics: { X: Xstar, Y: Ystar, mrs, priceRatio },
+                    metrics: { X: Xstar, Y: Ystar, mrs, priceRatio, mrsLeft, mrsRight },
                     readings: `<div class="reading-row"><span>Equilibrium Quantity of X</span><b>${fmt(Xstar)}</b></div>
                                <div class="reading-row"><span>Equilibrium Quantity of Y</span><b>${fmt(Ystar)}</b></div>
                                <div class="reading-row"><span>MRS at Equilibrium</span><b>${fmt(mrs)}</b></div>
                                <div class="reading-row"><span>Price Ratio (Px/Py)</span><b>${fmt(priceRatio)}</b></div>
+                               <div class="reading-row"><span>MRS on the same curve: less X → at E → more X</span><b>${fmt(mrsLeft)} → ${fmt(mrs)} → ${fmt(mrsRight)}</b></div>
+                               <div class="reading-row insight-row">📉 Second condition: MRS must FALL as the consumer moves down the curve to more X (diminishing MRS), which is why the curve is convex to the origin. Here ${fmt(mrsLeft)} &gt; ${fmt(mrs)} &gt; ${fmt(mrsRight)}, so E is a true maximum and not a minimum.</div>
                                <div class="reading-row insight-row">💡 The budget line just touches (is tangent to) the middle indifference curve exactly at the red point — that's why MRS ≈ Price Ratio there (${fmt(mrs)} ≈ ${fmt(priceRatio)}). The lower curve is attainable but gives less satisfaction; the higher curve would be preferred but costs more than the budget allows.</div>`
                 };
             },
@@ -522,6 +531,105 @@ if (typeof SIMS !== 'undefined') {
             practice: [
                 { prompt: 'Pick one decision in your own home (for example how to use this month\'s budget). Which central problem does it resemble, and what is the opportunity cost?', hint: 'Choosing between two uses of the same money is a "what" choice; its opportunity cost is the next best use you gave up.' }
             ]
+        }
+        ,{
+            id: 'micro-elasticity-methods',
+            metricLabels: { Ed: 'Price elasticity (percentage method)', pctQ: '% change in quantity', pctP: '% change in price', TE0: 'Total expenditure before', TE1: 'Total expenditure after' },
+            module: 'micro',
+            title: 'Measuring Price Elasticity: Percentage-Change & Total-Expenditure Methods',
+            desc: 'Change the price along a demand curve, then measure Ed two ways — percentage-change and total expenditure — and see the two extreme cases: perfectly elastic and perfectly inelastic demand.',
+            class: 'XI', part: 'B', unit: 5, unitTitle: "Consumer's Equilibrium and Demand", topicLabel: 'Measurement of Price Elasticity',
+            syllabusIds: ['XI-B-U5-ELASTICITY'],
+            mode: 'simulator',
+            concept: '<p><b>Price elasticity of demand (Ed)</b> measures how much the quantity demanded responds to a change in the good\'s own price. The syllabus names two ways to measure it.</p><p><b>1. Percentage-change method:</b> Ed = (percentage change in quantity demanded) ÷ (percentage change in price), with each change measured from the <b>starting</b> value. |Ed| &gt; 1 is <b>elastic</b>, |Ed| = 1 is <b>unit elastic</b>, |Ed| &lt; 1 is <b>inelastic</b>.</p><p><b>2. Total-expenditure method:</b> compare what buyers spend (P × Q) before and after a price change. If the price falls and total expenditure <b>rises</b> (or the price rises and it falls), demand is elastic; if total expenditure does not change, Ed = 1; if it moves in the <b>same</b> direction as price, demand is inelastic.</p><p>The two <b>extreme</b> cases are <b>perfectly inelastic</b> demand (Ed = 0, a vertical line: quantity does not change at all) and <b>perfectly elastic</b> demand (Ed = ∞, a horizontal line: buyers will buy any amount at one price and nothing above it).</p><p>💡 For a <b>large</b> price change the two methods can give different verdicts, because the percentage change is measured from the starting price. The smaller the change, the closer they agree.</p>',
+            formulas: ['Ed = (%ΔQ) / (%ΔP)', '%ΔQ = (Q₁ − Q₀) / Q₀ × 100 and %ΔP = (P₁ − P₀) / P₀ × 100', 'Total expenditure: TE = P × Q', 'Price ↓ and TE ↑ (or price ↑ and TE ↓) ⇒ elastic · TE unchanged ⇒ Ed = 1 · TE moves with price ⇒ inelastic', 'Perfectly inelastic: Ed = 0 (vertical) · Perfectly elastic: Ed = ∞ (horizontal)', 'Demand used here: Q = 100 − P (a straight line, so Ed changes along it)'],
+            controls: [
+                { id: 'kind', label: 'Demand curve', type: 'select', value: 'linear', options: [
+                    { value: 'linear', label: 'Downward-sloping straight line' },
+                    { value: 'inelastic', label: 'Perfectly inelastic (Ed = 0)' },
+                    { value: 'elastic', label: 'Perfectly elastic (Ed = ∞)' }
+                ] },
+                { id: 'p0', label: 'Initial price (₹)', min: 10, max: 90, step: 5, value: 60, unit: '', showWhen: { id: 'kind', equals: 'linear' } },
+                { id: 'p1', label: 'New price (₹)', min: 10, max: 90, step: 5, value: 50, unit: '', showWhen: { id: 'kind', equals: 'linear' } }
+            ],
+            compute(v) {
+                if (v.kind === 'inelastic') {
+                    const ps = [0, 100];
+                    return {
+                        traces: [
+                            { x: [50, 50], y: ps, mode: 'lines', name: 'Perfectly inelastic demand (Ed = 0)', line: { color: '#2563eb', width: 3 } }
+                        ],
+                        layout: { xaxis: { title: 'Quantity', range: [0, 100] }, yaxis: { title: 'Price (₹)', range: [0, 100] } },
+                        metrics: { Ed: 0, kind: 'inelastic' },
+                        readings: `<div class="reading-row"><span>Quantity demanded at any price</span><b>50 (it never changes)</b></div>
+                                   <div class="reading-row"><span>Price Elasticity (Ed)</span><b>0</b></div>
+                                   <div class="reading-row"><span>Classification</span><b>Perfectly inelastic</b></div>
+                                   <div class="reading-row insight-row">💡 The demand curve is vertical: whatever happens to the price, buyers take the same quantity, so %ΔQ = 0 and Ed = 0. Total expenditure rises one-for-one with the price. Real goods only come close (life-saving medicine, for example).</div>`
+                    };
+                }
+                if (v.kind === 'elastic') {
+                    return {
+                        traces: [
+                            { x: [0, 100], y: [50, 50], mode: 'lines', name: 'Perfectly elastic demand (Ed = ∞)', line: { color: '#2563eb', width: 3 } }
+                        ],
+                        layout: { xaxis: { title: 'Quantity', range: [0, 100] }, yaxis: { title: 'Price (₹)', range: [0, 100] } },
+                        metrics: { Ed: null, EdInfinite: true, kind: 'elastic' },
+                        readings: `<div class="reading-row"><span>Price buyers will pay</span><b>₹50 (only)</b></div>
+                                   <div class="reading-row"><span>Price Elasticity (Ed)</span><b>∞ (infinite)</b></div>
+                                   <div class="reading-row"><span>Classification</span><b>Perfectly elastic</b></div>
+                                   <div class="reading-row insight-row">💡 The demand curve is horizontal: at ₹50 buyers will buy any quantity, but at even a slightly higher price they buy nothing. A tiny price change causes an unlimited change in quantity, so Ed = ∞. A seller in a perfectly competitive market faces a demand curve like this.</div>`
+                    };
+                }
+                const Qof = P => 100 - P;
+                const P0 = v.p0, P1 = v.p1, Q0 = Qof(P0), Q1 = Qof(P1);
+                const TE0 = P0 * Q0, TE1 = P1 * Q1;
+                const pctQ = ((Q1 - Q0) / Q0) * 100, pctP = ((P1 - P0) / P0) * 100;
+                const same = P1 === P0;
+                const Ed = same ? null : pctQ / pctP;
+                const eps = 1e-9;
+                const verdictPct = same ? 'undefined' : Math.abs(Math.abs(Ed) - 1) <= eps ? 'unit' : Math.abs(Ed) > 1 ? 'elastic' : 'inelastic';
+                // Total-expenditure rule, read from the price direction and the change in TE.
+                const dTE = TE1 - TE0;
+                const verdictTE = same ? 'undefined' : Math.abs(dTE) <= eps ? 'unit' : (dTE > 0) === (P1 < P0) ? 'elastic' : 'inelastic';
+                const name = { undefined: 'Not defined', unit: 'Unit elastic (Ed = 1)', elastic: 'Elastic (|Ed| > 1)', inelastic: 'Inelastic (|Ed| < 1)' };
+                const agree = verdictPct === verdictTE;
+                const insight = same
+                    ? 'The price did not change, so there is no percentage change in price and Ed is not defined. Move the new price away from the initial price.'
+                    : agree
+                        ? `Both methods agree: demand is ${verdictPct === 'unit' ? 'unit elastic' : verdictPct} over this price change.`
+                        : 'The two methods give different verdicts here. The percentage change is measured from the starting price, so for a large price change it can differ from the total-expenditure test; make the price change smaller and the two agree.';
+                const ps = range(10).map(i => 10 + i * 10);
+                const rect = (P, Q) => ({ x: [0, Q, Q, 0, 0], y: [0, 0, P, P, 0] });
+                const r0 = rect(P0, Q0), r1 = rect(P1, Q1);
+                return {
+                    traces: [
+                        { x: ps.map(Qof), y: ps, mode: 'lines', name: 'Demand (Q = 100 − P)', line: { color: '#2563eb', width: 3 } },
+                        { x: r0.x, y: r0.y, mode: 'lines', name: 'Total expenditure before (P₀ × Q₀)', fill: 'toself', fillcolor: 'rgba(148, 163, 184, 0.22)', line: { color: '#94a3b8', width: 1.5, dash: 'dot' } },
+                        { x: r1.x, y: r1.y, mode: 'lines', name: 'Total expenditure after (P₁ × Q₁)', line: { color: '#16a34a', width: 2 } },
+                        { x: [Q0], y: [P0], mode: 'markers+text', text: ['Before'], textposition: 'top right', name: 'Before', showlegend: false, marker: { color: '#64748b', size: 11 } },
+                        { x: [Q1], y: [P1], mode: 'markers+text', text: ['After'], textposition: 'top right', name: 'After', showlegend: false, marker: { color: '#16a34a', size: 11 } }
+                    ],
+                    layout: { xaxis: { title: 'Quantity', range: [0, 105] }, yaxis: { title: 'Price (₹)', range: [0, 100] } },
+                    metrics: { Ed, pctQ, pctP, TE0, TE1, verdictPct, verdictTE, agree, kind: 'linear' },
+                    readings: `<div class="reading-row"><span>Quantity before → after</span><b>${fmt(Q0, 0)} → ${fmt(Q1, 0)}</b></div>
+                               <div class="reading-row"><span>% change in price</span><b>${same ? '0%' : fmt(pctP, 1) + '%'}</b></div>
+                               <div class="reading-row"><span>% change in quantity</span><b>${same ? '0%' : fmt(pctQ, 1) + '%'}</b></div>
+                               <div class="reading-row"><span>Price Elasticity (percentage method)</span><b>${same ? 'not defined' : fmt(Ed, 2)}</b></div>
+                               <div class="reading-row"><span>Verdict: percentage method</span><b>${name[verdictPct]}</b></div>
+                               <div class="reading-row"><span>Total expenditure before → after</span><b>₹${fmt(TE0, 0)} → ₹${fmt(TE1, 0)}</b></div>
+                               <div class="reading-row"><span>Verdict: total-expenditure method</span><b>${name[verdictTE]}</b></div>
+                               <div class="reading-row insight-row">💡 ${insight}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Set the initial price to ₹60 and the new price to ₹50. What is Ed by the percentage method, and does total expenditure agree?', hint: 'Q rises from 40 to 50 (+25%) while P falls 16.7%, so Ed = −1.5 (elastic). Total expenditure rises from ₹2,400 to ₹2,500 as the price falls — the TE method also says elastic.' },
+                { prompt: 'Now try ₹50 → ₹40. Compare the two verdicts.', hint: 'Percentage method: +20% ÷ −20% = −1 (unit elastic). But TE falls from ₹2,500 to ₹2,400, which says inelastic. The percentage change is measured from the starting price, so a big step can split the methods — try ₹50 → ₹45 and they agree more closely.' },
+                { prompt: 'Choose a price rise from ₹30 to ₹40. Is demand elastic or inelastic, and why?', hint: 'Q falls from 70 to 60 (−14.3%) while P rises 33.3%, so |Ed| = 0.43 (inelastic). TE rises from ₹2,100 to ₹2,400 with the price — it moves WITH the price, which means inelastic.' }
+            ],
+            challenge: {
+                prompt: 'Find a price change on the straight-line demand curve where demand is elastic by the percentage method.',
+                check(state, metrics) { return metrics && metrics.kind === 'linear' && metrics.verdictPct === 'elastic'; }
+            }
         }
     );
 }

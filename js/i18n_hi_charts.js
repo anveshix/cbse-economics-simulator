@@ -53,6 +53,8 @@ const CHART_I18N_HI = {
         ['Cumulative % of Income', 'आय का संचयी %']
     ],
     'micro-consumer-equilibrium': [
+        ['Total Utility (right axis)', 'कुल उपयोगिता (दायाँ अक्ष)'], ['Total Utility (₹ worth)', 'कुल उपयोगिता (₹ मूल्य)'],
+        ['Best affordable bundle (corner solution)', 'सर्वोत्तम वहनीय बंडल (कोने का हल)'], ['Current TU', 'वर्तमान TU'],
         ['Marginal Utility (in ₹)', 'सीमांत उपयोगिता (₹ में)'],
         ['(TU at its maximum — you would stop here only if the good were free)', '(TU अधिकतम — रुकने का बिंदु केवल तब, जब वस्तु मुफ़्त हो)'],
         ['Zero Utility', 'शून्य उपयोगिता'], ['Units Consumed', 'उपभोग की गई इकाइयाँ'],
@@ -113,10 +115,15 @@ const CHART_I18N_HI = {
         ['Formal Sector', 'औपचारिक क्षेत्र'], ['Informal now', 'अभी अनौपचारिक'], ['Formal now', 'अभी औपचारिक'],
         ['Share of Workforce', 'कार्यबल में हिस्सा']
     ],
+    'micro-elasticity-methods': [
+        ['Perfectly inelastic demand (Ed = 0)', 'पूर्णतः बेलोचदार माँग (Ed = 0)'], ['Perfectly elastic demand (Ed = ∞)', 'पूर्णतः लोचदार माँग (Ed = ∞)'],
+        ['Demand (Q = 100 − P)', 'माँग (Q = 100 − P)'], ['Total expenditure before (P₀ × Q₀)', 'कुल व्यय पहले (P₀ × Q₀)'],
+        ['Total expenditure after (P₁ × Q₁)', 'कुल व्यय बाद में (P₁ × Q₁)'], ['Before', 'पहले'], ['After', 'बाद में']
+    ],
     'micro-ppf': [['(Efficient Frontier)', '(कुशल सीमा)'], ['Chosen Point', 'चुना गया बिंदु'], ['Slope = opportunity cost (MRT)', 'ढलान = अवसर लागत (MRT)']],
     'micro-indifference-curve': [
         ['Lower IC (attainable, not chosen)', 'निचला IC (प्राप्य, पर चुना नहीं गया)'], ['IC through Equilibrium', 'संतुलन से गुज़रता IC'],
-        ['Higher IC (unattainable)', 'ऊँचा IC (अप्राप्य)'], ['Budget Line', 'बजट रेखा'], ['Consumer Equilibrium', 'उपभोक्ता संतुलन']
+        ['Higher IC (unattainable)', 'ऊँचा IC (अप्राप्य)'], ['Same IC: MRS falls as X rises', 'उसी IC पर: X बढ़ने पर MRS घटता है'], ['Budget Line (shaded = budget set)', 'बजट रेखा (छायांकित = बजट समुच्चय)'], ['Budget Line', 'बजट रेखा'], ['Consumer Equilibrium', 'उपभोक्ता संतुलन']
     ],
     'micro-market-demand': [
         ['Household A (DD)', 'परिवार A (DD)'], ['Household B (DD)', 'परिवार B (DD)'], ['Household C (DD)', 'परिवार C (DD)'],
