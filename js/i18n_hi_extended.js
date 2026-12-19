@@ -333,6 +333,7 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
         'macro-money-creation': [
             ['Money Multiplier (1/LRR)', 'मुद्रा गुणक (1/LRR)'],
             ['Total Money Created', 'कुल निर्मित मुद्रा'],
+            ['Credit Created (loans) = total − initial deposit', 'सृजित साख (ऋण) = कुल − प्रारंभिक जमा'],
             ['A lower Legal Reserve Ratio means banks hold back less and lend out more of every deposit — so each rupee gets re-lent more times, and the money multiplier grows larger.', 'एक निम्न कानूनी आरक्षित अनुपात का अर्थ है बैंक कम रोकते हैं और हर जमा का अधिक हिस्सा उधार देते हैं — इसलिए हर रुपया अधिक बार पुनः उधार दिया जाता है, और मुद्रा गुणक बड़ा होता जाता है।']
         ],
         'macro-govt-budget': [

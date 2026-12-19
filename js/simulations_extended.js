@@ -426,12 +426,12 @@ if (typeof SIMS !== 'undefined') {
         // ── MACROECONOMICS (Class XII, Part A) ─────────────────────
         {
             id: 'macro-money-creation',
-            metricLabels: { totalMoney: 'Total Money Created' },
+            metricLabels: { totalMoney: 'Total Money Created', creditCreated: 'Credit Created (loans)' },
             module: 'macro',
             title: 'Credit / Money Creation',
             desc: 'See how banks multiply an initial deposit through successive lending.',
             class: 'XII', part: 'A', unit: 2, unitTitle: 'Money and Banking', topicLabel: 'Money Creation by the Commercial Banking System',
-            syllabusIds: ['XII-A-U2-CREATION', 'XII-A-U2-CREDIT-CONTROL', 'XII-A-U2-MONEY', 'XII-A-U2-SUPPLY', 'XII-A-U2-CENTRAL-BANK'],
+            syllabusIds: ['XII-A-U2-CREATION'],
             mode: 'simulator',
             // "Picture story": explainers/money-creation.html, built from
             // tools/tinycharts/sheets/money-creation.* (same Rs 5,000 and LRR 20%).
@@ -471,9 +471,10 @@ if (typeof SIMS !== 'undefined') {
                         yaxis: { title: 'New Deposit This Round (₹)' },
                         yaxis2: { title: 'Cumulative Total (₹)', overlaying: 'y', side: 'right', range: [0, totalMoney * 1.15] }
                     },
-                    metrics: { multiplier: 1 / r, totalMoney },
+                    metrics: { multiplier: 1 / r, totalMoney, creditCreated: totalMoney - D0 },
                     readings: `<div class="reading-row"><span>Money Multiplier (1/LRR)</span><b>${fmt(1 / r)}</b></div>
                                <div class="reading-row"><span>Total Money Created</span><b>₹${fmt(totalMoney, 0)}</b></div>
+                               <div class="reading-row"><span>Credit Created (loans) = total − initial deposit</span><b>₹${fmt(totalMoney - D0, 0)}</b></div>
                                <div class="reading-row insight-row">💡 A lower Legal Reserve Ratio means banks hold back less and lend out more of every deposit — so each rupee gets re-lent more times, and the money multiplier grows larger. The orange cumulative line climbs toward, but never quite reaches, the green Total Money Created line — an infinite number of ever-shrinking rounds sums to a FINITE total.</div>`
                 };
             },

@@ -321,5 +321,198 @@ if (typeof SIMS !== 'undefined') {
                 check(state, metrics) { return !!metrics && metrics.nominalGrowth > 10 && metrics.realGrowth < 2; }
             }
         }
+        ,{
+            id: 'macro-money-functions',
+            module: 'macro',
+            title: 'Money: Meaning and Functions',
+            desc: 'Match everyday situations to the function of money they show — and see how money overcomes the problems of barter.',
+            class: 'XII', part: 'A', unit: 2, unitTitle: 'Money and Banking', topicLabel: 'Money: Meaning & Functions',
+            syllabusIds: ['XII-A-U2-MONEY'],
+            mode: 'explorer',
+            concept: '<p><b>Money</b> is anything that is generally accepted in payment for goods and services and in settling debts. Its four functions: <b>medium of exchange</b> (removes the need for a double coincidence of wants under barter), <b>unit of account</b> (a common measure of value — every price in the same unit), <b>store of value</b> (carries purchasing power into the future) and <b>standard of deferred payment</b> (future debts are settled in money).</p><p>Inflation weakens the store-of-value function, because the same money buys less later.</p>',
+            formulas: ['Money = medium of exchange + unit of account + store of value + standard of deferred payment', 'Barter needs a double coincidence of wants; money does not'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'A farmer sells wheat for rupees and then uses the rupees to buy cloth. Which function of money is at work?', options: ['Medium of exchange', 'Unit of account', 'Store of value', 'Standard of deferred payment'], correctIndex: 0, explain: 'Medium of exchange — money lets the sale and the purchase happen separately.' },
+                    { prompt: 'The prices of wheat, cloth and a bus ticket are all quoted in rupees, so they can be compared. Which function is this?', options: ['Medium of exchange', 'Unit of account', 'Store of value', 'Standard of deferred payment'], correctIndex: 1, explain: 'Unit of account (measure of value) — one common unit expresses every price.' },
+                    { prompt: 'Meera keeps her savings in a bank account to use for a purchase next year. Which function is this?', options: ['Medium of exchange', 'Unit of account', 'Store of value', 'Standard of deferred payment'], correctIndex: 2, explain: 'Store of value — money carries purchasing power from today to the future.' },
+                    { prompt: 'A shopkeeper buys goods now and agrees to pay a fixed sum in rupees after 30 days. Which function is this?', options: ['Medium of exchange', 'Unit of account', 'Store of value', 'Standard of deferred payment'], correctIndex: 3, explain: 'Standard of deferred payment — money is the unit in which future debts are settled.' },
+                    { prompt: 'Under barter, a tailor who wants wheat must find a farmer who wants a shirt. This difficulty is called…', options: ['Double coincidence of wants', 'Inflation', 'Deflation'], correctIndex: 0, explain: 'Money as a medium of exchange removes the need for a double coincidence of wants.' },
+                    { prompt: 'Which of these is NOT a function of money?', options: ['Standard of deferred payment', 'Producing goods and services'], correctIndex: 1, explain: 'Money does not produce goods; it facilitates exchange, measures value, stores value and settles deferred payments.' },
+                    { prompt: 'Barter had no common measure of value. Which function of money solves this?', options: ['Unit of account', 'Store of value'], correctIndex: 0, explain: 'With a unit of account every good has a price in the same unit, so values are easy to compare.' },
+                    { prompt: 'When prices rise rapidly, which function of money is weakened first?', options: ['Store of value — savings buy less', 'Medium of exchange — nobody accepts money'], correctIndex: 0, explain: 'Inflation erodes purchasing power, so holding money stores less value.' }
+            ] },
+            practice: [
+                { prompt: 'Give one everyday example of each of the four functions of money.', hint: 'Paying for a bus ticket (exchange); a price tag in rupees (account); a fixed deposit (store); an EMI on a loan (deferred payment).' }
+            ]
+        }
+        ,{
+            id: 'macro-money-supply',
+            module: 'macro',
+            title: 'Money Supply: Currency with the Public + Net Demand Deposits',
+            desc: 'Start from currency issued and bank deposits, remove what does not count, and see the money supply that remains.',
+            class: 'XII', part: 'A', unit: 2, unitTitle: 'Money and Banking', topicLabel: 'Money Supply',
+            syllabusIds: ['XII-A-U2-SUPPLY'],
+            mode: 'simulator',
+            metricLabels: { currencyPublic: 'Currency held by the public', ndd: 'Net demand deposits', moneySupply: 'Money supply' },
+            concept: '<p>In this syllabus the <b>money supply</b> is the money held by the public: <b>currency held by the public + net demand deposits held by commercial banks</b>.</p><p>Not every rupee counts. Notes and coins sitting in <b>bank vaults</b> are not held by the public, so they are subtracted from currency issued. Deposits that banks hold with each other (<b>inter-bank deposits</b>) are subtracted from demand deposits, because they would otherwise be counted twice — leaving <b>net</b> demand deposits.</p>',
+            formulas: ['Currency held by the public = Currency issued − Cash in bank vaults', 'Net demand deposits = Demand deposits − Inter-bank deposits', 'Money supply = Currency held by the public + Net demand deposits'],
+            controls: [
+                { id: 'issued', label: 'Currency issued (by RBI and Government)', min: 1000, max: 4000, step: 100, value: 2000, unit: '' },
+                { id: 'vault', label: 'Cash held in bank vaults', min: 0, max: 400, step: 10, value: 150, unit: '' },
+                { id: 'demand', label: 'Demand deposits with banks (gross)', min: 500, max: 4000, step: 100, value: 1500, unit: '' },
+                { id: 'interbank', label: 'Inter-bank deposits (counted in the gross figure)', min: 0, max: 400, step: 10, value: 100, unit: '' }
+            ],
+            compute(v) {
+                const currencyPublic = v.issued - v.vault;
+                const ndd = v.demand - v.interbank;
+                const moneySupply = currencyPublic + ndd;
+                const names = ['Currency issued', 'Cash in bank vaults (not counted)', 'Currency held by the public', 'Demand deposits (gross)', 'Inter-bank deposits (not counted)', 'Net demand deposits', 'Money supply'];
+                const vals = [v.issued, v.vault, currencyPublic, v.demand, v.interbank, ndd, moneySupply];
+                return {
+                    traces: [{ x: names, y: vals, type: 'bar', name: 'Items', text: vals.map(a => fmt(a, 0)), textposition: 'outside', marker: { color: ['#94a3b8', '#cbd5e1', '#2563eb', '#94a3b8', '#cbd5e1', '#10b981', '#f59e0b'] } }],
+                    layout: { xaxis: { title: 'Component' }, yaxis: { title: 'Amount (₹ crore)', range: [0, Math.max(...vals) * 1.15] }, showlegend: false },
+                    metrics: { currencyPublic, ndd, moneySupply },
+                    readings: `<div class="reading-row"><span>Currency held by the public = issued − vault cash</span><b>₹${fmt(currencyPublic, 0)} cr</b></div>
+                               <div class="reading-row"><span>Net demand deposits = demand deposits − inter-bank</span><b>₹${fmt(ndd, 0)} cr</b></div>
+                               <div class="reading-row"><span>Money supply</span><b>₹${fmt(moneySupply, 0)} cr</b></div>
+                               <div class="reading-row insight-row">💡 If people deposit cash in banks, currency held by the public falls but net demand deposits rise by the same amount — the money supply ${v.vault > 0 ? 'is unchanged until banks lend the cash out.' : 'does not change at that step.'} Banks create more money only when they lend.</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Raise cash in bank vaults by 100 (people deposit cash) and raise demand deposits by 100 at the same time. What happens to the money supply?', hint: 'Unchanged: currency with the public falls by 100 and net demand deposits rise by 100.' },
+                { prompt: 'Raise inter-bank deposits by 100. What happens to money supply?', hint: 'It falls by 100 in this calculation, because inter-bank deposits are removed to avoid double counting.' }
+            ],
+            challenge: {
+                prompt: 'Make the money supply exceed ₹3,500 crore without changing currency issued.',
+                check(state, metrics) { return !!metrics && metrics.moneySupply > 3500 && state.issued === 2000; }
+            }
+        }
+        ,{
+            id: 'macro-central-bank',
+            module: 'macro',
+            title: 'Central Bank (RBI): Functions',
+            desc: 'Identify which function of the Reserve Bank of India each situation shows.',
+            class: 'XII', part: 'A', unit: 2, unitTitle: 'Money and Banking', topicLabel: 'Central Bank (RBI)',
+            syllabusIds: ['XII-A-U2-CENTRAL-BANK'],
+            mode: 'explorer',
+            concept: '<p>The <b>Reserve Bank of India (RBI)</b> is India\'s central bank. Its core functions: <b>Bank of issue</b> — it issues currency notes (except the ₹1 note); <b>Government\'s bank</b> — keeps the government\'s accounts, handles its payments and debt, and gives it short-term advances; <b>Banker\'s bank</b> — holds banks\' cash reserves (CRR), and is the lender of last resort. It also acts as <b>controller of credit</b> through its monetary policy instruments (see the next two labs).</p>',
+            formulas: ['RBI: Bank of issue · Government\'s bank · Banker\'s bank', 'Controller of credit: CRR, SLR, repo, reverse repo, bank rate, OMO, margin requirement'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'Which institution has the sole right to issue currency notes (other than the ₹1 note) in India?', options: ['Reserve Bank of India', 'State Bank of India', 'NITI Aayog'], correctIndex: 0, explain: 'The RBI is the bank of issue; this keeps the currency uniform and lets it control the supply of money.' },
+                    { prompt: 'The RBI keeps the Union Government\'s accounts, receives its money and makes payments for it. Which function is this?', options: ['Bank of issue', 'Government\'s bank', 'Banker\'s bank', 'Controller of credit'], correctIndex: 1, explain: 'Government\'s bank — it also manages public debt and gives short-term advances.' },
+                    { prompt: 'A commercial bank runs short of cash and borrows from the RBI against government securities. Which function is this?', options: ['Bank of issue', 'Government\'s bank', 'Banker\'s bank', 'Controller of credit'], correctIndex: 2, explain: 'Banker\'s bank — the RBI is the lender of last resort for commercial banks.' },
+                    { prompt: 'Commercial banks must keep a part of their deposits with the RBI as the Cash Reserve Ratio. Which function does this reflect?', options: ['Bank of issue', 'Government\'s bank', 'Banker\'s bank', 'Controller of credit'], correctIndex: 2, explain: 'Banker\'s bank — the RBI is the custodian of the banks\' cash reserves.' },
+                    { prompt: 'The RBI manages the government\'s borrowing and auctions government securities. Which function is this?', options: ['Bank of issue', 'Government\'s bank', 'Banker\'s bank', 'Controller of credit'], correctIndex: 1, explain: 'Government\'s bank — acting as its debt manager.' },
+                    { prompt: 'The RBI raises the repo rate to control inflation. Which role is this?', options: ['Bank of issue', 'Government\'s bank', 'Banker\'s bank', 'Controller of credit'], correctIndex: 3, explain: 'Controller of credit — monetary policy instruments regulate money and credit.' },
+                    { prompt: 'Which of these is NOT done by the RBI as a central bank?', options: ['Issuing currency', 'Giving home loans to the general public as a regular business'], correctIndex: 1, explain: 'Retail lending is done by commercial banks; the RBI deals with the government and with banks.' },
+                    { prompt: 'Why is it useful that only one authority issues currency notes?', options: ['Uniform currency and control over the money supply', 'To make banks compete'], correctIndex: 0, explain: 'A single issuer avoids many competing notes and lets the central bank manage the quantity of money.' }
+            ] },
+            practice: [
+                { prompt: 'Name the three core functions of the RBI and one real activity for each.', hint: 'Bank of issue: printing notes. Government\'s bank: managing government debt. Banker\'s bank: keeping CRR balances and lending in emergencies.' }
+            ]
+        }
+        ,{
+            id: 'macro-reserve-instruments',
+            module: 'macro',
+            title: 'Credit Control: CRR, SLR, Open Market Operations, Margin Requirement',
+            desc: 'Change CRR, SLR, RBI\'s open market operations and the margin requirement — see lendable funds, the credit multiplier and loans against collateral.',
+            class: 'XII', part: 'A', unit: 2, unitTitle: 'Money and Banking', topicLabel: 'Credit Control: Reserve & Quantitative Tools',
+            syllabusIds: ['XII-A-U2-CREDIT-CONTROL'],
+            mode: 'simulator',
+            metricLabels: { lendable: 'Lendable funds with banks', multiplier: 'Credit multiplier', omoEffect: 'Potential money-supply change from OMO', loanPer1000: 'Loan against ₹1,000 collateral' },
+            concept: '<p>The RBI controls credit with <b>quantitative</b> tools. <b>CRR</b> is the share of deposits banks must keep as cash with the RBI; <b>SLR</b> is the share they must hold in liquid assets (such as government securities). Raising either leaves banks with <b>less to lend</b>. In <b>open market operations (OMO)</b> the RBI buys or sells government securities: a <b>sale</b> takes reserves out of banks (contractionary), a <b>purchase</b> adds reserves (expansionary).</p><p>Banks can create about <b>1 ÷ (CRR + SLR)</b> times any addition to reserves (simplified: every new deposit must carry both ratios). The <b>margin requirement</b> is the gap between the value of the security pledged and the loan given: loan = collateral × (1 − margin). Raising it makes loans against shares, gold or property smaller (a <i>selective</i> tool).</p>',
+            formulas: ['Lendable funds = Deposits × (1 − CRR − SLR) + OMO purchases (− sales)', 'Credit multiplier ≈ 1 ÷ (CRR + SLR)', 'Potential change in money supply from OMO ≈ OMO ÷ (CRR + SLR)', 'Loan = Value of collateral × (1 − Margin requirement)'],
+            controls: [
+                { id: 'crr', label: 'Cash Reserve Ratio, CRR (%)', min: 0, max: 15, step: 0.5, value: 4, unit: '%' },
+                { id: 'slr', label: 'Statutory Liquidity Ratio, SLR (%)', min: 10, max: 30, step: 0.5, value: 18, unit: '%' },
+                { id: 'omo', label: 'Open market operations (+ RBI buys securities, − RBI sells)', min: -500, max: 500, step: 50, value: 0, unit: '' },
+                { id: 'margin', label: 'Margin requirement (%)', min: 0, max: 60, step: 5, value: 25, unit: '%' }
+            ],
+            compute(v) {
+                const D = 10000, crr0 = 4, slr0 = 18, margin0 = 25, coll = 1000;
+                const lendable = D * (1 - (v.crr + v.slr) / 100) + v.omo;
+                const lendable0 = D * (1 - (crr0 + slr0) / 100);
+                const multiplier = 100 / (v.crr + v.slr);
+                const omoEffect = v.omo * multiplier;
+                const loan = coll * (1 - v.margin / 100), loan0 = coll * (1 - margin0 / 100);
+                const cats = ['Lendable funds with banks (₹ crore)', 'Potential money-supply change from OMO (₹ crore)', 'Loan against ₹1,000 collateral (₹)'];
+                const tight = lendable < lendable0 || v.margin > margin0, easy = lendable > lendable0 || v.margin < margin0;
+                const stance = tight && easy ? 'mixed' : tight ? 'tighter (contractionary)' : easy ? 'easier (expansionary)' : 'unchanged';
+                return {
+                    traces: [
+                        { x: cats, y: [lendable0, 0, loan0], type: 'bar', name: 'Baseline (CRR 4%, SLR 18%, no OMO, margin 25%)', marker: { color: '#94a3b8' } },
+                        { x: cats, y: [lendable, omoEffect, loan], type: 'bar', name: 'With your settings', marker: { color: '#2563eb' } }
+                    ],
+                    layout: { barmode: 'group', xaxis: { title: 'Measure' }, yaxis: { title: 'Amount' } },
+                    metrics: { lendable, multiplier, omoEffect, loanPer1000: loan },
+                    readings: `<div class="reading-row"><span>Lendable funds with banks</span><b>₹${fmt(lendable, 0)} cr</b></div>
+                               <div class="reading-row"><span>Credit multiplier ≈ 1 ÷ (CRR + SLR)</span><b>${fmt(multiplier, 2)}</b></div>
+                               <div class="reading-row"><span>Potential money-supply change from OMO</span><b>₹${fmt(omoEffect, 0)} cr</b></div>
+                               <div class="reading-row"><span>Loan against ₹1,000 collateral</span><b>₹${fmt(loan, 0)}</b></div>
+                               <div class="reading-row"><span>Overall stance versus the baseline</span><b>${stance}</b></div>
+                               <div class="reading-row insight-row">💡 Raising CRR or SLR, selling securities in OMO or raising the margin requirement all reduce credit — used to fight inflation. Lowering them, or buying securities, expands credit — used to fight a slowdown.</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Raise CRR from 4% to 8%. By how much do lendable funds fall out of ₹10,000 crore of deposits?', hint: 'By 4% of deposits = ₹400 crore (10,000 × 0.04).' },
+                { prompt: 'Set OMO to −300 (RBI sells ₹300 crore of securities). What happens to lendable funds and to the potential money supply?', hint: 'Lendable funds fall by 300 and the potential money supply falls by about 300 ÷ 0.22 ≈ ₹1,364 crore.' },
+                { prompt: 'Raise the margin requirement from 25% to 50%. How large is a loan against ₹1,000 of shares?', hint: '₹500, down from ₹750.' }
+            ],
+            challenge: {
+                prompt: 'Combine two tools so that lendable funds fall by at least ₹600 crore from the baseline.',
+                check(state, metrics) { return !!metrics && metrics.lendable <= 7800 - 600; }
+            }
+        }
+        ,{
+            id: 'macro-policy-rates',
+            module: 'macro',
+            title: 'Credit Control: Repo, Reverse Repo and Bank Rate',
+            desc: 'Move the repo rate — see the reverse repo rate, bank rate, the lending rate and what a loan costs a borrower.',
+            class: 'XII', part: 'A', unit: 2, unitTitle: 'Money and Banking', topicLabel: 'Credit Control: Policy Rates',
+            syllabusIds: ['XII-A-U2-CREDIT-CONTROL'],
+            mode: 'simulator',
+            metricLabels: { reverse: 'Reverse repo rate', bankRate: 'Bank rate', lending: 'Bank lending rate', loanCost: 'Yearly interest on a ₹10 lakh loan', parkEarn: 'Yearly interest earned on ₹100 crore at the RBI', borrowCost: 'Yearly interest paid on ₹100 crore from the RBI' },
+            concept: '<p>The <b>repo rate</b> is the rate at which the RBI lends short-term funds to commercial banks against securities. The <b>reverse repo rate</b> is the rate at which the RBI borrows from banks (it is lower than repo, so it sets a floor for what banks earn on spare funds). The <b>bank rate</b> is the rate at which the RBI gives longer-term loans to banks (sits above repo).</p><p>Banks pass changes on: a higher repo rate raises their cost of funds, so <b>lending rates rise</b>, loans become costlier, borrowing and spending fall — a tool against <b>inflation</b>. A lower repo rate does the opposite to support growth. (In this lab lending rate = repo rate + the bank\'s spread; the spreads are illustrative settings.)</p>',
+            formulas: ['Reverse repo rate = Repo rate − gap', 'Bank rate = Repo rate + premium', 'Lending rate = Repo rate + bank spread', 'Interest on a loan = Principal × Rate'],
+            controls: [
+                { id: 'repo', label: 'Repo rate (%)', min: 3, max: 10, step: 0.25, value: 6.5, unit: '%' },
+                { id: 'gap', label: 'Gap between repo and reverse repo (percentage points)', min: 0.25, max: 2, step: 0.05, value: 0.65, unit: '' },
+                { id: 'premium', label: 'Bank rate above repo (percentage points)', min: 0, max: 1, step: 0.05, value: 0.25, unit: '' },
+                { id: 'spread', label: 'Bank spread over repo for borrowers (percentage points)', min: 1, max: 5, step: 0.25, value: 2.5, unit: '' }
+            ],
+            compute(v) {
+                const reverse = v.repo - v.gap, bankRate = v.repo + v.premium, lending = v.repo + v.spread;
+                const base = { reverse: 6.5 - 0.65, repo: 6.5, bank: 6.75, lend: 9.0 };
+                const loanCost = lending / 100 * 1000000;
+                const loanCost0 = base.lend / 100 * 1000000;
+                const parkEarn = reverse / 100 * 100, borrowCost = v.repo / 100 * 100;
+                const cats = ['Reverse repo rate', 'Repo rate', 'Bank rate', 'Bank lending rate'];
+                return {
+                    traces: [
+                        { x: cats, y: [base.reverse, base.repo, base.bank, base.lend], type: 'bar', name: 'Baseline (repo 6.5%)', marker: { color: '#94a3b8' } },
+                        { x: cats, y: [reverse, v.repo, bankRate, lending], type: 'bar', name: 'With your settings', marker: { color: '#2563eb' } }
+                    ],
+                    layout: { barmode: 'group', xaxis: { title: 'Rate' }, yaxis: { title: 'Interest rate (% per year)', rangemode: 'tozero' } },
+                    metrics: { reverse, bankRate, lending, loanCost, parkEarn, borrowCost },
+                    readings: `<div class="reading-row"><span>Reverse repo rate</span><b>${fmt(reverse, 2)}%</b></div>
+                               <div class="reading-row"><span>Repo rate</span><b>${fmt(v.repo, 2)}%</b></div>
+                               <div class="reading-row"><span>Bank rate</span><b>${fmt(bankRate, 2)}%</b></div>
+                               <div class="reading-row"><span>Bank lending rate</span><b>${fmt(lending, 2)}%</b></div>
+                               <div class="reading-row"><span>Yearly interest on a ₹10 lakh loan</span><b>₹${fmt(loanCost, 0)}</b></div>
+                               <div class="reading-row"><span>Change versus the baseline</span><b>₹${fmt(loanCost - loanCost0, 0)}</b></div>
+                               <div class="reading-row"><span>Yearly interest paid on ₹100 crore from the RBI (repo)</span><b>₹${fmt(borrowCost, 2)} cr</b></div>
+                               <div class="reading-row"><span>Yearly interest earned on ₹100 crore at the RBI (reverse repo)</span><b>₹${fmt(parkEarn, 2)} cr</b></div>
+                               <div class="reading-row insight-row">💡 ${v.repo > 6.5 ? 'A higher repo rate makes borrowing from the RBI costlier, so banks raise lending rates: loans, spending and demand fall — a tool against inflation.' : v.repo < 6.5 ? 'A lower repo rate makes borrowing from the RBI cheaper, so lending rates fall: loans and spending rise — a tool to support growth.' : 'The repo rate equals the baseline, so credit conditions are unchanged.'}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Raise the repo rate by 1 percentage point. By how much does the yearly interest on a ₹10 lakh loan change?', hint: 'By 1% of ₹10 lakh = ₹10,000, if the bank passes the whole rise on.' },
+                { prompt: 'Which is higher: the repo rate or the reverse repo rate? Why must it be that way?', hint: 'Repo is higher: the RBI charges more when it lends than it pays when it borrows from banks.' }
+            ],
+            challenge: {
+                prompt: 'Set a repo rate that makes the yearly interest on a ₹10 lakh loan at least ₹1,00,000.',
+                check(state, metrics) { return !!metrics && metrics.loanCost >= 100000; }
+            }
+        }
     );
 }

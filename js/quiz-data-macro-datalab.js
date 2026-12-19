@@ -731,4 +731,728 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+    QUIZ_BANK['macro-money-functions'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'Which of these is a function of money?', hi: 'इनमें से कौन मुद्रा का कार्य है?' },
+                options: [
+                    { en: 'Medium of exchange', hi: 'विनिमय का माध्यम' },
+                    { en: 'Producing goods', hi: 'वस्तुएँ बनाना' },
+                    { en: 'Collecting taxes', hi: 'कर वसूलना' },
+                    { en: 'Fixing prices by law', hi: 'कानून से कीमतें तय करना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Money serves as a medium of exchange, unit of account, store of value and standard of deferred payment.', hi: 'मुद्रा विनिमय का माध्यम, मूल्य की इकाई, मूल्य का संचय और आस्थगित भुगतानों का मान है।' },
+                syllabusId: 'XII-A-U2-MONEY'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Money as a \'unit of account\' means…', hi: 'मुद्रा के \'मूल्य की इकाई\' होने का अर्थ है…' },
+                options: [
+                    { en: 'it is a common measure in which all prices are expressed', hi: 'यह एक साझा माप है जिसमें सभी कीमतें व्यक्त होती हैं' },
+                    { en: 'it can be stored for the future', hi: 'इसे भविष्य के लिए रखा जा सकता है' },
+                    { en: 'it settles future debts', hi: 'यह भविष्य के ऋण निपटाती है' },
+                    { en: 'it is accepted in exchange', hi: 'यह विनिमय में स्वीकार की जाती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'A unit of account lets us compare the value of different goods in the same unit.', hi: 'मूल्य की इकाई अलग-अलग वस्तुओं के मूल्य की तुलना एक ही इकाई में करने देती है।' },
+                syllabusId: 'XII-A-U2-MONEY'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Which problem of barter does the medium-of-exchange function remove?', hi: 'विनिमय के माध्यम का कार्य वस्तु-विनिमय की कौन-सी समस्या हटाता है?' },
+                options: [
+                    { en: 'Double coincidence of wants', hi: 'आवश्यकताओं का दोहरा संयोग' },
+                    { en: 'Taxation', hi: 'कराधान' },
+                    { en: 'Inflation', hi: 'मुद्रास्फीति' },
+                    { en: 'Unemployment', hi: 'बेरोज़गारी' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'With money, a seller need not find a buyer who also has what the seller wants.', hi: 'मुद्रा के साथ विक्रेता को ऐसा क्रेता नहीं खोजना पड़ता जिसके पास वही हो जो विक्रेता को चाहिए।' },
+                syllabusId: 'XII-A-U2-MONEY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A fixed deposit that keeps value for use after five years shows money as a…', hi: 'पाँच वर्ष बाद उपयोग के लिए मूल्य रखने वाली सावधि जमा मुद्रा को क्या दिखाती है…' },
+                options: [
+                    { en: 'store of value', hi: 'मूल्य का संचय' },
+                    { en: 'medium of exchange', hi: 'विनिमय का माध्यम' },
+                    { en: 'unit of account', hi: 'मूल्य की इकाई' },
+                    { en: 'standard of deferred payment', hi: 'आस्थगित भुगतानों का मान' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Holding money over time carries purchasing power into the future.', hi: 'समय के साथ मुद्रा रखना क्रय-शक्ति को भविष्य तक ले जाता है।' },
+                syllabusId: 'XII-A-U2-MONEY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A loan of ₹50,000 to be repaid in rupees after one year uses money as a…', hi: 'एक वर्ष बाद रुपयों में चुकाए जाने वाला ₹50,000 का ऋण मुद्रा को क्या बनाता है…' },
+                options: [
+                    { en: 'standard of deferred payment', hi: 'आस्थगित भुगतानों का मान' },
+                    { en: 'store of value only', hi: 'केवल मूल्य का संचय' },
+                    { en: 'unit of account only', hi: 'केवल मूल्य की इकाई' },
+                    { en: 'medium of exchange only', hi: 'केवल विनिमय का माध्यम' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Future debts are fixed and settled in money.', hi: 'भविष्य के ऋण मुद्रा में तय और निपटाए जाते हैं।' },
+                syllabusId: 'XII-A-U2-MONEY'
+            },
+            {
+                level: 'apply',
+                question: { en: 'A shopkeeper marks every item with a price in rupees. Which function of money is this?', hi: 'एक दुकानदार हर वस्तु पर रुपयों में कीमत लिखता है। यह मुद्रा का कौन-सा कार्य है?' },
+                options: [
+                    { en: 'Unit of account', hi: 'मूल्य की इकाई' },
+                    { en: 'Store of value', hi: 'मूल्य का संचय' },
+                    { en: 'Deferred payment', hi: 'आस्थगित भुगतान' },
+                    { en: 'Bank of issue', hi: 'निर्गम बैंक' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Price tags express value in a common unit.', hi: 'कीमत के पर्चे मूल्य को साझा इकाई में व्यक्त करते हैं।' },
+                syllabusId: 'XII-A-U2-MONEY'
+            },
+            {
+                level: 'apply',
+                question: { en: 'A tailor needs wheat but the farmer wants cloth only from a weaver. Money helps because…', hi: 'एक दर्ज़ी को गेहूँ चाहिए पर किसान केवल बुनकर से कपड़ा चाहता है। मुद्रा इसलिए मदद करती है क्योंकि…' },
+                options: [
+                    { en: 'the tailor can sell for money and buy wheat from anyone', hi: 'दर्ज़ी मुद्रा में बेचकर किसी से भी गेहूँ खरीद सकता है' },
+                    { en: 'it fixes the price of wheat', hi: 'यह गेहूँ की कीमत तय करती है' },
+                    { en: 'it removes the need for farmers', hi: 'यह किसानों की ज़रूरत हटा देती है' },
+                    { en: 'it prevents trade', hi: 'यह व्यापार रोकती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Exchange is split into a sale and a purchase through money.', hi: 'मुद्रा के द्वारा विनिमय बिक्री और खरीद में बँट जाता है।' },
+                syllabusId: 'XII-A-U2-MONEY'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why does high inflation weaken money as a store of value?', hi: 'ऊँची मुद्रास्फीति मुद्रा के मूल्य-संचय कार्य को कमज़ोर क्यों करती है?' },
+                options: [
+                    { en: 'Because the same money buys less later', hi: 'क्योंकि वही मुद्रा बाद में कम खरीदती है' },
+                    { en: 'Because people stop earning', hi: 'क्योंकि लोग कमाना बंद कर देते हैं' },
+                    { en: 'Because banks close', hi: 'क्योंकि बैंक बंद हो जाते हैं' },
+                    { en: 'It does not', hi: 'ऐसा नहीं होता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Rising prices cut purchasing power.', hi: 'बढ़ती कीमतें क्रय-शक्ति घटाती हैं।' },
+                syllabusId: 'XII-A-U2-MONEY'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Which statement is correct?', hi: 'कौन-सा कथन सही है?' },
+                options: [
+                    { en: 'Money is wanted because it is generally accepted, not for its own use', hi: 'मुद्रा इसलिए चाही जाती है कि वह सामान्यतः स्वीकार्य है, अपने उपयोग के लिए नहीं' },
+                    { en: 'Money is valuable only if it is made of gold', hi: 'मुद्रा तभी मूल्यवान है जब वह सोने की हो' },
+                    { en: 'Money must be consumed', hi: 'मुद्रा का उपभोग करना पड़ता है' },
+                    { en: 'Money cannot be saved', hi: 'मुद्रा बचाई नहीं जा सकती' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'General acceptability is the key property of money.', hi: 'सामान्य स्वीकार्यता मुद्रा का मुख्य गुण है।' },
+                syllabusId: 'XII-A-U2-MONEY'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Which function is performed when a ₹500 note is used to buy vegetables?', hi: 'सब्ज़ियाँ खरीदने में ₹500 के नोट का उपयोग मुद्रा का कौन-सा कार्य करता है?' },
+                options: [
+                    { en: 'Medium of exchange', hi: 'विनिमय का माध्यम' },
+                    { en: 'Store of value', hi: 'मूल्य का संचय' },
+                    { en: 'Standard of deferred payment', hi: 'आस्थगित भुगतानों का मान' },
+                    { en: 'Central banking', hi: 'केंद्रीय बैंकिंग' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Handing over money for goods is the exchange function.', hi: 'वस्तुओं के लिए मुद्रा देना विनिमय का कार्य है।' },
+                syllabusId: 'XII-A-U2-MONEY'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['macro-money-supply'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'In this syllabus, money supply is…', hi: 'इस पाठ्यक्रम में मुद्रा पूर्ति है…' },
+                options: [
+                    { en: 'currency held by the public + net demand deposits of commercial banks', hi: 'जनता के पास करेंसी + वाणिज्यिक बैंकों की निवल माँग जमा' },
+                    { en: 'currency issued only', hi: 'केवल जारी करेंसी' },
+                    { en: 'bank reserves only', hi: 'केवल बैंक भंडार' },
+                    { en: 'government borrowing', hi: 'सरकारी उधार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Money supply = currency held by the public + net demand deposits.', hi: 'मुद्रा पूर्ति = जनता के पास करेंसी + निवल माँग जमा।' },
+                syllabusId: 'XII-A-U2-SUPPLY'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Cash kept in bank vaults is…', hi: 'बैंक तिजोरियों में रखा नकद…' },
+                options: [
+                    { en: 'not counted as currency held by the public', hi: 'जनता के पास करेंसी में नहीं गिना जाता' },
+                    { en: 'counted twice', hi: 'दो बार गिना जाता है' },
+                    { en: 'part of net demand deposits', hi: 'निवल माँग जमा का भाग है' },
+                    { en: 'counted in full', hi: 'पूरा गिना जाता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Only currency actually held by the public counts.', hi: 'केवल वास्तव में जनता के पास रखी करेंसी गिनी जाती है।' },
+                syllabusId: 'XII-A-U2-SUPPLY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Why are inter-bank deposits removed from demand deposits?', hi: 'अंतर-बैंक जमा को माँग जमा से क्यों घटाया जाता है?' },
+                options: [
+                    { en: 'To avoid double counting', hi: 'दोहरी गिनती से बचने के लिए' },
+                    { en: 'Because they are illegal', hi: 'क्योंकि वे अवैध हैं' },
+                    { en: 'Because banks pay no interest', hi: 'क्योंकि बैंक ब्याज नहीं देते' },
+                    { en: 'Because they are currency', hi: 'क्योंकि वे करेंसी हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Inter-bank deposits are not money held by the public; counting them would count the same money twice.', hi: 'अंतर-बैंक जमा जनता की मुद्रा नहीं है; उसे गिनने से वही मुद्रा दो बार गिनी जाती।' },
+                syllabusId: 'XII-A-U2-SUPPLY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Net demand deposits means…', hi: 'निवल माँग जमा का अर्थ है…' },
+                options: [
+                    { en: 'demand deposits minus inter-bank deposits', hi: 'माँग जमा घटा अंतर-बैंक जमा' },
+                    { en: 'demand deposits plus currency', hi: 'माँग जमा जमा करेंसी' },
+                    { en: 'time deposits minus loans', hi: 'सावधि जमा घटा ऋण' },
+                    { en: 'reserves minus deposits', hi: 'भंडार घटा जमा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The word net refers to removing inter-bank deposits.', hi: '\'निवल\' का अर्थ अंतर-बैंक जमा हटाना है।' },
+                syllabusId: 'XII-A-U2-SUPPLY'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Currency issued = ₹2,000, vault cash = ₹150. Currency held by the public is…', hi: 'जारी करेंसी = ₹2,000, तिजोरी का नकद = ₹150। जनता के पास करेंसी है…' },
+                options: [
+                    { en: '₹1,850', hi: '₹1,850' },
+                    { en: '₹2,150', hi: '₹2,150' },
+                    { en: '₹2,000', hi: '₹2,000' },
+                    { en: '₹150', hi: '₹150' }
+                ],
+                correctIndex: 0,
+                explain: { en: '2,000 − 150 = 1,850.', hi: '2,000 − 150 = 1,850।' },
+                syllabusId: 'XII-A-U2-SUPPLY'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Demand deposits = ₹1,500 and inter-bank deposits = ₹100. Net demand deposits are…', hi: 'माँग जमा = ₹1,500 और अंतर-बैंक जमा = ₹100। निवल माँग जमा है…' },
+                options: [
+                    { en: '₹1,400', hi: '₹1,400' },
+                    { en: '₹1,600', hi: '₹1,600' },
+                    { en: '₹1,500', hi: '₹1,500' },
+                    { en: '₹100', hi: '₹100' }
+                ],
+                correctIndex: 0,
+                explain: { en: '1,500 − 100 = 1,400.', hi: '1,500 − 100 = 1,400।' },
+                syllabusId: 'XII-A-U2-SUPPLY'
+            },
+            {
+                level: 'apply',
+                question: { en: 'People deposit ₹100 cash in a bank, which keeps it in the vault. Money supply…', hi: 'लोग बैंक में ₹100 नकद जमा करते हैं, जिसे बैंक तिजोरी में रखता है। मुद्रा पूर्ति…' },
+                options: [
+                    { en: 'is unchanged', hi: 'अपरिवर्तित रहती है' },
+                    { en: 'rises by ₹100', hi: '₹100 बढ़ती है' },
+                    { en: 'falls by ₹100', hi: '₹100 घटती है' },
+                    { en: 'doubles', hi: 'दुगुनी हो जाती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Currency with the public falls by 100 and net demand deposits rise by 100.', hi: 'जनता के पास करेंसी 100 घटती है और निवल माँग जमा 100 बढ़ती है।' },
+                syllabusId: 'XII-A-U2-SUPPLY'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'When do banks actually increase the money supply?', hi: 'बैंक वास्तव में मुद्रा पूर्ति कब बढ़ाते हैं?' },
+                options: [
+                    { en: 'When they lend and new deposits are created', hi: 'जब वे उधार देते हैं और नई जमा बनती है' },
+                    { en: 'When they accept a cash deposit', hi: 'जब वे नकद जमा स्वीकार करते हैं' },
+                    { en: 'When they keep cash in vaults', hi: 'जब वे तिजोरी में नकद रखते हैं' },
+                    { en: 'When they pay salaries', hi: 'जब वे वेतन देते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Lending creates deposits; mere conversion of cash into deposits does not.', hi: 'उधार देने से जमा बनती है; नकद को जमा में बदलने भर से नहीं।' },
+                syllabusId: 'XII-A-U2-SUPPLY'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Which of these is NOT part of money supply as defined here?', hi: 'यहाँ परिभाषित मुद्रा पूर्ति का भाग इनमें से कौन नहीं है?' },
+                options: [
+                    { en: 'Cash lying in bank vaults', hi: 'बैंक तिजोरियों में पड़ा नकद' },
+                    { en: 'Notes held by households', hi: 'परिवारों के पास रखे नोट' },
+                    { en: 'Net demand deposits', hi: 'निवल माँग जमा' },
+                    { en: 'Coins in a shopkeeper\'s till', hi: 'दुकानदार के गल्ले में सिक्के' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Vault cash is held by banks, not the public.', hi: 'तिजोरी का नकद बैंकों के पास है, जनता के पास नहीं।' },
+                syllabusId: 'XII-A-U2-SUPPLY'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'If inter-bank deposits rise while everything else stays the same, the money supply (as computed here)…', hi: 'यदि बाकी सब समान रहे और अंतर-बैंक जमा बढ़े, तो (यहाँ की गणना में) मुद्रा पूर्ति…' },
+                options: [
+                    { en: 'falls', hi: 'घटती है' },
+                    { en: 'rises', hi: 'बढ़ती है' },
+                    { en: 'is unchanged', hi: 'अपरिवर्तित रहती है' },
+                    { en: 'becomes zero', hi: 'शून्य हो जाती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Net demand deposits = gross − inter-bank, so a larger inter-bank figure lowers it.', hi: 'निवल माँग जमा = सकल − अंतर-बैंक, इसलिए बड़ा अंतर-बैंक आँकड़ा उसे घटाता है।' },
+                syllabusId: 'XII-A-U2-SUPPLY'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.moneySupply !== 'number') return null;
+                    const correct = Math.round(metrics.moneySupply);
+                    const options = quizNumericOptions(correct, [state.issued + state.demand, state.issued - state.vault + state.demand, correct + 100], { round: 0, prefix: '₹' });
+                    return {
+                        question: { en: `Currency issued = ${state.issued}, vault cash = ${state.vault}, demand deposits = ${state.demand}, inter-bank deposits = ${state.interbank} (₹ crore). What is the money supply?`, hi: `जारी करेंसी = ${state.issued}, तिजोरी का नकद = ${state.vault}, माँग जमा = ${state.demand}, अंतर-बैंक जमा = ${state.interbank} (₹ करोड़)। मुद्रा पूर्ति क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `(${state.issued} − ${state.vault}) + (${state.demand} − ${state.interbank}) = ${correct}.`, hi: `(${state.issued} − ${state.vault}) + (${state.demand} − ${state.interbank}) = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
+
+    QUIZ_BANK['macro-central-bank'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'Which is NOT a core function of the RBI?', hi: 'इनमें से RBI का मुख्य कार्य कौन-सा नहीं है?' },
+                options: [
+                    { en: 'Lending to households for retail purchases', hi: 'परिवारों को खुदरा खरीद के लिए उधार देना' },
+                    { en: 'Bank of issue', hi: 'निर्गम बैंक' },
+                    { en: 'Government\'s bank', hi: 'सरकार का बैंक' },
+                    { en: 'Banker\'s bank', hi: 'बैंकों का बैंक' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Retail lending is done by commercial banks.', hi: 'खुदरा ऋण वाणिज्यिक बैंक देते हैं।' },
+                syllabusId: 'XII-A-U2-CENTRAL-BANK'
+            },
+            {
+                level: 'remember',
+                question: { en: 'The RBI is the bank of issue because it…', hi: 'RBI निर्गम बैंक इसलिए है क्योंकि वह…' },
+                options: [
+                    { en: 'issues currency notes', hi: 'करेंसी नोट जारी करता है' },
+                    { en: 'accepts public deposits', hi: 'जनता की जमा स्वीकार करता है' },
+                    { en: 'collects income tax', hi: 'आयकर वसूलता है' },
+                    { en: 'sets school fees', hi: 'स्कूल फ़ीस तय करता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Note issue is a central bank\'s basic function.', hi: 'नोट निर्गम केंद्रीय बैंक का बुनियादी कार्य है।' },
+                syllabusId: 'XII-A-U2-CENTRAL-BANK'
+            },
+            {
+                level: 'remember',
+                question: { en: 'As the government\'s bank, the RBI…', hi: 'सरकार के बैंक के रूप में RBI…' },
+                options: [
+                    { en: 'keeps government accounts and manages its debt', hi: 'सरकार के खाते रखता है और उसके ऋण का प्रबंध करता है' },
+                    { en: 'competes with commercial banks', hi: 'वाणिज्यिक बैंकों से प्रतिस्पर्धा करता है' },
+                    { en: 'prints only coins', hi: 'केवल सिक्के छापता है' },
+                    { en: 'fixes wages', hi: 'मज़दूरी तय करता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It receives, pays and borrows on behalf of the government.', hi: 'वह सरकार की ओर से लेता, चुकाता और उधार लेता है।' },
+                syllabusId: 'XII-A-U2-CENTRAL-BANK'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Why is the RBI called the \'banker\'s bank\'?', hi: 'RBI को \'बैंकों का बैंक\' क्यों कहते हैं?' },
+                options: [
+                    { en: 'It keeps banks\' reserves and lends to them in need', hi: 'वह बैंकों के भंडार रखता है और ज़रूरत पर उन्हें उधार देता है' },
+                    { en: 'It owns all banks', hi: 'वह सभी बैंकों का मालिक है' },
+                    { en: 'It lends to households', hi: 'वह परिवारों को उधार देता है' },
+                    { en: 'It sells insurance', hi: 'वह बीमा बेचता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It is custodian of cash reserves and the lender of last resort.', hi: 'वह नकद भंडार का संरक्षक और अंतिम ऋणदाता है।' },
+                syllabusId: 'XII-A-U2-CENTRAL-BANK'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The RBI is called the lender of last resort because…', hi: 'RBI को अंतिम ऋणदाता इसलिए कहते हैं क्योंकि…' },
+                options: [
+                    { en: 'it lends to banks when they cannot get funds elsewhere', hi: 'जब बैंकों को कहीं और से धन न मिले तब वह उन्हें उधार देता है' },
+                    { en: 'it lends only to the poor', hi: 'वह केवल ग़रीबों को उधार देता है' },
+                    { en: 'it never lends', hi: 'वह कभी उधार नहीं देता' },
+                    { en: 'it lends at zero interest', hi: 'वह शून्य ब्याज पर उधार देता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It provides emergency funds to the banking system.', hi: 'वह बैंकिंग प्रणाली को आपात निधि देता है।' },
+                syllabusId: 'XII-A-U2-CENTRAL-BANK'
+            },
+            {
+                level: 'apply',
+                question: { en: 'The RBI auctions government securities to raise funds for the government. This is its role as…', hi: 'RBI सरकार के लिए धन जुटाने हेतु सरकारी प्रतिभूतियों की नीलामी करता है। यह उसकी भूमिका है…' },
+                options: [
+                    { en: 'the government\'s bank', hi: 'सरकार के बैंक की' },
+                    { en: 'bank of issue', hi: 'निर्गम बैंक की' },
+                    { en: 'a commercial lender', hi: 'वाणिज्यिक ऋणदाता की' },
+                    { en: 'a tax collector', hi: 'कर संग्राहक की' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Public debt management is a government\'s-bank function.', hi: 'सार्वजनिक ऋण प्रबंधन सरकार के बैंक का कार्य है।' },
+                syllabusId: 'XII-A-U2-CENTRAL-BANK'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Banks deposit part of their funds with the RBI as CRR. Which role is shown?', hi: 'बैंक अपनी निधि का एक भाग CRR के रूप में RBI के पास जमा करते हैं। कौन-सी भूमिका दिखती है?' },
+                options: [
+                    { en: 'Banker\'s bank', hi: 'बैंकों का बैंक' },
+                    { en: 'Bank of issue', hi: 'निर्गम बैंक' },
+                    { en: 'Government\'s bank', hi: 'सरकार का बैंक' },
+                    { en: 'Insurer', hi: 'बीमाकर्ता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'RBI keeps the reserves of commercial banks.', hi: 'RBI वाणिज्यिक बैंकों के भंडार रखता है।' },
+                syllabusId: 'XII-A-U2-CENTRAL-BANK'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why is it useful to give note issue to a single authority?', hi: 'नोट निर्गम एक ही संस्था को देना उपयोगी क्यों है?' },
+                options: [
+                    { en: 'It keeps currency uniform and lets the central bank control money supply', hi: 'इससे मुद्रा एकरूप रहती है और केंद्रीय बैंक मुद्रा पूर्ति को नियंत्रित कर सकता है' },
+                    { en: 'It lowers bank deposits', hi: 'इससे बैंक जमा घटती है' },
+                    { en: 'It raises taxes', hi: 'इससे कर बढ़ते हैं' },
+                    { en: 'It ends inflation', hi: 'इससे मुद्रास्फीति समाप्त होती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'A single issuer avoids competing notes.', hi: 'एक निर्गमकर्ता प्रतिस्पर्धी नोटों से बचाता है।' },
+                syllabusId: 'XII-A-U2-CENTRAL-BANK'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Which of the following is a credit-control role of the RBI?', hi: 'इनमें से RBI की साख-नियंत्रण भूमिका कौन-सी है?' },
+                options: [
+                    { en: 'Changing CRR and the repo rate', hi: 'CRR और रेपो दर बदलना' },
+                    { en: 'Paying salaries', hi: 'वेतन देना' },
+                    { en: 'Building roads', hi: 'सड़कें बनाना' },
+                    { en: 'Setting taxes', hi: 'कर तय करना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Monetary instruments regulate credit.', hi: 'मौद्रिक उपकरण साख को नियंत्रित करते हैं।' },
+                syllabusId: 'XII-A-U2-CENTRAL-BANK'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Which institution issues ₹500 notes in India?', hi: 'भारत में ₹500 के नोट कौन जारी करता है?' },
+                options: [
+                    { en: 'Reserve Bank of India', hi: 'भारतीय रिज़र्व बैंक' },
+                    { en: 'State Bank of India', hi: 'भारतीय स्टेट बैंक' },
+                    { en: 'A private bank', hi: 'कोई निजी बैंक' },
+                    { en: 'NABARD', hi: 'नाबार्ड' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Only the RBI issues notes (other than the ₹1 note).', hi: 'केवल RBI नोट जारी करता है (₹1 के नोट को छोड़कर)।' },
+                syllabusId: 'XII-A-U2-CENTRAL-BANK'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['macro-reserve-instruments'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'CRR is the share of deposits that banks must keep…', hi: 'CRR जमा का वह भाग है जो बैंकों को रखना पड़ता है…' },
+                options: [
+                    { en: 'as cash with the RBI', hi: 'RBI के पास नकद' },
+                    { en: 'as gold with the government', hi: 'सरकार के पास सोने में' },
+                    { en: 'as loans to the public', hi: 'जनता को ऋण के रूप में' },
+                    { en: 'in their own vault only', hi: 'केवल अपनी तिजोरी में' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'CRR is held as balances with the RBI.', hi: 'CRR RBI के पास शेष के रूप में रखी जाती है।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'remember',
+                question: { en: 'SLR must be held in…', hi: 'SLR रखनी पड़ती है…' },
+                options: [
+                    { en: 'liquid assets such as government securities', hi: 'सरकारी प्रतिभूतियों जैसी तरल परिसंपत्तियों में' },
+                    { en: 'real estate', hi: 'भू-संपत्ति में' },
+                    { en: 'foreign currency only', hi: 'केवल विदेशी मुद्रा में' },
+                    { en: 'equity shares', hi: 'इक्विटी शेयरों में' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'SLR is a liquid-asset requirement.', hi: 'SLR एक तरल परिसंपत्ति की आवश्यकता है।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'An increase in CRR will…', hi: 'CRR बढ़ने से…' },
+                options: [
+                    { en: 'reduce the funds banks can lend', hi: 'बैंकों के पास उधार देने की निधि घटेगी' },
+                    { en: 'increase lendable funds', hi: 'उधार योग्य निधि बढ़ेगी' },
+                    { en: 'leave credit unchanged', hi: 'साख अपरिवर्तित रहेगी' },
+                    { en: 'raise the money multiplier', hi: 'मुद्रा गुणक बढ़ेगा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'A bigger share is locked up as reserve.', hi: 'बड़ा हिस्सा आरक्षित में बँध जाता है।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'When the RBI sells government securities in the open market, bank reserves…', hi: 'जब RBI खुले बाज़ार में सरकारी प्रतिभूतियाँ बेचता है, तो बैंक भंडार…' },
+                options: [
+                    { en: 'fall', hi: 'घटते हैं' },
+                    { en: 'rise', hi: 'बढ़ते हैं' },
+                    { en: 'stay unchanged', hi: 'अपरिवर्तित रहते हैं' },
+                    { en: 'become negative', hi: 'ऋणात्मक हो जाते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Banks pay for the securities with reserves.', hi: 'बैंक प्रतिभूतियों का भुगतान भंडार से करते हैं।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The margin requirement is the difference between…', hi: 'सीमांत आवश्यकता किसके बीच का अंतर है…' },
+                options: [
+                    { en: 'the value of the security and the loan given against it', hi: 'प्रतिभूति के मूल्य और उसके बदले दिए ऋण' },
+                    { en: 'repo and reverse repo', hi: 'रेपो और रिवर्स रेपो' },
+                    { en: 'CRR and SLR', hi: 'CRR और SLR' },
+                    { en: 'deposits and loans', hi: 'जमा और ऋण' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Loan = collateral × (1 − margin).', hi: 'ऋण = जमानत × (1 − सीमांत आवश्यकता)।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Deposits are ₹10,000 crore. CRR rises from 4% to 6%. Lendable funds fall by…', hi: 'जमा ₹10,000 करोड़ है। CRR 4% से 6% होती है। उधार योग्य निधि घटती है…' },
+                options: [
+                    { en: '₹200 crore', hi: '₹200 करोड़' },
+                    { en: '₹2,000 crore', hi: '₹2,000 करोड़' },
+                    { en: '₹20 crore', hi: '₹20 करोड़' },
+                    { en: '₹600 crore', hi: '₹600 करोड़' }
+                ],
+                correctIndex: 0,
+                explain: { en: '2% of 10,000 = 200.', hi: '10,000 का 2% = 200।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'apply',
+                question: { en: 'A loan against shares worth ₹1,000 with a 40% margin requirement is…', hi: '₹1,000 मूल्य के शेयरों पर 40% सीमांत आवश्यकता के साथ ऋण है…' },
+                options: [
+                    { en: '₹600', hi: '₹600' },
+                    { en: '₹400', hi: '₹400' },
+                    { en: '₹1,400', hi: '₹1,400' },
+                    { en: '₹1,000', hi: '₹1,000' }
+                ],
+                correctIndex: 0,
+                explain: { en: '1,000 × (1 − 0.40) = 600.', hi: '1,000 × (1 − 0.40) = 600।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'apply',
+                question: { en: 'To fight inflation the RBI could…', hi: 'मुद्रास्फीति से लड़ने के लिए RBI कर सकता है…' },
+                options: [
+                    { en: 'raise CRR and sell securities', hi: 'CRR बढ़ाना और प्रतिभूतियाँ बेचना' },
+                    { en: 'lower CRR and buy securities', hi: 'CRR घटाना और प्रतिभूतियाँ खरीदना' },
+                    { en: 'lower the margin requirement', hi: 'सीमांत आवश्यकता घटाना' },
+                    { en: 'do nothing', hi: 'कुछ न करना' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'These reduce credit and demand.', hi: 'ये साख और माँग घटाते हैं।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why is the margin requirement called a selective tool?', hi: 'सीमांत आवश्यकता को चयनात्मक उपकरण क्यों कहते हैं?' },
+                options: [
+                    { en: 'It can be set for particular types of credit such as loans against shares', hi: 'इसे विशेष प्रकार की साख, जैसे शेयरों पर ऋण, के लिए तय किया जा सकता है' },
+                    { en: 'It applies to all deposits equally', hi: 'यह सभी जमा पर समान लागू होता है' },
+                    { en: 'It changes the repo rate', hi: 'यह रेपो दर बदलता है' },
+                    { en: 'It is set by banks', hi: 'इसे बैंक तय करते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'CRR and SLR are general; margin targets specific credit.', hi: 'CRR और SLR सामान्य हैं; सीमांत आवश्यकता विशेष साख को लक्षित करती है।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'If CRR + SLR = 25%, the credit multiplier is about…', hi: 'यदि CRR + SLR = 25% है, तो साख गुणक लगभग है…' },
+                options: [
+                    { en: '4', hi: '4' },
+                    { en: '25', hi: '25' },
+                    { en: '0.25', hi: '0.25' },
+                    { en: '100', hi: '100' }
+                ],
+                correctIndex: 0,
+                explain: { en: '1 ÷ 0.25 = 4.', hi: '1 ÷ 0.25 = 4।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.lendable !== 'number') return null;
+                    const correct = Math.round(metrics.lendable);
+                    const options = quizNumericOptions(correct, [correct + 400, correct - 400, 10000], { round: 0, prefix: '₹' });
+                    return {
+                        question: { en: `Deposits are ₹10,000 crore, CRR = ${state.crr}%, SLR = ${state.slr}%, OMO = ${state.omo}. What are the lendable funds (₹ crore)?`, hi: `जमा ₹10,000 करोड़ है, CRR = ${state.crr}%, SLR = ${state.slr}%, OMO = ${state.omo}। उधार योग्य निधि (₹ करोड़) क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `10,000 × (1 − ${state.crr}% − ${state.slr}%) + ${state.omo} = ${correct}.`, hi: `10,000 × (1 − ${state.crr}% − ${state.slr}%) + ${state.omo} = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
+
+    QUIZ_BANK['macro-policy-rates'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'The repo rate is the rate at which…', hi: 'रेपो दर वह दर है जिस पर…' },
+                options: [
+                    { en: 'the RBI lends short-term funds to banks', hi: 'RBI बैंकों को अल्पकालिक धन उधार देता है' },
+                    { en: 'banks lend to households', hi: 'बैंक परिवारों को उधार देते हैं' },
+                    { en: 'the RBI borrows from banks', hi: 'RBI बैंकों से उधार लेता है' },
+                    { en: 'the government borrows', hi: 'सरकार उधार लेती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Repo = the RBI lending against securities.', hi: 'रेपो = प्रतिभूतियों के बदले RBI का उधार देना।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'remember',
+                question: { en: 'The reverse repo rate is the rate at which…', hi: 'रिवर्स रेपो दर वह दर है जिस पर…' },
+                options: [
+                    { en: 'the RBI borrows from banks', hi: 'RBI बैंकों से उधार लेता है' },
+                    { en: 'the RBI lends to banks', hi: 'RBI बैंकों को उधार देता है' },
+                    { en: 'banks lend to firms', hi: 'बैंक फ़र्मों को उधार देते हैं' },
+                    { en: 'firms borrow abroad', hi: 'फ़र्में विदेश से उधार लेती हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Reverse repo absorbs surplus funds from banks.', hi: 'रिवर्स रेपो बैंकों की अतिरिक्त निधि सोखता है।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Which is normally higher?', hi: 'सामान्यतः कौन ऊँची होती है?' },
+                options: [
+                    { en: 'Repo rate', hi: 'रेपो दर' },
+                    { en: 'Reverse repo rate', hi: 'रिवर्स रेपो दर' },
+                    { en: 'They are always equal', hi: 'ये सदा बराबर होती हैं' },
+                    { en: 'Neither is a rate', hi: 'इनमें से कोई दर नहीं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The RBI charges more when it lends than it pays when it borrows.', hi: 'RBI उधार देते समय उधार लेने से अधिक वसूलता है।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A higher repo rate generally…', hi: 'ऊँची रेपो दर सामान्यतः…' },
+                options: [
+                    { en: 'raises bank lending rates', hi: 'बैंक की उधार दरें बढ़ाती है' },
+                    { en: 'lowers bank lending rates', hi: 'बैंक की उधार दरें घटाती है' },
+                    { en: 'has no effect on borrowing', hi: 'उधार पर असर नहीं डालती' },
+                    { en: 'raises the money supply directly', hi: 'सीधे मुद्रा पूर्ति बढ़ाती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Banks\' cost of funds rises and is passed on.', hi: 'बैंकों की निधि लागत बढ़ती है और आगे बढ़ाई जाती है।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The bank rate is the rate at which the RBI…', hi: 'बैंक दर वह दर है जिस पर RBI…' },
+                options: [
+                    { en: 'gives longer-term loans to banks', hi: 'बैंकों को दीर्घ अवधि के ऋण देता है' },
+                    { en: 'accepts deposits from the public', hi: 'जनता से जमा स्वीकार करता है' },
+                    { en: 'sets taxes', hi: 'कर तय करता है' },
+                    { en: 'pays salaries', hi: 'वेतन देता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It is a policy rate for lending to banks.', hi: 'यह बैंकों को उधार देने की नीतिगत दर है।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'apply',
+                question: { en: 'A bank lends ₹10 lakh at 9% a year. Yearly interest is…', hi: 'एक बैंक ₹10 लाख 9% वार्षिक पर उधार देता है। वार्षिक ब्याज है…' },
+                options: [
+                    { en: '₹90,000', hi: '₹90,000' },
+                    { en: '₹9,000', hi: '₹9,000' },
+                    { en: '₹9,00,000', hi: '₹9,00,000' },
+                    { en: '₹19 lakh', hi: '₹19 लाख' }
+                ],
+                correctIndex: 0,
+                explain: { en: '10,00,000 × 9% = 90,000.', hi: '10,00,000 × 9% = 90,000।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'apply',
+                question: { en: 'The repo rate is cut by 0.5 percentage points and banks pass it fully on. Interest on a ₹10 lakh loan falls by…', hi: 'रेपो दर 0.5 प्रतिशत अंक घटाई जाती है और बैंक पूरा लाभ आगे देते हैं। ₹10 लाख ऋण का ब्याज घटता है…' },
+                options: [
+                    { en: '₹5,000', hi: '₹5,000' },
+                    { en: '₹50,000', hi: '₹50,000' },
+                    { en: '₹500', hi: '₹500' },
+                    { en: '₹50', hi: '₹50' }
+                ],
+                correctIndex: 0,
+                explain: { en: '0.5% of 10,00,000 = 5,000.', hi: '10,00,000 का 0.5% = 5,000।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'apply',
+                question: { en: 'To check rising prices, the RBI will usually…', hi: 'बढ़ती कीमतों पर रोक के लिए RBI सामान्यतः…' },
+                options: [
+                    { en: 'raise the repo rate', hi: 'रेपो दर बढ़ाएगा' },
+                    { en: 'lower the repo rate', hi: 'रेपो दर घटाएगा' },
+                    { en: 'lower the bank rate', hi: 'बैंक दर घटाएगा' },
+                    { en: 'do nothing', hi: 'कुछ नहीं करेगा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Costlier credit lowers spending and demand.', hi: 'महँगा ऋण व्यय और माँग घटाता है।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why must the reverse repo rate be below the repo rate?', hi: 'रिवर्स रेपो दर, रेपो दर से कम क्यों होनी चाहिए?' },
+                options: [
+                    { en: 'The RBI pays banks less than it charges them', hi: 'RBI बैंकों को उससे कम देता है जितना उनसे लेता है' },
+                    { en: 'Banks prefer losses', hi: 'बैंक हानि पसंद करते हैं' },
+                    { en: 'It is a legal accident', hi: 'यह कानूनी संयोग है' },
+                    { en: 'It is not necessary', hi: 'यह आवश्यक नहीं है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Otherwise banks could earn risk-free profit by borrowing and parking.', hi: 'वरना बैंक उधार लेकर और रखकर बिना जोखिम लाभ कमा लेते।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'If the repo rate falls, the likely effect on investment and growth is…', hi: 'यदि रेपो दर घटती है, तो निवेश और वृद्धि पर संभावित प्रभाव है…' },
+                options: [
+                    { en: 'a rise, because borrowing becomes cheaper', hi: 'वृद्धि, क्योंकि उधार सस्ता हो जाता है' },
+                    { en: 'a fall, because loans are costlier', hi: 'गिरावट, क्योंकि ऋण महँगे हैं' },
+                    { en: 'no effect at all', hi: 'कोई प्रभाव नहीं' },
+                    { en: 'an end to inflation', hi: 'मुद्रास्फीति का अंत' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Cheaper credit encourages borrowing and spending.', hi: 'सस्ता ऋण उधार और व्यय को प्रोत्साहित करता है।' },
+                syllabusId: 'XII-A-U2-CREDIT-CONTROL'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.lending !== 'number') return null;
+                    const correct = Math.round(metrics.loanCost);
+                    const options = quizNumericOptions(correct, [Math.round(correct / 10), correct * 2, Math.round(correct * 0.5)], { round: 0, prefix: '₹' });
+                    return {
+                        question: { en: `The repo rate is ${state.repo}% and the bank's spread is ${state.spread} points. What is the yearly interest on a ₹10 lakh loan?`, hi: `रेपो दर ${state.repo}% है और बैंक का स्प्रेड ${state.spread} अंक है। ₹10 लाख के ऋण पर वार्षिक ब्याज क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Lending rate = ${state.repo} + ${state.spread} = ${Math.round(metrics.lending * 100) / 100}%; interest = ₹10,00,000 × rate = ${correct}.`, hi: `उधार दर = ${state.repo} + ${state.spread} = ${Math.round(metrics.lending * 100) / 100}%; ब्याज = ₹10,00,000 × दर = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
 }

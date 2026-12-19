@@ -41,7 +41,7 @@ if (typeof globalThis.I18N_HI === 'undefined') {
         'module.micro.title': 'प्रारंभिक सूक्ष्मअर्थशास्त्र',
         'module.micro.sub': 'कक्षा XI · भाग B · इकाई 4–7 · 27 लैब्स',
         'module.macro.title': 'प्रारंभिक स्थूलअर्थशास्त्र',
-        'module.macro.sub': 'कक्षा XII · भाग A · इकाई 1–5 · 15 लैब्स',
+        'module.macro.sub': 'कक्षा XII · भाग A · इकाई 1–5 · 20 लैब्स',
         'module.india.title': 'भारतीय आर्थिक विकास',
         'module.india.sub': 'कक्षा XII · भाग B · इकाई 6–8 · 7 लैब्स',
 

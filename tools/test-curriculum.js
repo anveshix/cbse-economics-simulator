@@ -1983,6 +1983,34 @@ function extractNodePos(html, label) {
     ok(d0.deflator === 100 && d0.inflation === 0, 'Real/Nominal: base-year-style row gives deflator 100');
 })();
 
+(function testUnit2MoneyBanking() {
+    const ms = findSim('macro-money-supply');
+    const m = o => ms.compute(Object.assign({ issued: 2000, vault: 150, demand: 1500, interbank: 100 }, o)).metrics;
+    approx(m({}).currencyPublic, 1850, 1e-9, 'Money supply: currency with the public = issued − vault cash');
+    approx(m({}).ndd, 1400, 1e-9, 'Money supply: net demand deposits = demand − inter-bank');
+    approx(m({}).moneySupply, 3250, 1e-9, 'Money supply: M = currency with public + net demand deposits');
+    approx(m({ vault: 250, demand: 1600 }).moneySupply, m({}).moneySupply, 1e-9, 'Money supply: depositing cash (vault +100, deposits +100) leaves M unchanged');
+    approx(m({ interbank: 200 }).moneySupply, m({}).moneySupply - 100, 1e-9, 'Money supply: more inter-bank deposits lower net demand deposits');
+    const ri = findSim('macro-reserve-instruments');
+    const r = o => ri.compute(Object.assign({ crr: 4, slr: 18, omo: 0, margin: 25 }, o)).metrics;
+    approx(r({}).lendable, 7800, 1e-9, 'Reserve tools: baseline lendable funds = 10,000 × (1 − 0.22) = 7,800');
+    approx(r({ crr: 8 }).lendable, 7400, 1e-9, 'Reserve tools: CRR 4% → 8% lowers lendable funds by 400');
+    approx(r({ omo: -300 }).lendable, 7500, 1e-9, 'Reserve tools: OMO sale of 300 lowers lendable funds by 300');
+    approx(r({ omo: -300 }).omoEffect, -300 / 0.22, 1e-6, 'Reserve tools: potential money-supply change = OMO ÷ (CRR + SLR)');
+    approx(r({}).multiplier, 100 / 22, 1e-9, 'Reserve tools: credit multiplier = 1 ÷ (CRR + SLR)');
+    approx(r({ margin: 50 }).loanPer1000, 500, 1e-9, 'Reserve tools: loan = collateral × (1 − margin) = 500 at 50% margin');
+    ok(r({ slr: 22 }).lendable < r({}).lendable && r({ omo: 200 }).lendable > r({}).lendable, 'Reserve tools: higher SLR tightens, OMO purchase loosens');
+    const pr = findSim('macro-policy-rates');
+    const q = o => pr.compute(Object.assign({ repo: 6.5, gap: 0.65, premium: 0.25, spread: 2.5 }, o)).metrics;
+    approx(q({}).reverse, 5.85, 1e-9, 'Policy rates: reverse repo = repo − gap');
+    approx(q({}).bankRate, 6.75, 1e-9, 'Policy rates: bank rate = repo + premium');
+    approx(q({}).lending, 9, 1e-9, 'Policy rates: lending rate = repo + spread');
+    approx(q({ repo: 7.5 }).loanCost - q({}).loanCost, 10000, 1e-6, 'Policy rates: +1 point on repo adds ₹10,000 a year on a ₹10 lakh loan');
+    ok(q({}).reverse < 6.5 && q({ gap: 0.25 }).reverse < 6.5, 'Policy rates: reverse repo stays below repo');
+    const mc = findSim('macro-money-creation').compute({ rr: 20, deposit: 5000 }).metrics;
+    approx(mc.creditCreated, 20000, 1e-9, 'Money creation: credit created = D0/LRR − D0 = 20,000');
+})();
+
 (function testPropensity() {
     const sim = findSim('macro-propensity');
     // Perfectly linear C = 40 + 0.7Y — MPC must recover exactly 0.7.
