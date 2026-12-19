@@ -121,7 +121,9 @@ const GL_DIAGRAM_HI = (function () {
         'gl-supply-movement-shift': {
             price: { hint: 'इसे बदलने से आप वक्र के साथ-साथ चलते हैं' },
             inputCost: { hint: 'महँगे आगत SS को बाईं ओर खिसकाते हैं' },
-            tech: { hint: 'बेहतर तकनीक SS को दाईं ओर खिसकाती है' }
+            tech: { hint: 'बेहतर तकनीक SS को दाईं ओर खिसकाती है' },
+            otherGood: { hint: 'अन्य वस्तुएँ अधिक लाभकारी ⇒ संसाधन उधर जाते हैं ⇒ SS बाईं ओर खिसकता है' },
+            expect: { hint: 'उत्पादक आगे ऊँची कीमत की आशा करें ⇒ अभी कम पूर्ति ⇒ SS बाईं ओर खिसकता है' }
         },
         'gl-market-equilibrium-shifts': {
             mktPrice: { hint: 'संतुलन से दूर यह अधिमाँग या अधिपूर्ति पैदा करती है' }

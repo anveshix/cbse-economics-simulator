@@ -46,6 +46,9 @@
             agri: 'कृषि (% रोज़गार)', industry: 'उद्योग (% रोज़गार)', services: 'सेवाएँ (% रोज़गार)',
             formal: 'औपचारिक क्षेत्र (%)', informal: 'अनौपचारिक क्षेत्र (%)'
         },
+        'micro-revenue-curves': { TR: 'कुल आगम', AR: 'औसत आगम', MR: 'सीमांत आगम' },
+        'micro-total-costs': { TFC: 'कुल स्थिर लागत', TVC: 'कुल परिवर्ती लागत', TC: 'कुल लागत', MC: 'सीमांत लागत', gap: 'TC और TVC के बीच अंतर' },
+        'micro-elasticity-supply-methods': { Es: 'पूर्ति की कीमत लोच (प्रतिशत विधि)', pctQ: 'पूर्ति की मात्रा में % परिवर्तन', pctP: 'कीमत में % परिवर्तन' },
         'micro-elasticity-methods': { Ed: 'कीमत लोच (प्रतिशत विधि)', pctQ: 'मात्रा में % परिवर्तन', pctP: 'कीमत में % परिवर्तन', TE0: 'पहले कुल व्यय', TE1: 'बाद में कुल व्यय' },
         'micro-ppf': { oppCost: 'इस बिंदु पर अवसर लागत', X: 'बिंदु पर वस्तु X', Y: 'बिंदु पर वस्तु Y', Yfrontier: 'इस X पर सीमा का Y', nextCost: 'X की अगली पूरी इकाई की लागत' },
         'micro-indifference-curve': { X: 'संतुलन पर वस्तु X', Y: 'संतुलन पर वस्तु Y', priceRatio: 'कीमत अनुपात (Px/Py)', mrsLeft: 'आधे X पर MRS', mrsRight: '1.5 गुना X पर MRS' },

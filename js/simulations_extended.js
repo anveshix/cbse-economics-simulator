@@ -203,17 +203,21 @@ if (typeof SIMS !== 'undefined') {
                             { x: Ls, y: Ls.map(ap), mode: 'lines', name: 'Average Product (AP)', line: { color: '#2563eb', width: 3 } },
                             { x: Ls, y: Ls.map(mp), mode: 'lines', name: 'Marginal Product (MP)', line: { color: '#f59e0b', width: 3 } },
                             { x: Ls, y: Ls.map(() => 0), mode: 'lines', name: 'Zero', line: { color: '#9ca3af', dash: 'dot' } },
-                            { x: [lMaxMP, lMaxMP], y: [-60, 260], mode: 'lines', name: 'Phase I / II boundary (MP at its maximum)', line: { color: '#94a3b8', width: 1, dash: 'dash' } },
-                            { x: [lStar2, lStar2], y: [-60, 260], mode: 'lines', name: 'Phase II / III boundary (MP = 0, TP max)', line: { color: '#94a3b8', width: 1, dash: 'dash' } },
+                            { x: [lMaxMP, lMaxMP], y: [-100, 340], mode: 'lines', name: 'Phase I / II boundary (MP at its maximum)', line: { color: '#94a3b8', width: 1, dash: 'dash' } },
+                            { x: [lStar2, lStar2], y: [-100, 340], mode: 'lines', name: 'Phase II / III boundary (MP = 0, TP max)', line: { color: '#94a3b8', width: 1, dash: 'dash' } },
                             { x: [lStar1], y: [apAtStar1], mode: 'markers', name: 'MP = AP (AP at its maximum)', marker: { color: '#10b981', size: 12, symbol: 'star' } },
                             { x: [L], y: [AP], mode: 'markers', name: 'AP at L', marker: { color: '#2563eb', size: 9 } },
-                            { x: [L], y: [MP], mode: 'markers', name: 'MP at L', marker: { color: '#f59e0b', size: 9 } }
+                            { x: [L], y: [MP], mode: 'markers', name: 'MP at L', marker: { color: '#f59e0b', size: 9 } },
+                            // TP is the curve AP and MP are derived from, so it belongs on the chart.
+                            // It is on its own (right) axis: TP reaches 4000 while MP peaks at 300.
+                            { x: Ls, y: Ls.map(tp), mode: 'lines', name: 'Total Product (TP, right axis)', yaxis: 'y2', line: { color: '#7c3aed', width: 2.5, dash: 'dot' } },
+                            { x: [L], y: [TP], mode: 'markers', name: 'TP at L', yaxis: 'y2', marker: { color: '#7c3aed', size: 9, symbol: 'diamond' } }
                         ],
                         layout: {
-                            xaxis: { title: 'Labour Units (L)' }, yaxis: { title: 'Product (units)', range: [-60, 260] },
+                            xaxis: { title: 'Labour Units (L)' }, yaxis: { title: 'AP and MP (units)', range: [-100, 340] }, yaxis2: { title: 'Total Product (units)', overlaying: 'y', side: 'right', range: [-133, 4533] },
                             annotations: [
-                                { x: lMaxMP, y: 245, showarrow: false, text: 'Phase I | Phase II', font: { color: '#64748b', size: 11 } },
-                                { x: lStar2, y: 245, showarrow: false, text: 'Phase II | Phase III', font: { color: '#64748b', size: 11 } }
+                                { x: lMaxMP, y: 325, showarrow: false, text: 'Phase I | Phase II', font: { color: '#64748b', size: 11 } },
+                                { x: lStar2, y: 325, showarrow: false, text: 'Phase II | Phase III', font: { color: '#64748b', size: 11 } }
                             ]
                         },
                         formulas: ['TP = f(L), other factors fixed', 'AP = TP / L', 'MP = ΔTP / ΔL', 'Law of Variable Proportions: MP rises, then falls, then turns negative', 'MP crosses AP exactly at AP\'s maximum — never before, never after'],
@@ -221,6 +225,7 @@ if (typeof SIMS !== 'undefined') {
                         readings: `<div class="reading-row"><span>Total Product (TP)</span><b>${fmt(TP, 0)}</b></div>
                                    <div class="reading-row"><span>Average Product (AP)</span><b>${fmt(AP)}</b></div>
                                    <div class="reading-row"><span>Marginal Product (MP)</span><b>${fmt(MP)}</b></div>
+                                   <div class="reading-row"><span>What the next worker does to TP</span><b>${MP > 0 ? 'MP > 0: TP rises' : MP === 0 ? 'MP = 0: TP is at its maximum' : 'MP < 0: TP falls'}</b></div>
                                    <div class="reading-row"><span>Phase</span><b>${stage}</b></div>
                                    <div class="reading-row insight-row">💡 ${stageNote}</div>`
                     };

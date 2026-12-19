@@ -1628,6 +1628,85 @@ function extractNodePos(html, label) {
         ok(dm.scenarios.length === 8 && dm.vars.some(v => v.id === 'expect'), 'Demand determinants: scenarios and control for expectations / inferior goods are present');
     }
 
+    // 10i. Unit 6 — product and cost curves.
+    {
+        const pc = findSim('micro-producer-costs');
+        const pm = L => pc.compute({ view: 'product', labor: L }).metrics;
+        approx(pm(20).TP, 4000, 1e-9, 'Returns to a factor: TP is at its maximum (4000) where MP = 0 (L = 20)');
+        ok(pm(10).MP === 300 && pm(20).MP === 0 && pm(24).MP < 0, 'Returns to a factor: MP peaks at L = 10 (300), is 0 at L = 20 and negative beyond');
+        ok(pc.compute({ view: 'product', labor: 10 }).traces.some(t => /Total Product/.test(t.name) && t.yaxis === 'y2'), 'Returns to a factor: the TP curve is drawn (right axis)');
+        ok(/TP falls/.test(pc.compute({ view: 'product', labor: 24 }).readings), 'Returns to a factor: beyond L = 20 the reading says TP falls');
+        const ymax = pc.compute({ view: 'product', labor: 10 }).layout.yaxis.range[1];
+        ok(ymax > 300, 'Returns to a factor: the AP/MP axis is tall enough to show the MP peak of 300 (it used to be clipped at 260)');
+    }
+    {
+        const tcSim = findSim('micro-total-costs');
+        let okTc = true;
+        for (const F of [20, 100, 200]) for (let q = 1; q <= 20; q++) {
+            const m = tcSim.compute({ q, fc: F }).metrics, m1 = tcSim.compute({ q: q + 0, fc: F + 50 }).metrics;
+            if (Math.abs(m.TC - (m.TFC + m.TVC)) > 1e-9 || Math.abs(m.gap - F) > 1e-9) okTc = false;
+            if (Math.abs(m1.MC - m.MC) > 1e-9 || Math.abs(m1.TVC - m.TVC) > 1e-9) okTc = false;   // fixed cost never moves MC or TVC
+        }
+        ok(okTc, 'Total costs: TC = TFC + TVC, the TC–TVC gap equals TFC at every output, and raising TFC never changes MC or TVC');
+        const mcOf = q => tcSim.compute({ q, fc: 100 }).metrics.MC;
+        ok(mcOf(5) > mcOf(6) && mcOf(6) < mcOf(7), 'Total costs: MC is lowest at the inflexion Q = 6');
+        // MC = ΔTC/ΔQ: the discrete change in TC tracks the slope (derivative) used for the tangent.
+        const tcAt = q => tcSim.compute({ q, fc: 100 }).metrics.TC;
+        ok(Math.abs((tcAt(9) - tcAt(8)) - (mcOf(8.5) + 0.2 / 4)) < 1e-9, 'Total costs: ΔTC for one extra unit is close to the plotted MC slope');
+    }
+    {
+        const esSim = findSim('micro-elasticity-supply-methods');
+        const e = (kind, p0, p1) => esSim.compute({ kind, p0, p1 }).metrics;
+        approx(e('qaxis', 20, 30).Es, (20 / 60) / (10 / 20), 1e-9, 'Supply Es: line cutting the quantity axis, ₹20→₹30 gives 0.67');
+        ok(e('qaxis', 20, 30).verdictKey === 'inelastic' && e('paxis', 20, 30).verdictKey === 'elastic' && e('origin', 20, 30).verdictKey === 'unit', 'Supply Es: quantity-axis line inelastic, price-axis line elastic, origin line unit elastic');
+        let allUnit = true;
+        for (let a = 15; a <= 60; a += 5) for (let b = 15; b <= 60; b += 5) if (a !== b && Math.abs(e('origin', a, b).Es - 1) > 1e-9) allUnit = false;
+        ok(allUnit, 'Supply Es: a line through the origin gives Es = 1 for EVERY pair of prices');
+        let geo = true;
+        for (let a = 15; a <= 60; a += 5) for (let b = 15; b <= 60; b += 5) if (a !== b) { if (!(e('qaxis', a, b).Es < 1) || !(e('paxis', a, b).Es > 1)) geo = false; }
+        ok(geo, 'Supply Es: intercept rule holds for every price pair (quantity axis ⇒ Es < 1, price axis ⇒ Es > 1)');
+        ok(e('qaxis', 20, 20).Es === null && /Not defined/.test(esSim.compute({ kind: 'qaxis', p0: 20, p1: 20 }).readings), 'Supply Es: no price change → "Not defined", not 0');
+        ok(e('vertical', 20, 30).verdictKey === 'zero' && e('horizontal', 20, 30).EsInfinite === true && e('horizontal', 20, 30).Es === null, 'Supply Es: vertical Es = 0, horizontal Es = ∞ (metric stays finite)');
+    }
+
+    // 10j. Unit 6 — market supply (horizontal summation) and the supply determinants added to the Graph Lab.
+    {
+        const ms = findSim('micro-market-supply');
+        const rows = ms.dataLab.defaultRows;
+        const r = ms.dataLab.calculate(rows);
+        ok(r.metrics.market.every((m, i) => m === rows[i].qa + rows[i].qb + rows[i].qc), 'Market supply: market Qs is the sum of the firms\' quantities at the SAME price');
+        ok(r.metrics.lawOfSupply === true && r.metrics.marketAtMax === 28 && r.metrics.marketAtMin === 0, 'Market supply: sample data obeys the law of supply; 28 units at ₹12');
+        ok(JSON.stringify(r.metrics.kinkBands) === JSON.stringify([4, 6, 6, 8]), 'Market supply: kinks where Firm B (₹4–6) and Firm C (₹6–8) start supplying');
+        const bad = ms.dataLab.calculate(rows.map(x => x.price === 8 ? Object.assign({}, x, { qa: 1 }) : x));
+        ok(bad.metrics.lawOfSupply === false && /law of supply/.test(bad.interpretation), 'Market supply: a firm supplying LESS at a higher price is flagged as breaking the law of supply');
+        const noC = ms.dataLab.calculate(rows.map(x => Object.assign({}, x, { qc: 0 })));
+        ok(noC.metrics.market.every((m, i) => m <= r.metrics.market[i]), 'Market supply: removing a firm never raises supply at any price (curve shifts left)');
+        const sg = findSim('gl-supply-movement-shift').graphLab;
+        const base = Object.assign({}, ...sg.vars.map(v => ({ [v.id]: v.value })));
+        const q0 = sg.model(base).metrics.q;
+        ok(sg.model(Object.assign({}, base, { otherGood: 15 })).metrics.q < q0 && sg.model(Object.assign({}, base, { expect: 15 })).metrics.q < q0, 'Supply determinants: dearer other goods and an expected price rise both shift SS left (decrease in supply)');
+        ok(sg.scenarios.length === 7, 'Supply determinants: scenarios for other-goods price and expectations are present');
+    }
+
+    // 10k. Unit 6 — revenue: TR rises while MR > 0, peaks where MR = 0, falls after; MR below AR; price-taker AR = MR = P.
+    {
+        const rv = findSim('micro-revenue-curves');
+        const d = q => rv.compute({ market: 'down', q, price: 60 }).metrics;
+        let rel = true;
+        for (let q = 2; q <= 19; q++) {
+            const m = d(q), prev = d(q - 1);
+            if (!(m.MR < m.AR)) rel = false;
+            if (Math.abs(m.TR - q * m.AR) > 1e-9) rel = false;
+            if (m.MR >= 0 && !(m.TR > prev.TR)) rel = false;
+            if (m.MR < 0 && !(m.TR < prev.TR)) rel = false;
+        }
+        ok(rel, 'Revenue: AR = TR/Q, MR < AR at every output on a downward AR');
+        ok(d(10).TR === 500 && d(10).MR === 0 && d(9).TR < 500 && d(11).TR < 500, 'Revenue: TR is at its maximum (500) at Q = 10 where MR = 0, and lower on both sides');
+        ok(d(15).MR < 0 && d(15).TR < d(10).TR && /TR falls/.test(rv.compute({ market: 'down', q: 15, price: 60 }).readings), 'Revenue: MR < 0 ⇒ TR falls, and the reading says so');
+        const pt = rv.compute({ market: 'perfect', q: 7, price: 60 }).metrics;
+        ok(pt.AR === 60 && pt.MR === 60 && pt.TR === 420, 'Revenue: a price-taker has AR = MR = P and TR = P × Q');
+    }
+
     // 11–12. No supply dead zones: every step of a supply-raising control moves the price.
     const sd = findSim('micro-supply-demand');
     let sdOk = true, prevP = Infinity;

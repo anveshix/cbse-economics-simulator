@@ -415,7 +415,9 @@ SIMS.push({
         'Own price ↑ ⇒ MOVEMENT up along SS ⇒ Expansion of Supply',
         'Own price ↓ ⇒ MOVEMENT down along SS ⇒ Contraction of Supply',
         'Cheaper inputs / better technology / subsidy ⇒ SS shifts RIGHT ⇒ Increase in Supply',
-        'Costlier inputs / higher tax ⇒ SS shifts LEFT ⇒ Decrease in Supply'
+        'Costlier inputs / higher tax ⇒ SS shifts LEFT ⇒ Decrease in Supply',
+        'Other goods the firm could make become more profitable ⇒ resources move away ⇒ SS shifts LEFT',
+        'Producers expect a higher price later ⇒ they hold back stock now ⇒ SS shifts LEFT'
     ],
     graphLab: {
         // See gl-demand-movement-shift's identical flag — same movement/
@@ -429,14 +431,18 @@ SIMS.push({
             { id: 'inputCost', label: 'Input / Factor Cost', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Costlier inputs shift SS left' },
             { id: 'tech', label: 'Technology (improvement)', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Better technology shifts SS right' },
             { id: 'tax', label: 'Tax (+) / Subsidy (−)', min: -20, max: 20, step: 1, value: 0, signed: true },
-            { id: 'firms', label: 'Number of Firms', min: -20, max: 20, step: 1, value: 0, signed: true }
+            { id: 'firms', label: 'Number of Firms', min: -20, max: 20, step: 1, value: 0, signed: true },
+            { id: 'otherGood', label: 'Price of Other Goods the Firm Could Make', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Other goods more profitable ⇒ resources move to them ⇒ SS shifts left' },
+            { id: 'expect', label: 'Expected Future Price', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Producers expect a higher price later ⇒ supply less now ⇒ SS shifts left' }
         ],
         scenarios: [
             { label: 'Price rises ₹50 → ₹70', note: 'Expansion of Supply', set: { price: 70 } },
             { label: 'Price falls ₹50 → ₹30', note: 'Contraction of Supply', set: { price: 30 } },
             { label: 'Better technology arrives', note: 'Increase in Supply', set: { tech: 15 } },
             { label: 'Government imposes a tax', note: 'Decrease in Supply', set: { tax: 15 } },
-            { label: 'Input prices rise sharply', note: 'Decrease in Supply', set: { inputCost: 16 } }
+            { label: 'Input prices rise sharply', note: 'Decrease in Supply', set: { inputCost: 16 } },
+            { label: 'Another crop becomes more profitable', note: 'Decrease in Supply', set: { otherGood: 15 } },
+            { label: 'Price expected to rise next month', note: 'Decrease in Supply', set: { expect: 15 } }
         ],
         stories: [{
             id: 'tomato-farm',
@@ -497,7 +503,7 @@ SIMS.push({
         }],
         model(v) {
             const d = 0.8, c0 = 10;
-            const shift = -v.inputCost + v.tech - v.tax + v.firms;
+            const shift = -v.inputCost + v.tech - v.tax + v.firms - v.otherGood - v.expect;
             const c1 = c0 - shift * d;
             const qOf = (p, c) => (p - c) / d;
 
