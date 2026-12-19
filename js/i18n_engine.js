@@ -39,7 +39,7 @@ if (typeof globalThis.I18N_HI === 'undefined') {
         'module.stats.title': 'अर्थशास्त्र के लिए सांख्यिकी',
         'module.stats.sub': 'कक्षा XI · भाग A · इकाई 1–3 · 8 लैब्स',
         'module.micro.title': 'प्रारंभिक सूक्ष्मअर्थशास्त्र',
-        'module.micro.sub': 'कक्षा XI · भाग B · इकाई 4–7 · 25 लैब्स',
+        'module.micro.sub': 'कक्षा XI · भाग B · इकाई 4–7 · 27 लैब्स',
         'module.macro.title': 'प्रारंभिक स्थूलअर्थशास्त्र',
         'module.macro.sub': 'कक्षा XII · भाग A · इकाई 1–5 · 12 लैब्स',
         'module.india.title': 'भारतीय आर्थिक विकास',

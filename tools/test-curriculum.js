@@ -1707,6 +1707,39 @@ function extractNodePos(html, label) {
         ok(pt.AR === 60 && pt.MR === 60 && pt.TR === 420, 'Revenue: a price-taker has AR = MR = P and TR = P × Q');
     }
 
+    // 10l. Unit 7 — price controls: binding vs non-binding, and only the short side trades.
+    {
+        const pcs = findSim('micro-price-controls');
+        const c = (kind, ctrl, demandShift = 0) => pcs.compute({ kind, ctrl, demandShift }).metrics;
+        ok(c('ceiling', 80).binding === false && c('ceiling', 80).gap === 0 && c('ceiling', 80).traded === 40, 'Price controls: a ceiling ABOVE equilibrium is not binding — no shortage, 40 units still trade');
+        ok(c('floor', 30).binding === false && c('floor', 30).gap === 0 && c('floor', 30).traded === 40, 'Price controls: a floor BELOW equilibrium is not binding — no surplus');
+        ok(c('ceiling', 40).binding && c('ceiling', 40).gap === 40 && c('ceiling', 40).traded === 20, 'Price controls: ceiling ₹40 ⇒ Qd 60, Qs 20, shortage 40, only Qs = 20 trades');
+        ok(c('floor', 80).binding && c('floor', 80).gap === 40 && c('floor', 80).traded === 20, 'Price controls: floor ₹80 ⇒ Qd 20, Qs 60, surplus 40, only Qd = 20 trades');
+        let shortSide = true;
+        for (let ctrl = 20; ctrl <= 100; ctrl += 5) for (const kind of ['auto', 'ceiling', 'floor']) {
+            const m = c(kind, ctrl), qd = Math.max(100 - ctrl, 0), qs = Math.max(ctrl - 20, 0);
+            if (m.binding && Math.abs(m.traded - Math.min(qd, qs)) > 1e-9) shortSide = false;
+            if (!m.binding && m.gap !== 0) shortSide = false;
+        }
+        ok(shortSide, 'Price controls: whenever a control binds, quantity traded = min(Qd, Qs); whenever it does not, the gap is zero');
+        ok(pcs.compute({ ctrl: 30, demandShift: 0 }).metrics.isCeiling === true && pcs.compute({ ctrl: 90, demandShift: 0 }).metrics.isCeiling === false, 'Price controls: with no type chosen the control price still decides ceiling vs floor (original behaviour)');
+    }
+
+    // 10m. Unit 7 — price-taking: one firm's output is ~1/N, its price effect shrinks as N grows; asking above P sells nothing.
+    {
+        const pt = findSim('micro-price-taker');
+        const m = (n, extra) => pt.compute(Object.assign({ view: 'market', n, dShift: 0, sShift: 0, ask: 0 }, extra || {})).metrics;
+        ok(Math.abs(m(100).P - 52) < 1e-9 && Math.abs(m(100).Q - 40) < 1e-9, 'Price-taker: market P = 52, Q = 40 (D: 100−1.2Q, S: 20+0.8Q)');
+        ok(Math.abs(m(100).firmQ - m(100).Q / 100) < 1e-12, 'Price-taker: one firm\'s output = Q*/N');
+        let shrink = true;
+        for (let n = 20; n <= 1000; n += 20) if (!(m(n).priceEffect < m(n - 10).priceEffect)) shrink = false;
+        ok(shrink, 'Price-taker: the price effect of one firm doubling output falls steadily as N rises');
+        ok(Math.abs(m(100).priceEffect - (1.2 * 0.8 / 2.0) * (m(100).Q / 100)) < 1e-12 && m(1000).priceEffectPct < 0.1 && m(10).priceEffectPct > 1, 'Price-taker: ΔP = b·d/(b+d) × Δ; negligible at N = 1000 and noticeable at N = 10');
+        const f = ask => pt.compute({ view: 'firm', n: 100, dShift: 0, sShift: 0, ask }).metrics;
+        ok(f(10).sold === 0 && f(10).revenue === 0 && f(0).sold > 0 && f(-10).sold === f(0).sold && f(-10).revenue < f(0).revenue, 'Price-taker: asking above the market price sells nothing; asking below sells the same for less revenue');
+        ok(m(100, { dShift: 10 }).P > 52 && m(100, { sShift: 10 }).P > 52 && m(100, { dShift: -10 }).P < 52, 'Price-taker: a rise in demand or a fall in supply raises the market price');
+    }
+
     // 11–12. No supply dead zones: every step of a supply-raising control moves the price.
     const sd = findSim('micro-supply-demand');
     let sdOk = true, prevP = Infinity;

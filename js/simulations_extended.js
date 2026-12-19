@@ -271,7 +271,7 @@ if (typeof SIMS !== 'undefined') {
         },
         {
             id: 'micro-price-controls',
-            metricLabels: { gap: 'Shortage / Surplus' },
+            metricLabels: { gap: 'Shortage / Surplus', traded: 'Quantity actually traded' },
             module: 'micro',
             title: 'Price Ceiling & Price Floor',
             desc: 'See how government price controls create shortages or surpluses.',
@@ -281,6 +281,11 @@ if (typeof SIMS !== 'undefined') {
             concept: '<p>A <b>price ceiling</b> set below the free-market equilibrium price causes a shortage (quantity demanded exceeds quantity supplied). A <b>price floor</b> set above equilibrium causes a surplus (quantity supplied exceeds quantity demanded).</p>',
             formulas: ['Demand: P = 100 − Q (+ market demand shift)', 'Supply: P = 20 + Q', 'Shortage/Surplus = |Qd − Qs| at the controlled price'],
             controls: [
+                { id: 'kind', label: 'Type of control', type: 'select', value: 'auto', options: [
+                    { value: 'auto', label: 'Let the price decide (below equilibrium = ceiling, above = floor)' },
+                    { value: 'ceiling', label: 'Price ceiling (a maximum price)' },
+                    { value: 'floor', label: 'Price floor (a minimum price)' }
+                ] },
                 { id: 'ctrl', label: 'Government Price Control (₹)', min: 20, max: 100, step: 5, value: 60, unit: '' },
                 { id: 'demandShift', label: 'Market Demand Conditions', min: -20, max: 20, step: 5, value: 0, unit: '' }
             ],
@@ -290,8 +295,15 @@ if (typeof SIMS !== 'undefined') {
                 const ctrl = v.ctrl;
                 const qd = Math.max(a - b * ctrl, 0);
                 const qs = Math.max((ctrl - c) / d, 0);
-                const isCeiling = ctrl < Pe;
-                const gap = isCeiling ? qd - qs : qs - qd;
+                // 'auto' keeps the original behaviour (the control's position decides its
+                // type). A chosen ceiling set ABOVE equilibrium, or a floor set BELOW it,
+                // is legal but NOT BINDING: the market price is already on the allowed side.
+                const kind = v.kind || 'auto';
+                const isCeiling = kind === 'ceiling' || (kind === 'auto' && ctrl < Pe);
+                const binding = isCeiling ? ctrl < Pe - 1e-9 : ctrl > Pe + 1e-9;
+                const gap = !binding ? 0 : isCeiling ? qd - qs : qs - qd;
+                // At a binding control only the SHORT side of the market trades.
+                const traded = binding ? Math.min(qd, qs) : Qe;
                 const qsAxis = range(101);
                 const gapLo = Math.min(qd, qs), gapHi = Math.max(qd, qs);
                 const gapLabel = isCeiling ? 'Shortage (Qd − Qs)' : 'Surplus (Qs − Qd)';
@@ -299,37 +311,44 @@ if (typeof SIMS !== 'undefined') {
                     traces: [
                         { x: qsAxis, y: qsAxis.map(q => a - b * q), mode: 'lines', name: 'Demand', line: { color: '#2563eb', width: 3 } },
                         { x: qsAxis, y: qsAxis.map(q => c + d * q), mode: 'lines', name: 'Supply', line: { color: '#f59e0b', width: 3 } },
-                        { x: [0, 100], y: [ctrl, ctrl], mode: 'lines', name: isCeiling ? 'Price Ceiling' : 'Price Floor', line: { color: '#ef4444', width: 2, dash: 'dash' } },
+                        { x: [0, 100], y: [ctrl, ctrl], mode: 'lines', name: (isCeiling ? 'Price Ceiling' : 'Price Floor') + (binding ? '' : ' (not binding)'), line: { color: '#ef4444', width: 2, dash: 'dash' } },
                         { x: [Qe, Qe], y: [0, Pe], mode: 'lines', name: 'Free-Market Q (dotted)', line: { color: '#9ca3af', width: 1, dash: 'dot' }, showlegend: false },
                         { x: [0, Qe], y: [Pe, Pe], mode: 'lines', name: 'Free-Market P (dotted)', line: { color: '#9ca3af', width: 1, dash: 'dot' }, showlegend: false },
                         { x: [Qe], y: [Pe], mode: 'markers', name: 'Free-Market Equilibrium', marker: { color: '#10b981', size: 9 } },
                         // The gap itself, drawn as a thick bracket segment ON the control-price
                         // line between Qs and Qd — the shortage/surplus is a length a student
                         // can SEE, not just a number inferred from two crossing lines.
-                        { x: [gapLo, gapHi], y: [ctrl, ctrl], mode: 'lines+markers', name: gapLabel,
-                            line: { color: '#7c3aed', width: 7 },
-                            marker: { color: '#7c3aed', size: 9, symbol: 'line-ns-open' } },
-                        { x: [qd], y: [ctrl], mode: 'markers', name: `Qd = ${fmt(qd, 0)}`, marker: { color: '#2563eb', size: 8 } },
-                        { x: [qs], y: [ctrl], mode: 'markers', name: `Qs = ${fmt(qs, 0)}`, marker: { color: '#f59e0b', size: 8 } }
+                        ...(binding ? [
+                            { x: [gapLo, gapHi], y: [ctrl, ctrl], mode: 'lines+markers', name: gapLabel,
+                                line: { color: '#7c3aed', width: 7 },
+                                marker: { color: '#7c3aed', size: 9, symbol: 'line-ns-open' } },
+                            { x: [qd], y: [ctrl], mode: 'markers', name: `Qd = ${fmt(qd, 0)}`, marker: { color: '#2563eb', size: 8 } },
+                            { x: [qs], y: [ctrl], mode: 'markers', name: `Qs = ${fmt(qs, 0)}`, marker: { color: '#f59e0b', size: 8 } },
+                            { x: [traded], y: [ctrl], mode: 'markers', name: 'Quantity actually traded (the short side)', marker: { color: '#10b981', size: 12, symbol: 'diamond' } }
+                        ] : [])
                     ],
                     layout: {
                         xaxis: { title: 'Quantity', range: [0, 100] }, yaxis: { title: 'Price (₹)', range: [0, 100] },
-                        annotations: gap > 0.5 ? [{
+                        annotations: binding && gap > 0.5 ? [{
                             x: (gapLo + gapHi) / 2, y: ctrl, yshift: 16, showarrow: false,
                             text: `${gapLabel.split(' (')[0]}: ${fmt(gap, 0)} units`,
                             font: { color: '#7c3aed', size: 13 }
                         }] : []
                     },
-                    metrics: { gap: Math.max(gap, 0), isCeiling },
+                    metrics: { gap: Math.max(gap, 0), isCeiling, binding, traded },
                     readings: `<div class="reading-row"><span>Free-Market Equilibrium</span><b>₹${fmt(Pe)} / ${fmt(Qe)} units</b></div>
                                <div class="reading-row"><span>Control Type</span><b>${isCeiling ? 'Price Ceiling' : 'Price Floor'}</b></div>
+                               <div class="reading-row"><span>Is the control binding?</span><b>${binding ? 'Yes — it changes the outcome' : 'No — it has no effect'}</b></div>
                                <div class="reading-row"><span>${isCeiling ? 'Shortage' : 'Surplus'}</span><b>${fmt(Math.max(gap, 0))} units</b></div>
-                               <div class="reading-row insight-row">💡 ${isCeiling ? 'Setting the price below equilibrium (e.g. rent control) benefits some buyers but leaves demand unmet — a classic shortage.' : 'Setting the price above equilibrium (e.g. minimum wage, MSP) protects sellers but leaves excess supply unsold — a classic surplus.'}</div>`
+                               <div class="reading-row"><span>Quantity actually traded</span><b>${fmt(traded)} units at ₹${fmt(binding ? ctrl : Pe)}</b></div>
+                               <div class="reading-row insight-row">💡 ${!binding ? (isCeiling ? 'A price ceiling set at or above the equilibrium price is not binding: the market already clears at a lower price, so the control changes nothing.' : 'A price floor set at or below the equilibrium price is not binding: the market already clears at a higher price, so the control changes nothing.') : isCeiling ? 'Setting the price below equilibrium (e.g. rent control) benefits some buyers but leaves demand unmet — a classic shortage.' : 'Setting the price above equilibrium (e.g. minimum wage, MSP) protects sellers but leaves excess supply unsold — a classic surplus.'}${binding ? ' Only the short side of the market can trade, so the quantity actually traded is the smaller of Qd and Qs.' : ''}</div>`
                 };
             },
             practice: [
                 { prompt: 'Set the control price above the free-market equilibrium. Is that a ceiling or a floor?', hint: 'A control price ABOVE equilibrium is a Price Floor (creates a surplus) — the sim relabels automatically.' },
-                { prompt: 'Set the control exactly at the free-market equilibrium price. What is the shortage/surplus?', hint: 'Zero — a control at equilibrium changes nothing, since the market already clears there.' }
+                { prompt: 'Set the control exactly at the free-market equilibrium price. What is the shortage/surplus?', hint: 'Zero — a control at equilibrium changes nothing, since the market already clears there.' },
+                { prompt: 'Choose "Price ceiling" and set the control ABOVE the equilibrium price. What happens?', hint: 'Nothing: the ceiling is not binding, the market clears at the equilibrium price, and the readings say "No — it has no effect".' },
+                { prompt: 'Choose "Price ceiling" below equilibrium. How many units are actually traded, and is that Qd or Qs?', hint: 'Only the short side trades — Qs here (the green diamond). The shortage is Qd − Qs, but those units are never bought.' }
             ],
             challenge: {
                 prompt: 'Create a shortage of at least 30 units using a price ceiling.',

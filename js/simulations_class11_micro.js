@@ -932,5 +932,110 @@ if (typeof SIMS !== 'undefined') {
                 check(state, metrics) { return !!metrics && metrics.perfect === false && metrics.MR === 0; }
             }
         }
+        ,{
+            id: 'micro-pc-features',
+            module: 'micro',
+            title: 'Perfect Competition: Meaning and Features',
+            desc: 'Match real situations to the feature of perfect competition they show — or the feature that is missing.',
+            class: 'XI', part: 'B', unit: 7, unitTitle: 'Perfect Competition — Price Determination and Simple Applications', topicLabel: 'Perfect Competition: Meaning & Features',
+            syllabusIds: ['XI-B-U7-PERFECT-COMP'],
+            mode: 'explorer',
+            concept: '<p><b>Perfect competition</b> is a market in which many small firms sell an identical product to many small buyers. Each firm is a <b>price-taker</b>: the price is set by the whole market (demand and supply together), and the firm can sell as much as it likes at that price but nothing at a higher one.</p><p>The features that make this happen: <b>(1) a large number of buyers and sellers</b>, so none can influence the price; <b>(2) homogeneous (identical) products</b>, so buyers do not prefer any seller; <b>(3) free entry and exit</b> of firms; and <b>(4) perfect knowledge</b> of prices and quality on both sides. With these, the firm\'s demand curve is a horizontal line at the market price (AR = MR = Price). See the <b>Price-Taker</b> lab for why one firm cannot move the market price.</p>',
+            formulas: ['Price is set by market demand and supply, not by one firm', 'Firm\'s demand curve: horizontal at the market price (perfectly elastic)', 'AR = MR = Price for a price-taking firm'],
+            explorer: {
+                type: 'cards',
+                cards: [
+                    { prompt: '"A wheat mandi has thousands of farmers. No single farmer\'s output is big enough to move the market price." Which feature of perfect competition is at work?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 0, explain: 'Many buyers and sellers — each one is so small a part of the market that none can influence the price; every firm is a price-taker.' },
+                    { prompt: '"Wheat of a given grade from any farmer is a perfect substitute for wheat from any other, so buyers do not care whom they buy from." Which feature is this?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 1, explain: 'Identical (homogeneous) products — no brand or quality difference, so a seller who asks even slightly more loses every buyer.' },
+                    { prompt: '"A new farmer can start growing wheat next season, and a loss-making farmer can quit, with no legal barrier either way." Which feature is this?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 2, explain: 'Free entry and exit — profits attract new firms and losses push firms out, so abnormal profits cannot last in the long run.' },
+                    { prompt: '"Every buyer and seller knows the going price, so nobody pays or charges more than others." Which feature is this?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 3, explain: 'Perfect information — everyone knows prices and quality, so the market has a single price.' },
+                    { prompt: '"A toothpaste maker advertises that her brand is special, and some buyers pay more for it." Which feature of perfect competition is MISSING?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 1, explain: 'Identical products are missing — a differentiated product gives the seller some power over price.' },
+                    { prompt: '"A licence is needed to open a pharmacy in a town and only five licences are ever issued." Which feature is MISSING?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 2, explain: 'Free entry and exit is missing — a legal barrier keeps new firms out, so existing firms can keep abnormal profits.' },
+                    { prompt: '"Shoppers do not know the prices in other shops, so one shop charges more than its rivals and still sells." Which feature is MISSING?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 3, explain: 'Perfect information is missing — buyers who do not know cheaper prices let a seller charge more.' },
+                    { prompt: '"Only three firms supply cement and each can change the price by changing its own output." Which feature is MISSING?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 0, explain: 'Many buyers and sellers is missing — with few sellers each has market power, so firms are not price-takers.' }
+                ]
+            },
+            practice: [
+                { prompt: 'Think of a market near you (vegetables, wheat, loose milk). Which of the four features does it have, and which is the weakest?', hint: 'Loose vegetables come close on many sellers and identical goods, but information and branding are weaker. Few real markets are perfectly competitive; it is the benchmark.' }
+            ]
+        }
+        ,{
+            id: 'micro-price-taker',
+            metricLabels: { P: 'Market price', Q: 'Market quantity', firmQ: "One firm's output", priceEffect: 'Price fall if this firm doubles output', priceEffectPct: 'Price fall (% of market price)', sold: 'Units sold', revenue: 'Revenue at the asked price', revenueMkt: 'Revenue at the market price' },
+            module: 'micro',
+            title: 'Why a Firm in Perfect Competition Is a Price-Taker',
+            desc: 'Market demand and supply fix the price. Then see why one firm among many cannot move it — and why asking even a little more sells nothing.',
+            class: 'XI', part: 'B', unit: 7, unitTitle: 'Perfect Competition — Price Determination and Simple Applications', topicLabel: 'Price-Taking Firms',
+            syllabusIds: ['XI-B-U7-PERFECT-COMP'],
+            mode: 'simulator',
+            concept: '<p>In perfect competition the price comes from the <b>market</b>: it is where market demand meets market supply. A single firm is only one of N similar firms, so its output is only a small share (about 1/N) of the market quantity.</p><p>If one firm <b>doubles its output</b>, the market supply curve shifts right by only that firm\'s extra output, and the price falls by a tiny amount — smaller and smaller as N grows. The firm therefore treats the price as given. And because products are identical and buyers are well informed, a firm that asks <b>more than the market price sells nothing</b>, while it has no reason to ask less. So the firm\'s own demand curve is a <b>horizontal line at the market price</b>: perfectly elastic, AR = MR = Price.</p>',
+            formulas: ['Market equilibrium: Qd = Qs fixes the price', 'Output of one firm ≈ Q* / N', 'Effect on price if one firm adds Δ units: ΔP = (b·d / (b + d)) × Δ  (b, d = slopes of demand and supply)', 'Firm\'s demand curve: horizontal at the market price (AR = MR = P)', 'Demand: P = 100 − 1.2Q + demand shift · Supply: P = 20 + 0.8Q + supply shift'],
+            controls: [
+                { id: 'view', label: 'View', type: 'select', value: 'market', options: [
+                    { value: 'market', label: 'The whole market' },
+                    { value: 'firm', label: 'One firm in the market' }
+                ] },
+                { id: 'n', label: 'Number of firms in the market (N)', min: 10, max: 1000, step: 10, value: 100, unit: '' },
+                { id: 'dShift', label: 'Demand shift', min: -20, max: 20, step: 5, value: 0, unit: '', showWhen: { id: 'view', equals: 'market' } },
+                { id: 'sShift', label: 'Supply shift (+ = supply falls)', min: -20, max: 20, step: 5, value: 0, unit: '', showWhen: { id: 'view', equals: 'market' } },
+                { id: 'ask', label: 'Price the firm asks, % above (+) or below (−) the market price', min: -30, max: 30, step: 10, value: 0, unit: '%', showWhen: { id: 'view', equals: 'firm' } }
+            ],
+            compute(v) {
+                const b = 1.2, d = 0.8;
+                const a = 100 + v.dShift, c = 20 + v.sShift;
+                const { Q, P } = lineIntersect(a, b, c, d);
+                const N = v.n, firmQ = Q / N;
+                const priceEffect = (b * d / (b + d)) * firmQ;           // fall in price if this firm adds as much again
+                const priceEffectPct = priceEffect / P * 100;
+                const qs = range(81);
+                if (v.view === 'firm') {
+                    const askPrice = P * (1 + v.ask / 100);
+                    const sold = v.ask > 0 ? 0 : firmQ;
+                    const revenue = askPrice * sold, revenueMkt = P * firmQ;
+                    const xMax = Math.max(firmQ * 3, 1);
+                    const verdict = v.ask > 0 ? 'Asks more than the market price: sells nothing' : v.ask < 0 ? 'Asks less: sells the same output but earns less' : 'Asks the market price: sells all its output';
+                    return {
+                        traces: [
+                            { x: [0, xMax], y: [P, P], mode: 'lines', name: "Firm's demand curve (horizontal at the market price)", line: { color: '#2563eb', width: 3 } },
+                            { x: [firmQ], y: [P], mode: 'markers', name: "Firm's output at the market price", marker: { color: '#10b981', size: 11 } },
+                            { x: [v.ask > 0 ? 0 : firmQ], y: [askPrice], mode: 'markers', name: v.ask > 0 ? 'Price asked: no buyers' : v.ask < 0 ? 'Price asked: below the market price' : 'Price asked = market price', marker: { color: '#ef4444', size: 10, symbol: 'diamond' } }
+                        ],
+                        layout: { xaxis: { title: "Firm's output (units)", range: [0, xMax] }, yaxis: { title: 'Price (₹)', range: [0, Math.max(P, askPrice) * 1.3] } },
+                        metrics: { P, Q, firmQ, priceEffect, priceEffectPct, sold, revenue, revenueMkt, view: 'firm' },
+                        readings: `<div class="reading-row"><span>Market price (set by the market)</span><b>₹${fmt(P)}</b></div>
+                                   <div class="reading-row"><span>Firm's output (1/N of the market)</span><b>${fmt(firmQ, 2)} units</b></div>
+                                   <div class="reading-row"><span>Price the firm asks</span><b>₹${fmt(askPrice)}</b></div>
+                                   <div class="reading-row"><span>Units it sells</span><b>${fmt(sold, 2)}</b></div>
+                                   <div class="reading-row"><span>Revenue at this price / at the market price</span><b>₹${fmt(revenue)} / ₹${fmt(revenueMkt)}</b></div>
+                                   <div class="reading-row"><span>What happens</span><b>${verdict}</b></div>
+                                   <div class="reading-row insight-row">💡 The firm's demand curve is horizontal at the market price: it can sell all it wants there, and nothing at a higher price because buyers can get an identical product elsewhere. It would gain nothing by asking less. So it is a price-taker.</div>`
+                    };
+                }
+                return {
+                    traces: [
+                        { x: qs, y: qs.map(q => a - b * q), mode: 'lines', name: 'Market demand', line: { color: '#2563eb', width: 3 } },
+                        { x: qs, y: qs.map(q => c + d * q), mode: 'lines', name: 'Market supply', line: { color: '#f59e0b', width: 3 } },
+                        { x: qs, y: qs.map(q => c + d * (q - firmQ)), mode: 'lines', name: 'Supply if one firm doubles its output', line: { color: '#10b981', width: 2, dash: 'dot' } },
+                        { x: [Q], y: [P], mode: 'markers', name: 'Market equilibrium', marker: { color: '#ef4444', size: 11 } }
+                    ],
+                    layout: { xaxis: { title: 'Market quantity', range: [0, 80] }, yaxis: { title: 'Price (₹)', range: [0, 160] } },
+                    metrics: { P, Q, firmQ, priceEffect, priceEffectPct, view: 'market' },
+                    readings: `<div class="reading-row"><span>Equilibrium price</span><b>₹${fmt(P)}</b></div>
+                               <div class="reading-row"><span>Equilibrium quantity</span><b>${fmt(Q)} units</b></div>
+                               <div class="reading-row"><span>One firm's output (1/N of the market)</span><b>${fmt(firmQ, 2)} units</b></div>
+                               <div class="reading-row"><span>Price fall if this firm doubles its output</span><b>₹${fmt(priceEffect, 2)} (${fmt(priceEffectPct, 2)}% of the price)</b></div>
+                               <div class="reading-row insight-row">💡 ${priceEffectPct < 0.5 ? 'The change is negligible, so the firm treats the market price as given — it is a price-taker.' : priceEffectPct < 3 ? 'The effect is small but noticeable. With more firms it would shrink to almost nothing.' : 'With so few firms, one firm\'s output visibly moves the price: it is NOT a price-taker. Raise the number of firms.'} Move N up and watch the green dotted curve merge into the supply curve.</div>`
+                };
+            },
+            practice: [
+                { prompt: 'In the market view set N = 10, then N = 1000. What happens to the price fall if one firm doubles its output?', hint: 'It falls in proportion to 1/N: from about 3.7% of the price to about 0.04%. With many firms no single firm can move the price.' },
+                { prompt: 'Switch to the firm view and set the asking price 10% above the market price. How many units does the firm sell?', hint: 'None: products are identical and buyers are informed, so every buyer goes to a rival at the market price.' },
+                { prompt: 'In the firm view ask 10% below the market price. Does the firm gain?', hint: 'No: it sells no more than before (it can already sell all it wants at the market price) and earns less on every unit.' }
+            ],
+            challenge: {
+                prompt: 'Find a number of firms for which one firm doubling its output moves the price by less than 0.1%.',
+                check(state, metrics) { return !!metrics && metrics.view === 'market' && metrics.priceEffectPct < 0.1; }
+            }
+        }
     );
 }
