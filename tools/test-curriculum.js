@@ -1531,6 +1531,29 @@ function extractNodePos(html, label) {
     ok(scB.margin / scA.margin > 0.4 && scB.margin / scA.margin < 0.6, 'Sampling: 4× the sample roughly halves the margin (√n law, slightly less with the finite-population correction)');
     ok([...Array(99)].some((_, i) => { const m = sc.compute({ pop: 2000, spread: 15, pct: i + 2, unitCost: 60 }).metrics; return m.margin > 0 && m.margin < 1 && i + 2 < 100; }), 'Sampling: the challenge (margin below ₹1 thousand with a sample under 100%) is reachable');
 
+    // 10c. Unit 3 audit: undefined correlation, relative skew, mode drawn, index contribution.
+    const corrSim = findSim('stats-correlation').dataLab;
+    const flat = corrSim.calculate([{ x: 5, y: 40 }, { x: 5, y: 55 }, { x: 5, y: 60 }, { x: 5, y: 70 }]);
+    ok(flat.metrics.rDefined === false && /not defined/.test(flat.interpretation), 'Correlation: constant x → r is "not defined", not a fake 0');
+    const lin = corrSim.calculate([{ x: 1, y: 2 }, { x: 2, y: 4 }, { x: 3, y: 6 }, { x: 4, y: 8 }]);
+    approx(lin.metrics.pearsonR, 1, 1e-12, 'Correlation: perfectly linear data → r = +1');
+    ok(/close to it/.test(lin.interpretation), 'Correlation: Spearman text says "close" only when r and ρ are close');
+    const odd = corrSim.calculate([{ x: 1, y: 10 }, { x: 2, y: 20 }, { x: 3, y: 30 }, { x: 4, y: 40 }, { x: 5, y: 50 }, { x: 6, y: 1 }]);
+    ok(Math.abs(odd.metrics.pearsonR - odd.metrics.spearmanR) >= 0.1 ? /differs noticeably/.test(odd.interpretation) : /close to it/.test(odd.interpretation), 'Correlation: interpretation matches whether Pearson and Spearman actually agree');
+    const ct = findSim('stats-central-tendency').dataLab;
+    const mk = k => [45, 52, 52, 60, 55, 50, 58, 52].map((v, i) => ({ label: 'S' + i, value: v * k }));
+    const ct1 = ct.calculate(mk(1)), ct1000 = ct.calculate(mk(1000));
+    ok(ct1.interpretation.split('.')[0] === ct1000.interpretation.split('.')[0], 'Central tendency: skew verdict does not depend on the unit/scale of the data');
+    ok(ct1.traces.some(t => t.name === 'Mode'), 'Central tendency: the mode is drawn on the chart');
+    ok(/Roughly symmetric/.test(ct1.interpretation), 'Central tendency: the default dataset (mean 53 vs median 52, range 15) is roughly symmetric, not "skewed"');
+    const skewRows = [10, 12, 12, 13, 14, 90].map((v, i) => ({ label: 'H' + i, value: v }));
+    ok(/Positively skewed/.test(ct.calculate(skewRows).interpretation) && /median is usually the better/.test(ct.calculate(skewRows).interpretation), 'Central tendency: skewed data gets the economic "use the median" reading');
+    const ix = findSim('stats-index-numbers').dataLab;
+    const ixm = ix.calculate([{ commodity: 'A', p0: 10, p1: 12 }, { commodity: 'B', p0: 90, p1: 99 }]);
+    approx(ixm.metrics.index, 111, 1e-9, 'Index: (ΣP₁/ΣP₀)×100');
+    approx(ixm.metrics.topContribution, 9, 1e-9, 'Index: biggest ΔP item contributes ΔP/ΣP₀×100 index points');
+    ok(/not defined/.test(ix.calculate([{ commodity: 'A', p0: 0, p1: 5 }, { commodity: 'B', p0: 0, p1: 7 }, { commodity: 'C', p0: 0, p1: 1 }]).interpretation), 'Index: ΣP₀ = 0 says "not defined" instead of silently showing 100');
+
     // 11–12. No supply dead zones: every step of a supply-raising control moves the price.
     const sd = findSim('micro-supply-demand');
     let sdOk = true, prevP = Infinity;

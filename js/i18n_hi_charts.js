@@ -130,7 +130,7 @@ const CHART_I18N_HI = {
         ['Market Period Supply', 'बाज़ार अवधि की पूर्ति'], ['Short Run Supply', 'अल्पकालीन पूर्ति'],
         ['Long Run Supply', 'दीर्घकालीन पूर्ति'], ['Quantity Supplied', 'पूर्ति की गई मात्रा']
     ],
-    'stats-central-tendency': [['Marks', 'अंक'], ['Student', 'छात्र']],
+    'stats-central-tendency': [['Marks', 'अंक'], ['Student', 'छात्र'], ['Mode', 'बहुलक']],
     'stats-data-organisation': [
         ['Histogram', 'आयतचित्र'], ['Frequency Polygon', 'आवृत्ति बहुभुज'], ['Ogive (Less Than)', 'तोरण (से कम)'],
         ['(read from Ogive)', '(तोरण से पढ़ी गई)'], ['Class Interval (midpoint / upper boundary)', 'वर्ग अंतराल (मध्य बिंदु / ऊपरी सीमा)'],

@@ -149,7 +149,8 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['Roughly symmetric (mean ≈ median)', 'लगभग सममित (माध्य ≈ माध्यिका)'],
             ["With every value unique here, the mode doesn't summarise this dataset well — mean or median are more useful.", 'यहाँ हर मान अद्वितीय होने से, बहुलक इस डेटासेट को अच्छी तरह संक्षेप में नहीं बताता — माध्य या माध्यिका अधिक उपयोगी हैं।'],
             [' students share the modal value of ', ' छात्र बहुलक मान '],
-            [' — the single most common score.', ' साझा करते हैं — एकमात्र सबसे सामान्य स्कोर।']
+            [' — the single most common score.', ' साझा करते हैं — एकमात्र सबसे सामान्य स्कोर।'],
+            [' In economics, for skewed data such as incomes, prices or wages, the median is usually the better "typical" value because the mean is pulled toward the extreme values.', ' अर्थशास्त्र में, आय, कीमतों या मज़दूरी जैसे विषम डेटा के लिए माध्यिका प्रायः बेहतर "प्रतिनिधि" मान होती है, क्योंकि माध्य चरम मानों की ओर खिंच जाता है।']
         ],
         'stats-data-organisation': [
             ['n (observations)', 'n (अवलोकन)'],

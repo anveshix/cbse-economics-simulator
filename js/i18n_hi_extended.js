@@ -400,7 +400,11 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['The basket costs ', 'टोकरी की कीमत आधार वर्ष की तुलना में '],
             ['% more than in the base year — the same commodities that cost ₹', '% अधिक है — वही वस्तुएँ जिनकी कीमत ₹'],
             [' now cost ₹', ' थी अब ₹'],
-            ['. That rise in the index is exactly what "inflation" measures.', ' हो गई है। सूचकांक में यह वृद्धि ठीक वही है जो "मुद्रास्फीति" मापती है।'],
+            ['. That rise in the index since the base year is the (cumulative) inflation — not a rate per year.', ' हो गई है। आधार वर्ष से सूचकांक में यह वृद्धि ही (संचयी) मुद्रास्फीति है — प्रति वर्ष की दर नहीं।'],
+            [' adds the most to the rise (+', ' सबसे अधिक वृद्धि जोड़ता है (+'],
+            [' index points of ', ' सूचकांक अंक, कुल '],
+            [') — a higher-priced item moves this unweighted index more; that is a limitation of the Simple Aggregative Method.', ') — अधिक कीमत वाली वस्तु इस अभारित सूचकांक को अधिक हिलाती है; यह सरल समग्रात्मक विधि की एक सीमा है।'],
+            ['The base-year total is 0, so the index is not defined. Enter base-year prices above 0.', 'आधार-वर्ष का कुल 0 है, इसलिए सूचकांक परिभाषित नहीं है। आधार-वर्ष की कीमतें 0 से अधिक दर्ज करें।'],
             ['% LESS than in the base year — a falling price index (deflation) for this basket.', '% कम है — इस टोकरी के लिए एक गिरता मूल्य सूचकांक (अवस्फीति)।'],
             ['The index is exactly 100 — this basket costs the same as in the base year.', 'सूचकांक ठीक 100 है — यह टोकरी आधार वर्ष जितनी ही कीमत रखती है।']
         ],

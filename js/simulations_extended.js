@@ -775,8 +775,12 @@ if (typeof SIMS !== 'undefined') {
                 calculate(rows) {
                     const sumP0 = rows.reduce((s, r) => s + r.p0, 0);
                     const sumP1 = rows.reduce((s, r) => s + r.p1, 0);
+                    // ΣP₀ = 0 has no index. 100 ("no change") is shown only so the chart still
+                    // draws; the interpretation below says the index is not defined.
                     const index = sumP0 > 0 ? (sumP1 / sumP0) * 100 : 100;
                     const inflation = index - 100;
+                    // The item whose price rise adds most to ΣP₁ − ΣP₀ (largest ΔP).
+                    const top = rows.length ? rows.reduce((a, r) => ((r.p1 - r.p0) > (a.p1 - a.p0) ? r : a), rows[0]) : null;
                     const categories = [...rows.map(r => r.commodity), 'Price Index'];
                     return {
                         traces: [
@@ -806,9 +810,11 @@ if (typeof SIMS !== 'undefined') {
                             { label: 'Price Index (Base = 100)', value: fmt(index) },
                             { label: 'Inflation Rate', value: (inflation >= 0 ? '+' : '') + fmt(inflation) + '%' }
                         ],
-                        metrics: { index, inflation, sumP0, sumP1 },
-                        interpretation: inflation > 0
-                            ? `The basket costs ${fmt(inflation)}% more than in the base year — the same commodities that cost ₹${fmt(sumP0, 0)} now cost ₹${fmt(sumP1, 0)}. That rise in the index is exactly what "inflation" measures.`
+                        metrics: { index, inflation, sumP0, sumP1, topContribution: top ? (top.p1 - top.p0) / sumP0 * 100 : 0 },
+                        interpretation: sumP0 <= 0
+                            ? 'The base-year total is 0, so the index is not defined. Enter base-year prices above 0.'
+                            : inflation > 0
+                            ? `The basket costs ${fmt(inflation)}% more than in the base year — the same commodities that cost ₹${fmt(sumP0, 0)} now cost ₹${fmt(sumP1, 0)}. That rise in the index since the base year is the (cumulative) inflation — not a rate per year.${top && top.p1 > top.p0 ? ` ${top.commodity} adds the most to the rise (+${fmt((top.p1 - top.p0) / sumP0 * 100)} index points of ${fmt(inflation)}) — a higher-priced item moves this unweighted index more; that is a limitation of the Simple Aggregative Method.` : ''}`
                             : inflation < 0
                                 ? `The basket costs ${fmt(Math.abs(inflation))}% LESS than in the base year — a falling price index (deflation) for this basket.`
                                 : 'The index is exactly 100 — this basket costs the same as in the base year.'
