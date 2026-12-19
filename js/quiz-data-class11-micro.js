@@ -504,4 +504,139 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+    QUIZ_BANK['micro-central-problems'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'The three central problems of every economy are…', hi: 'अर्थव्यवस्था की तीन केंद्रीय समस्याएँ हैं…' },
+                options: [
+                    { en: 'What, How and For whom to produce', hi: 'क्या, कैसे और किसके लिए उत्पादन करें' },
+                    { en: 'Inflation, unemployment and poverty', hi: 'मुद्रास्फीति, बेरोज़गारी और ग़रीबी' },
+                    { en: 'Production, exports and imports', hi: 'उत्पादन, निर्यात और आयात' },
+                    { en: 'Taxes, subsidies and prices', hi: 'कर, सब्सिडी और कीमतें' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'What to produce, how to produce and for whom to produce — these arise in every economy because resources are scarce.', hi: 'क्या, कैसे और किसके लिए उत्पादन करें — ये हर अर्थव्यवस्था में उत्पन्न होती हैं क्योंकि संसाधन दुर्लभ हैं।' },
+                syllabusId: 'XI-B-U4-CENTRAL-PROBLEMS'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Central problems arise in every economy because…', hi: 'केंद्रीय समस्याएँ हर अर्थव्यवस्था में इसलिए उत्पन्न होती हैं क्योंकि…' },
+                options: [
+                    { en: 'resources are scarce and have alternative uses', hi: 'संसाधन दुर्लभ हैं और उनके वैकल्पिक उपयोग हैं' },
+                    { en: 'people do not want many goods', hi: 'लोग बहुत वस्तुएँ नहीं चाहते' },
+                    { en: 'the government controls all production', hi: 'सरकार सारा उत्पादन नियंत्रित करती है' },
+                    { en: 'money is not available', hi: 'धन उपलब्ध नहीं है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Scarcity of resources relative to wants, together with their alternative uses, forces every economy to choose.', hi: 'आवश्यकताओं की तुलना में संसाधनों की दुर्लभता और उनके वैकल्पिक उपयोग हर अर्थव्यवस्था को चुनने पर मजबूर करते हैं।' },
+                syllabusId: 'XI-B-U4-CENTRAL-PROBLEMS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The problem of \'what to produce\' is about…', hi: '\'क्या उत्पादन करें\' की समस्या किससे संबंधित है…' },
+                options: [
+                    { en: 'which goods and services to produce, and in what quantities', hi: 'कौन-सी वस्तुएँ और सेवाएँ, और किस मात्रा में उत्पादित हों' },
+                    { en: 'which technique of production to use', hi: 'उत्पादन की कौन-सी तकनीक अपनाई जाए' },
+                    { en: 'who receives the output', hi: 'उत्पादन किसे मिले' },
+                    { en: 'how to fix prices', hi: 'कीमतें कैसे तय हों' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It is the allocation of scarce resources among alternative goods and services.', hi: 'यह दुर्लभ संसाधनों का वैकल्पिक वस्तुओं और सेवाओं के बीच आवंटन है।' },
+                syllabusId: 'XI-B-U4-CENTRAL-PROBLEMS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The problem of \'how to produce\' is about…', hi: '\'कैसे उत्पादन करें\' की समस्या किससे संबंधित है…' },
+                options: [
+                    { en: 'the choice of technique, such as labour-intensive or capital-intensive', hi: 'तकनीक का चुनाव, जैसे श्रम-प्रधान या पूँजी-प्रधान' },
+                    { en: 'which goods to produce', hi: 'कौन-सी वस्तुएँ उत्पादित हों' },
+                    { en: 'who gets the goods', hi: 'वस्तुएँ किसे मिलें' },
+                    { en: 'how much tax to collect', hi: 'कितना कर वसूला जाए' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It is the choice among methods (combinations of inputs) of producing the chosen goods.', hi: 'यह चुनी हुई वस्तुओं के उत्पादन की विधियों (साधन-संयोजनों) में से चुनाव है।' },
+                syllabusId: 'XI-B-U4-CENTRAL-PROBLEMS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The problem of \'for whom to produce\' is about…', hi: '\'किसके लिए उत्पादन करें\' की समस्या किससे संबंधित है…' },
+                options: [
+                    { en: 'how the output is distributed among the members of society', hi: 'उत्पादन समाज के सदस्यों में कैसे वितरित हो' },
+                    { en: 'how many goods are produced', hi: 'कितनी वस्तुएँ उत्पादित हों' },
+                    { en: 'which machines to buy', hi: 'कौन-सी मशीनें खरीदी जाएँ' },
+                    { en: 'how to export more', hi: 'निर्यात कैसे बढ़ाया जाए' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It concerns the distribution of output among individuals and groups.', hi: 'यह व्यक्तियों और समूहों के बीच उत्पादन के वितरण से संबंधित है।' },
+                syllabusId: 'XI-B-U4-CENTRAL-PROBLEMS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'A farmer can grow wheat or sugarcane on the same field this season. Which central problem is this?', hi: 'एक किसान इस मौसम में उसी खेत में गेहूँ या गन्ना उगा सकता है। यह कौन-सी केंद्रीय समस्या है?' },
+                options: [
+                    { en: 'What to produce', hi: 'क्या उत्पादन करें' },
+                    { en: 'How to produce', hi: 'कैसे उत्पादन करें' },
+                    { en: 'For whom to produce', hi: 'किसके लिए उत्पादन करें' },
+                    { en: 'None — it is not an economic problem', hi: 'कोई नहीं — यह आर्थिक समस्या नहीं है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Choosing one crop in place of another on the same land is a \'what to produce\' decision.', hi: 'एक ही ज़मीन पर एक फ़सल को दूसरी की जगह चुनना \'क्या उत्पादन करें\' का निर्णय है।' },
+                syllabusId: 'XI-B-U4-CENTRAL-PROBLEMS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'A bank installs ATMs instead of employing more counter clerks. Which central problem is this?', hi: 'एक बैंक अधिक काउंटर क्लर्क रखने के बजाय ATM लगाता है। यह कौन-सी केंद्रीय समस्या है?' },
+                options: [
+                    { en: 'How to produce', hi: 'कैसे उत्पादन करें' },
+                    { en: 'What to produce', hi: 'क्या उत्पादन करें' },
+                    { en: 'For whom to produce', hi: 'किसके लिए उत्पादन करें' },
+                    { en: 'A problem of inflation', hi: 'मुद्रास्फीति की समस्या' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Substituting capital (machines) for labour is a choice of technique — \'how to produce\'.', hi: 'श्रम की जगह पूँजी (मशीनें) लाना तकनीक का चुनाव है — \'कैसे उत्पादन करें\'।' },
+                syllabusId: 'XI-B-U4-CENTRAL-PROBLEMS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Free school meals are given only to children from poor families. Which central problem does this address?', hi: 'मुफ़्त स्कूली भोजन केवल ग़रीब परिवारों के बच्चों को दिया जाता है। यह कौन-सी केंद्रीय समस्या दर्शाता है?' },
+                options: [
+                    { en: 'For whom to produce', hi: 'किसके लिए उत्पादन करें' },
+                    { en: 'What to produce', hi: 'क्या उत्पादन करें' },
+                    { en: 'How to produce', hi: 'कैसे उत्पादन करें' },
+                    { en: 'None of the three', hi: 'तीनों में से कोई नहीं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Deciding which group receives the output is a \'for whom\' decision.', hi: 'यह तय करना कि उत्पादन किस वर्ग को मिले, \'किसके लिए\' का निर्णय है।' },
+                syllabusId: 'XI-B-U4-CENTRAL-PROBLEMS'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Scarcity in economics means…', hi: 'अर्थशास्त्र में दुर्लभता (scarcity) का अर्थ है…' },
+                options: [
+                    { en: 'resources are limited compared with the wants for them', hi: 'संसाधन उनकी माँग की तुलना में सीमित हैं' },
+                    { en: 'only poor countries lack goods', hi: 'केवल ग़रीब देशों में वस्तुओं की कमी होती है' },
+                    { en: 'goods are always overpriced', hi: 'वस्तुएँ हमेशा अधिक कीमत की होती हैं' },
+                    { en: 'people are unwilling to work', hi: 'लोग काम करने को तैयार नहीं हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Scarcity is a gap between limited resources and unlimited wants — it affects rich and poor economies alike.', hi: 'दुर्लभता सीमित संसाधनों और असीमित आवश्यकताओं के बीच का अंतर है — यह अमीर और ग़रीब दोनों अर्थव्यवस्थाओं को प्रभावित करती है।' },
+                syllabusId: 'XI-B-U4-CENTRAL-PROBLEMS',
+                misconceptions: { 1: { en: 'Scarcity is not the same as poverty: even a rich economy has limited resources compared with its wants.', hi: 'दुर्लभता ग़रीबी के समान नहीं है: समृद्ध अर्थव्यवस्था के पास भी अपनी आवश्यकताओं की तुलना में सीमित संसाधन होते हैं।' } }
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why does every \'what to produce\' choice involve an opportunity cost?', hi: 'हर \'क्या उत्पादन करें\' के चुनाव में अवसर लागत क्यों होती है?' },
+                options: [
+                    { en: 'Resources used for one good cannot be used for another', hi: 'जो संसाधन एक वस्तु में लगे हैं वे दूसरी में नहीं लग सकते' },
+                    { en: 'Every good has the same price', hi: 'हर वस्तु की कीमत समान होती है' },
+                    { en: 'Producers always make losses', hi: 'उत्पादक हमेशा हानि उठाते हैं' },
+                    { en: 'The government fixes all choices', hi: 'सरकार सभी चुनाव तय करती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Because resources are scarce and have alternative uses, producing more of one good means giving up some of another.', hi: 'क्योंकि संसाधन दुर्लभ हैं और उनके वैकल्पिक उपयोग हैं, एक वस्तु अधिक बनाने का अर्थ दूसरी की कुछ मात्रा छोड़ना है।' },
+                syllabusId: 'XI-B-U4-CENTRAL-PROBLEMS'
+            }
+        ]
+    };
 }

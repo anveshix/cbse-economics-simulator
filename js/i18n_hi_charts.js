@@ -113,7 +113,7 @@ const CHART_I18N_HI = {
         ['Formal Sector', 'औपचारिक क्षेत्र'], ['Informal now', 'अभी अनौपचारिक'], ['Formal now', 'अभी औपचारिक'],
         ['Share of Workforce', 'कार्यबल में हिस्सा']
     ],
-    'micro-ppf': [['(Efficient Frontier)', '(कुशल सीमा)'], ['Chosen Point', 'चुना गया बिंदु']],
+    'micro-ppf': [['(Efficient Frontier)', '(कुशल सीमा)'], ['Chosen Point', 'चुना गया बिंदु'], ['Slope = opportunity cost (MRT)', 'ढलान = अवसर लागत (MRT)']],
     'micro-indifference-curve': [
         ['Lower IC (attainable, not chosen)', 'निचला IC (प्राप्य, पर चुना नहीं गया)'], ['IC through Equilibrium', 'संतुलन से गुज़रता IC'],
         ['Higher IC (unattainable)', 'ऊँचा IC (अप्राप्य)'], ['Budget Line', 'बजट रेखा'], ['Consumer Equilibrium', 'उपभोक्ता संतुलन']
