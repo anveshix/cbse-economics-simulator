@@ -743,4 +743,65 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+
+    QUIZ_BANK['stats-sampling-census'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'A census differs from a sample survey because a census…', hi: 'जनगणना प्रतिचयन सर्वेक्षण से इस अर्थ में भिन्न है कि जनगणना…' },
+                options: [
+                    { en: 'covers every unit of the population', hi: 'जनसंख्या की हर इकाई को शामिल करती है' },
+                    { en: 'covers only a representative part', hi: 'केवल एक प्रतिनिधि हिस्से को शामिल करती है' },
+                    { en: 'uses only secondary data', hi: 'केवल द्वितीयक आँकड़ों का उपयोग करती है' },
+                    { en: 'is always cheaper', hi: 'हमेशा सस्ती होती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'A census (complete enumeration) studies every unit; a sample studies only a representative subset.', hi: 'जनगणना (पूर्ण गणना) हर इकाई का अध्ययन करती है; प्रतिचयन केवल एक प्रतिनिधि उपसमूह का।' },
+                syllabusId: 'XI-A-U2-COLLECTION'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Why do most economic surveys use sampling instead of a census?', hi: 'अधिकांश आर्थिक सर्वेक्षण जनगणना के बजाय प्रतिचयन क्यों अपनाते हैं?' },
+                options: [
+                    { en: 'It is faster and cheaper, and a good sample gives a close estimate', hi: 'यह तेज़ और सस्ता है, और अच्छा नमूना निकट अनुमान देता है' },
+                    { en: 'A sample has no error at all', hi: 'नमूने में कोई त्रुटि होती ही नहीं' },
+                    { en: 'A census is not allowed by law', hi: 'कानून जनगणना की अनुमति नहीं देता' },
+                    { en: 'Samples always use primary data only', hi: 'नमूने में हमेशा केवल प्राथमिक आँकड़े होते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Sampling saves time and money. The price is some sampling error, which shrinks as the sample grows.', hi: 'प्रतिचयन समय और धन बचाता है। इसकी कीमत कुछ प्रतिचयन त्रुटि है, जो नमूना बढ़ने पर घटती है।' },
+                syllabusId: 'XI-A-U2-COLLECTION',
+                misconceptions: { 1: { en: 'A sample always has some sampling error; only a census has none.', hi: 'नमूने में कुछ प्रतिचयन त्रुटि हमेशा होती है; केवल जनगणना में नहीं होती।' } }
+            },
+            {
+                level: 'analyse',
+                question: { en: 'As the sample grows from 80% to 100% of the population, what happens?', hi: 'नमूना जनसंख्या के 80% से 100% तक बढ़ने पर क्या होता है?' },
+                options: [
+                    { en: 'The error falls to zero but the cost keeps rising in proportion to n', hi: 'त्रुटि शून्य हो जाती है पर लागत n के अनुपात में बढ़ती रहती है' },
+                    { en: 'The error rises and the cost falls', hi: 'त्रुटि बढ़ती है और लागत घटती है' },
+                    { en: 'Neither error nor cost changes', hi: 'न त्रुटि बदलती है न लागत' },
+                    { en: 'The cost falls because fewer people are left to survey', hi: 'लागत घटती है क्योंकि सर्वेक्षण के लिए कम लोग बचते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Cost = cost per household × n, so it keeps rising; the sampling error reaches zero only at n = N (a census).', hi: 'लागत = प्रति परिवार लागत × n, अतः बढ़ती रहती है; प्रतिचयन त्रुटि केवल n = N (जनगणना) पर शून्य होती है।' },
+                syllabusId: 'XI-A-U2-COLLECTION'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.cost !== 'number') return null;
+                    const correct = Math.round(metrics.cost * 10) / 10;
+                    const options = quizNumericOptions(correct, [correct * 0.5 + 1, correct * 1.5 + 1, correct * 2 + 2], { round: 1, prefix: '₹' }).map(o => ({ en: `${o} thousand`, hi: `${o} हज़ार` }));
+                    return {
+                        question: { en: `Surveying ${metrics.n} households at ₹${state.unitCost} each, what is the survey cost?`, hi: `₹${state.unitCost} प्रति परिवार की दर से ${metrics.n} परिवारों का सर्वेक्षण करने पर कुल सर्वेक्षण लागत क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Cost = n × cost per household = ${metrics.n} × ₹${state.unitCost} = ₹${correct} thousand.`, hi: `लागत = n × प्रति परिवार लागत = ${metrics.n} × ₹${state.unitCost} = ₹${correct} हज़ार।` }
+                    };
+                }
+            }
+        ]
+    };
 }

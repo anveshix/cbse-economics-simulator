@@ -962,5 +962,68 @@ if (typeof SIMS !== 'undefined') {
                 check(state, metrics) { return metrics && metrics.view === 'formality' && metrics.formal > 45; }
             }
         }
+        ,{
+            id: 'stats-sampling-census',
+            metricLabels: { n: 'Households surveyed', margin: 'Margin of error (±)', cost: 'Survey cost', savingPct: 'Cost saved vs census', censusCost: 'Census cost' },
+            module: 'stats',
+            title: 'Sampling vs Census: Accuracy against Cost',
+            desc: 'Choose how much of a population to survey and see the sampling error fall and the survey cost rise — until a census removes the error but costs the most.',
+            class: 'XI', part: 'A', unit: 2, unitTitle: 'Collection, Organisation and Presentation of Data', topicLabel: 'Collection of Data — Sampling vs Census',
+            syllabusIds: ['XI-A-U2-COLLECTION'],
+            mode: 'simulator',
+            enrichment: true,
+            enrichmentNote: 'The 2026–27 taxonomy names sampling vs census only as concepts. The standard-error / margin-of-error relationship drawn here is standard statistics that goes beyond the named topic; it is used as an illustration of why sampling is a trade-off between accuracy and cost. Teacher review needed.',
+            concept: '<p>A <b>census</b> (complete enumeration) studies <b>every</b> unit of the population; <b>sampling</b> studies only a <b>representative part</b> and infers the rest. This lab shows the trade-off with a <b>made-up population of households</b> (illustrative numbers, not real data): a bigger sample is more accurate but costs more, and only a census has zero sampling error.</p><p>The curve falls steeply at first and then flattens: going from a 2% to a 20% sample improves accuracy a lot, while going from 80% to 100% buys little accuracy for a large extra cost. That is why most economic surveys use samples between census years.</p><p>💡 Sampling error applies to a <b>random, representative</b> sample. A biased sample (for example, asking only the households nearest the road) is wrong however large it is — the formula here does not protect against that.</p>',
+            formulas: ['Standard error: SE = (σ / √n) × √[(N − n) / (N − 1)]', 'Margin of error (95%) ≈ 1.96 × SE', 'Survey cost = cost per household × n', 'Census: n = N, so the sampling error is 0 and the cost is the largest', 'Assumes a random sample; the 1.96 rule is approximate for very small n (below about 30)'],
+            controls: [
+                { id: 'pop', label: 'Population size (N households)', min: 500, max: 5000, step: 500, value: 2000, unit: '' },
+                { id: 'spread', label: 'Spread of household income (σ, ₹ thousand)', min: 5, max: 30, step: 1, value: 15, unit: '' },
+                { id: 'pct', label: 'Sample as % of population', min: 2, max: 100, step: 1, value: 10, unit: '%' },
+                { id: 'unitCost', label: 'Cost to survey one household (₹)', min: 20, max: 200, step: 10, value: 60, unit: '' }
+            ],
+            compute(v) {
+                const N = v.pop, sigma = v.spread, c = v.unitCost;
+                const sizeAt = p => Math.min(N, Math.max(2, Math.round(N * p / 100)));
+                const marginAt = n => (n >= N ? 0 : 1.96 * (sigma / Math.sqrt(n)) * Math.sqrt((N - n) / (N - 1)));
+                const costAt = n => (n * c) / 1000; // ₹ thousand
+                const n = sizeAt(v.pct);
+                const margin = marginAt(n), cost = costAt(n), censusCost = costAt(N);
+                const savingPct = ((censusCost - cost) / censusCost) * 100;
+                const ps = range(99).map(i => i + 2); // 2%..100%
+                const marginCurve = ps.map(p => marginAt(sizeAt(p)));
+                const costCurve = ps.map(p => costAt(sizeAt(p)));
+                const insight = n >= N
+                    ? 'This is a census: every household is counted, so there is no sampling error — but it is the most expensive and slowest option.'
+                    : `Sample: ${fmt(n, 0)} / ${fmt(N, 0)} households → average income estimate within ±₹${fmt(margin)} thousand (95%); costs ${fmt(savingPct, 0)}% less than a census.`;
+                return {
+                    traces: [
+                        { x: ps, y: marginCurve, mode: 'lines', name: 'Margin of error (left axis)', line: { color: '#dc2626', width: 3 } },
+                        { x: ps, y: costCurve, mode: 'lines', name: 'Survey cost (right axis)', yaxis: 'y2', line: { color: '#2563eb', width: 3, dash: 'dash' } },
+                        { x: [v.pct], y: [margin], mode: 'markers', name: 'Your sample', marker: { color: '#dc2626', size: 12, symbol: 'circle' } },
+                        { x: [v.pct], y: [cost], mode: 'markers', name: 'Your sample cost', yaxis: 'y2', marker: { color: '#2563eb', size: 12, symbol: 'diamond' }, showlegend: false }
+                    ],
+                    layout: {
+                        xaxis: { title: 'Sample as % of population (100% = census)', range: [0, 102] },
+                        yaxis: { title: 'Margin of error (± ₹ thousand)', rangemode: 'tozero' },
+                        yaxis2: { title: 'Survey cost (₹ thousand)', overlaying: 'y', side: 'right', rangemode: 'tozero' }
+                    },
+                    metrics: { n, margin, cost, savingPct, censusCost },
+                    readings: `<div class="reading-row"><span>Households surveyed</span><b>${fmt(n, 0)} / ${fmt(N, 0)}</b></div>
+                               <div class="reading-row"><span>Margin of error (±, 95%)</span><b>₹${fmt(margin)} thousand</b></div>
+                               <div class="reading-row"><span>Survey cost</span><b>₹${fmt(cost)} thousand</b></div>
+                               <div class="reading-row"><span>Census cost</span><b>₹${fmt(censusCost)} thousand</b></div>
+                               <div class="reading-row"><span>Cost saved vs census</span><b>${fmt(savingPct, 0)}%</b></div>
+                               <div class="reading-row insight-row">💡 ${insight}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Raise the sample from 10% to 40%. Does the margin of error fall by a lot, and does the cost rise by the same factor?', hint: 'The cost rises 4 times (it is linear in n) but the margin of error falls by only about half — accuracy improves more slowly than cost grows.' },
+                { prompt: 'Set the sample to 100%. What is the margin of error, and what does this tell you about a census?', hint: 'It is 0 — a census has no sampling error. But it carries the highest cost (and takes the longest).' }
+            ],
+            challenge: {
+                prompt: 'Find the smallest sample % whose margin of error is below ₹1 thousand (with the default settings) — and note how much cheaper than a census it is.',
+                check(state, metrics) { return metrics && metrics.margin > 0 && metrics.margin < 1 && state.pct < 100; }
+            }
+        }
     );
 }

@@ -1519,6 +1519,18 @@ function extractNodePos(html, label) {
     const sorted = [45, 52, 48, 60, 55, 50, 58].sort((a, b) => a - b);
     approx(dsp.compute({ spread: 4 }).metrics.qd, (sorted[5] - sorted[1]) / 2, 1e-9, 'Dispersion: QD from the 2nd and 6th items of 7 (CBSE (N+1)/4 method)');
 
+    // 10b. Sampling vs census: SE = (σ/√n)·√((N−n)/(N−1)); margin = 1.96·SE; census → 0; cost linear in n.
+    const sc = findSim('stats-sampling-census');
+    const scM = sc.compute({ pop: 1000, spread: 15, pct: 10, unitCost: 60 }).metrics; // n = 100
+    approx(scM.margin, 1.96 * (15 / Math.sqrt(100)) * Math.sqrt(900 / 999), 1e-9, 'Sampling: margin of error = 1.96·(σ/√n)·√((N−n)/(N−1))');
+    approx(scM.cost, 100 * 60 / 1000, 1e-9, 'Sampling: survey cost = n × cost per household');
+    ok(sc.compute({ pop: 1000, spread: 15, pct: 100, unitCost: 60 }).metrics.margin === 0, 'Sampling: a census (100%) has zero sampling error');
+    const scA = sc.compute({ pop: 2000, spread: 15, pct: 10, unitCost: 60 }).metrics, scB = sc.compute({ pop: 2000, spread: 15, pct: 40, unitCost: 60 }).metrics;
+    ok(scB.margin < scA.margin && scB.cost > scA.cost, 'Sampling: a bigger sample lowers the error and raises the cost');
+    approx(scB.cost / scA.cost, 4, 1e-9, 'Sampling: 4× the sample costs exactly 4× as much (cost is linear in n)');
+    ok(scB.margin / scA.margin > 0.4 && scB.margin / scA.margin < 0.6, 'Sampling: 4× the sample roughly halves the margin (√n law, slightly less with the finite-population correction)');
+    ok([...Array(99)].some((_, i) => { const m = sc.compute({ pop: 2000, spread: 15, pct: i + 2, unitCost: 60 }).metrics; return m.margin > 0 && m.margin < 1 && i + 2 < 100; }), 'Sampling: the challenge (margin below ₹1 thousand with a sample under 100%) is reachable');
+
     // 11–12. No supply dead zones: every step of a supply-raising control moves the price.
     const sd = findSim('micro-supply-demand');
     let sdOk = true, prevP = Infinity;

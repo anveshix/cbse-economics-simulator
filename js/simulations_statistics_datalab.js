@@ -287,7 +287,7 @@ if (typeof SIMS !== 'undefined') {
                             { heading: 'Census (Complete Enumeration)', items: ['Covers every unit — most accurate, but expensive and slow', 'India\'s Census of India is conducted once every 10 years'] },
                             { heading: 'Sampling', items: ['Studies a smaller, representative subset', 'Much faster and cheaper — used for most economic surveys', 'NSSO (now within the NSO) conducts large-scale nationwide sample surveys, such as the Periodic Labour Force Survey, between Census years'] }
                         ],
-                        insight: 'The 8–20 rows you can enter in this app\'s Data Labs are a small sample, not a census — exactly the trade-off (speed & cost vs completeness) this topic is about.'
+                        insight: 'The 8–20 rows you can enter in this app\'s Data Labs are a small sample, not a census — exactly the trade-off (speed & cost vs completeness) this topic is about. Open the "Sampling vs Census" lab to see that trade-off as a graph: accuracy rises and cost rises with the sample size.'
                     }
                 ]
             },

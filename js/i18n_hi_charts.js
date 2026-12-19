@@ -95,6 +95,10 @@ const CHART_I18N_HI = {
         ['cr', 'करोड़'], ['Where AD would meet AS — beyond full employment, unattainable', 'जहाँ AD, AS से मिलती — पूर्ण रोज़गार से आगे, अप्राप्य']
     ],
     'stats-dispersion': [['Range', 'परिसर'], ['Data Point', 'आँकड़ा बिंदु']],
+    'stats-sampling-census': [
+        ['Margin of error (left axis)', 'त्रुटि-सीमा (बायाँ अक्ष)'], ['Survey cost (right axis)', 'सर्वेक्षण लागत (दायाँ अक्ष)'], ['Your sample cost', 'आपके नमूने की लागत'], ['Your sample', 'आपका नमूना'],
+        ['Sample as % of population (100% = census)', 'जनसंख्या का % जितना नमूना (100% = जनगणना)'], ['Margin of error (± ₹ thousand)', 'त्रुटि-सीमा (± ₹ हज़ार)'], ['Survey cost (₹ thousand)', 'सर्वेक्षण लागत (₹ हज़ार)']
+    ],
     'stats-index-numbers': [
         ['Base Year Price', 'आधार वर्ष की कीमत'], ['Current Year Price', 'चालू वर्ष की कीमत'], ['Base Year', 'आधार वर्ष'],
         ['Price Index', 'कीमत सूचकांक'], ['Current Index', 'चालू सूचकांक'], ['Commodity', 'वस्तु'], ['Base', 'आधार']
