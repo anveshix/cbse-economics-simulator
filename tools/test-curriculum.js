@@ -2122,6 +2122,31 @@ function extractNodePos(html, label) {
     approx(q({ h: 0 }).stock40, 100, 1e-9, 'Resource: no harvest leaves the stock at capacity');
 })();
 
+(function testUnit8Neighbours() {
+    const g = findSim('ied-growth-per-capita');
+    const gm = o => g.compute(Object.assign({ g: 7, n: 1 }, o)).metrics;
+    approx(gm({}).pcg, (1.07 / 1.01 - 1) * 100, 1e-9, 'Neighbours: income per person grows (1+g)/(1+n) − 1');
+    approx(gm({}).dblGdp, Math.log(2) / Math.log(1.07), 1e-9, 'Neighbours: GDP doubling time = ln2 / ln(1+g)');
+    approx(gm({ g: 3, n: 3 }).pcg, 0, 1e-9, 'Neighbours: equal GDP and population growth leaves income per person unchanged');
+    approx(gm({ g: 3, n: 3 }).dblPc, 0, 1e-9, 'Neighbours: no per-person growth means no doubling (0 = never)');
+    ok(gm({ n: 2 }).pcg < gm({ n: 0.2 }).pcg, 'Neighbours: faster population growth lowers per-person growth at equal GDP growth');
+    approx(gm({}).pc30, 100 * Math.pow(1.07 / 1.01, 30), 1e-6, 'Neighbours: per-person index after 30 years compounds');
+    const h = findSim('ied-hdi-calculator');
+    const hm = o => h.compute(Object.assign({ le: 67.7, mys: 6.6, eys: 12.6, gni: 6951 }, o)).metrics;
+    ok(Math.abs(hm({}).hdi - 0.644) < 0.01, 'HDI: India-like inputs give about 0.64');
+    approx(hm({ le: 85, mys: 15, eys: 18, gni: 75000 }).hdi, 1, 1e-9, 'HDI: maximum inputs give exactly 1');
+    approx(hm({}).hdi, Math.cbrt(hm({}).lei * hm({}).ei * hm({}).ii), 1e-12, 'HDI is the geometric mean of the three indices');
+    approx(hm({ gni: 14000 }).ii - hm({ gni: 7000 }).ii, Math.log(2) / Math.log(750), 1e-9, 'HDI: doubling income always adds ln2/ln750 to the income index');
+    ok(hm({ mys: 3 }).hdi < hm({}).hdi && hm({ le: 75 }).hdi > hm({}).hdi, 'HDI rises with schooling and life expectancy');
+    ok(h.enrichment === true && h.enrichmentNote.length > 20, 'HDI formula lab is flagged enrichment with a note');
+    const sec = findSim('ied-sectoral-structure');
+    const sm = o => sec.compute(Object.assign({ ag: 17, ig: 28, ae: 44, ie: 25 }, o)).metrics;
+    approx(sm({}).pAg, 17 / 44, 1e-12, 'Sectors: output per worker = GDP share ÷ employment share');
+    approx(0.44 * sm({}).pAg + 0.25 * sm({}).pInd + 0.31 * sm({}).pServ, 1, 1e-9, 'Sectors: employment-weighted average relative output per worker is 1');
+    approx(sm({ ag: 20, ae: 20 }).pAg, 1, 1e-12, 'Sectors: equal GDP and employment shares mean average productivity');
+    ok(sm({ ae: 22 }).pAg > sm({}).pAg * 1.9, 'Sectors: fewer farm workers raise farm output per worker');
+})();
+
 (function testPropensity() {
     const sim = findSim('macro-propensity');
     // Perfectly linear C = 40 + 0.7Y — MPC must recover exactly 0.7.

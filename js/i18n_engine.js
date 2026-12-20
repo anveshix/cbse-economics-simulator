@@ -43,7 +43,7 @@ if (typeof globalThis.I18N_HI === 'undefined') {
         'module.macro.title': 'प्रारंभिक स्थूलअर्थशास्त्र',
         'module.macro.sub': 'कक्षा XII · भाग A · इकाई 1–5 · 30 लैब्स',
         'module.india.title': 'भारतीय आर्थिक विकास',
-        'module.india.sub': 'कक्षा XII · भाग B · इकाई 6–8 · 21 लैब्स',
+        'module.india.sub': 'कक्षा XII · भाग B · इकाई 6–8 · 25 लैब्स',
 
         'achievements.title': '🏆 हाल की उपलब्धियाँ',
         'achievements.emptyHint': 'बैज अर्जित करने के लिए अपना पहला सिमुलेशन पूरा करें!',

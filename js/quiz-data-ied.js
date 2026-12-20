@@ -2689,4 +2689,1322 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+    QUIZ_BANK['ied-neighbours-strategies'] = {
+        static: [
+            {
+                "level": "remember",
+                "question": {
+                    "en": "In which year did China begin its market-oriented reforms?",
+                    "hi": "चीन ने अपने बाज़ार-उन्मुख सुधार किस वर्ष शुरू किए?"
+                },
+                "options": [
+                    {
+                        "en": "1978",
+                        "hi": "1978"
+                    },
+                    {
+                        "en": "1949",
+                        "hi": "1949"
+                    },
+                    {
+                        "en": "1991",
+                        "hi": "1991"
+                    },
+                    {
+                        "en": "1965",
+                        "hi": "1965"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "China's reforms began in 1978, ahead of Pakistan (1988) and India (1991).",
+                    "hi": "चीन के सुधार 1978 में शुरू हुए — पाकिस्तान (1988) और भारत (1991) से पहले।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "remember",
+                "question": {
+                    "en": "Pakistan's major economic reforms began in…",
+                    "hi": "पाकिस्तान के प्रमुख आर्थिक सुधार शुरू हुए…"
+                },
+                "options": [
+                    {
+                        "en": "1988",
+                        "hi": "1988"
+                    },
+                    {
+                        "en": "1978",
+                        "hi": "1978"
+                    },
+                    {
+                        "en": "1991",
+                        "hi": "1991"
+                    },
+                    {
+                        "en": "1950",
+                        "hi": "1950"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Pakistan began liberalising in 1988; India followed in 1991.",
+                    "hi": "पाकिस्तान ने 1988 में उदारीकरण शुरू किया; भारत ने 1991 में।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "Special Economic Zones in China were set up to…",
+                    "hi": "चीन में विशेष आर्थिक क्षेत्र बनाए गए थे…"
+                },
+                "options": [
+                    {
+                        "en": "attract foreign investment and raise exports under more liberal rules",
+                        "hi": "अधिक उदार नियमों के अंतर्गत विदेशी निवेश आकर्षित करने और निर्यात बढ़ाने के लिए"
+                    },
+                    {
+                        "en": "keep out foreign firms",
+                        "hi": "विदेशी फ़र्मों को बाहर रखने के लिए"
+                    },
+                    {
+                        "en": "protect subsistence farming",
+                        "hi": "निर्वाह खेती की रक्षा के लिए"
+                    },
+                    {
+                        "en": "nationalise private industry",
+                        "hi": "निजी उद्योग का राष्ट्रीयकरण करने के लिए"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "SEZs let China test openness region by region.",
+                    "hi": "SEZ ने चीन को क्षेत्र-दर-क्षेत्र खुलेपन को आज़माने दिया।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "China's Great Leap Forward (1958) aimed to…",
+                    "hi": "चीन की महान अग्रगामी छलाँग (1958) का उद्देश्य था…"
+                },
+                "options": [
+                    {
+                        "en": "industrialise rapidly through mass mobilisation into village industry and communes",
+                        "hi": "जन-संघटन द्वारा ग्राम-उद्योग और कम्यूनों के माध्यम से तेज़ औद्योगीकरण"
+                    },
+                    {
+                        "en": "open the economy to foreign investment",
+                        "hi": "अर्थव्यवस्था को विदेशी निवेश के लिए खोलना"
+                    },
+                    {
+                        "en": "privatise farms",
+                        "hi": "खेतों का निजीकरण"
+                    },
+                    {
+                        "en": "cut the working population",
+                        "hi": "कार्यशील जनसंख्या घटाना"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "The campaign disrupted farm output and is judged a failure.",
+                    "hi": "इस अभियान से कृषि उत्पादन बाधित हुआ और इसे विफल माना जाता है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "China's one-child policy aimed to…",
+                    "hi": "चीन की एक-बच्चा नीति का उद्देश्य था…"
+                },
+                "options": [
+                    {
+                        "en": "slow population growth, with the later effect of an ageing population",
+                        "hi": "जनसंख्या वृद्धि धीमी करना, जिसका बाद का प्रभाव वृद्ध होती जनसंख्या है"
+                    },
+                    {
+                        "en": "raise the birth rate",
+                        "hi": "जन्म दर बढ़ाना"
+                    },
+                    {
+                        "en": "encourage migration abroad",
+                        "hi": "विदेश प्रवास को प्रोत्साहित करना"
+                    },
+                    {
+                        "en": "raise the number of workers quickly",
+                        "hi": "कामगारों की संख्या शीघ्र बढ़ाना"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Lower fertility helped income per person, but ageing is now a concern.",
+                    "hi": "कम प्रजनन ने प्रति व्यक्ति आय में मदद की, पर अब वृद्ध होती जनसंख्या चिंता है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "Country A has agriculture at 7% of GDP and Country B at 22%. Which is more likely to be the more industrialised economy?",
+                    "hi": "देश A में कृषि GDP का 7% और देश B में 22% है। कौन-सी अर्थव्यवस्था अधिक औद्योगीकृत होने की संभावना रखती है?"
+                },
+                "options": [
+                    {
+                        "en": "Country A",
+                        "hi": "देश A"
+                    },
+                    {
+                        "en": "Country B",
+                        "hi": "देश B"
+                    },
+                    {
+                        "en": "Both equally",
+                        "hi": "दोनों समान"
+                    },
+                    {
+                        "en": "Cannot be said at all",
+                        "hi": "बिल्कुल नहीं कहा जा सकता"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "A smaller farm share generally signals more industry and services.",
+                    "hi": "कम कृषि हिस्सा आमतौर पर अधिक उद्योग और सेवाओं का संकेत देता है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "Pakistan's population grows faster than China's. If GDP growth were equal, income per person would grow…",
+                    "hi": "पाकिस्तान की जनसंख्या चीन से तेज़ बढ़ती है। GDP संवृद्धि समान हो तो प्रति व्यक्ति आय बढ़ेगी…"
+                },
+                "options": [
+                    {
+                        "en": "more slowly in Pakistan",
+                        "hi": "पाकिस्तान में अधिक धीरे"
+                    },
+                    {
+                        "en": "faster in Pakistan",
+                        "hi": "पाकिस्तान में अधिक तेज़"
+                    },
+                    {
+                        "en": "at the same rate",
+                        "hi": "समान दर से"
+                    },
+                    {
+                        "en": "not at all in China",
+                        "hi": "चीन में बिल्कुल नहीं"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Income per person grows roughly as GDP growth minus population growth.",
+                    "hi": "प्रति व्यक्ति आय लगभग GDP संवृद्धि घटा जनसंख्या वृद्धि के बराबर बढ़ती है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "Which best explains why a country with high GDP growth can still have a lower HDI than a slower-growing neighbour?",
+                    "hi": "उच्च GDP संवृद्धि वाले देश का HDI धीमी संवृद्धि वाले पड़ोसी से कम क्यों हो सकता है — सबसे अच्छी व्याख्या?"
+                },
+                "options": [
+                    {
+                        "en": "Growth may not reach health and education, or may be shared unevenly",
+                        "hi": "संवृद्धि स्वास्थ्य और शिक्षा तक न पहुँचे, या असमान बँटे"
+                    },
+                    {
+                        "en": "HDI ignores income",
+                        "hi": "HDI आय को नहीं गिनता"
+                    },
+                    {
+                        "en": "HDI always equals the growth rate",
+                        "hi": "HDI सदा संवृद्धि दर के बराबर होता है"
+                    },
+                    {
+                        "en": "Slow growth always raises HDI",
+                        "hi": "धीमी संवृद्धि सदा HDI बढ़ाती है"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Growth is a means; human development depends on what it is spent on and who benefits.",
+                    "hi": "संवृद्धि साधन है; मानव विकास इस पर निर्भर है कि उसे किस पर खर्च किया गया और लाभ किसे मिला।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "remember",
+                "question": {
+                    "en": "India's major economic reforms (liberalisation, privatisation, globalisation) began in…",
+                    "hi": "भारत के प्रमुख आर्थिक सुधार (उदारीकरण, निजीकरण, वैश्वीकरण) शुरू हुए…"
+                },
+                "options": [
+                    {
+                        "en": "1991",
+                        "hi": "1991"
+                    },
+                    {
+                        "en": "1978",
+                        "hi": "1978"
+                    },
+                    {
+                        "en": "1988",
+                        "hi": "1988"
+                    },
+                    {
+                        "en": "1969",
+                        "hi": "1969"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "India's reforms of 1991 came after China (1978) and Pakistan (1988).",
+                    "hi": "भारत के 1991 के सुधार चीन (1978) और पाकिस्तान (1988) के बाद आए।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "Compared with China's state-led, export-oriented push, India's development path is generally described as…",
+                    "hi": "चीन के राज्य-नेतृत्व वाले, निर्यात-उन्मुख प्रयास की तुलना में भारत का विकास-मार्ग आमतौर पर कहा जाता है…"
+                },
+                "options": [
+                    {
+                        "en": "democratic and more gradual",
+                        "hi": "लोकतांत्रिक और अधिक क्रमिक"
+                    },
+                    {
+                        "en": "a single-party command economy",
+                        "hi": "एक-दलीय आदेश अर्थव्यवस्था"
+                    },
+                    {
+                        "en": "fully closed to trade",
+                        "hi": "व्यापार के लिए पूर्णतः बंद"
+                    },
+                    {
+                        "en": "based only on remittances",
+                        "hi": "केवल प्रेषण पर आधारित"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Political system and pace of reform differ between the two.",
+                    "hi": "दोनों के बीच राजनीतिक व्यवस्था और सुधार की गति भिन्न हैं।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "remember",
+                "question": {
+                    "en": "The comparison of India with Pakistan and China covers which dimensions?",
+                    "hi": "भारत की पाकिस्तान और चीन से तुलना में कौन-से आयाम आते हैं?"
+                },
+                "options": [
+                    {
+                        "en": "Economic growth, population, sectoral development and human development indicators",
+                        "hi": "आर्थिक संवृद्धि, जनसंख्या, क्षेत्रीय विकास और मानव विकास संकेतक"
+                    },
+                    {
+                        "en": "Only military strength",
+                        "hi": "केवल सैन्य शक्ति"
+                    },
+                    {
+                        "en": "Only exports",
+                        "hi": "केवल निर्यात"
+                    },
+                    {
+                        "en": "Only the exchange rate",
+                        "hi": "केवल विनिमय दर"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "These four dimensions give a rounded comparison.",
+                    "hi": "ये चार आयाम एक संतुलित तुलना देते हैं।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "A country grows 8% a year but its HDI barely moves. What would you check first?",
+                    "hi": "एक देश 8% वार्षिक बढ़ता है पर उसका HDI मुश्किल से बदलता है। पहले क्या जाँचेंगे?"
+                },
+                "options": [
+                    {
+                        "en": "Spending and outcomes in health and education, and how widely income is shared",
+                        "hi": "स्वास्थ्य और शिक्षा पर व्यय और परिणाम, और आय कितनी व्यापक रूप से बँटी है"
+                    },
+                    {
+                        "en": "The colour of the currency",
+                        "hi": "मुद्रा का रंग"
+                    },
+                    {
+                        "en": "The number of airports only",
+                        "hi": "केवल हवाई अड्डों की संख्या"
+                    },
+                    {
+                        "en": "Nothing — GDP already tells everything",
+                        "hi": "कुछ नहीं — GDP से सब पता चल जाता है"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "HDI rises only when growth reaches health, schooling and incomes.",
+                    "hi": "HDI तभी बढ़ता है जब संवृद्धि स्वास्थ्य, शिक्षा और आय तक पहुँचे।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            }
+        ]
+    };
+    QUIZ_BANK['ied-growth-per-capita'] = {
+        static: [
+            {
+                "level": "remember",
+                "question": {
+                    "en": "Income per person grows approximately by…",
+                    "hi": "प्रति व्यक्ति आय लगभग बढ़ती है…"
+                },
+                "options": [
+                    {
+                        "en": "GDP growth rate minus population growth rate",
+                        "hi": "GDP संवृद्धि दर घटा जनसंख्या वृद्धि दर"
+                    },
+                    {
+                        "en": "GDP growth rate plus population growth rate",
+                        "hi": "GDP संवृद्धि दर जमा जनसंख्या वृद्धि दर"
+                    },
+                    {
+                        "en": "GDP growth rate times population growth rate",
+                        "hi": "GDP संवृद्धि दर गुणा जनसंख्या वृद्धि दर"
+                    },
+                    {
+                        "en": "population growth rate alone",
+                        "hi": "केवल जनसंख्या वृद्धि दर"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Output is shared among more people when population grows.",
+                    "hi": "जनसंख्या बढ़ने पर उत्पादन अधिक लोगों में बँटता है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "GDP grows 6% a year and population 1%. Income per person grows by about…",
+                    "hi": "GDP 6% वार्षिक और जनसंख्या 1% बढ़ती है। प्रति व्यक्ति आय लगभग बढ़ेगी…"
+                },
+                "options": [
+                    {
+                        "en": "5%",
+                        "hi": "5%"
+                    },
+                    {
+                        "en": "7%",
+                        "hi": "7%"
+                    },
+                    {
+                        "en": "6%",
+                        "hi": "6%"
+                    },
+                    {
+                        "en": "1%",
+                        "hi": "1%"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "(1.06 ÷ 1.01) − 1 ≈ 5%.",
+                    "hi": "(1.06 ÷ 1.01) − 1 ≈ 5%।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "GDP and population both grow 3% a year. Income per person…",
+                    "hi": "GDP और जनसंख्या दोनों 3% वार्षिक बढ़ती हैं। प्रति व्यक्ति आय…"
+                },
+                "options": [
+                    {
+                        "en": "stays the same",
+                        "hi": "वही रहती है"
+                    },
+                    {
+                        "en": "rises by 6%",
+                        "hi": "6% बढ़ती है"
+                    },
+                    {
+                        "en": "rises by 3%",
+                        "hi": "3% बढ़ती है"
+                    },
+                    {
+                        "en": "falls by 3%",
+                        "hi": "3% घटती है"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Growth is exactly used up in sharing among more people.",
+                    "hi": "संवृद्धि ठीक उतनी अधिक लोगों में बँटने में खप जाती है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "Two countries both grow GDP at 6%. Country X's population grows 0.2% and Y's 2%. Which has the faster rise in living standards?",
+                    "hi": "दो देश GDP 6% बढ़ाते हैं। X की जनसंख्या 0.2% और Y की 2% बढ़ती है। जीवन-स्तर में तेज़ वृद्धि किसकी होगी?"
+                },
+                "options": [
+                    {
+                        "en": "X",
+                        "hi": "X"
+                    },
+                    {
+                        "en": "Y",
+                        "hi": "Y"
+                    },
+                    {
+                        "en": "Both equal",
+                        "hi": "दोनों समान"
+                    },
+                    {
+                        "en": "Neither",
+                        "hi": "कोई नहीं"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Slower population growth leaves more growth for each person.",
+                    "hi": "धीमी जनसंख्या वृद्धि प्रत्येक व्यक्ति के लिए अधिक संवृद्धि छोड़ती है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "Why is income per person a better guide to living standards than GDP alone?",
+                    "hi": "जीवन-स्तर का बेहतर संकेतक प्रति व्यक्ति आय क्यों है, केवल GDP क्यों नहीं?"
+                },
+                "options": [
+                    {
+                        "en": "GDP ignores how many people share the output",
+                        "hi": "GDP यह नहीं देखता कि उत्पादन कितने लोगों में बँटता है"
+                    },
+                    {
+                        "en": "GDP is always smaller",
+                        "hi": "GDP सदा छोटा होता है"
+                    },
+                    {
+                        "en": "Income per person ignores prices",
+                        "hi": "प्रति व्यक्ति आय कीमतें नहीं देखती"
+                    },
+                    {
+                        "en": "GDP only counts exports",
+                        "hi": "GDP केवल निर्यात गिनता है"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "A large GDP can still mean low income per person in a very populous country.",
+                    "hi": "बहुत अधिक आबादी वाले देश में बड़े GDP के बावजूद प्रति व्यक्ति आय कम हो सकती है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "By the rule of 70, GDP growing 7% a year doubles in about…",
+                    "hi": "70 के नियम से 7% वार्षिक बढ़ता GDP लगभग कितने वर्ष में दोगुना होगा?"
+                },
+                "options": [
+                    {
+                        "en": "10 years",
+                        "hi": "10 वर्ष"
+                    },
+                    {
+                        "en": "7 years",
+                        "hi": "7 वर्ष"
+                    },
+                    {
+                        "en": "14 years",
+                        "hi": "14 वर्ष"
+                    },
+                    {
+                        "en": "70 years",
+                        "hi": "70 वर्ष"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "70 ÷ 7 = 10 (the lab gives 10.2 exactly).",
+                    "hi": "70 ÷ 7 = 10 (लैब में सटीक मान 10.2 है)।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "GDP grows 4% and population 2% a year. Income per person grows by about…",
+                    "hi": "GDP 4% और जनसंख्या 2% वार्षिक बढ़ती हैं। प्रति व्यक्ति आय लगभग बढ़ेगी…"
+                },
+                "options": [
+                    {
+                        "en": "2%",
+                        "hi": "2%"
+                    },
+                    {
+                        "en": "6%",
+                        "hi": "6%"
+                    },
+                    {
+                        "en": "4%",
+                        "hi": "4%"
+                    },
+                    {
+                        "en": "0.5%",
+                        "hi": "0.5%"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "(1.04 ÷ 1.02) − 1 ≈ 1.96%.",
+                    "hi": "(1.04 ÷ 1.02) − 1 ≈ 1.96%।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "Income per person grows 2% a year. By the rule of 70 it doubles in about…",
+                    "hi": "प्रति व्यक्ति आय 2% वार्षिक बढ़ती है। 70 के नियम से वह लगभग कितने वर्ष में दोगुनी होगी?"
+                },
+                "options": [
+                    {
+                        "en": "35 years",
+                        "hi": "35 वर्ष"
+                    },
+                    {
+                        "en": "2 years",
+                        "hi": "2 वर्ष"
+                    },
+                    {
+                        "en": "70 years",
+                        "hi": "70 वर्ष"
+                    },
+                    {
+                        "en": "14 years",
+                        "hi": "14 वर्ष"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "70 ÷ 2 = 35.",
+                    "hi": "70 ÷ 2 = 35।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "Without changing GDP growth, which change makes income per person double sooner?",
+                    "hi": "GDP संवृद्धि बदले बिना कौन-सा परिवर्तन प्रति व्यक्ति आय को जल्दी दोगुना करेगा?"
+                },
+                "options": [
+                    {
+                        "en": "A lower population growth rate",
+                        "hi": "जनसंख्या वृद्धि दर का कम होना"
+                    },
+                    {
+                        "en": "A higher population growth rate",
+                        "hi": "जनसंख्या वृद्धि दर का अधिक होना"
+                    },
+                    {
+                        "en": "A lower GDP level",
+                        "hi": "GDP स्तर का कम होना"
+                    },
+                    {
+                        "en": "Nothing can change it",
+                        "hi": "कुछ भी इसे नहीं बदल सकता"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Less sharing of the same output raises each person's income faster.",
+                    "hi": "उसी उत्पादन को कम लोगों में बाँटने से हर व्यक्ति की आय तेज़ बढ़ती है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "If population grows faster than GDP, income per person…",
+                    "hi": "यदि जनसंख्या GDP से तेज़ बढ़ती है तो प्रति व्यक्ति आय…"
+                },
+                "options": [
+                    {
+                        "en": "falls",
+                        "hi": "घटती है"
+                    },
+                    {
+                        "en": "rises",
+                        "hi": "बढ़ती है"
+                    },
+                    {
+                        "en": "stays constant",
+                        "hi": "स्थिर रहती है"
+                    },
+                    {
+                        "en": "doubles",
+                        "hi": "दोगुनी होती है"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "The same output is shared among proportionally more people.",
+                    "hi": "वही उत्पादन अनुपात में अधिक लोगों में बँटता है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            }
+        ]
+    };
+    QUIZ_BANK['ied-hdi-calculator'] = {
+        static: [
+            {
+                "level": "remember",
+                "question": {
+                    "en": "In the HDI, the health dimension is measured by…",
+                    "hi": "HDI में स्वास्थ्य आयाम मापा जाता है…"
+                },
+                "options": [
+                    {
+                        "en": "life expectancy at birth",
+                        "hi": "जन्म के समय जीवन प्रत्याशा से"
+                    },
+                    {
+                        "en": "hospital beds per person",
+                        "hi": "प्रति व्यक्ति अस्पताल बिस्तरों से"
+                    },
+                    {
+                        "en": "number of doctors",
+                        "hi": "डॉक्टरों की संख्या से"
+                    },
+                    {
+                        "en": "health spending alone",
+                        "hi": "केवल स्वास्थ्य व्यय से"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Life expectancy at birth stands for a long and healthy life.",
+                    "hi": "जन्म के समय जीवन प्रत्याशा लंबे और स्वस्थ जीवन की प्रतीक है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "remember",
+                "question": {
+                    "en": "Which pair measures the education dimension of the HDI?",
+                    "hi": "HDI के शिक्षा आयाम को कौन-सा युग्म मापता है?"
+                },
+                "options": [
+                    {
+                        "en": "Mean years and expected years of schooling",
+                        "hi": "औसत और प्रत्याशित स्कूली वर्ष"
+                    },
+                    {
+                        "en": "Number of schools and teachers",
+                        "hi": "विद्यालयों और शिक्षकों की संख्या"
+                    },
+                    {
+                        "en": "Literacy and exam marks",
+                        "hi": "साक्षरता और परीक्षा अंक"
+                    },
+                    {
+                        "en": "Enrolment in colleges only",
+                        "hi": "केवल महाविद्यालयों में नामांकन"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Adults' actual schooling and children's expected schooling are averaged.",
+                    "hi": "वयस्कों की वास्तविक और बच्चों की प्रत्याशित शिक्षा का औसत लिया जाता है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "Income enters the HDI through a logarithm because…",
+                    "hi": "आय HDI में लघुगणक के रूप में आती है क्योंकि…"
+                },
+                "options": [
+                    {
+                        "en": "extra income adds less well-being the richer a person already is",
+                        "hi": "जितना व्यक्ति अमीर होता है, अतिरिक्त आय उतना कम कल्याण जोड़ती है"
+                    },
+                    {
+                        "en": "income is not important",
+                        "hi": "आय महत्त्वपूर्ण नहीं है"
+                    },
+                    {
+                        "en": "it makes all countries equal",
+                        "hi": "इससे सभी देश बराबर हो जाते हैं"
+                    },
+                    {
+                        "en": "it lowers the score of rich countries to zero",
+                        "hi": "इससे अमीर देशों का स्कोर शून्य हो जाता है"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Diminishing returns: ₹1,000 matters more to a poor household than a rich one.",
+                    "hi": "ह्रासमान प्रतिफल: ₹1,000 का महत्त्व गरीब परिवार के लिए अमीर से अधिक है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "An HDI of 0.79 compared with 0.54 means…",
+                    "hi": "HDI 0.79 की तुलना में 0.54 का अर्थ है…"
+                },
+                "options": [
+                    {
+                        "en": "the first country has higher human development",
+                        "hi": "पहले देश का मानव विकास अधिक है"
+                    },
+                    {
+                        "en": "the first country has lower human development",
+                        "hi": "पहले देश का मानव विकास कम है"
+                    },
+                    {
+                        "en": "the first country has a larger population",
+                        "hi": "पहले देश की जनसंख्या अधिक है"
+                    },
+                    {
+                        "en": "nothing, HDI is not comparable",
+                        "hi": "कुछ नहीं, HDI की तुलना नहीं हो सकती"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "HDI runs from 0 to 1 and a higher score means higher human development.",
+                    "hi": "HDI 0 से 1 के बीच होता है और अधिक स्कोर का अर्थ अधिक मानव विकास है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "A country has high health and income indices but a very low education index. Compared with a simple average, its HDI (geometric mean) is…",
+                    "hi": "किसी देश के स्वास्थ्य और आय सूचकांक ऊँचे हैं पर शिक्षा सूचकांक बहुत कम। सरल औसत की तुलना में उसका HDI (गुणोत्तर माध्य)…"
+                },
+                "options": [
+                    {
+                        "en": "lower",
+                        "hi": "कम होता है"
+                    },
+                    {
+                        "en": "higher",
+                        "hi": "अधिक होता है"
+                    },
+                    {
+                        "en": "exactly equal",
+                        "hi": "ठीक बराबर होता है"
+                    },
+                    {
+                        "en": "always 1",
+                        "hi": "सदा 1 होता है"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "The geometric mean penalises an unbalanced profile.",
+                    "hi": "गुणोत्तर माध्य असंतुलित स्थिति को दंडित करता है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "Doubling GNI per person raises the income index by about…",
+                    "hi": "प्रति व्यक्ति GNI दोगुनी होने पर आय सूचकांक लगभग कितना बढ़ता है?"
+                },
+                "options": [
+                    {
+                        "en": "0.10",
+                        "hi": "0.10"
+                    },
+                    {
+                        "en": "0.50",
+                        "hi": "0.50"
+                    },
+                    {
+                        "en": "0.01",
+                        "hi": "0.01"
+                    },
+                    {
+                        "en": "1.00",
+                        "hi": "1.00"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "ln 2 ÷ ln 750 ≈ 0.105 for any starting income.",
+                    "hi": "किसी भी प्रारंभिक आय पर ln 2 ÷ ln 750 ≈ 0.105।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "Life expectancy rises from 60 to 70.5 years. The health index rises by about…",
+                    "hi": "जीवन प्रत्याशा 60 से 70.5 वर्ष हो जाती है। स्वास्थ्य सूचकांक लगभग कितना बढ़ता है?"
+                },
+                "options": [
+                    {
+                        "en": "0.16",
+                        "hi": "0.16"
+                    },
+                    {
+                        "en": "0.10",
+                        "hi": "0.10"
+                    },
+                    {
+                        "en": "0.50",
+                        "hi": "0.50"
+                    },
+                    {
+                        "en": "1.00",
+                        "hi": "1.00"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "10.5 ÷ (85 − 20) ≈ 0.16.",
+                    "hi": "10.5 ÷ (85 − 20) ≈ 0.16।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "Why is GNI per person measured in PPP US$?",
+                    "hi": "प्रति व्यक्ति GNI को PPP US$ में क्यों मापा जाता है?"
+                },
+                "options": [
+                    {
+                        "en": "To adjust for price-level differences so purchasing power is comparable across countries",
+                        "hi": "ताकि कीमत-स्तर के अंतर को समायोजित कर देशों में क्रय-शक्ति की तुलना हो सके"
+                    },
+                    {
+                        "en": "To make all incomes equal",
+                        "hi": "ताकि सभी आय बराबर हो जाएँ"
+                    },
+                    {
+                        "en": "To remove education from the index",
+                        "hi": "ताकि शिक्षा सूचकांक से हट जाए"
+                    },
+                    {
+                        "en": "Because dollars never change in value",
+                        "hi": "क्योंकि डॉलर का मूल्य कभी नहीं बदलता"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "A rupee buys different amounts in different countries.",
+                    "hi": "एक रुपया अलग-अलग देशों में अलग मात्रा खरीदता है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "If one of the three indices were 0, the HDI (a geometric mean) would be…",
+                    "hi": "यदि तीन सूचकांकों में से एक 0 हो तो HDI (गुणोत्तर माध्य) होगा…"
+                },
+                "options": [
+                    {
+                        "en": "0",
+                        "hi": "0"
+                    },
+                    {
+                        "en": "the average of the other two",
+                        "hi": "अन्य दो का औसत"
+                    },
+                    {
+                        "en": "1",
+                        "hi": "1"
+                    },
+                    {
+                        "en": "0.5",
+                        "hi": "0.5"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "A product with a zero factor is zero.",
+                    "hi": "किसी शून्य गुणक वाला गुणनफल शून्य होता है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "remember",
+                "question": {
+                    "en": "The HDI is published every year by…",
+                    "hi": "HDI प्रतिवर्ष प्रकाशित करता है…"
+                },
+                "options": [
+                    {
+                        "en": "the United Nations Development Programme (UNDP)",
+                        "hi": "संयुक्त राष्ट्र विकास कार्यक्रम (UNDP)"
+                    },
+                    {
+                        "en": "the RBI",
+                        "hi": "भारतीय रिज़र्व बैंक"
+                    },
+                    {
+                        "en": "the WTO",
+                        "hi": "विश्व व्यापार संगठन"
+                    },
+                    {
+                        "en": "the Planning Commission of India",
+                        "hi": "भारत का योजना आयोग"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "The UNDP's Human Development Report carries the ranking.",
+                    "hi": "UNDP की मानव विकास रिपोर्ट में रैंकिंग छपती है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            }
+        ]
+    };
+    QUIZ_BANK['ied-sectoral-structure'] = {
+        static: [
+            {
+                "level": "remember",
+                "question": {
+                    "en": "The three sectors of the economy are…",
+                    "hi": "अर्थव्यवस्था के तीन क्षेत्रक हैं…"
+                },
+                "options": [
+                    {
+                        "en": "agriculture, industry and services",
+                        "hi": "कृषि, उद्योग और सेवाएँ"
+                    },
+                    {
+                        "en": "public, private and joint",
+                        "hi": "सार्वजनिक, निजी और संयुक्त"
+                    },
+                    {
+                        "en": "exports, imports and trade",
+                        "hi": "निर्यात, आयात और व्यापार"
+                    },
+                    {
+                        "en": "formal, informal and rural",
+                        "hi": "औपचारिक, अनौपचारिक और ग्रामीण"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Primary, secondary and tertiary sectors.",
+                    "hi": "प्राथमिक, द्वितीयक और तृतीयक क्षेत्रक।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "Output per worker in a sector, relative to the economy, equals…",
+                    "hi": "किसी क्षेत्रक में प्रति कामगार उत्पादन, अर्थव्यवस्था की तुलना में, बराबर है…"
+                },
+                "options": [
+                    {
+                        "en": "share of GDP ÷ share of employment",
+                        "hi": "GDP में हिस्सा ÷ रोज़गार में हिस्सा"
+                    },
+                    {
+                        "en": "share of employment ÷ share of GDP",
+                        "hi": "रोज़गार में हिस्सा ÷ GDP में हिस्सा"
+                    },
+                    {
+                        "en": "share of GDP × share of employment",
+                        "hi": "GDP में हिस्सा × रोज़गार में हिस्सा"
+                    },
+                    {
+                        "en": "share of GDP − share of employment",
+                        "hi": "GDP में हिस्सा − रोज़गार में हिस्सा"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "A value below 1 means the sector's workers produce less than average.",
+                    "hi": "1 से कम मान का अर्थ है कि उस क्षेत्रक के कामगार औसत से कम उत्पादन करते हैं।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "Agriculture is 17% of GDP and employs 44% of workers. Its relative output per worker is about…",
+                    "hi": "कृषि GDP का 17% है और 44% कामगारों को रोज़गार देती है। उसका सापेक्ष प्रति कामगार उत्पादन लगभग…"
+                },
+                "options": [
+                    {
+                        "en": "0.4",
+                        "hi": "0.4"
+                    },
+                    {
+                        "en": "2.6",
+                        "hi": "2.6"
+                    },
+                    {
+                        "en": "1.0",
+                        "hi": "1.0"
+                    },
+                    {
+                        "en": "0.17",
+                        "hi": "0.17"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "17 ÷ 44 ≈ 0.39 — well below the economy's average.",
+                    "hi": "17 ÷ 44 ≈ 0.39 — अर्थव्यवस्था के औसत से काफ़ी कम।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "If workers move from agriculture to a sector with higher output per worker, output per worker for the whole economy…",
+                    "hi": "यदि कामगार कृषि से अधिक प्रति कामगार उत्पादन वाले क्षेत्रक में जाएँ तो पूरी अर्थव्यवस्था का प्रति कामगार उत्पादन…"
+                },
+                "options": [
+                    {
+                        "en": "rises",
+                        "hi": "बढ़ता है"
+                    },
+                    {
+                        "en": "falls",
+                        "hi": "घटता है"
+                    },
+                    {
+                        "en": "is unchanged",
+                        "hi": "अपरिवर्तित रहता है"
+                    },
+                    {
+                        "en": "becomes zero",
+                        "hi": "शून्य हो जाता है"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "More workers now produce at the higher level.",
+                    "hi": "अब अधिक कामगार उच्च स्तर पर उत्पादन करते हैं।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "A sector's share of GDP equals its share of employment. Its output per worker is…",
+                    "hi": "किसी क्षेत्रक का GDP में हिस्सा उसके रोज़गार हिस्से के बराबर है। उसका प्रति कामगार उत्पादन…"
+                },
+                "options": [
+                    {
+                        "en": "equal to the economy average",
+                        "hi": "अर्थव्यवस्था के औसत के बराबर"
+                    },
+                    {
+                        "en": "zero",
+                        "hi": "शून्य"
+                    },
+                    {
+                        "en": "double the average",
+                        "hi": "औसत का दोगुना"
+                    },
+                    {
+                        "en": "half the average",
+                        "hi": "औसत का आधा"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "The ratio is 1 when the two shares match.",
+                    "hi": "दोनों हिस्से समान होने पर अनुपात 1 होता है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "Which pattern is typical as an economy develops?",
+                    "hi": "अर्थव्यवस्था के विकास के साथ कौन-सा पैटर्न आम है?"
+                },
+                "options": [
+                    {
+                        "en": "The farm share of GDP falls, and the farm share of employment usually falls more slowly",
+                        "hi": "कृषि का GDP हिस्सा घटता है और रोज़गार हिस्सा आमतौर पर अधिक धीरे घटता है"
+                    },
+                    {
+                        "en": "The farm share of GDP rises steadily",
+                        "hi": "कृषि का GDP हिस्सा लगातार बढ़ता है"
+                    },
+                    {
+                        "en": "Services disappear",
+                        "hi": "सेवाएँ लुप्त हो जाती हैं"
+                    },
+                    {
+                        "en": "All sectors stay the same size",
+                        "hi": "सभी क्षेत्रक समान आकार के रहते हैं"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Output shifts out of farming first; workers follow more slowly.",
+                    "hi": "उत्पादन पहले कृषि से बाहर जाता है; कामगार धीरे-धीरे पीछे आते हैं।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "Industry is 28% of GDP and 25% of employment. Its relative output per worker is about…",
+                    "hi": "उद्योग GDP का 28% और रोज़गार का 25% है। उसका सापेक्ष प्रति कामगार उत्पादन लगभग…"
+                },
+                "options": [
+                    {
+                        "en": "1.1",
+                        "hi": "1.1"
+                    },
+                    {
+                        "en": "0.9",
+                        "hi": "0.9"
+                    },
+                    {
+                        "en": "2.8",
+                        "hi": "2.8"
+                    },
+                    {
+                        "en": "0.25",
+                        "hi": "0.25"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "28 ÷ 25 = 1.12 — a little above average.",
+                    "hi": "28 ÷ 25 = 1.12 — औसत से थोड़ा ऊपर।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "Services are 55% of GDP and 31% of employment. Output per worker relative to the economy is about…",
+                    "hi": "सेवाएँ GDP का 55% और रोज़गार का 31% हैं। अर्थव्यवस्था के सापेक्ष प्रति कामगार उत्पादन लगभग…"
+                },
+                "options": [
+                    {
+                        "en": "1.8",
+                        "hi": "1.8"
+                    },
+                    {
+                        "en": "0.6",
+                        "hi": "0.6"
+                    },
+                    {
+                        "en": "1.0",
+                        "hi": "1.0"
+                    },
+                    {
+                        "en": "24",
+                        "hi": "24"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "55 ÷ 31 ≈ 1.77.",
+                    "hi": "55 ÷ 31 ≈ 1.77।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "Farm output per worker rises when…",
+                    "hi": "कृषि में प्रति कामगार उत्पादन बढ़ता है जब…"
+                },
+                "options": [
+                    {
+                        "en": "farm output holds and fewer people work on farms",
+                        "hi": "कृषि उत्पादन बना रहे और खेतों पर कम लोग काम करें"
+                    },
+                    {
+                        "en": "more people crowd onto the same farms",
+                        "hi": "उन्हीं खेतों पर अधिक लोग भीड़ लगाएँ"
+                    },
+                    {
+                        "en": "farm output falls and employment stays",
+                        "hi": "कृषि उत्पादन घटे और रोज़गार वही रहे"
+                    },
+                    {
+                        "en": "farms are closed down with no change elsewhere",
+                        "hi": "खेत बंद हों और अन्यत्र कुछ न बदले"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Output per worker is output divided by workers.",
+                    "hi": "प्रति कामगार उत्पादन = उत्पादन ÷ कामगार।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "A relative output per worker of 2 for services means…",
+                    "hi": "सेवाओं के लिए सापेक्ष प्रति कामगार उत्पादन 2 का अर्थ है…"
+                },
+                "options": [
+                    {
+                        "en": "services workers produce twice the economy's average",
+                        "hi": "सेवा कामगार अर्थव्यवस्था के औसत का दोगुना उत्पादन करते हैं"
+                    },
+                    {
+                        "en": "services are 2% of GDP",
+                        "hi": "सेवाएँ GDP का 2% हैं"
+                    },
+                    {
+                        "en": "services employ twice as many workers as farms",
+                        "hi": "सेवाएँ खेतों से दोगुने कामगारों को रोज़गार देती हैं"
+                    },
+                    {
+                        "en": "services have no workers",
+                        "hi": "सेवाओं में कोई कामगार नहीं"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "A ratio above 1 means above-average productivity.",
+                    "hi": "1 से ऊपर का अनुपात औसत से अधिक उत्पादकता दर्शाता है।"
+                },
+                "syllabusId": "XII-B-U8-COMPARISON"
+            }
+        ]
+    };
 }

@@ -743,5 +743,180 @@ if (typeof SIMS !== 'undefined') {
                 check(state, metrics) { return state.r === 20 && !!metrics && state.h >= 4.5 && state.h <= 5 && metrics.stock40 > 40; }
             }
         }
+        ,{
+            id: 'ied-neighbours-strategies',
+            module: 'india',
+            title: 'Three Paths: India, Pakistan and China Compared',
+            desc: 'Cards on why the three economies started alike but diverged: development strategies, reform dates, population policy, sectoral structure and human development.',
+            class: 'XII', part: 'B', unit: 8, unitTitle: 'Development Experience of India — A Comparison with Neighbours', topicLabel: 'Strategies Compared: India, Pakistan, China',
+            syllabusIds: ['XII-B-U8-COMPARISON'],
+            mode: 'explorer',
+            concept: '<p>India, Pakistan and China began their planned development in the late 1940s and early 1950s from similar, low-income positions, yet their paths split. <b>China</b> (People\'s Republic from 1949) used state-led planning, then began market-oriented reforms in <b>1978</b>. <b>Pakistan</b> followed import-substituting industrialisation and the green revolution, with reforms from <b>1988</b>. <b>India</b> combined democracy, a mixed economy and Five-Year Plans, with major reforms in <b>1991</b>. Comparing them on <b>growth</b>, <b>population</b>, <b>sectoral structure</b> and <b>human development</b> shows that strategy, timing and what growth is spent on all matter.</p>',
+            formulas: ['Reform start: China 1978 · Pakistan 1988 · India 1991', 'Compare on four dimensions: growth, population, sectoral structure, human development'],
+            explorer: { type: 'cards', cards: [
+                    { prompt: 'Around the middle of the 20th century, India, Pakistan and China…', options: ['Had broadly comparable starting points but chose different development strategies', 'Were already high-income economies', 'Had identical political and economic systems'], correctIndex: 0, explain: 'That is why comparing them is useful: outcomes differ mainly because strategies differ.' },
+                    { prompt: 'China\'s Great Leap Forward (1958) tried to…', options: ['Industrialise rapidly by mobilising people into village-level industry and large communes', 'Open the economy to foreign investment', 'Privatise state-owned firms'], correctIndex: 0, explain: 'The campaign disrupted farm output and is judged a failure.' },
+                    { prompt: 'Which order lists the start of major market-oriented reforms, earliest first?', options: ['China (1978), Pakistan (1988), India (1991)', 'India (1991), Pakistan (1988), China (1978)', 'Pakistan (1978), China (1988), India (1991)'], correctIndex: 0, explain: 'China moved first, India last of the three.' },
+                    { prompt: 'China\'s first-phase reforms from 1978 focused on…', options: ['Agriculture, foreign trade and investment', 'Closing the economy to trade', 'Nationalising banks'], correctIndex: 0, explain: 'Reforms in the industrial sector followed in the second phase.' },
+                    { prompt: 'Special Economic Zones (SEZs) in China are…', options: ['Areas with more liberal economic rules, set up to attract foreign investment and raise exports', 'Areas reserved for subsistence farming', 'Areas closed to trade'], correctIndex: 0, explain: 'They let China test openness region by region.' },
+                    { prompt: 'India\'s path after Independence combined…', options: ['Democratic politics, a mixed economy and Five-Year Plans', 'One-party rule with all production owned by the state', 'Free markets with no planning at all'], correctIndex: 0, explain: 'Public and private sectors both had a role, guided by plans from 1951.' },
+                    { prompt: 'Through the 1960s Pakistan\'s strategy relied on…', options: ['Import-substituting industrialisation behind protective barriers, and the green revolution in agriculture', 'Rapid export-led growth under open trade', 'State ownership of all land'], correctIndex: 0, explain: 'Protection of home industry and higher farm yields were the main levers.' },
+                    { prompt: 'China\'s one-child policy (from about 1979) was meant to…', options: ['Slow population growth — with the later effects of fast ageing and a shrinking working-age share', 'Raise the birth rate', 'Encourage migration to cities'], correctIndex: 0, explain: 'Lower fertility helped income per person but ageing is now a concern.' },
+                    { prompt: 'Which of the three has the lowest share of agriculture in GDP in recent years?', options: ['China', 'India', 'Pakistan'], correctIndex: 0, explain: 'China industrialised earlier, moving output and workers out of farming.' },
+                    { prompt: 'A sector produces a far smaller share of GDP than its share of employment. What does that imply?', options: ['Output per worker in that sector is below the economy\'s average', 'Output per worker there is above average', 'Output per worker equals the average'], correctIndex: 0, explain: 'This is the case for agriculture in India.' },
+                    { prompt: 'The Human Development Index combines…', options: ['Health (life expectancy), education (schooling) and income (GNI per person)', 'Only GDP growth', 'Population size and area'], correctIndex: 0, explain: 'It is a 0–1 score; higher means higher human development.' },
+                    { prompt: 'Why can fast GDP growth go with a lower HDI?', options: ['Growth may not reach health and education, or may be shared unevenly', 'HDI ignores income entirely', 'HDI rises automatically with GDP'], correctIndex: 0, explain: 'Growth is a means; human development depends on what it is spent on and who gets it.' },
+                    { prompt: 'Pakistan\'s population has grown faster than India\'s and China\'s in recent decades. Other things equal, this…', options: ['Reduces the growth of income per person', 'Raises income per person faster', 'Has no effect on income per person'], correctIndex: 0, explain: 'Income per person grows roughly as GDP growth minus population growth.' }
+            ] },
+            practice: [
+                { prompt: 'Which dimension of comparison would you use to show that two countries grow equally fast but one has far healthier people?', hint: 'Human development indicators (HDI components such as life expectancy) — growth alone cannot show it.' }
+            ]
+        }
+        ,{
+            id: 'ied-growth-per-capita',
+            module: 'india',
+            title: 'Growth, Population and Income per Person',
+            desc: 'Set GDP growth and population growth and watch income per person: the faster the population grows, the less of the growth reaches each person.',
+            class: 'XII', part: 'B', unit: 8, unitTitle: 'Development Experience of India — A Comparison with Neighbours', topicLabel: 'Growth, Population & Income per Person',
+            syllabusIds: ['XII-B-U8-COMPARISON'],
+            mode: 'simulator',
+            metricLabels: { pcg: 'Growth of income per person (% a year)', dblGdp: 'Years for GDP to double', dblPc: 'Years for income per person to double (0 = never)', pc30: 'Income per person after 30 years (start = 100)' },
+            concept: '<p>A country\'s GDP can grow quickly and still leave people little better off if its <b>population</b> grows nearly as fast. Income per person grows by <b>(1 + g) ÷ (1 + n) − 1</b>, roughly <b>GDP growth minus population growth</b>. Two countries with the same GDP growth but different population growth therefore end up with very different living standards. This is one reason the demographic indicator belongs next to the growth indicator when India is compared with Pakistan and China. Illustrative growth rates; no country is being forecast.</p>',
+            formulas: ['Income per person growth = (1 + g) ÷ (1 + n) − 1 ≈ g − n', 'Doubling time = ln 2 ÷ ln(1 + rate) ≈ 70 ÷ rate (in %)'],
+            controls: [
+                { id: 'g', label: 'GDP growth (% a year)', min: 1, max: 10, step: 0.5, value: 7, unit: '%' },
+                { id: 'n', label: 'Population growth (% a year)', min: 0, max: 3.5, step: 0.1, value: 1, unit: '%' }
+            ],
+            compute(v) {
+                const gr = v.g / 100, nr = v.n / 100;
+                const years = range(31);
+                const gdp = years.map(t => 100 * Math.pow(1 + gr, t));
+                const pop = years.map(t => 100 * Math.pow(1 + nr, t));
+                const pc = years.map(t => 100 * Math.pow((1 + gr) / (1 + nr), t));
+                const pcg = ((1 + gr) / (1 + nr) - 1) * 100;
+                const dblGdp = Math.log(2) / Math.log(1 + gr);
+                const dblPc = pcg > 0 ? Math.log(2) / Math.log(1 + pcg / 100) : 0;
+                const pc30 = pc[30];
+                return {
+                    traces: [
+                        { x: years, y: gdp, mode: 'lines', name: 'GDP', line: { color: '#2563eb', width: 3 } },
+                        { x: years, y: pop, mode: 'lines', name: 'Population', line: { color: '#ef4444', width: 3 } },
+                        { x: years, y: pc, mode: 'lines', name: 'Income per person', line: { color: '#16a34a', width: 3 } }
+                    ],
+                    layout: { xaxis: { title: 'Years from now' }, yaxis: { title: 'Index (start = 100)' } },
+                    metrics: { pcg, dblGdp, dblPc, pc30 },
+                    readings: `<div class="reading-row"><span>Growth of income per person</span><b>${fmt(pcg, 2)}% a year</b></div>
+                               <div class="reading-row"><span>Years for GDP to double</span><b>${fmt(dblGdp, 1)}</b></div>
+                               <div class="reading-row"><span>Years for income per person to double</span><b>${pcg > 0 ? fmt(dblPc, 1) : 'Never'}</b></div>
+                               <div class="reading-row"><span>Income per person after 30 years (start = 100)</span><b>${fmt(pc30, 0)}</b></div>
+                               <div class="reading-row insight-row">💡 ${pcg <= 0 ? 'The population grows at least as fast as GDP, so income per person does not rise: growth is used up in sharing the output among more people.' : 'Income per person grows more slowly than GDP. The faster the population grows, the bigger the gap between the blue and green lines.'}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'With the defaults, how fast does income per person grow, and how long does it take to double?', hint: '(1.07 ÷ 1.01) − 1 ≈ 5.9% a year, so it doubles in about 12 years; GDP itself doubles in about 10.' },
+                { prompt: 'Set GDP growth to 4% and population growth to 2%. What happens to the doubling time of income per person?', hint: 'Income per person grows about 2% a year and takes about 36 years to double — three times longer than at 7% and 1%.' },
+                { prompt: 'Raise population growth above GDP growth. What does the green line do?', hint: 'It falls: output grows, but each person has less of it.' }
+            ],
+            challenge: {
+                prompt: 'Make income per person double within 15 years while population grows at least 1.5% a year.',
+                check(state, metrics) { return !!metrics && state.n >= 1.5 && metrics.dblPc > 0 && metrics.dblPc <= 15; }
+            }
+        }
+        ,{
+            id: 'ied-hdi-calculator',
+            module: 'india',
+            title: 'Human Development Index: Building the Score',
+            desc: 'Set life expectancy, years of schooling and income per person and see how the three dimension indices combine into one HDI score between 0 and 1.',
+            class: 'XII', part: 'B', unit: 8, unitTitle: 'Development Experience of India — A Comparison with Neighbours', topicLabel: 'HDI: Building the Index',
+            syllabusIds: ['XII-B-U8-COMPARISON'],
+            mode: 'simulator',
+            enrichment: true,
+            enrichmentNote: 'The three HDI dimensions and their indicators are in the taxonomy; the exact UNDP formula (fixed minimum and maximum values, a log for income, a geometric mean) goes beyond CBSE depth and is shown so the HDI number is not a black box.',
+            metricLabels: { hdi: 'HDI (0–1)', lei: 'Health index', ei: 'Education index', ii: 'Income index' },
+            concept: '<p>The <b>Human Development Index (HDI)</b> turns three dimensions into scores between 0 and 1 and combines them. <b>Health</b> uses life expectancy at birth; <b>education</b> uses average (mean) and expected years of schooling; <b>income</b> uses gross national income (GNI) per person. Each is placed between a minimum and a maximum value; income enters through a logarithm because extra income adds less well-being the richer a person already is. The HDI is the <b>geometric mean</b> of the three indices, so a very low score in one dimension cannot be fully made up by high scores in the others. Starting values are close to recent figures for India and are approximate.</p>',
+            formulas: ['Health index = (life expectancy − 20) ÷ (85 − 20)', 'Education index = average of (mean years ÷ 15) and (expected years ÷ 18)', 'Income index = [ln(GNI per person) − ln 100] ÷ [ln 75,000 − ln 100]', 'HDI = (Health × Education × Income)^(1/3)'],
+            controls: [
+                { id: 'le', label: 'Life expectancy at birth (years)', min: 40, max: 85, step: 0.5, value: 67.5, unit: '' },
+                { id: 'mys', label: 'Mean years of schooling (adults)', min: 0, max: 15, step: 0.1, value: 6.6, unit: '' },
+                { id: 'eys', label: 'Expected years of schooling (children)', min: 0, max: 18, step: 0.1, value: 12.6, unit: '' },
+                { id: 'gni', label: 'GNI per person (US$, PPP)', min: 500, max: 75000, step: 500, value: 7000, unit: '' }
+            ],
+            compute(v) {
+                const lei = (v.le - 20) / (85 - 20);
+                const ei = (v.mys / 15 + v.eys / 18) / 2;
+                const ii = (Math.log(v.gni) - Math.log(100)) / (Math.log(75000) - Math.log(100));
+                const hdi = Math.cbrt(lei * ei * ii);
+                const parts = [['Health', lei], ['Education', ei], ['Income', ii]];
+                const weakest = parts.reduce((a, b) => (b[1] < a[1] ? b : a));
+                return {
+                    traces: [
+                        { type: 'bar', x: ['Health', 'Education', 'Income', 'HDI'], y: [lei, ei, ii, hdi], marker: { color: ['#16a34a', '#2563eb', '#f59e0b', '#7c3aed'] }, text: [lei, ei, ii, hdi].map(x => fmt(x, 3)), textposition: 'outside', name: 'Index' }
+                    ],
+                    layout: { xaxis: { title: '' }, yaxis: { title: 'Index (0 to 1)', range: [0, 1.1] }, showlegend: false },
+                    metrics: { hdi, lei, ei, ii },
+                    readings: `<div class="reading-row"><span>Health index</span><b>${fmt(lei, 3)}</b></div>
+                               <div class="reading-row"><span>Education index</span><b>${fmt(ei, 3)}</b></div>
+                               <div class="reading-row"><span>Income index</span><b>${fmt(ii, 3)}</b></div>
+                               <div class="reading-row"><span>Human Development Index</span><b>${fmt(hdi, 3)}</b></div>
+                               <div class="reading-row"><span>Weakest dimension</span><b>${weakest[0]}</b></div>
+                               <div class="reading-row insight-row">💡 The HDI is a geometric mean, so the weakest dimension drags the score down more than a simple average would. Raising the weakest dimension usually lifts the HDI most.</div>`
+                };
+            },
+            practice: [
+                { prompt: 'With the defaults, which dimension is weakest, and how does the HDI compare with the simple average of the three indices?', hint: 'Education is the weakest. The geometric mean (about 0.64) is a little below the simple average (about 0.65) because the dimensions are uneven.' },
+                { prompt: 'Double GNI per person from 7,000 to 14,000. By how much does the income index rise?', hint: 'By ln 2 ÷ ln 750 ≈ 0.105 — doubling income always adds the same amount to the index, however rich the country.' },
+                { prompt: 'Raise expected years of schooling to 18 but leave mean years at 6.6. Does the education index reach 1?', hint: 'No — it averages the two measures, so adults\' low schooling still holds it back.' }
+            ],
+            challenge: {
+                prompt: 'Reach an HDI of at least 0.70 while mean years of schooling stays at or below 7.',
+                check(state, metrics) { return !!metrics && metrics.hdi >= 0.70 && state.mys <= 7; }
+            }
+        }
+        ,{
+            id: 'ied-sectoral-structure',
+            module: 'india',
+            title: 'Sectoral Structure: Output vs Jobs',
+            desc: 'Set each sector\'s share of GDP and of employment and read output per worker relative to the economy average — why a large farm workforce with a small farm output means low productivity.',
+            class: 'XII', part: 'B', unit: 8, unitTitle: 'Development Experience of India — A Comparison with Neighbours', topicLabel: 'Sectoral Structure: Output vs Jobs',
+            syllabusIds: ['XII-B-U8-COMPARISON'],
+            mode: 'simulator',
+            metricLabels: { pAg: 'Agriculture: output per worker (average = 1)', pInd: 'Industry: output per worker (average = 1)', pServ: 'Services: output per worker (average = 1)', gap: 'Services ÷ agriculture output per worker' },
+            concept: '<p>An economy\'s <b>sectoral structure</b> is the split of GDP and of employment among <b>agriculture</b>, <b>industry</b> and <b>services</b>. As economies develop, the farm share of GDP falls, and the farm share of employment usually falls more slowly. Output per worker in a sector, relative to the whole economy, is <b>share of GDP ÷ share of employment</b>: a value below 1 means workers there produce less than average. India\'s agriculture employs a large share of workers for a small share of GDP; China moved output and workers out of farming earlier. The shares here are illustrative, not statistics for any year.</p>',
+            formulas: ['Output per worker, relative to the economy = share of GDP ÷ share of employment', 'Services share = 100 − agriculture − industry (for GDP and for employment)', 'Employment-weighted average of the three ratios = 1'],
+            controls: [
+                { id: 'ag', label: 'Agriculture: share of GDP (%)', min: 2, max: 40, step: 1, value: 17, unit: '%' },
+                { id: 'ig', label: 'Industry: share of GDP (%)', min: 10, max: 50, step: 1, value: 28, unit: '%' },
+                { id: 'ae', label: 'Agriculture: share of employment (%)', min: 3, max: 60, step: 1, value: 44, unit: '%' },
+                { id: 'ie', label: 'Industry: share of employment (%)', min: 5, max: 35, step: 1, value: 25, unit: '%' }
+            ],
+            compute(v) {
+                const sg = 100 - v.ag - v.ig, se = 100 - v.ae - v.ie;
+                const pAg = v.ag / v.ae, pInd = v.ig / v.ie, pServ = sg / se;
+                const gap = pServ / pAg;
+                const names = ['Agriculture', 'Industry', 'Services'];
+                return {
+                    traces: [
+                        { type: 'bar', x: names, y: [v.ag, v.ig, sg], name: 'Share of GDP (%)', marker: { color: '#2563eb' }, text: [v.ag, v.ig, sg].map(x => fmt(x, 0)), textposition: 'outside' },
+                        { type: 'bar', x: names, y: [v.ae, v.ie, se], name: 'Share of employment (%)', marker: { color: '#f59e0b' }, text: [v.ae, v.ie, se].map(x => fmt(x, 0)), textposition: 'outside' }
+                    ],
+                    layout: { barmode: 'group', xaxis: { title: '' }, yaxis: { title: 'Share (%)', range: [0, 100] } },
+                    metrics: { pAg, pInd, pServ, gap },
+                    readings: `<div class="reading-row"><span>Agriculture output per worker (average = 1)</span><b>${fmt(pAg, 2)}</b></div>
+                               <div class="reading-row"><span>Industry output per worker (average = 1)</span><b>${fmt(pInd, 2)}</b></div>
+                               <div class="reading-row"><span>Services output per worker (average = 1)</span><b>${fmt(pServ, 2)}</b></div>
+                               <div class="reading-row"><span>Services share of GDP / employment</span><b>${fmt(sg, 0)}% / ${fmt(se, 0)}%</b></div>
+                               <div class="reading-row insight-row">💡 ${pAg < 0.5 ? 'Agriculture employs far more workers than its share of GDP justifies: output per worker there is under half the average, so moving workers to more productive work would raise output per worker for the whole economy.' : 'Output per worker in agriculture is not far below the average, so the farm workforce is not holding the economy back as much.'}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'With the defaults, calculate output per worker in agriculture relative to the economy and check the reading.', hint: '17 ÷ 44 ≈ 0.39: a farm worker produces under 40% of the average worker\'s output.' },
+                { prompt: 'Move the agriculture employment share down from 44% to 22% without changing GDP shares. What happens to output per worker in agriculture?', hint: 'It roughly doubles to 17 ÷ 22 ≈ 0.77 — fewer workers share the same farm output.' },
+                { prompt: 'Why do the three relative-productivity values always average to 1 when weighted by employment?', hint: 'Each value is GDP share ÷ employment share, so multiplying by the employment share gives the GDP share, and the GDP shares add up to 100%.' }
+            ],
+            challenge: {
+                prompt: 'Make output per worker in agriculture within 10% of the economy average (between 0.9 and 1.1).',
+                check(state, metrics) { return !!metrics && metrics.pAg >= 0.9 && metrics.pAg <= 1.1; }
+            }
+        }
     );
 }
