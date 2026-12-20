@@ -28,6 +28,8 @@
         'macro-equilibrium-si': { Ystar: 'संतुलन उत्पादन', adAtY: 'इस उत्पादन पर AD', saving: 'इस उत्पादन पर नियोजित बचत', inv: 'नियोजित निवेश', invChange: 'मालसूची में अनियोजित परिवर्तन' },
         'macro-gap-correction': { gapBefore: 'नीति से पहले अंतराल', gapAfter: 'नीति के बाद अंतराल', needG: 'आवश्यक G परिवर्तन', needT: 'आवश्यक कर परिवर्तन', Ystar: 'नीति के बाद संतुलन आय' },
         'macro-budget-balance': { fd1: 'राजकोषीय घाटा (वर्ष 1)', pd1: 'प्राथमिक घाटा (वर्ष 1)', interest1: 'ब्याज भुगतान (वर्ष 1)', debt10: '10 वर्ष बाद सार्वजनिक ऋण' },
+        'macro-bop-balance': { bot: 'व्यापार संतुलन (वस्तुएँ)', invis: 'सेवाएँ और अंतरण', ca: 'चालू खाता शेष', ka: 'पूँजी खाता शेष', bop: 'कुल BoP शेष' },
+        'macro-exrate-regimes': { rate: 'प्रचलित दर (₹/$)', pStar: 'बाज़ार-संतुलन दर (₹/$)', reserves: 'विदेशी मुद्रा भंडार में परिवर्तन', move: 'आधार दर के सापेक्ष रुपये की चाल (%)' },
         'macro-aggregates': { gdpMP: 'बाज़ार कीमत पर GDP', gnpMP: 'बाज़ार कीमत पर GNP', ndpMP: 'बाज़ार कीमत पर NDP', nnpMP: 'बाज़ार कीमत पर NNP', gdpFC: 'साधन लागत पर GDP', nnpFC: 'साधन लागत पर NNP (राष्ट्रीय आय)' },
         'macro-multiplier': {
             k: 'व्यय गुणक (k)', kt: 'कर गुणक (kt)', dySpending: 'व्यय से ΔY', dyTax: 'कर से ΔY', Y0: 'पुरानी संतुलन आय', Y1: 'नई संतुलन आय'
@@ -42,6 +44,7 @@
         'micro-market-structures': { P: 'बाज़ार कीमत', Q: 'बाज़ार मात्रा', N: 'फ़र्मों की संख्या' },
         'macro-money-creation': { totalMoney: 'कुल सृजित मुद्रा', creditCreated: 'सृजित साख (ऋण)' },
         'macro-govt-budget': { revenueDeficit: 'राजस्व घाटा', fiscalDeficit: 'राजकोषीय घाटा', primaryDeficit: 'प्राथमिक घाटा' },
+        'ied-gst-cascade': { taxOld: 'क्रेडिट के बिना कुल कर', taxGst: 'GST में कुल कर', priceOld: 'क्रेडिट के बिना उपभोक्ता कीमत', priceGst: 'GST में उपभोक्ता कीमत' },
         'macro-forex': { P: 'विनिमय दर (₹/$)', Q: 'व्यापारित US$ की मात्रा' },
         'macro-inflation-gap': {
             Ystar: 'संतुलन आय (AD = AS)', gapSize: 'अंतराल का आकार (Yfe पर ऊर्ध्वाधर)', adAtYfe: 'पूर्ण रोज़गार पर AD', output: 'उत्पादन'

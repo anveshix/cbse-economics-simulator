@@ -204,6 +204,13 @@ const CHART_I18N_HI = {
     'macro-budget-balance': [
         ['Public debt', 'सार्वजनिक ऋण'], ['Interest payments that year', 'उस वर्ष का ब्याज भुगतान'], ['Opening debt', 'प्रारंभिक ऋण'], ['Years from now', 'अब से वर्ष'], ['₹ thousand crore', '₹ हज़ार करोड़']
     ],
+    'macro-bop-balance': [
+        ['Trade balance (goods)', 'व्यापार संतुलन (वस्तुएँ)'], ['Services and transfers', 'सेवाएँ और अंतरण'], ['Current account', 'चालू खाता'], ['Capital account', 'पूँजी खाता'], ['Errors and omissions', 'त्रुटियाँ और चूक'], ['Overall BoP', 'कुल BoP'], ['Balance', 'शेष'], ['$ billion', '$ अरब']
+    ],
+    'macro-exrate-regimes': [
+        ['Demand for $', '$ की माँग'], ['Supply of $', '$ की पूर्ति'], ['Rate in force', 'प्रचलित दर'], ['Market-clearing rate', 'बाज़ार-संतुलन दर'], ['Central bank intervention', 'केंद्रीय बैंक का दख़ल'],
+        ['Quantity of US$ (millions)', 'US$ की मात्रा (मिलियन)'], ['Exchange Rate (₹/$)', 'विनिमय दर (₹/$)']
+    ],
     'macro-aggregates': [
         ['Aggregates', 'समुच्चय'], ['GDP at market price', 'बाज़ार कीमत पर GDP'], ['GNP at market price', 'बाज़ार कीमत पर GNP'], ['NDP at market price', 'बाज़ार कीमत पर NDP'],
         ['NNP at market price', 'बाज़ार कीमत पर NNP'], ['GDP at factor cost', 'साधन लागत पर GDP'], ['NNP at factor cost (National Income)', 'साधन लागत पर NNP (राष्ट्रीय आय)'],
@@ -214,6 +221,10 @@ const CHART_I18N_HI = {
         ['GDP deflator (base = 100)', 'GDP अपस्फीतिक (आधार = 100)'], ['GDP (₹ thousand crore)', 'GDP (₹ हज़ार करोड़)'], ['Year', 'वर्ष']
     ],
     'macro-propensity': [['Fitted Consumption Line', 'आसंजित उपभोग रेखा']],
+    'ied-gst-cascade': [
+        ['Manufacturer', 'निर्माता'], ['Wholesaler', 'थोक व्यापारी'], ['Retailer', 'खुदरा विक्रेता'],
+        ['Without input credit (tax on tax)', 'आगत क्रेडिट के बिना (कर पर कर)'], ['GST (value added only)', 'GST (केवल मूल्यवर्धन)'], ['₹ tax paid at the stage', '₹ उस चरण पर चुकाया कर']
+    ],
     'ied-comparison-neighbours': [
         ['GDP Growth Rate', 'GDP संवृद्धि दर'], ['Value (% or HDI × 100)', 'मान (% या HDI × 100)'], ['Agriculture Share of GDP', 'GDP में कृषि का हिस्सा'],
         ['Country', 'देश'], ['Agriculture Share', 'कृषि का हिस्सा']

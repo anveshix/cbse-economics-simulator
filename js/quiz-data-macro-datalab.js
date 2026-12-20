@@ -2315,4 +2315,612 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+    QUIZ_BANK['macro-bop-classify'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'The balance of payments records…', hi: 'भुगतान संतुलन दर्ज करता है…' },
+                options: [
+                    { en: 'all economic transactions between residents of a country and the rest of the world in a year', hi: 'एक वर्ष में किसी देश के निवासियों और शेष विश्व के बीच सभी आर्थिक लेन-देन' },
+                    { en: 'only the exports of a country', hi: 'केवल देश के निर्यात' },
+                    { en: 'only the government\'s foreign loans', hi: 'केवल सरकार के विदेशी ऋण' },
+                    { en: 'the budget of the government', hi: 'सरकार का बजट' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The BoP covers every economic transaction with the rest of the world during the year.', hi: 'BoP वर्ष भर में शेष विश्व के साथ हर आर्थिक लेन-देन को दर्ज करता है।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Which of these belongs to the current account?', hi: 'इनमें से कौन चालू खाते का भाग है?' },
+                options: [
+                    { en: 'Exports and imports of goods and services', hi: 'वस्तुओं और सेवाओं का निर्यात और आयात' },
+                    { en: 'Foreign direct investment', hi: 'प्रत्यक्ष विदेशी निवेश' },
+                    { en: 'Portfolio investment', hi: 'पोर्टफ़ोलियो निवेश' },
+                    { en: 'External commercial borrowing', hi: 'बाह्य वाणिज्यिक उधार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Trade in goods and services, income and transfers are current account items; investment and borrowing flows are capital account items.', hi: 'वस्तुओं-सेवाओं का व्यापार, आय और अंतरण चालू खाते की मदें हैं; निवेश और उधार के प्रवाह पूँजी खाते की मदें हैं।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Which of these belongs to the capital account?', hi: 'इनमें से कौन पूँजी खाते का भाग है?' },
+                options: [
+                    { en: 'Foreign direct investment', hi: 'प्रत्यक्ष विदेशी निवेश' },
+                    { en: 'Export of software', hi: 'सॉफ़्टवेयर का निर्यात' },
+                    { en: 'Remittances from abroad', hi: 'विदेश से प्रेषित धन' },
+                    { en: 'Import of crude oil', hi: 'कच्चे तेल का आयात' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'FDI is a capital flow.', hi: 'FDI पूँजी का प्रवाह है।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A transaction that brings foreign exchange into the country is recorded as a…', hi: 'जो लेन-देन देश में विदेशी मुद्रा लाता है वह दर्ज होता है एक…' },
+                options: [
+                    { en: 'credit (+)', hi: 'जमा (+)' },
+                    { en: 'debit (−)', hi: 'नामे (−)' },
+                    { en: 'capital outflow', hi: 'पूँजी बहिर्वाह' },
+                    { en: 'transfer payment', hi: 'अंतरण भुगतान' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Receipts of foreign exchange are credits; payments are debits.', hi: 'विदेशी मुद्रा की प्राप्तियाँ जमा हैं; भुगतान नामे।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Visible items in the current account are…', hi: 'चालू खाते की दृश्य मदें हैं…' },
+                options: [
+                    { en: 'exports and imports of goods', hi: 'वस्तुओं के निर्यात और आयात' },
+                    { en: 'exports and imports of services', hi: 'सेवाओं के निर्यात और आयात' },
+                    { en: 'unilateral transfers', hi: 'एकपक्षीय अंतरण' },
+                    { en: 'capital inflows', hi: 'पूँजी अंतर्वाह' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Goods can be seen and checked; services and transfers are invisible items.', hi: 'वस्तुओं को देखा और जाँचा जा सकता है; सेवाएँ और अंतरण अदृश्य मदें हैं।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Remittances sent by Indians working abroad to their families in India are recorded in the…', hi: 'विदेश में काम करने वाले भारतीयों द्वारा परिवारों को भेजा धन दर्ज होता है…' },
+                options: [
+                    { en: 'current account, as a credit', hi: 'चालू खाते में, जमा के रूप में' },
+                    { en: 'capital account, as a credit', hi: 'पूँजी खाते में, जमा के रूप में' },
+                    { en: 'current account, as a debit', hi: 'चालू खाते में, नामे के रूप में' },
+                    { en: 'capital account, as a debit', hi: 'पूँजी खाते में, नामे के रूप में' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Remittances are unilateral transfers: a current account credit.', hi: 'प्रेषित धन एकपक्षीय अंतरण है: चालू खाते का जमा।' },
+                syllabusId: 'XII-A-U5-BOP',
+                misconceptions: { 1: { en: 'Transfers that buy nothing in return are current account items, not capital flows.', hi: 'जिन अंतरणों के बदले कुछ नहीं मिलता वे चालू खाते की मदें हैं, पूँजी प्रवाह नहीं।' } }
+            },
+            {
+                level: 'apply',
+                question: { en: 'Interest paid by India to a foreign lender is recorded in the…', hi: 'भारत द्वारा विदेशी ऋणदाता को चुकाया ब्याज दर्ज होता है…' },
+                options: [
+                    { en: 'current account, as a debit', hi: 'चालू खाते में, नामे के रूप में' },
+                    { en: 'capital account, as a debit', hi: 'पूँजी खाते में, नामे के रूप में' },
+                    { en: 'current account, as a credit', hi: 'चालू खाते में, जमा के रूप में' },
+                    { en: 'capital account, as a credit', hi: 'पूँजी खाते में, जमा के रूप में' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Interest is investment income, a current account item; paying it sends foreign exchange out.', hi: 'ब्याज निवेश आय है, चालू खाते की मद; इसके भुगतान से विदेशी मुद्रा बाहर जाती है।' },
+                syllabusId: 'XII-A-U5-BOP',
+                misconceptions: { 1: { en: 'The loan is in the capital account, but the interest on it is investment income in the current account.', hi: 'ऋण पूँजी खाते में है, पर उसका ब्याज चालू खाते की निवेश आय है।' } }
+            },
+            {
+                level: 'apply',
+                question: { en: 'Balance of trade differs from the current account balance because it…', hi: 'व्यापार संतुलन चालू खाता शेष से इस प्रकार भिन्न है कि वह…' },
+                options: [
+                    { en: 'counts goods only', hi: 'केवल वस्तुएँ गिनता है' },
+                    { en: 'counts capital flows too', hi: 'पूँजी प्रवाह भी गिनता है' },
+                    { en: 'counts services only', hi: 'केवल सेवाएँ गिनता है' },
+                    { en: 'is always zero', hi: 'सदा शून्य रहता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Balance of trade = exports − imports of goods; the current account also includes services, income and transfers.', hi: 'व्यापार संतुलन = वस्तुओं का निर्यात − आयात; चालू खाते में सेवाएँ, आय और अंतरण भी शामिल हैं।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why is an Indian firm\'s purchase of a foreign company a capital account debit?', hi: 'भारतीय फ़र्म द्वारा विदेशी कंपनी की खरीद पूँजी खाते का नामे क्यों है?' },
+                options: [
+                    { en: 'It sends foreign exchange out to acquire a foreign asset', hi: 'यह विदेशी संपत्ति पाने के लिए विदेशी मुद्रा बाहर भेजती है' },
+                    { en: 'It is a payment for imported goods', hi: 'यह आयातित वस्तुओं का भुगतान है' },
+                    { en: 'It is a gift to a foreign government', hi: 'यह विदेशी सरकार को उपहार है' },
+                    { en: 'It increases exports', hi: 'इससे निर्यात बढ़ते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Acquiring foreign assets is a capital outflow, recorded as a debit.', hi: 'विदेशी संपत्ति का अधिग्रहण पूँजी बहिर्वाह है, नामे के रूप में दर्ज।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'What does the item \'errors and omissions\' do in the BoP?', hi: 'BoP में \'त्रुटियाँ और चूक\' मद क्या करती है?' },
+                options: [
+                    { en: 'It absorbs the statistical mismatch between recorded receipts and payments', hi: 'यह दर्ज प्राप्तियों और भुगतानों के बीच सांख्यिकीय अंतर को समाहित करती है' },
+                    { en: 'It records illegal trade', hi: 'यह अवैध व्यापार दर्ज करती है' },
+                    { en: 'It measures the trade deficit', hi: 'यह व्यापार घाटा मापती है' },
+                    { en: 'It adds up to the current account', hi: 'यह चालू खाते का जोड़ है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Different data sources rarely match exactly, so a balancing item is needed.', hi: 'अलग-अलग आँकड़े स्रोत शायद ही ठीक मेल खाते हैं, इसलिए संतुलनकारी मद चाहिए।' },
+                syllabusId: 'XII-A-U5-BOP'
+            }
+        ],
+        applyTemplates: []
+    };
+
+    QUIZ_BANK['macro-bop-balance'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'Balance of trade equals…', hi: 'व्यापार संतुलन बराबर है…' },
+                options: [
+                    { en: 'exports of goods − imports of goods', hi: 'वस्तुओं का निर्यात − वस्तुओं का आयात' },
+                    { en: 'exports of goods + imports of goods', hi: 'वस्तुओं का निर्यात + वस्तुओं का आयात' },
+                    { en: 'current account + capital account', hi: 'चालू खाता + पूँजी खाता' },
+                    { en: 'exports of services − imports of services', hi: 'सेवाओं का निर्यात − सेवाओं का आयात' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It looks only at visible trade in goods.', hi: 'यह केवल वस्तुओं के दृश्य व्यापार को देखता है।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Overall BoP balance equals…', hi: 'कुल BoP शेष बराबर है…' },
+                options: [
+                    { en: 'current account + capital account + errors and omissions', hi: 'चालू खाता + पूँजी खाता + त्रुटियाँ और चूक' },
+                    { en: 'current account − capital account', hi: 'चालू खाता − पूँजी खाता' },
+                    { en: 'exports − imports', hi: 'निर्यात − आयात' },
+                    { en: 'capital account only', hi: 'केवल पूँजी खाता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The two accounts and the balancing item together decide the overall position.', hi: 'दोनों खाते और संतुलनकारी मद मिलकर कुल स्थिति तय करते हैं।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A BoP surplus means that…', hi: 'BoP आधिक्य का अर्थ है कि…' },
+                options: [
+                    { en: 'foreign exchange coming in exceeds foreign exchange going out, so reserves rise', hi: 'आने वाली विदेशी मुद्रा जाने वाली से अधिक है, इसलिए भंडार बढ़ता है' },
+                    { en: 'reserves fall', hi: 'भंडार घटता है' },
+                    { en: 'imports exceed exports', hi: 'आयात निर्यात से अधिक है' },
+                    { en: 'the government has a budget surplus', hi: 'सरकार का बजट आधिक्य में है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'A surplus adds to the central bank\'s holdings of foreign exchange.', hi: 'आधिक्य केंद्रीय बैंक की विदेशी मुद्रा बढ़ाता है।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A trade deficit can sit beside a current account surplus when…', hi: 'व्यापार घाटे के साथ चालू खाता आधिक्य तब हो सकता है जब…' },
+                options: [
+                    { en: 'net services and transfers are larger than the trade deficit', hi: 'निवल सेवाएँ और अंतरण व्यापार घाटे से बड़े हों' },
+                    { en: 'capital inflows are large', hi: 'पूँजी अंतर्वाह बड़ा हो' },
+                    { en: 'imports of services are large', hi: 'सेवाओं का आयात बड़ा हो' },
+                    { en: 'the BoP is balanced', hi: 'BoP संतुलित हो' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The current account adds invisibles to the trade balance, so large software exports and remittances can outweigh a goods deficit.', hi: 'चालू खाता व्यापार संतुलन में अदृश्य मदें जोड़ता है, इसलिए बड़े सॉफ़्टवेयर निर्यात और प्रेषित धन वस्तु-घाटे से भारी पड़ सकते हैं।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Exports of goods = 150, imports of goods = 230. The trade balance is…', hi: 'वस्तुओं का निर्यात = 150, आयात = 230। व्यापार संतुलन है…' },
+                options: [
+                    { en: '−80', hi: '−80' },
+                    { en: '+80', hi: '+80' },
+                    { en: '380', hi: '380' },
+                    { en: '−230', hi: '−230' }
+                ],
+                correctIndex: 0,
+                explain: { en: '150 − 230 = −80, a trade deficit.', hi: '150 − 230 = −80, व्यापार घाटा।' },
+                syllabusId: 'XII-A-U5-BOP',
+                misconceptions: { 1: { en: 'Sign reversed: when imports exceed exports the balance is negative.', hi: 'चिह्न उलटा है: आयात निर्यात से अधिक हो तो शेष ऋणात्मक है।' } }
+            },
+            {
+                level: 'apply',
+                question: { en: 'Trade balance = −80, net services = +50, net transfers = +25. The current account balance is…', hi: 'व्यापार संतुलन = −80, निवल सेवाएँ = +50, निवल अंतरण = +25। चालू खाता शेष है…' },
+                options: [
+                    { en: '−5', hi: '−5' },
+                    { en: '+5', hi: '+5' },
+                    { en: '−80', hi: '−80' },
+                    { en: '+75', hi: '+75' }
+                ],
+                correctIndex: 0,
+                explain: { en: '−80 + 50 + 25 = −5.', hi: '−80 + 50 + 25 = −5।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Current account = −5, capital account = +30, errors and omissions = 0. The overall BoP is…', hi: 'चालू खाता = −5, पूँजी खाता = +30, त्रुटियाँ और चूक = 0। कुल BoP है…' },
+                options: [
+                    { en: '+25 (surplus)', hi: '+25 (आधिक्य)' },
+                    { en: '−25 (deficit)', hi: '−25 (घाटा)' },
+                    { en: '+35 (surplus)', hi: '+35 (आधिक्य)' },
+                    { en: '0 (balanced)', hi: '0 (संतुलित)' }
+                ],
+                correctIndex: 0,
+                explain: { en: '−5 + 30 + 0 = +25, so reserves rise by 25.', hi: '−5 + 30 + 0 = +25, इसलिए भंडार 25 बढ़ता है।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'apply',
+                question: { en: 'The overall BoP is −40. What happens to the central bank\'s forex reserves?', hi: 'कुल BoP −40 है। केंद्रीय बैंक के विदेशी मुद्रा भंडार का क्या होता है?' },
+                options: [
+                    { en: 'They fall by 40', hi: 'वे 40 घटते हैं' },
+                    { en: 'They rise by 40', hi: 'वे 40 बढ़ते हैं' },
+                    { en: 'They do not change', hi: 'वे नहीं बदलते' },
+                    { en: 'They double', hi: 'वे दोगुने हो जाते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'A BoP deficit is financed from reserves (or by borrowing).', hi: 'BoP घाटे का वित्तपोषण भंडार से (या उधार से) होता है।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'A country has a large current account deficit but a BoP surplus. What must be true?', hi: 'एक देश का चालू खाता घाटा बड़ा है पर BoP में आधिक्य है। क्या सत्य होना चाहिए?' },
+                options: [
+                    { en: 'Net capital inflow is larger than the current account deficit', hi: 'निवल पूँजी अंतर्वाह चालू खाता घाटे से बड़ा है' },
+                    { en: 'Exports are larger than imports', hi: 'निर्यात आयात से बड़े हैं' },
+                    { en: 'Errors and omissions are zero', hi: 'त्रुटियाँ और चूक शून्य हैं' },
+                    { en: 'Reserves must have fallen', hi: 'भंडार अवश्य घटा होगा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Overall = current + capital + errors; a positive total with a negative current account requires a bigger positive capital account.', hi: 'कुल = चालू + पूँजी + त्रुटियाँ; ऋणात्मक चालू खाते के साथ धनात्मक योग के लिए पूँजी खाते का और बड़ा धनात्मक होना ज़रूरी है।' },
+                syllabusId: 'XII-A-U5-BOP'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why is a current account deficit financed by capital inflows not necessarily safe?', hi: 'पूँजी अंतर्वाह से वित्तपोषित चालू खाता घाटा आवश्यक रूप से सुरक्षित क्यों नहीं?' },
+                options: [
+                    { en: 'Capital inflows can reverse suddenly, leaving the deficit uncovered', hi: 'पूँजी अंतर्वाह अचानक पलट सकते हैं, जिससे घाटा बिना वित्तपोषण रह जाता है' },
+                    { en: 'Capital inflows are illegal', hi: 'पूँजी अंतर्वाह अवैध हैं' },
+                    { en: 'Imports always fall when capital comes in', hi: 'पूँजी आने पर आयात सदा घटते हैं' },
+                    { en: 'Deficits never matter', hi: 'घाटे कभी मायने नहीं रखते' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'If inflows stop, the BoP turns to deficit and reserves or the exchange rate must absorb the gap.', hi: 'यदि अंतर्वाह रुक जाए तो BoP घाटे में बदल जाता है और अंतर को भंडार या विनिमय दर को सोखना पड़ता है।' },
+                syllabusId: 'XII-A-U5-BOP'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.ca !== 'number') return null;
+                    const correct = metrics.ca;
+                    const dl = (x) => x - correct;
+                    const options = quizNumericOptions(correct, [dl(metrics.bot) || 15, dl(metrics.ka) || -15, dl(metrics.bop) || 25], { round: 0 });
+                    return {
+                        question: { en: `Exports of goods = ${state.xg}, imports of goods = ${state.mg}, services receipts = ${state.xs}, services payments = ${state.ms}, net transfers = ${state.tr} (all $ billion). What is the current account balance?`, hi: `वस्तुओं का निर्यात = ${state.xg}, आयात = ${state.mg}, सेवाओं की प्राप्तियाँ = ${state.xs}, सेवाओं के भुगतान = ${state.ms}, निवल अंतरण = ${state.tr} (सब $ अरब)। चालू खाता शेष क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Current account = (${state.xg} − ${state.mg}) + (${state.xs} − ${state.ms}) + ${state.tr} = ${correct}.`, hi: `चालू खाता = (${state.xg} − ${state.mg}) + (${state.xs} − ${state.ms}) + ${state.tr} = ${correct}।` }
+                    };
+                }
+            },
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.bop !== 'number') return null;
+                    const correct = metrics.bop;
+                    const options = quizNumericOptions(correct, [metrics.ca - correct || 10, -2 * correct || -10, 20], { round: 0 });
+                    return {
+                        question: { en: `The current account balance is ${metrics.ca}, the capital account balance is ${state.ka} and errors and omissions are ${state.eo} ($ billion). What is the overall BoP balance (negative = deficit)?`, hi: `चालू खाता शेष ${metrics.ca}, पूँजी खाता शेष ${state.ka} और त्रुटियाँ व चूक ${state.eo} ($ अरब) हैं। कुल BoP शेष क्या है (ऋणात्मक = घाटा)?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Overall BoP = ${metrics.ca} + ${state.ka} + ${state.eo} = ${correct}.`, hi: `कुल BoP = ${metrics.ca} + ${state.ka} + ${state.eo} = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
+
+    QUIZ_BANK['macro-exrate-regimes'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'Under a flexible exchange rate the rate is set by…', hi: 'लचीली विनिमय दर में दर तय होती है…' },
+                options: [
+                    { en: 'demand and supply of foreign exchange', hi: 'विदेशी मुद्रा की माँग और पूर्ति से' },
+                    { en: 'the central bank\'s order', hi: 'केंद्रीय बैंक के आदेश से' },
+                    { en: 'the IMF', hi: 'IMF द्वारा' },
+                    { en: 'the budget', hi: 'बजट द्वारा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'With no intervention, the market sets the rate.', hi: 'दख़ल न होने पर बाज़ार दर तय करता है।' },
+                syllabusId: 'XII-A-U5-EXRATE'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Under a fixed exchange rate, if demand for dollars exceeds supply at the official rate, the central bank…', hi: 'स्थिर विनिमय दर में आधिकारिक दर पर डॉलर की माँग पूर्ति से अधिक हो तो केंद्रीय बैंक…' },
+                options: [
+                    { en: 'sells dollars from its reserves', hi: 'अपने भंडार से डॉलर बेचता है' },
+                    { en: 'buys dollars', hi: 'डॉलर खरीदता है' },
+                    { en: 'lets the rate rise', hi: 'दर को बढ़ने देता है' },
+                    { en: 'does nothing', hi: 'कुछ नहीं करता' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It supplies the missing dollars to hold the rate.', hi: 'दर बनाए रखने के लिए वह कम पड़ रहे डॉलर देता है।' },
+                syllabusId: 'XII-A-U5-EXRATE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Which system uses the most reserves when demand for dollars rises?', hi: 'डॉलर की माँग बढ़ने पर किस प्रणाली में सबसे अधिक भंडार लगता है?' },
+                options: [
+                    { en: 'Fixed', hi: 'स्थिर' },
+                    { en: 'Flexible', hi: 'लचीली' },
+                    { en: 'None — all use the same', hi: 'कोई नहीं — सब बराबर लगाती हैं' },
+                    { en: 'Managed floating always', hi: 'प्रबंधित प्लवमान सदा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Fixed holds the rate entirely by intervention; flexible uses none; managed uses part.', hi: 'स्थिर प्रणाली दर पूरी तरह दख़ल से रखती है; लचीली कुछ नहीं लगाती; प्रबंधित कुछ।' },
+                syllabusId: 'XII-A-U5-EXRATE'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Under a flexible system, reserves do not change in this model because…', hi: 'इस मॉडल में लचीली प्रणाली में भंडार नहीं बदलता क्योंकि…' },
+                options: [
+                    { en: 'the rate adjusts until demand equals supply', hi: 'दर तब तक बदलती है जब तक माँग = पूर्ति' },
+                    { en: 'the central bank hides the change', hi: 'केंद्रीय बैंक बदलाव छिपाता है' },
+                    { en: 'there is no demand for dollars', hi: 'डॉलर की कोई माँग नहीं' },
+                    { en: 'exports are zero', hi: 'निर्यात शून्य हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'At the market-clearing rate Qd = Qs, so there is nothing left for the central bank to buy or sell.', hi: 'बाज़ार-संतुलन दर पर Qd = Qs, इसलिए केंद्रीय बैंक के खरीदने-बेचने को कुछ नहीं बचता।' },
+                syllabusId: 'XII-A-U5-EXRATE'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Demand for dollars Qd = (90 − R) ÷ 0.5 and supply Qs = (R − 40) ÷ 0.5. The market-clearing rate is…', hi: 'डॉलर की माँग Qd = (90 − R) ÷ 0.5 और पूर्ति Qs = (R − 40) ÷ 0.5। बाज़ार-संतुलन दर है…' },
+                options: [
+                    { en: '₹65', hi: '₹65' },
+                    { en: '₹50', hi: '₹50' },
+                    { en: '₹90', hi: '₹90' },
+                    { en: '₹40', hi: '₹40' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Qd = Qs ⇒ 90 − R = R − 40 ⇒ R = 65.', hi: 'Qd = Qs ⇒ 90 − R = R − 40 ⇒ R = 65।' },
+                syllabusId: 'XII-A-U5-EXRATE'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Same market, a shock raises the demand intercept to 100. The new market-clearing rate is…', hi: 'वही बाज़ार, झटके से माँग का अंतःखंड 100 हो जाता है। नई बाज़ार-संतुलन दर है…' },
+                options: [
+                    { en: '₹70', hi: '₹70' },
+                    { en: '₹65', hi: '₹65' },
+                    { en: '₹100', hi: '₹100' },
+                    { en: '₹60', hi: '₹60' }
+                ],
+                correctIndex: 0,
+                explain: { en: '(100 + 40) ÷ 2 = 70: the rupee depreciates.', hi: '(100 + 40) ÷ 2 = 70: रुपये का मूल्यह्रास।' },
+                syllabusId: 'XII-A-U5-EXRATE'
+            },
+            {
+                level: 'apply',
+                question: { en: 'The rate is fixed at ₹65 and the demand intercept becomes 100. At ₹65 the demand for dollars is 70 and the supply is 50. Reserves change by…', hi: 'दर ₹65 पर स्थिर है और माँग का अंतःखंड 100 हो जाता है। ₹65 पर डॉलर की माँग 70 और पूर्ति 50 है। भंडार में परिवर्तन है…' },
+                options: [
+                    { en: '−20', hi: '−20' },
+                    { en: '+20', hi: '+20' },
+                    { en: '0', hi: '0' },
+                    { en: '−70', hi: '−70' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Reserves change = supply − demand = 50 − 70 = −20: the central bank sells 20 dollars.', hi: 'भंडार में परिवर्तन = पूर्ति − माँग = 50 − 70 = −20: केंद्रीय बैंक 20 डॉलर बेचता है।' },
+                syllabusId: 'XII-A-U5-EXRATE',
+                misconceptions: { 1: { en: 'The sign is reversed: excess demand means the central bank sells, so reserves fall.', hi: 'चिह्न उलटा है: अधिक माँग में केंद्रीय बैंक बेचता है, इसलिए भंडार घटता है।' } }
+            },
+            {
+                level: 'apply',
+                question: { en: 'Managed floating with official rate ₹65, band ±3, and a market-clearing rate of ₹70. The rate in force is…', hi: 'प्रबंधित प्लवमान, आधिकारिक दर ₹65, पट्टी ±3, बाज़ार-संतुलन दर ₹70। प्रचलित दर है…' },
+                options: [
+                    { en: '₹68', hi: '₹68' },
+                    { en: '₹70', hi: '₹70' },
+                    { en: '₹65', hi: '₹65' },
+                    { en: '₹62', hi: '₹62' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The market rate is outside the band, so the rate is held at the top edge: 65 + 3 = 68.', hi: 'बाज़ार दर पट्टी से बाहर है, इसलिए दर ऊपरी किनारे पर रखी जाती है: 65 + 3 = 68।' },
+                syllabusId: 'XII-A-U5-EXRATE'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why is the weak point of a fixed exchange rate the size of reserves?', hi: 'स्थिर विनिमय दर की कमज़ोर कड़ी भंडार का आकार क्यों है?' },
+                options: [
+                    { en: 'Defending the rate against excess demand uses up reserves, which are limited', hi: 'अधिक माँग के विरुद्ध दर की रक्षा भंडार खर्च करती है, जो सीमित हैं' },
+                    { en: 'Reserves are illegal to hold', hi: 'भंडार रखना अवैध है' },
+                    { en: 'Reserves raise the rate automatically', hi: 'भंडार दर को अपने-आप बढ़ा देते हैं' },
+                    { en: 'Reserves are the same as the budget', hi: 'भंडार और बजट एक ही हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'If reserves run out, the peg cannot be defended and must be devalued.', hi: 'भंडार चुक जाएँ तो खूँटे की रक्षा नहीं हो सकती और अवमूल्यन करना पड़ता है।' },
+                syllabusId: 'XII-A-U5-EXRATE'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why does managed floating use fewer reserves than a fixed rate for the same shock?', hi: 'उसी झटके पर प्रबंधित प्लवमान स्थिर दर से कम भंडार क्यों लगाता है?' },
+                options: [
+                    { en: 'The rate is allowed to move partly, so less excess demand has to be met', hi: 'दर को आंशिक रूप से चलने दिया जाता है, इसलिए कम अधिक माँग पूरी करनी पड़ती है' },
+                    { en: 'Because the central bank prints dollars', hi: 'क्योंकि केंद्रीय बैंक डॉलर छापता है' },
+                    { en: 'Because demand for dollars disappears', hi: 'क्योंकि डॉलर की माँग समाप्त हो जाती है' },
+                    { en: 'Because the band is a tax', hi: 'क्योंकि पट्टी एक कर है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The nearer the rate in force is to the market-clearing rate, the smaller the gap between demand and supply.', hi: 'प्रचलित दर बाज़ार-संतुलन दर के जितनी निकट होती है, माँग और पूर्ति का अंतर उतना छोटा होता है।' },
+                syllabusId: 'XII-A-U5-EXRATE'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.pStar !== 'number') return null;
+                    const correct = Math.round(metrics.pStar * 10) / 10;
+                    const options = quizNumericOptions(correct, [-10, 5, 15], { round: 1 });
+                    return {
+                        question: { en: `Demand for dollars is Qd = (${90 + state.shock} − R) ÷ 0.5 and supply is Qs = (R − 40) ÷ 0.5. What is the market-clearing exchange rate (₹ per $)?`, hi: `डॉलर की माँग Qd = (${90 + state.shock} − R) ÷ 0.5 और पूर्ति Qs = (R − 40) ÷ 0.5 है। बाज़ार-संतुलन विनिमय दर (₹ प्रति $) क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Qd = Qs ⇒ ${90 + state.shock} − R = R − 40 ⇒ R = ${correct}.`, hi: `Qd = Qs ⇒ ${90 + state.shock} − R = R − 40 ⇒ R = ${correct}।` }
+                    };
+                }
+            },
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (state.regime !== 'fixed' || !metrics || typeof metrics.reserves !== 'number') return null;
+                    const correct = Math.round(metrics.reserves);
+                    const options = quizNumericOptions(correct, [-correct * 2 || 10, 10, -10], { round: 0 });
+                    return {
+                        question: { en: `The rate is fixed at ₹${state.peg} per dollar and the demand intercept is ${90 + state.shock} (supply: Qs = (R − 40) ÷ 0.5). By how many million dollars do the central bank's reserves change (negative = fall)?`, hi: `दर ₹${state.peg} प्रति डॉलर पर स्थिर है और माँग का अंतःखंड ${90 + state.shock} है (पूर्ति: Qs = (R − 40) ÷ 0.5)। केंद्रीय बैंक के भंडार में कितने मिलियन डॉलर का परिवर्तन होता है (ऋणात्मक = कमी)?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Reserves change = Qs − Qd at ₹${state.peg} = ${correct}.`, hi: `भंडार में परिवर्तन = ₹${state.peg} पर Qs − Qd = ${correct}।` }
+                    };
+                }
+            }
+        ]
+    };
+
+    QUIZ_BANK['macro-exrate-evaluation'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'A fixed exchange rate is…', hi: 'स्थिर विनिमय दर है…' },
+                options: [
+                    { en: 'set officially and defended by the central bank', hi: 'आधिकारिक रूप से तय और केंद्रीय बैंक द्वारा रक्षित' },
+                    { en: 'set by demand and supply alone', hi: 'केवल माँग और पूर्ति से तय' },
+                    { en: 'always zero', hi: 'सदा शून्य' },
+                    { en: 'set by importers', hi: 'आयातकों द्वारा तय' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The authorities choose the rate and buy or sell foreign exchange to hold it.', hi: 'अधिकारी दर चुनते हैं और उसे बनाए रखने को विदेशी मुद्रा खरीदते-बेचते हैं।' },
+                syllabusId: 'XII-A-U5-EVALUATION'
+            },
+            {
+                level: 'remember',
+                question: { en: 'Devaluation means…', hi: 'अवमूल्यन का अर्थ है…' },
+                options: [
+                    { en: 'an official reduction in the value of the currency under a fixed rate', hi: 'स्थिर दर में मुद्रा के मूल्य में आधिकारिक कमी' },
+                    { en: 'a market-driven fall in the currency\'s value', hi: 'मुद्रा के मूल्य में बाज़ार से गिरावट' },
+                    { en: 'a rise in the currency\'s value', hi: 'मुद्रा के मूल्य में वृद्धि' },
+                    { en: 'an increase in exports', hi: 'निर्यात में वृद्धि' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Devaluation is a policy decision.', hi: 'अवमूल्यन एक नीतिगत निर्णय है।' },
+                syllabusId: 'XII-A-U5-EVALUATION',
+                misconceptions: { 1: { en: 'A market-driven fall is depreciation, not devaluation.', hi: 'बाज़ार से गिरावट मूल्यह्रास है, अवमूल्यन नहीं।' } }
+            },
+            {
+                level: 'understand',
+                question: { en: 'Managed floating combines…', hi: 'प्रबंधित प्लवमान जोड़ता है…' },
+                options: [
+                    { en: 'market determination with occasional official intervention', hi: 'बाज़ार निर्धारण और कभी-कभार आधिकारिक दख़ल' },
+                    { en: 'a permanent peg with price controls', hi: 'स्थायी खूँटे के साथ कीमत नियंत्रण' },
+                    { en: 'no market and no central bank', hi: 'न बाज़ार न केंद्रीय बैंक' },
+                    { en: 'only fixed rates', hi: 'केवल स्थिर दरें' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'It lies between the fixed and flexible systems.', hi: 'यह स्थिर और लचीली प्रणालियों के बीच है।' },
+                syllabusId: 'XII-A-U5-EVALUATION'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A merit of a flexible exchange rate is that…', hi: 'लचीली विनिमय दर का गुण है कि…' },
+                options: [
+                    { en: 'a BoP deficit tends to correct itself through depreciation', hi: 'BoP घाटा मूल्यह्रास से स्वयं सुधरने लगता है' },
+                    { en: 'traders know the future rate exactly', hi: 'व्यापारियों को भावी दर ठीक पता होती है' },
+                    { en: 'it needs a huge reserve', hi: 'इसे बड़ा भंडार चाहिए' },
+                    { en: 'it stops all imports', hi: 'यह सारे आयात रोक देती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Depreciation makes exports cheaper and imports dearer, which narrows the deficit.', hi: 'मूल्यह्रास निर्यात सस्ते और आयात महँगे बनाता है, जिससे घाटा घटता है।' },
+                syllabusId: 'XII-A-U5-EVALUATION'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A demerit of a flexible exchange rate is that…', hi: 'लचीली विनिमय दर का दोष है कि…' },
+                options: [
+                    { en: 'it can be volatile and encourage speculation', hi: 'यह अस्थिर हो सकती है और सट्टेबाज़ी को बढ़ावा दे सकती है' },
+                    { en: 'it needs large reserves', hi: 'इसके लिए बड़े भंडार चाहिए' },
+                    { en: 'it is fixed by law', hi: 'यह क़ानून से तय होती है' },
+                    { en: 'it prevents trade', hi: 'यह व्यापार रोकती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Uncertainty about future rates makes trade and investment decisions harder.', hi: 'भावी दरों की अनिश्चितता व्यापार और निवेश के निर्णय कठिन बनाती है।' },
+                syllabusId: 'XII-A-U5-EVALUATION'
+            },
+            {
+                level: 'understand',
+                question: { en: 'A merit of a fixed exchange rate is that…', hi: 'स्थिर विनिमय दर का गुण है कि…' },
+                options: [
+                    { en: 'it gives certainty to traders and investors', hi: 'यह व्यापारियों और निवेशकों को निश्चितता देती है' },
+                    { en: 'it corrects the BoP automatically', hi: 'यह BoP को अपने-आप ठीक करती है' },
+                    { en: 'it needs no reserves', hi: 'इसे भंडार की ज़रूरत नहीं' },
+                    { en: 'it is set by the market', hi: 'यह बाज़ार से तय होती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Predictable rates reduce risk.', hi: 'पूर्वानुमेय दरें जोखिम घटाती हैं।' },
+                syllabusId: 'XII-A-U5-EVALUATION'
+            },
+            {
+                level: 'apply',
+                question: { en: 'The government officially lowers the rupee price of the dollar under a fixed system. This is…', hi: 'स्थिर प्रणाली में सरकार आधिकारिक रूप से डॉलर का रुपया-मूल्य घटाती है। यह है…' },
+                options: [
+                    { en: 'revaluation', hi: 'पुनर्मूल्यन' },
+                    { en: 'devaluation', hi: 'अवमूल्यन' },
+                    { en: 'depreciation', hi: 'मूल्यह्रास' },
+                    { en: 'appreciation', hi: 'मूल्यवृद्धि' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'An official rise in the value of the currency is revaluation.', hi: 'मुद्रा के मूल्य में आधिकारिक वृद्धि पुनर्मूल्यन है।' },
+                syllabusId: 'XII-A-U5-EVALUATION'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Under a flexible system the demand for dollars rises and the rupee price of a dollar goes up by market forces. The rupee has…', hi: 'लचीली प्रणाली में डॉलर की माँग बढ़ती है और बाज़ार शक्तियों से डॉलर का रुपया-मूल्य बढ़ता है। रुपये का…' },
+                options: [
+                    { en: 'depreciated', hi: 'मूल्यह्रास हुआ है' },
+                    { en: 'appreciated', hi: 'मूल्यवृद्धि हुई है' },
+                    { en: 'been devalued', hi: 'अवमूल्यन हुआ है' },
+                    { en: 'been revalued', hi: 'पुनर्मूल्यन हुआ है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'A market-driven fall in the rupee\'s value is depreciation.', hi: 'रुपये के मूल्य में बाज़ार से गिरावट मूल्यह्रास है।' },
+                syllabusId: 'XII-A-U5-EVALUATION',
+                misconceptions: { 2: { en: 'Devaluation is an official act under a fixed rate, not a market outcome.', hi: 'अवमूल्यन स्थिर दर में आधिकारिक कृत्य है, बाज़ार का परिणाम नहीं।' } }
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why can a fixed exchange rate be attacked by speculators?', hi: 'स्थिर विनिमय दर पर सट्टेबाज़ हमला क्यों कर सकते हैं?' },
+                options: [
+                    { en: 'If they expect devaluation they sell the currency, draining reserves', hi: 'यदि उन्हें अवमूल्यन की आशंका हो तो वे मुद्रा बेचते हैं, जिससे भंडार खाली होता है' },
+                    { en: 'Because the rate is secret', hi: 'क्योंकि दर गुप्त है' },
+                    { en: 'Because reserves are unlimited', hi: 'क्योंकि भंडार असीमित हैं' },
+                    { en: 'Because exports are fixed', hi: 'क्योंकि निर्यात तय हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Expecting the peg to break makes defending it costly.', hi: 'खूँटा टूटने की अपेक्षा उसकी रक्षा महँगी बना देती है।' },
+                syllabusId: 'XII-A-U5-EVALUATION'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Why does depreciation help correct a BoP deficit?', hi: 'मूल्यह्रास BoP घाटा सुधारने में सहायक क्यों है?' },
+                options: [
+                    { en: 'Exports become cheaper abroad and imports dearer at home', hi: 'निर्यात विदेश में सस्ते और आयात देश में महँगे हो जाते हैं' },
+                    { en: 'Exports become dearer and imports cheaper', hi: 'निर्यात महँगे और आयात सस्ते हो जाते हैं' },
+                    { en: 'It raises reserves directly', hi: 'यह सीधे भंडार बढ़ाता है' },
+                    { en: 'It reduces domestic prices to zero', hi: 'यह घरेलू कीमतें शून्य कर देता है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'A cheaper currency raises exports and cuts imports, narrowing the gap.', hi: 'सस्ती मुद्रा निर्यात बढ़ाती और आयात घटाती है, जिससे अंतर घटता है।' },
+                syllabusId: 'XII-A-U5-EVALUATION'
+            }
+        ],
+        applyTemplates: []
+    };
 }
