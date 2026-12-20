@@ -221,6 +221,15 @@ const CHART_I18N_HI = {
         ['GDP deflator (base = 100)', 'GDP अपस्फीतिक (आधार = 100)'], ['GDP (₹ thousand crore)', 'GDP (₹ हज़ार करोड़)'], ['Year', 'वर्ष']
     ],
     'macro-propensity': [['Fitted Consumption Line', 'आसंजित उपभोग रेखा']],
+    'ied-wpr-labour': [
+        ['Per 1,000 people', 'प्रति 1,000 लोग'], ['Formal workers', 'औपचारिक कामगार'], ['Informal workers', 'अनौपचारिक कामगार'], ['Unemployed', 'बेरोज़गार'], ['Outside the labour force', 'श्रम बल से बाहर'], ['People per 1,000', 'प्रति 1,000 लोग']
+    ],
+    'ied-rural-credit-debt': [
+        ['Moneylender loan', 'साहूकार का ऋण'], ['Institutional loan', 'संस्थागत ऋण'], ['Years from now', 'अब से वर्ष'], ['₹ thousand owed', '₹ हज़ार बकाया']
+    ],
+    'ied-resource-sustainability': [
+        ['Resource stock', 'संसाधन भंडार'], ['Carrying capacity', 'वहन-क्षमता'], ['Years from now', 'अब से वर्ष'], ['Stock (% of the original)', 'भंडार (मूल का %)']
+    ],
     'ied-gst-cascade': [
         ['Manufacturer', 'निर्माता'], ['Wholesaler', 'थोक व्यापारी'], ['Retailer', 'खुदरा विक्रेता'],
         ['Without input credit (tax on tax)', 'आगत क्रेडिट के बिना (कर पर कर)'], ['GST (value added only)', 'GST (केवल मूल्यवर्धन)'], ['₹ tax paid at the stage', '₹ उस चरण पर चुकाया कर']

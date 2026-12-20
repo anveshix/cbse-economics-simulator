@@ -2096,6 +2096,32 @@ function extractNodePos(html, label) {
     ok(m({ v2: 0, v3: 0 }).taxOld > 18, 'GST lab: without credit even a pure resale stage is taxed on the tax already paid');
 })();
 
+(function testUnit7Challenges() {
+    const w = findSim('ied-wpr-labour');
+    const m = o => w.compute(Object.assign({ emp: 400, unemp: 25, inf: 80 }, o)).metrics;
+    approx(m({}).wpr, 40, 1e-9, 'Employment: WPR = workers ÷ population × 100');
+    approx(m({}).lfpr, 42.5, 1e-9, 'Employment: labour force participation = (workers + unemployed) ÷ population');
+    approx(m({}).ur, 25 / 425 * 100, 1e-9, 'Employment: unemployment rate divides by the labour force');
+    approx(m({}).informalW, 320, 1e-9, 'Employment: informal workers = share × workers');
+    approx(m({ unemp: 0 }).wpr, 40, 1e-9, 'Employment: fewer job-seekers does not change WPR');
+    ok(m({ unemp: 0 }).lfpr < m({}).lfpr && m({ unemp: 0 }).ur === 0, 'Employment: job-seekers leaving lowers LFPR and the unemployment rate');
+    const c = findSim('ied-rural-credit-debt');
+    const k = o => c.compute(Object.assign({ loan: 50, mrate: 36, frate: 7, pay: 12 }, o)).metrics;
+    approx(k({}).interestM, 18, 1e-9, 'Rural credit: first-year interest = rate × loan');
+    ok(k({}).debtM > 50, 'Rural credit: repayment below interest makes debt grow (debt trap)');
+    approx(k({}).debtF, 0, 1e-9, 'Rural credit: the cheaper loan is cleared within ten years');
+    approx(k({ pay: 18 }).debtM, 50, 1e-9, 'Rural credit: repayment equal to interest keeps debt constant');
+    ok(k({ mrate: 24 }).debtM <= 50 + 1e-9, 'Rural credit: a lower rate stops the growth when repayment covers interest');
+    const r = findSim('ied-resource-sustainability');
+    const q = o => r.compute(Object.assign({ r: 20, h: 4 }, o)).metrics;
+    approx(q({}).msy, 5, 1e-9, 'Resource: maximum sustainable harvest = r × K ÷ 4');
+    approx(q({ r: 30 }).msy, 7.5, 1e-9, 'Resource: faster regrowth raises the sustainable limit');
+    approx(q({}).stock40, 50 * (1 + Math.sqrt(1 - 4 / 5)), 0.5, 'Resource: below the limit the stock settles at K/2 × (1 + √(1 − H/MSY))');
+    ok(q({ h: 6 }).stock40 < 50, 'Resource: a harvest above the limit pushes the stock below K/2, the point of no recovery');
+    approx(q({ h: 10 }).stock40, 0, 1e-9, 'Resource: a heavy harvest exhausts the stock within 40 years');
+    approx(q({ h: 0 }).stock40, 100, 1e-9, 'Resource: no harvest leaves the stock at capacity');
+})();
+
 (function testPropensity() {
     const sim = findSim('macro-propensity');
     // Perfectly linear C = 40 + 0.7Y — MPC must recover exactly 0.7.

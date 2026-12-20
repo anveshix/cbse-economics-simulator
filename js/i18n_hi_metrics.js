@@ -45,6 +45,9 @@
         'macro-money-creation': { totalMoney: 'कुल सृजित मुद्रा', creditCreated: 'सृजित साख (ऋण)' },
         'macro-govt-budget': { revenueDeficit: 'राजस्व घाटा', fiscalDeficit: 'राजकोषीय घाटा', primaryDeficit: 'प्राथमिक घाटा' },
         'ied-gst-cascade': { taxOld: 'क्रेडिट के बिना कुल कर', taxGst: 'GST में कुल कर', priceOld: 'क्रेडिट के बिना उपभोक्ता कीमत', priceGst: 'GST में उपभोक्ता कीमत' },
+        'ied-wpr-labour': { wpr: 'कार्यबल सहभागिता दर (%)', lfpr: 'श्रम बल सहभागिता दर (%)', ur: 'बेरोज़गारी दर (%)', informalW: 'अनौपचारिक कामगार (प्रति 1,000 लोग)' },
+        'ied-rural-credit-debt': { debtM: '10 वर्ष बाद साहूकार का ऋण', debtF: '10 वर्ष बाद औपचारिक ऋणदाता का ऋण', interestM: 'प्रथम वर्ष का ब्याज, साहूकार', interestF: 'प्रथम वर्ष का ब्याज, औपचारिक ऋणदाता' },
+        'ied-resource-sustainability': { msy: 'अधिकतम टिकाऊ कटाई', stock40: '40 वर्ष बाद भंडार' },
         'macro-forex': { P: 'विनिमय दर (₹/$)', Q: 'व्यापारित US$ की मात्रा' },
         'macro-inflation-gap': {
             Ystar: 'संतुलन आय (AD = AS)', gapSize: 'अंतराल का आकार (Yfe पर ऊर्ध्वाधर)', adAtYfe: 'पूर्ण रोज़गार पर AD', output: 'उत्पादन'
