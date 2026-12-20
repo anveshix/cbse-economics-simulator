@@ -2147,6 +2147,18 @@ function extractNodePos(html, label) {
     ok(sm({ ae: 22 }).pAg > sm({}).pAg * 1.9, 'Sectors: fewer farm workers raise farm output per worker');
 })();
 
+(function testStatsIntroUnit1() {
+    const w = findSim('stats-intro-simplify');
+    const m = o => w.compute(Object.assign({ mA: 500, sA: 10, mB: 500, sB: 100 }, o)).metrics;
+    approx(m({}).meanA, 500, 1e-9, 'Stats intro: the ten values average exactly the chosen mean (A)');
+    approx(m({ mB: 650, sB: 70 }).meanB, 650, 1e-9, 'Stats intro: the ten values average exactly the chosen mean (B)');
+    ok(m({}).lowB < m({}).lowA && m({}).highB > m({}).highA, 'Stats intro: equal averages with larger spread give lower low and higher high');
+    approx(m({ sA: 0 }).lowA, 500, 1e-9, 'Stats intro: zero spread makes every value equal the average');
+    ok(w.enrichment === true && w.enrichmentNote.length > 20, 'Stats intro: spread preview is flagged enrichment');
+    const c = findSim('stats-intro-economics-cards');
+    ok(c.explorer.cards.length >= 15 && c.explorer.cards.every(k => k.correctIndex === 0 && k.options.length === 3), 'Stats intro: cards each have three options');
+})();
+
 (function testPropensity() {
     const sim = findSim('macro-propensity');
     // Perfectly linear C = 40 + 0.7Y — MPC must recover exactly 0.7.

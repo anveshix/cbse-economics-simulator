@@ -233,6 +233,7 @@ const CHART_I18N_HI = {
     "ied-growth-per-capita": [["Income per person", "प्रति व्यक्ति आय"], ["Population", "जनसंख्या"], ["Years from now", "अब से वर्ष"], ["Index (start = 100)", "सूचकांक (आरंभ = 100)"]],
     "ied-hdi-calculator": [["Index (0 to 1)", "सूचकांक (0 से 1)"], ["Education", "शिक्षा"], ["Health", "स्वास्थ्य"], ["Income", "आय"], ["Index", "सूचकांक"]],
     "ied-sectoral-structure": [["Share of employment (%)", "रोज़गार में हिस्सा (%)"], ["Share of GDP (%)", "GDP में हिस्सा (%)"], ["Share (%)", "हिस्सा (%)"], ["Agriculture", "कृषि"], ["Industry", "उद्योग"], ["Services", "सेवाएँ"]],
+    'stats-intro-simplify': [["Pocket money (₹ a month)", "जेब-खर्ची (₹ मासिक)"], ["Households (B)", "परिवार (B)"], ["Households", "परिवार"], ["Average", "औसत"], ["Area A", "क्षेत्र A"], ["Area B", "क्षेत्र B"]],
     'ied-gst-cascade': [
         ['Manufacturer', 'निर्माता'], ['Wholesaler', 'थोक व्यापारी'], ['Retailer', 'खुदरा विक्रेता'],
         ['Without input credit (tax on tax)', 'आगत क्रेडिट के बिना (कर पर कर)'], ['GST (value added only)', 'GST (केवल मूल्यवर्धन)'], ['₹ tax paid at the stage', '₹ उस चरण पर चुकाया कर']

@@ -362,4 +362,632 @@ if (typeof QUIZ_BANK !== 'undefined') {
             }
         ]
     };
+    QUIZ_BANK["stats-intro-economics-cards"] = {
+        static: [
+            {
+                "level": "remember",
+                "question": {
+                    "en": "Economics is best described as the study of…",
+                    "hi": "अर्थशास्त्र का सर्वोत्तम वर्णन है…"
+                },
+                "options": [
+                    {
+                        "en": "choices made under scarcity",
+                        "hi": "दुर्लभता में किए गए चुनावों का अध्ययन"
+                    },
+                    {
+                        "en": "only money and banks",
+                        "hi": "केवल धन और बैंक"
+                    },
+                    {
+                        "en": "only government accounts",
+                        "hi": "केवल सरकारी लेखे"
+                    },
+                    {
+                        "en": "only business profits",
+                        "hi": "केवल व्यापारिक लाभ"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Scarcity forces people to choose.",
+                    "hi": "दुर्लभता लोगों को चुनाव के लिए बाध्य करती है।"
+                },
+                "syllabusId": "XI-A-U1-ECONOMICS"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "Why is economics a social science?",
+                    "hi": "अर्थशास्त्र सामाजिक विज्ञान क्यों है?"
+                },
+                "options": [
+                    {
+                        "en": "It studies human behaviour in society using evidence",
+                        "hi": "यह साक्ष्य के साथ समाज में मानव व्यवहार का अध्ययन करता है"
+                    },
+                    {
+                        "en": "It studies only rocks and rivers",
+                        "hi": "यह केवल चट्टानों और नदियों का अध्ययन करता है"
+                    },
+                    {
+                        "en": "It has no connection with people",
+                        "hi": "इसका लोगों से कोई संबंध नहीं"
+                    },
+                    {
+                        "en": "It uses no data",
+                        "hi": "यह कोई आँकड़ा नहीं लेता"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "People and their choices are its subject.",
+                    "hi": "लोग और उनके चुनाव इसके विषय हैं।"
+                },
+                "syllabusId": "XI-A-U1-ECONOMICS"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "The decision of a single firm on how much to produce falls under…",
+                    "hi": "एक फ़र्म का कितना उत्पादन करे यह निर्णय किसके अंतर्गत आता है?"
+                },
+                "options": [
+                    {
+                        "en": "microeconomics",
+                        "hi": "व्यष्टि अर्थशास्त्र"
+                    },
+                    {
+                        "en": "macroeconomics",
+                        "hi": "समष्टि अर्थशास्त्र"
+                    },
+                    {
+                        "en": "neither",
+                        "hi": "दोनों में नहीं"
+                    },
+                    {
+                        "en": "only statistics",
+                        "hi": "केवल सांख्यिकी"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Micro studies individual units.",
+                    "hi": "व्यष्टि अर्थशास्त्र व्यक्तिगत इकाइयों का अध्ययन करता है।"
+                },
+                "syllabusId": "XI-A-U1-ECONOMICS"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "\"The wheat harvest was 110 million tonnes.\" This is…",
+                    "hi": "\"गेहूँ की फ़सल 110 मिलियन टन रही।\" यह है…"
+                },
+                "options": [
+                    {
+                        "en": "quantitative information",
+                        "hi": "मात्रात्मक सूचना"
+                    },
+                    {
+                        "en": "qualitative information",
+                        "hi": "गुणात्मक सूचना"
+                    },
+                    {
+                        "en": "an opinion",
+                        "hi": "एक राय"
+                    },
+                    {
+                        "en": "not economic",
+                        "hi": "आर्थिक नहीं"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "It is expressed as a number.",
+                    "hi": "यह संख्या के रूप में व्यक्त है।"
+                },
+                "syllabusId": "XI-A-U1-ECONOMICS"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "\"Farmers feel the new law is unfair.\" This is…",
+                    "hi": "\"किसानों को नया कानून अनुचित लगता है।\" यह है…"
+                },
+                "options": [
+                    {
+                        "en": "qualitative information",
+                        "hi": "गुणात्मक सूचना"
+                    },
+                    {
+                        "en": "quantitative information",
+                        "hi": "मात्रात्मक सूचना"
+                    },
+                    {
+                        "en": "a statistic",
+                        "hi": "एक आँकड़ा"
+                    },
+                    {
+                        "en": "a formula",
+                        "hi": "एक सूत्र"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "It describes a view, with no number.",
+                    "hi": "यह संख्या के बिना एक विचार बताती है।"
+                },
+                "syllabusId": "XI-A-U1-ECONOMICS"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "Which is a statistical statement?",
+                    "hi": "कौन-सा कथन सांख्यिकीय है?"
+                },
+                "options": [
+                    {
+                        "en": "Population grew from 121 crore to 138 crore.",
+                        "hi": "जनसंख्या 121 करोड़ से बढ़कर 138 करोड़ हुई।"
+                    },
+                    {
+                        "en": "Population is a big worry.",
+                        "hi": "जनसंख्या बड़ी चिंता है।"
+                    },
+                    {
+                        "en": "Many people live in cities.",
+                        "hi": "कई लोग शहरों में रहते हैं।"
+                    },
+                    {
+                        "en": "Cities are exciting.",
+                        "hi": "शहर रोमांचक हैं।"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Statistical statements are definite and numerical.",
+                    "hi": "सांख्यिकीय कथन निश्चित और संख्यात्मक होते हैं।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "remember",
+                "question": {
+                    "en": "Which is NOT a function of statistics?",
+                    "hi": "इनमें से सांख्यिकी का कार्य कौन-सा नहीं है?"
+                },
+                "options": [
+                    {
+                        "en": "Hiding facts from the public",
+                        "hi": "जनता से तथ्य छिपाना"
+                    },
+                    {
+                        "en": "Simplifying complex data",
+                        "hi": "जटिल आँकड़ों को सरल बनाना"
+                    },
+                    {
+                        "en": "Comparing data",
+                        "hi": "आँकड़ों की तुलना करना"
+                    },
+                    {
+                        "en": "Forecasting",
+                        "hi": "पूर्वानुमान"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Statistics presents facts; it does not hide them.",
+                    "hi": "सांख्यिकी तथ्य प्रस्तुत करती है; छिपाती नहीं।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "Summarising 10,000 incomes by one average shows the function of…",
+                    "hi": "10,000 आयों को एक औसत से बताना किस कार्य को दर्शाता है?"
+                },
+                "options": [
+                    {
+                        "en": "simplification",
+                        "hi": "सरलीकरण"
+                    },
+                    {
+                        "en": "forecasting",
+                        "hi": "पूर्वानुमान"
+                    },
+                    {
+                        "en": "collection",
+                        "hi": "संग्रह"
+                    },
+                    {
+                        "en": "classification of goods",
+                        "hi": "वस्तुओं का वर्गीकरण"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "A mass of numbers is condensed to a few.",
+                    "hi": "संख्याओं का विशाल समूह कुछ संख्याओं में सिमट जाता है।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "Why is \"unemployment is a serious problem\" weaker evidence than \"the unemployment rate is 6.5%\"?",
+                    "hi": "\"बेरोज़गारी गंभीर समस्या है\" \"बेरोज़गारी दर 6.5% है\" से कमज़ोर प्रमाण क्यों है?"
+                },
+                "options": [
+                    {
+                        "en": "The first is vague and cannot be checked or compared",
+                        "hi": "पहला अस्पष्ट है और उसे जाँचा या तुलना नहीं किया जा सकता"
+                    },
+                    {
+                        "en": "The first is more precise",
+                        "hi": "पहला अधिक सटीक है"
+                    },
+                    {
+                        "en": "Numbers are never evidence",
+                        "hi": "संख्याएँ कभी प्रमाण नहीं होतीं"
+                    },
+                    {
+                        "en": "Both are identical",
+                        "hi": "दोनों एकसमान हैं"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "A definite figure can be checked and compared.",
+                    "hi": "निश्चित संख्या को जाँचा और तुलना किया जा सकता है।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "How do economics and statistics relate?",
+                    "hi": "अर्थशास्त्र और सांख्यिकी का आपस में क्या संबंध है?"
+                },
+                "options": [
+                    {
+                        "en": "Economics asks the questions; statistics provides tools to measure and test the answers",
+                        "hi": "अर्थशास्त्र प्रश्न पूछता है; सांख्यिकी उत्तरों को मापने और परखने के उपकरण देती है"
+                    },
+                    {
+                        "en": "They are unrelated",
+                        "hi": "वे असंबद्ध हैं"
+                    },
+                    {
+                        "en": "Statistics replaces economics",
+                        "hi": "सांख्यिकी अर्थशास्त्र का स्थान ले लेती है"
+                    },
+                    {
+                        "en": "Economics has no use for data",
+                        "hi": "अर्थशास्त्र को आँकड़ों की ज़रूरत नहीं"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Theory and data work together.",
+                    "hi": "सिद्धांत और आँकड़े साथ काम करते हैं।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            }
+        ]
+    };
+    QUIZ_BANK["stats-intro-simplify"] = {
+        static: [
+            {
+                "level": "remember",
+                "question": {
+                    "en": "Which of these does an average do for a data set?",
+                    "hi": "औसत किसी आँकड़ा-समूह के लिए क्या करता है?"
+                },
+                "options": [
+                    {
+                        "en": "Summarises it with one figure",
+                        "hi": "उसे एक संख्या में संक्षिप्त करता है"
+                    },
+                    {
+                        "en": "Shows every value",
+                        "hi": "हर मान दिखाता है"
+                    },
+                    {
+                        "en": "Shows the spread of values",
+                        "hi": "मानों का बिखराव दिखाता है"
+                    },
+                    {
+                        "en": "Removes the lowest value",
+                        "hi": "सबसे कम मान हटा देता है"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "An average is a single summary figure.",
+                    "hi": "औसत एक संक्षिप्त संख्या है।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "Ten households have pocket money of ₹500 each. The average is…",
+                    "hi": "दस परिवारों की जेब-खर्ची ₹500-₹500 है। औसत है…"
+                },
+                "options": [
+                    {
+                        "en": "₹500",
+                        "hi": "₹500"
+                    },
+                    {
+                        "en": "₹5,000",
+                        "hi": "₹5,000"
+                    },
+                    {
+                        "en": "₹50",
+                        "hi": "₹50"
+                    },
+                    {
+                        "en": "₹0",
+                        "hi": "₹0"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Sum ₹5,000 ÷ 10 = ₹500.",
+                    "hi": "योग ₹5,000 ÷ 10 = ₹500।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "Two areas have the same average pocket money. Can they still differ?",
+                    "hi": "दो क्षेत्रों की औसत जेब-खर्ची समान है। क्या वे फिर भी भिन्न हो सकते हैं?"
+                },
+                "options": [
+                    {
+                        "en": "Yes — the amounts around the average may be spread very differently",
+                        "hi": "हाँ — औसत के आसपास की राशियाँ बहुत अलग ढंग से बिखरी हो सकती हैं"
+                    },
+                    {
+                        "en": "No, equal averages mean identical data",
+                        "hi": "नहीं, समान औसत का अर्थ एक-सा आँकड़ा है"
+                    },
+                    {
+                        "en": "Only if the areas are different sizes",
+                        "hi": "केवल तब जब क्षेत्रों का आकार भिन्न हो"
+                    },
+                    {
+                        "en": "No, averages are always different",
+                        "hi": "नहीं, औसत सदा भिन्न होते हैं"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "An average hides how values are spread.",
+                    "hi": "औसत यह छिपा लेता है कि मान कैसे बिखरे हैं।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "A policy-maker sees an area's average income is above the national average. What should she remember?",
+                    "hi": "नीति-निर्माता देखती है कि एक क्षेत्र की औसत आय राष्ट्रीय औसत से ऊपर है। उसे क्या याद रखना चाहिए?"
+                },
+                "options": [
+                    {
+                        "en": "Many households there could still be poor; the average does not show that",
+                        "hi": "वहाँ कई परिवार फिर भी गरीब हो सकते हैं; औसत यह नहीं दिखाता"
+                    },
+                    {
+                        "en": "Every household there is rich",
+                        "hi": "वहाँ हर परिवार अमीर है"
+                    },
+                    {
+                        "en": "Nobody there is poor",
+                        "hi": "वहाँ कोई गरीब नहीं"
+                    },
+                    {
+                        "en": "Averages are always wrong",
+                        "hi": "औसत सदा गलत होते हैं"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "One summary cannot replace looking at the data.",
+                    "hi": "एक सार आँकड़ों को देखने का विकल्प नहीं है।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "Comparing two areas by their averages uses which function of statistics?",
+                    "hi": "दो क्षेत्रों की औसत से तुलना सांख्यिकी के किस कार्य का उपयोग है?"
+                },
+                "options": [
+                    {
+                        "en": "comparison",
+                        "hi": "तुलना"
+                    },
+                    {
+                        "en": "forecasting",
+                        "hi": "पूर्वानुमान"
+                    },
+                    {
+                        "en": "hypothesis testing only",
+                        "hi": "केवल परिकल्पना परीक्षण"
+                    },
+                    {
+                        "en": "printing",
+                        "hi": "छपाई"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "A common summary measure makes areas comparable.",
+                    "hi": "एक समान सार-माप क्षेत्रों को तुलनीय बनाता है।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "Area A: lowest ₹490, highest ₹510. Area B: lowest ₹340, highest ₹660. Both averages are ₹500. Which area has the poorest child?",
+                    "hi": "क्षेत्र A: न्यूनतम ₹490, अधिकतम ₹510। क्षेत्र B: न्यूनतम ₹340, अधिकतम ₹660। दोनों का औसत ₹500। सबसे कम जेब-खर्ची वाला बच्चा किस क्षेत्र में है?"
+                },
+                "options": [
+                    {
+                        "en": "Area B",
+                        "hi": "क्षेत्र B"
+                    },
+                    {
+                        "en": "Area A",
+                        "hi": "क्षेत्र A"
+                    },
+                    {
+                        "en": "Both the same",
+                        "hi": "दोनों में समान"
+                    },
+                    {
+                        "en": "Cannot be known from any data",
+                        "hi": "किसी आँकड़े से ज्ञात नहीं हो सकता"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "₹340 is lower than ₹490.",
+                    "hi": "₹340, ₹490 से कम है।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "understand",
+                "question": {
+                    "en": "The lab's ten values in each area always average exactly the figure you set. This shows that…",
+                    "hi": "लैब में हर क्षेत्र के दस मान सदा ठीक वही औसत देते हैं जो आप तय करें। इससे पता चलता है कि…"
+                },
+                "options": [
+                    {
+                        "en": "the same average can come from many different sets of values",
+                        "hi": "एक ही औसत मानों के अनेक भिन्न समूहों से आ सकता है"
+                    },
+                    {
+                        "en": "the average fixes every value",
+                        "hi": "औसत हर मान तय कर देता है"
+                    },
+                    {
+                        "en": "spread must be zero",
+                        "hi": "बिखराव शून्य होना चाहिए"
+                    },
+                    {
+                        "en": "averages cannot be calculated",
+                        "hi": "औसत की गणना नहीं हो सकती"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Many data sets share one average.",
+                    "hi": "अनेक आँकड़ा-समूहों का एक ही औसत हो सकता है।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "apply",
+                "question": {
+                    "en": "Raising every value by ₹100 changes the average by…",
+                    "hi": "हर मान ₹100 बढ़ाने पर औसत बदलता है…"
+                },
+                "options": [
+                    {
+                        "en": "₹100",
+                        "hi": "₹100"
+                    },
+                    {
+                        "en": "₹10",
+                        "hi": "₹10"
+                    },
+                    {
+                        "en": "₹1,000",
+                        "hi": "₹1,000"
+                    },
+                    {
+                        "en": "nothing",
+                        "hi": "कुछ नहीं"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "The average shifts by the same amount.",
+                    "hi": "औसत उतना ही खिसक जाता है।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "analyse",
+                "question": {
+                    "en": "Why do surveys report both an average and the lowest and highest values?",
+                    "hi": "सर्वेक्षण औसत के साथ न्यूनतम और अधिकतम मान क्यों बताते हैं?"
+                },
+                "options": [
+                    {
+                        "en": "Together they give a fuller picture than the average alone",
+                        "hi": "साथ मिलकर वे अकेले औसत से पूरी तस्वीर देते हैं"
+                    },
+                    {
+                        "en": "Because the average is always wrong",
+                        "hi": "क्योंकि औसत सदा गलत होता है"
+                    },
+                    {
+                        "en": "To make the report longer",
+                        "hi": "रिपोर्ट लंबी करने के लिए"
+                    },
+                    {
+                        "en": "Averages cannot be reported alone by law",
+                        "hi": "कानून से अकेला औसत नहीं बताया जा सकता"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Summary and extremes complement each other.",
+                    "hi": "सार और चरम मान एक-दूसरे के पूरक हैं।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            },
+            {
+                "level": "remember",
+                "question": {
+                    "en": "Statistics helps economics by…",
+                    "hi": "सांख्यिकी अर्थशास्त्र की मदद करती है…"
+                },
+                "options": [
+                    {
+                        "en": "turning raw data into evidence",
+                        "hi": "कच्चे आँकड़ों को प्रमाण में बदलकर"
+                    },
+                    {
+                        "en": "replacing all theory",
+                        "hi": "सारे सिद्धांत को हटाकर"
+                    },
+                    {
+                        "en": "avoiding numbers",
+                        "hi": "संख्याओं से बचकर"
+                    },
+                    {
+                        "en": "hiding trends",
+                        "hi": "प्रवृत्तियाँ छिपाकर"
+                    }
+                ],
+                "correctIndex": 0,
+                "explain": {
+                    "en": "Evidence comes from organised data.",
+                    "hi": "प्रमाण संगठित आँकड़ों से आता है।"
+                },
+                "syllabusId": "XI-A-U1-STATS-ROLE"
+            }
+        ]
+    };
 }

@@ -100,6 +100,8 @@ const TOPIC_LABELS_HI = {
     "Growth, Population & Income per Person": "संवृद्धि, जनसंख्या और प्रति व्यक्ति आय",
     "HDI: Building the Index": "HDI: सूचकांक का निर्माण",
     "Sectoral Structure: Output vs Jobs": "क्षेत्रीय संरचना: उत्पादन बनाम रोज़गार",
+    'Meaning, Functions & Importance': 'अर्थ, कार्य और महत्त्व',
+    'Simplifying and Comparing Data': 'आँकड़ों का सरलीकरण और तुलना',
     'Human Capital: Sources & Role': 'मानव पूँजी: स्रोत और भूमिका',
     'Employment: Types, Problems & Policies': 'रोज़गार: प्रकार, समस्याएँ और नीतियाँ',
     'Rural Development: Levers Compared': 'ग्रामीण विकास: उपायों की तुलना',
