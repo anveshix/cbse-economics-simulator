@@ -782,8 +782,10 @@ if (typeof SIMS !== 'undefined') {
                 { prompt: 'Set Spread Factor to 1, then to 10. Does the Mean change?', hint: 'No — the spread transformation is centred on the original mean, so only SD/Range/QD change, not the mean itself.' }
             ],
             challenge: {
-                prompt: 'Push the Coefficient of Variation above 25%.',
-                check(state, metrics) { return metrics && metrics.cv > 25; }
+                // The widest spread (10) gives CV ≈ 23.8%, so a 25% target could
+                // never be met; 20% needs a spread of 9 or more.
+                prompt: 'Push the Coefficient of Variation above 20%.',
+                check(state, metrics) { return metrics && metrics.cv > 20; }
             }
         },
         {

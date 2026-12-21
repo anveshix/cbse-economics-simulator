@@ -248,6 +248,8 @@ function renderScenarioExplorer(sim, panel, overlay) {
                     <ul class="explorer-scenario-list">${sec.items.map(it => `<li>${it}</li>`).join('')}</ul>
                 </div>`).join('')}
         </div>`;
+        // An optional hands-on picture for a scenario (js/live-graph.js).
+        if (typeof scenarioPicture === 'function') scenarioPicture(sim, current.id, overlay);
         explorerFade(overlay);
 
         const prevLabel = explorerState.__prevScenarioLabel;

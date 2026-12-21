@@ -39,6 +39,12 @@ const appGlobals = {
     aiTutorOnRender: 'readonly', aiTutorOnSimSwitch: 'readonly',
     simEngineState: 'writable', prevSimResult: 'writable',
     renderDataLab: 'readonly', renderExplorer: 'readonly',
+    // js/datalab-engine.js <-> js/live-graph.js (the draggable Statistics graphs).
+    recomputeDataLab: 'readonly', dataLabRows: 'writable', dataLabValidate: 'readonly',
+    renderLiveGraph: 'readonly', liveGraphAvailable: 'readonly', scenarioPicture: 'readonly', liveGraphSwitchHTML: 'readonly', liveGraphWireSwitch: 'readonly', lgDragging: 'writable',
+    // js/flipbook.js (textbook pages beside a simulator's graph).
+    flipbookAvailable: 'readonly', renderFlipbook: 'readonly', flipbookRestore: 'readonly', flipbookOnUpdate: 'readonly',
+    cutawayMount: 'readonly', cutawayAvailable: 'readonly',
     // js/graph-lab-engine.js (mode: 'graphlab') + the Graph Lab sim files.
     renderGraphLab: 'readonly', fitPlotlyLayout: 'readonly', bookRender: 'readonly', glShowGhost: 'writable', glState: 'writable',
     glSetVar: 'readonly', glVar: 'readonly', glRender: 'readonly',
@@ -99,7 +105,7 @@ module.exports = [
                 localStorage: 'readonly', sessionStorage: 'readonly', fetch: 'readonly', setTimeout: 'readonly',
                 performance: 'readonly', requestAnimationFrame: 'readonly', cancelAnimationFrame: 'readonly', DOMParser: 'readonly',
                 Event: 'readonly', location: 'readonly', navigator: 'readonly', history: 'readonly', Classroom: 'readonly',
-                Blob: 'readonly', URL: 'readonly', FileReader: 'readonly', XMLSerializer: 'readonly', Image: 'readonly', MutationObserver: 'readonly', clearTimeout: 'readonly',
+                Blob: 'readonly', URL: 'readonly', FileReader: 'readonly', XMLSerializer: 'readonly', Image: 'readonly', MutationObserver: 'readonly', clearTimeout: 'readonly', setInterval: 'readonly', clearInterval: 'readonly',
                 module: 'writable', require: 'readonly',
                 ...appGlobals
             }

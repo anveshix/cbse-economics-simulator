@@ -22,7 +22,7 @@ function graphExportKind(overlay, sim) {
     if (overlay.classList && overlay.classList.contains('js-plotly-plot') && overlay.data) return 'plotly';
     if (typeof overlay.querySelector === 'function') {
         if (overlay.querySelector('.js-plotly-plot .main-svg')) return 'plotly';
-        if (overlay.querySelector('svg.gl-svg, svg.flow-diagram')) return 'svg';
+        if (overlay.querySelector('svg.gl-svg, svg.flow-diagram, svg.lg-svg')) return 'svg';
     }
     return null;
 }
@@ -69,7 +69,7 @@ function graphSvgToString(svg) {
             if (css || own) dst[i].setAttribute('style', css + (own ? `;${own}` : ''));
         });
         // Drag handles are for the screen, not the printed diagram.
-        clone.querySelectorAll('.gl-handle, .gl-handle-hit, .gl-handle-halo, .gl-handle-grip').forEach(n => n.remove());
+        clone.querySelectorAll('.gl-handle, .gl-handle-hit, .gl-handle-halo, .gl-handle-grip, .lg-hit').forEach(n => n.remove());
         const vb = (svg.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
         const box = typeof svg.getBoundingClientRect === 'function' ? svg.getBoundingClientRect() : { width: 0, height: 0 };
         const w = vb.length === 4 && vb[2] > 0 ? vb[2] : Math.round(box.width) || 800;
@@ -132,7 +132,7 @@ function downloadCurrentGraph(format) {
         return;
     }
 
-    const svg = overlay.querySelector('svg.gl-svg, svg.flow-diagram');
+    const svg = overlay.querySelector('svg.gl-svg, svg.flow-diagram, svg.lg-svg');
     let out;
     try { out = graphSvgToString(svg); } catch { fail(); return; }
     if (format === 'svg') {

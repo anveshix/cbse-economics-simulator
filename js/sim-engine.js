@@ -771,6 +771,12 @@ function buildControls(sim) {
     header.appendChild(chevron);
     panel.appendChild(header);
     panel.appendChild(hint);
+    // Graph view switch, only for a lab that has a live (draggable) graph.
+    if (typeof liveGraphAvailable === 'function' && liveGraphAvailable(sim)) {
+        const holder = document.createElement('div');
+        holder.innerHTML = liveGraphSwitchHTML(sim);
+        if (holder.firstElementChild) { panel.appendChild(holder.firstElementChild); liveGraphWireSwitch(sim, panel); }
+    }
     if (typeof initPanelCollapse === 'function') initPanelCollapse(panel, header, 'controls', false);
 
     if (sim.predict) {
@@ -915,6 +921,15 @@ function buildControls(sim) {
             renderSimChart(sim);
         });
     });
+
+    // Textbook pages (js/flipbook.js), only for a lab that has a book: they
+    // sit above the sliders and open on the page the student last read.
+    if (typeof flipbookAvailable === 'function' && flipbookAvailable(sim)) {
+        const book = renderFlipbook(sim);
+        const first = panel.querySelector('.predict-card, .control-row');
+        panel.insertBefore(book, first || null);
+        flipbookRestore(sim);
+    }
 
     applyControlVisibility(sim);
     if (sim.predict) resetPredictCard(sim);
@@ -1078,7 +1093,10 @@ function renderSimChart(sim) {
         // guessed from the sim's economics.
         // Mima speaks these names, so in Hindi mode she gets the Hindi ones.
         _mimaGhostedNames = ghosts.map(g => translateChartText(sim, String(g.name || '').replace(/ \(before\)$/, '')));
-        if (typeof Plotly !== 'undefined') {
+        // A lab with a live graph draws its own SVG (with its own "before"
+        // bars) instead of the Plotly chart; Classic chart brings Plotly back.
+        const drewLive = typeof renderLiveGraph === 'function' && renderLiveGraph(sim, overlay, null, result, isTransition ? prevSimResult : null);
+        if (!drewLive && typeof Plotly !== 'undefined') {
             const shown = localizeChart(sim, ghosts.concat(result.traces || []), layout);
             fitPlotlyLayout(shown.layout, shown.traces, overlay);
             Plotly.react(overlay, shown.traces, shown.layout, { displayModeBar: false, responsive: true }).catch(() => {});
@@ -1090,9 +1108,11 @@ function renderSimChart(sim) {
 
     // Pure-CSS fade so a chart update still feels alive without relying
     // on Plotly's own (fragile, async) transition engine.
-    overlay.classList.remove('chart-fresh');
-    void overlay.offsetWidth; // force reflow to restart the animation
-    overlay.classList.add('chart-fresh');
+    if (!(typeof lgDragging !== 'undefined' && lgDragging)) {
+        overlay.classList.remove('chart-fresh');
+        void overlay.offsetWidth; // force reflow to restart the animation
+        overlay.classList.add('chart-fresh');
+    }
 
     // The effect half of the causal chain. `whatChangedHTML` names what the
     // student moved; this names what the MODEL did about it — the two
@@ -1136,6 +1156,7 @@ function renderSimChart(sim) {
     }
 
     refreshChallenge(sim, result.metrics);
+    if (typeof flipbookOnUpdate === 'function') flipbookOnUpdate(sim, result.metrics);
 
     // Hand the SAME structured data just rendered into the readings panel
     // to Mima — never a re-derived version. See js/mima-context.js's header.
@@ -1398,6 +1419,9 @@ function renderSim(sim) {
     renderPractice(sim);
     renderChallengeShell(sim);
     renderTLM(sim);
+    // Cutaway scene (js/cutaway.js) for a lab that has one; it also clears
+    // the last lab's scene, so call it for every lab.
+    if (typeof cutawayMount === 'function') cutawayMount(sim);
 
     if (sim.mode === 'graphlab' && typeof renderGraphLab === 'function') {
         // Graph Labs render their own SVG diagram and put their variable

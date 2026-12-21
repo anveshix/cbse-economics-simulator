@@ -2679,6 +2679,13 @@ require('./test-oracle.js')({ ok, SIMS });
 // Hand-drawn explainer sheets (explainers/, built with tools/tinycharts/make.js).
 require('./test-explainers.js')({ ok, SIMS });
 
+// Live (draggable) graphs for the Statistics labs, in a simulated page.
+require('./test-live-graph.js')({ ok });
+// Textbook pages (flipbook) and the Price Controls live graph.
+require('./test-flipbook.js')({ ok });
+// Cutaway scenes (the Correlation chai stall).
+require('./test-cutaway.js')({ ok });
+
 console.log(`\n${checks} assertions run, ${failures} failed, ${warnings} warnings.`);
 if (failures > 0) {
     console.error(`\n❌ tools/test-curriculum.js FAILED (${failures} failing assertions).`);
