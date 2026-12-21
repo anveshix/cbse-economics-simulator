@@ -91,3 +91,14 @@ about spending less than the full income.
 `metrics: {Qx, Qy, muxPerRupee, muyPerRupee, diff, bestQx, bestQy, TU}` — `challenge.check`
 reads `metrics.Qx`/`metrics.bestQx` directly, never re-deriving the equilibrium
 independently.
+
+## Unit 5 audit changes (XI)
+
+- **Single-good view** runs to Q = 24 and draws TU on a right axis: TU peaks (200) where
+  MU = 0 (Q = 20) and *falls* beyond it (MU < 0). `readings` states what the next unit does to TU.
+- **Two-good view** — `metrics.corner` is true when `bestGap > 0.1` (no interior point equalises
+  MUx/Px and MUy/Py). It is then reported as a *corner solution* (all income on the good with the
+  higher MU per rupee), never as "equi-marginal equilibrium". Tested in `tools/test-curriculum.js`
+  (10e): every non-corner grid state satisfies the equality within grid resolution.
+- **IC lab** (`micro-indifference-curve`): budget set shaded; MRS is also computed at 0.5·X* and 1.5·X*
+  on the *same* IC (`mrsLeft > mrs > mrsRight`) to show the second condition (diminishing MRS ⇒ convex IC).

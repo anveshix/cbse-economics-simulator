@@ -176,14 +176,15 @@ SIMS.push({
     class: 'XI', part: 'B', unit: 5, unitTitle: "Consumer's Equilibrium and Demand", topicLabel: 'Movements vs Shifts',
     syllabusIds: ['XI-B-U5-DEMAND'],
     mode: 'graphlab',
-    concept: '<p>This is the single most-tested distinction in the demand chapter, and the one students lose marks on.</p><p><b>Movement along the demand curve</b> happens when — and <i>only</i> when — the good\'s <b>own price</b> changes. You stay on the same curve DD and slide to a different point on it. Price falls ⇒ <b>Expansion (Extension) of Demand</b>. Price rises ⇒ <b>Contraction of Demand</b>.</p><p><b>Shift of the demand curve</b> happens when a <b>non-price determinant</b> changes — income, price of substitutes or complements, tastes, expectations, number of buyers. The whole curve moves to a new position D₁D₁. Rightward ⇒ <b>Increase in Demand</b>. Leftward ⇒ <b>Decrease in Demand</b>.</p><p>The exam wording matters: a price fall is <i>never</i> "an increase in demand". Drag both kinds of control here and watch the diagram say so. Use the <b>🎬 Textbook Scenarios</b> below to predict the outcome before it applies.</p><p>💡 This lab isolates <b>demand alone, one named cause at a time</b> — the sharpest tool for this one distinction. Once you\'ve got it, <b>"Supply &amp; Demand: Every Determinant"</b> lets you move several demand AND supply determinants together and watch the market <b>equilibrium</b> itself move.</p>',
+    concept: '<p>This is the single most-tested distinction in the demand chapter, and the one students lose marks on.</p><p><b>Movement along the demand curve</b> happens when — and <i>only</i> when — the good\'s <b>own price</b> changes. You stay on the same curve DD and slide to a different point on it. Price falls ⇒ <b>Expansion (Extension) of Demand</b>. Price rises ⇒ <b>Contraction of Demand</b>.</p><p><b>Shift of the demand curve</b> happens when a <b>non-price determinant</b> changes — income (for a <b>normal</b> good demand rises with income; for an <b>inferior</b> good it falls), price of substitutes or complements, tastes, expectations of future prices, number of buyers. The whole curve moves to a new position D₁D₁. Rightward ⇒ <b>Increase in Demand</b>. Leftward ⇒ <b>Decrease in Demand</b>.</p><p>The exam wording matters: a price fall is <i>never</i> "an increase in demand". Drag both kinds of control here and watch the diagram say so. Use the <b>🎬 Textbook Scenarios</b> below to predict the outcome before it applies.</p><p>💡 This lab isolates <b>demand alone, one named cause at a time</b> — the sharpest tool for this one distinction. Once you\'ve got it, <b>"Supply &amp; Demand: Every Determinant"</b> lets you move several demand AND supply determinants together and watch the market <b>equilibrium</b> itself move.</p>',
     formulas: [
         'Demand curve: P = a − b·Q  (a = intercept, b = slope)',
         'Own price ↓ ⇒ MOVEMENT down along DD ⇒ Expansion of Demand',
         'Own price ↑ ⇒ MOVEMENT up along DD ⇒ Contraction of Demand',
         'Non-price determinant ↑ ⇒ DD shifts RIGHT to D₁D₁ ⇒ Increase in Demand',
         'Non-price determinant ↓ ⇒ DD shifts LEFT to D₁D₁ ⇒ Decrease in Demand',
-        'Net shift = ΔIncome + ΔP(substitute) − ΔP(complement) + ΔTastes + ΔBuyers'
+        'Net shift = ΔIncome + ΔP(substitute) − ΔP(complement) + ΔTastes + ΔBuyers + ΔExpected future price',
+        'Income: normal good ⇒ income ↑ shifts DD right · inferior good ⇒ income ↑ shifts DD LEFT (enter it as a negative income effect)'
     ],
     graphLab: {
         // PREDICT gate: clicking a scenario preset first asks the student
@@ -197,11 +198,12 @@ SIMS.push({
         y: { label: 'Price (₹ per unit) →', min: 0, max: 100 },
         vars: [
             { id: 'price', label: 'Own Price of the Good', min: 5, max: 95, step: 1, value: 50, unit: '₹', group: 'price', hint: 'Changing this moves you ALONG the curve' },
-            { id: 'income', label: 'Consumer Income', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Normal good: income ↑ shifts DD right' },
+            { id: 'income', label: 'Consumer Income', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Normal good: income ↑ shifts DD right. Inferior good: income ↑ shifts it LEFT' },
             { id: 'pSub', label: 'Price of Substitute', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Substitute dearer ⇒ more demand for this good' },
             { id: 'pComp', label: 'Price of Complement', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Complement dearer ⇒ less demand for this good' },
             { id: 'tastes', label: 'Tastes & Preferences', min: -20, max: 20, step: 1, value: 0, signed: true },
-            { id: 'buyers', label: 'Number of Buyers', min: -20, max: 20, step: 1, value: 0, signed: true }
+            { id: 'buyers', label: 'Number of Buyers', min: -20, max: 20, step: 1, value: 0, signed: true },
+            { id: 'expect', label: 'Expected Future Price', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Buyers expect the price to RISE ⇒ they buy more NOW ⇒ DD shifts right' }
         ],
         scenarios: [
             { label: 'Price falls ₹50 → ₹30', note: 'Expansion of Demand', set: { price: 30 } },
@@ -209,7 +211,9 @@ SIMS.push({
             { label: 'Income rises (normal good)', note: 'Increase in Demand', set: { income: 15 } },
             { label: 'Substitute becomes cheaper', note: 'Decrease in Demand', set: { pSub: -15 } },
             { label: 'Complement becomes cheaper', note: 'Increase in Demand', set: { pComp: -15 } },
-            { label: 'Price ↓ AND income ↑', note: 'Both at once', set: { price: 32, income: 14 } }
+            { label: 'Price ↓ AND income ↑', note: 'Both at once', set: { price: 32, income: 14 } },
+            { label: 'Income rises (inferior good)', note: 'Decrease in Demand', set: { income: -15 } },
+            { label: 'Price expected to rise soon', note: 'Increase in Demand', set: { expect: 15 } }
         ],
         // Story Mode (js/story-mode.js). Every number is read from the
         // model's own output; every claim is restated as check(), which
@@ -273,7 +277,7 @@ SIMS.push({
         }],
         model(v) {
             const b = 0.8, a0 = 90;
-            const shift = v.income + v.pSub - v.pComp + v.tastes + v.buyers;
+            const shift = v.income + v.pSub - v.pComp + v.tastes + v.buyers + v.expect;
             const a1 = a0 + shift * b;   // measured so `shift` reads in QUANTITY units
             const qOf = (p, a) => (a - p) / b;
 
@@ -411,7 +415,9 @@ SIMS.push({
         'Own price ↑ ⇒ MOVEMENT up along SS ⇒ Expansion of Supply',
         'Own price ↓ ⇒ MOVEMENT down along SS ⇒ Contraction of Supply',
         'Cheaper inputs / better technology / subsidy ⇒ SS shifts RIGHT ⇒ Increase in Supply',
-        'Costlier inputs / higher tax ⇒ SS shifts LEFT ⇒ Decrease in Supply'
+        'Costlier inputs / higher tax ⇒ SS shifts LEFT ⇒ Decrease in Supply',
+        'Other goods the firm could make become more profitable ⇒ resources move away ⇒ SS shifts LEFT',
+        'Producers expect a higher price later ⇒ they hold back stock now ⇒ SS shifts LEFT'
     ],
     graphLab: {
         // See gl-demand-movement-shift's identical flag — same movement/
@@ -425,14 +431,18 @@ SIMS.push({
             { id: 'inputCost', label: 'Input / Factor Cost', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Costlier inputs shift SS left' },
             { id: 'tech', label: 'Technology (improvement)', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Better technology shifts SS right' },
             { id: 'tax', label: 'Tax (+) / Subsidy (−)', min: -20, max: 20, step: 1, value: 0, signed: true },
-            { id: 'firms', label: 'Number of Firms', min: -20, max: 20, step: 1, value: 0, signed: true }
+            { id: 'firms', label: 'Number of Firms', min: -20, max: 20, step: 1, value: 0, signed: true },
+            { id: 'otherGood', label: 'Price of Other Goods the Firm Could Make', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Other goods more profitable ⇒ resources move to them ⇒ SS shifts left' },
+            { id: 'expect', label: 'Expected Future Price', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Producers expect a higher price later ⇒ supply less now ⇒ SS shifts left' }
         ],
         scenarios: [
             { label: 'Price rises ₹50 → ₹70', note: 'Expansion of Supply', set: { price: 70 } },
             { label: 'Price falls ₹50 → ₹30', note: 'Contraction of Supply', set: { price: 30 } },
             { label: 'Better technology arrives', note: 'Increase in Supply', set: { tech: 15 } },
             { label: 'Government imposes a tax', note: 'Decrease in Supply', set: { tax: 15 } },
-            { label: 'Input prices rise sharply', note: 'Decrease in Supply', set: { inputCost: 16 } }
+            { label: 'Input prices rise sharply', note: 'Decrease in Supply', set: { inputCost: 16 } },
+            { label: 'Another crop becomes more profitable', note: 'Decrease in Supply', set: { otherGood: 15 } },
+            { label: 'Price expected to rise next month', note: 'Decrease in Supply', set: { expect: 15 } }
         ],
         stories: [{
             id: 'tomato-farm',
@@ -493,7 +503,7 @@ SIMS.push({
         }],
         model(v) {
             const d = 0.8, c0 = 10;
-            const shift = -v.inputCost + v.tech - v.tax + v.firms;
+            const shift = -v.inputCost + v.tech - v.tax + v.firms - v.otherGood - v.expect;
             const c1 = c0 - shift * d;
             const qOf = (p, c) => (p - c) / d;
 
@@ -585,7 +595,7 @@ SIMS.push({
     module: 'micro',
     title: 'Market Equilibrium: Drag DD & SS',
     desc: 'Drag either curve and read off the new equilibrium, plus excess demand / excess supply at any price you set.',
-    class: 'XI', part: 'B', unit: 7, unitTitle: 'Forms of Market and Price Determination', topicLabel: 'Equilibrium & Shifts',
+    class: 'XI', part: 'B', unit: 7, unitTitle: 'Perfect Competition — Price Determination and Simple Applications', topicLabel: 'Equilibrium & Shifts',
     syllabusIds: ['XI-B-U7-MARKET-EQ', 'XI-B-U7-APPLICATIONS'],
     mode: 'graphlab',
     concept: '<p>Equilibrium is where DD cuts SS — one price at which quantity demanded equals quantity supplied. Set the market price <i>away</i> from it and the diagram shows the gap the textbook calls <b>excess demand</b> (shortage, price is pushed up) or <b>excess supply</b> (surplus, price is pushed down).</p><p>Then drag a curve. The four standard cases the exam asks for: <b>DD right</b> ⇒ P↑ Q↑ · <b>DD left</b> ⇒ P↓ Q↓ · <b>SS right</b> ⇒ P↓ Q↑ · <b>SS left</b> ⇒ P↑ Q↓. Shift both together and one of price or quantity becomes <i>indeterminate</i> — which is itself a standard exam answer.</p>',

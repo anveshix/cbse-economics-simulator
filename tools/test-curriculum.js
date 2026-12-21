@@ -1097,6 +1097,13 @@ function extractNodePos(html, label) {
             if (mode === 'simulator' && typeof sim.compute === 'function') {
                 const base = collectDefaults(sim);
                 (sim.controls || []).forEach(c => sampleValues(c).forEach(v => { try { results.push(sim.compute(Object.assign({}, base, { [c.id]: v }))); } catch (e) { /* NaN sweep covers crashes */ } }));
+                // Second pass: inside every option of every select (a "view"/"type" switch),
+                // sweep the other controls too — corner / edge text that only exists in a
+                // non-default view (e.g. a two-good corner solution) must be covered as well.
+                (sim.controls || []).filter(c => c.type === 'select').forEach(sel => sel.options.forEach(o => {
+                    const inView = Object.assign({}, base, { [sel.id]: o.value });
+                    (sim.controls || []).filter(c => c.id !== sel.id && c.type !== 'select').forEach(c => sampleValues(c).forEach(v => { try { results.push(sim.compute(Object.assign({}, inView, { [c.id]: v }))); } catch (e) { /* covered by NaN sweep */ } }));
+                }));
             } else if (mode === 'datalab' && sim.dataLab) {
                 results.push(sim.dataLab.calculate(dataLabValidate(sim, rowsHi(sim))));
             } else if (typeof sim.customRender === 'function') {
@@ -1519,6 +1526,220 @@ function extractNodePos(html, label) {
     const sorted = [45, 52, 48, 60, 55, 50, 58].sort((a, b) => a - b);
     approx(dsp.compute({ spread: 4 }).metrics.qd, (sorted[5] - sorted[1]) / 2, 1e-9, 'Dispersion: QD from the 2nd and 6th items of 7 (CBSE (N+1)/4 method)');
 
+    // 10b. Sampling vs census: SE = (σ/√n)·√((N−n)/(N−1)); margin = 1.96·SE; census → 0; cost linear in n.
+    const sc = findSim('stats-sampling-census');
+    const scM = sc.compute({ pop: 1000, spread: 15, pct: 10, unitCost: 60 }).metrics; // n = 100
+    approx(scM.margin, 1.96 * (15 / Math.sqrt(100)) * Math.sqrt(900 / 999), 1e-9, 'Sampling: margin of error = 1.96·(σ/√n)·√((N−n)/(N−1))');
+    approx(scM.cost, 100 * 60 / 1000, 1e-9, 'Sampling: survey cost = n × cost per household');
+    ok(sc.compute({ pop: 1000, spread: 15, pct: 100, unitCost: 60 }).metrics.margin === 0, 'Sampling: a census (100%) has zero sampling error');
+    const scA = sc.compute({ pop: 2000, spread: 15, pct: 10, unitCost: 60 }).metrics, scB = sc.compute({ pop: 2000, spread: 15, pct: 40, unitCost: 60 }).metrics;
+    ok(scB.margin < scA.margin && scB.cost > scA.cost, 'Sampling: a bigger sample lowers the error and raises the cost');
+    approx(scB.cost / scA.cost, 4, 1e-9, 'Sampling: 4× the sample costs exactly 4× as much (cost is linear in n)');
+    ok(scB.margin / scA.margin > 0.4 && scB.margin / scA.margin < 0.6, 'Sampling: 4× the sample roughly halves the margin (√n law, slightly less with the finite-population correction)');
+    ok([...Array(99)].some((_, i) => { const m = sc.compute({ pop: 2000, spread: 15, pct: i + 2, unitCost: 60 }).metrics; return m.margin > 0 && m.margin < 1 && i + 2 < 100; }), 'Sampling: the challenge (margin below ₹1 thousand with a sample under 100%) is reachable');
+
+    // 10c. Unit 3 audit: undefined correlation, relative skew, mode drawn, index contribution.
+    const corrSim = findSim('stats-correlation').dataLab;
+    const flat = corrSim.calculate([{ x: 5, y: 40 }, { x: 5, y: 55 }, { x: 5, y: 60 }, { x: 5, y: 70 }]);
+    ok(flat.metrics.rDefined === false && /not defined/.test(flat.interpretation), 'Correlation: constant x → r is "not defined", not a fake 0');
+    const lin = corrSim.calculate([{ x: 1, y: 2 }, { x: 2, y: 4 }, { x: 3, y: 6 }, { x: 4, y: 8 }]);
+    approx(lin.metrics.pearsonR, 1, 1e-12, 'Correlation: perfectly linear data → r = +1');
+    ok(/close to it/.test(lin.interpretation), 'Correlation: Spearman text says "close" only when r and ρ are close');
+    const odd = corrSim.calculate([{ x: 1, y: 10 }, { x: 2, y: 20 }, { x: 3, y: 30 }, { x: 4, y: 40 }, { x: 5, y: 50 }, { x: 6, y: 1 }]);
+    ok(Math.abs(odd.metrics.pearsonR - odd.metrics.spearmanR) >= 0.1 ? /differs noticeably/.test(odd.interpretation) : /close to it/.test(odd.interpretation), 'Correlation: interpretation matches whether Pearson and Spearman actually agree');
+    const ct = findSim('stats-central-tendency').dataLab;
+    const mk = k => [45, 52, 52, 60, 55, 50, 58, 52].map((v, i) => ({ label: 'S' + i, value: v * k }));
+    const ct1 = ct.calculate(mk(1)), ct1000 = ct.calculate(mk(1000));
+    ok(ct1.interpretation.split('.')[0] === ct1000.interpretation.split('.')[0], 'Central tendency: skew verdict does not depend on the unit/scale of the data');
+    ok(ct1.traces.some(t => t.name === 'Mode'), 'Central tendency: the mode is drawn on the chart');
+    ok(/Roughly symmetric/.test(ct1.interpretation), 'Central tendency: the default dataset (mean 53 vs median 52, range 15) is roughly symmetric, not "skewed"');
+    const skewRows = [10, 12, 12, 13, 14, 90].map((v, i) => ({ label: 'H' + i, value: v }));
+    ok(/Positively skewed/.test(ct.calculate(skewRows).interpretation) && /median is usually the better/.test(ct.calculate(skewRows).interpretation), 'Central tendency: skewed data gets the economic "use the median" reading');
+    const ix = findSim('stats-index-numbers').dataLab;
+    const ixm = ix.calculate([{ commodity: 'A', p0: 10, p1: 12 }, { commodity: 'B', p0: 90, p1: 99 }]);
+    approx(ixm.metrics.index, 111, 1e-9, 'Index: (ΣP₁/ΣP₀)×100');
+    approx(ixm.metrics.topContribution, 9, 1e-9, 'Index: biggest ΔP item contributes ΔP/ΣP₀×100 index points');
+    ok(/not defined/.test(ix.calculate([{ commodity: 'A', p0: 0, p1: 5 }, { commodity: 'B', p0: 0, p1: 7 }, { commodity: 'C', p0: 0, p1: 1 }]).interpretation), 'Index: ΣP₀ = 0 says "not defined" instead of silently showing 100');
+
+    // 10d. PPF: schedule opportunity cost (2X+1)/C and a tangent whose slope is −MRT.
+    const ppfSim = findSim('micro-ppf');
+    const pm = ppfSim.compute({ resources: 20, x: 10, pointType: 'on' });
+    approx(pm.metrics.nextCost, (2 * 10 + 1) / 20, 1e-9, 'PPF: next-whole-unit cost = ΔY for ΔX = 1 = (2X+1)/C');
+    const tg = pm.traces.find(t => /MRT/.test(t.name));
+    ok(tg && Math.abs((tg.y[1] - tg.y[0]) / (tg.x[1] - tg.x[0]) + pm.metrics.mrt) < 1e-9, 'PPF: the drawn tangent has slope −MRT (opportunity cost is a visible slope)');
+    ok(ppfSim.compute({ resources: 20, x: 10, pointType: 'inefficient' }).metrics.nextCost === null && !ppfSim.compute({ resources: 20, x: 10, pointType: 'inefficient' }).traces.some(t => /MRT/.test(t.name)), 'PPF: no tangent / schedule cost for an inside point (idle resources: cost is 0)');
+    ok(ppfSim.compute({ resources: 20, x: 20, pointType: 'on' }).metrics.nextCost === null, 'PPF: no "next unit" at the end of the frontier (X = C)');
+
+    // 10e. Unit 5 audit — MU analysis: TU peaks at MU = 0 then FALLS; corner solutions are named, not faked.
+    const ceSim = findSim('micro-consumer-equilibrium');
+    const mu20 = ceSim.compute({ view: 'single', q: 20, price: 5 }), mu24 = ceSim.compute({ view: 'single', q: 24, price: 5 });
+    approx(mu20.metrics.TU, 200, 1e-9, 'MU analysis: TU is at its maximum (200) where MU = 0 (Q = 20)');
+    ok(mu24.metrics.MU < 0 && mu24.metrics.TU < mu20.metrics.TU, 'MU analysis: beyond MU = 0, MU is negative and TU FALLS');
+    ok(/TU falls/.test(mu24.readings), 'MU analysis: the readings say "MU < 0: TU falls"');
+    const cnr = ceSim.compute({ view: 'twogood', income: 20, px: 5, py: 20, shareX: 50 });
+    ok(cnr.metrics.corner === true && /Corner solution/.test(cnr.readings) && cnr.traces.some(t => /corner/.test(t.name)), 'Equi-marginal: when MUx/Px > MUy/Py even at Qy = 0 it is reported as a corner solution, not an equality');
+    const eqm = ceSim.compute({ view: 'twogood', income: 60, px: 5, py: 5, shareX: 50 });
+    ok(eqm.metrics.corner === false && Math.abs(eqm.metrics.muxPerRupee - eqm.metrics.muyPerRupee) < 1e-9, 'Equi-marginal: equal prices → 50/50 split satisfies MUx/Px = MUy/Py exactly');
+    {   // Whenever it is NOT a corner, the reported bundle really satisfies the equality (within grid resolution).
+        let okAll = true;
+        for (const M of [20, 40, 60, 80, 100]) for (const px of [5, 8, 12, 20]) for (const py of [5, 8, 12, 20]) {
+            const m = ceSim.compute({ view: 'twogood', income: M, px, py, shareX: 50 }).metrics;
+            if (!m.corner && Math.abs((20 - m.bestQx) / px - (20 - m.bestQy) / py) > 0.1) okAll = false;
+        }
+        ok(okAll, 'Equi-marginal: every non-corner "equilibrium" satisfies MUx/Px = MUy/Py');
+    }
+
+    // 10f. Unit 5 — measuring elasticity: percentage method vs total-expenditure method (demand Q = 100 − P).
+    const emSim = findSim('micro-elasticity-methods');
+    const em1 = emSim.compute({ kind: 'linear', p0: 60, p1: 50 }).metrics;
+    approx(em1.pctQ, 25, 1e-9, 'Elasticity methods: 60→50 gives %ΔQ = +25 (40→50)');
+    approx(em1.pctP, -100 / 6, 1e-9, 'Elasticity methods: 60→50 gives %ΔP = −16.67');
+    approx(em1.Ed, -1.5, 1e-9, 'Elasticity methods: 60→50 gives Ed = −1.5');
+    ok(em1.TE0 === 2400 && em1.TE1 === 2500, 'Elasticity methods: TE rises 2400 → 2500 when price falls (elastic)');
+    ok(em1.verdictPct === 'elastic' && em1.agree === true, 'Elasticity methods: both methods say elastic for 60→50');
+    const em2 = emSim.compute({ kind: 'linear', p0: 50, p1: 40 }).metrics;
+    approx(Math.abs(em2.Ed), 1, 1e-9, 'Elasticity methods: 50→40 is unit elastic by the percentage method');
+    ok(em2.agree === false, 'Elasticity methods: 50→40 — the two methods disagree on a large change, and the sim says so');
+    const em3 = emSim.compute({ kind: 'linear', p0: 60, p1: 60 });
+    ok(em3.metrics.Ed === null && /not defined/i.test(em3.readings), 'Elasticity methods: no price change → Ed is "not defined", not 0');
+    const emIn = emSim.compute({ kind: 'inelastic', p0: 60, p1: 50 }).metrics, emEl = emSim.compute({ kind: 'elastic', p0: 60, p1: 50 }).metrics;
+    ok(emIn.Ed === 0 && emEl.Ed === null && emEl.EdInfinite === true, 'Elasticity methods: perfectly inelastic Ed = 0; perfectly elastic Ed = ∞ (reported as infinite, metric stays finite)');
+
+    // 10g. Unit 5 — IC analysis: second condition (diminishing MRS) is computed on the curve, not asserted.
+    const icSim = findSim('micro-indifference-curve');
+    {
+        let okMrs = true;
+        for (const a of [0.2, 0.5, 0.8]) for (const px of [2, 5, 20]) for (const py of [2, 5, 20]) {
+            const m = icSim.compute({ income: 150, px, py, pref: a }).metrics;
+            if (!(m.mrsLeft > m.mrs && m.mrs > m.mrsRight)) okMrs = false;
+            if (Math.abs(m.mrs - px / py) > 1e-9) okMrs = false;
+        }
+        ok(okMrs, 'IC analysis: MRS = Px/Py at E and MRS strictly falls along the same IC (convexity) for every preference/price state');
+    }
+
+    // 10h. Unit 5 — demand determinants: inferior goods and price expectations shift DD the right way.
+    {
+        const dm = findSim('gl-demand-movement-shift').graphLab;
+        const base = Object.assign({}, ...dm.vars.map(v => ({ [v.id]: v.value })));
+        const q0 = dm.model(base).metrics.q;
+        const inf = dm.model(Object.assign({}, base, { income: -15 })), exp = dm.model(Object.assign({}, base, { expect: 15 }));
+        ok(inf.verdict.kind === 'shift' && inf.metrics.q < q0, 'Demand determinants: income ↑ for an INFERIOR good (negative income effect) shifts DD left — a decrease in demand');
+        ok(exp.verdict.kind === 'shift' && exp.metrics.q > q0, 'Demand determinants: expecting a higher future price shifts DD right — an increase in demand now');
+        ok(dm.scenarios.length === 8 && dm.vars.some(v => v.id === 'expect'), 'Demand determinants: scenarios and control for expectations / inferior goods are present');
+    }
+
+    // 10i. Unit 6 — product and cost curves.
+    {
+        const pc = findSim('micro-producer-costs');
+        const pm = L => pc.compute({ view: 'product', labor: L }).metrics;
+        approx(pm(20).TP, 4000, 1e-9, 'Returns to a factor: TP is at its maximum (4000) where MP = 0 (L = 20)');
+        ok(pm(10).MP === 300 && pm(20).MP === 0 && pm(24).MP < 0, 'Returns to a factor: MP peaks at L = 10 (300), is 0 at L = 20 and negative beyond');
+        ok(pc.compute({ view: 'product', labor: 10 }).traces.some(t => /Total Product/.test(t.name) && t.yaxis === 'y2'), 'Returns to a factor: the TP curve is drawn (right axis)');
+        ok(/TP falls/.test(pc.compute({ view: 'product', labor: 24 }).readings), 'Returns to a factor: beyond L = 20 the reading says TP falls');
+        const ymax = pc.compute({ view: 'product', labor: 10 }).layout.yaxis.range[1];
+        ok(ymax > 300, 'Returns to a factor: the AP/MP axis is tall enough to show the MP peak of 300 (it used to be clipped at 260)');
+    }
+    {
+        const tcSim = findSim('micro-total-costs');
+        let okTc = true;
+        for (const F of [20, 100, 200]) for (let q = 1; q <= 20; q++) {
+            const m = tcSim.compute({ q, fc: F }).metrics, m1 = tcSim.compute({ q: q + 0, fc: F + 50 }).metrics;
+            if (Math.abs(m.TC - (m.TFC + m.TVC)) > 1e-9 || Math.abs(m.gap - F) > 1e-9) okTc = false;
+            if (Math.abs(m1.MC - m.MC) > 1e-9 || Math.abs(m1.TVC - m.TVC) > 1e-9) okTc = false;   // fixed cost never moves MC or TVC
+        }
+        ok(okTc, 'Total costs: TC = TFC + TVC, the TC–TVC gap equals TFC at every output, and raising TFC never changes MC or TVC');
+        const mcOf = q => tcSim.compute({ q, fc: 100 }).metrics.MC;
+        ok(mcOf(5) > mcOf(6) && mcOf(6) < mcOf(7), 'Total costs: MC is lowest at the inflexion Q = 6');
+        // MC = ΔTC/ΔQ: the discrete change in TC tracks the slope (derivative) used for the tangent.
+        const tcAt = q => tcSim.compute({ q, fc: 100 }).metrics.TC;
+        ok(Math.abs((tcAt(9) - tcAt(8)) - (mcOf(8.5) + 0.2 / 4)) < 1e-9, 'Total costs: ΔTC for one extra unit is close to the plotted MC slope');
+    }
+    {
+        const esSim = findSim('micro-elasticity-supply-methods');
+        const e = (kind, p0, p1) => esSim.compute({ kind, p0, p1 }).metrics;
+        approx(e('qaxis', 20, 30).Es, (20 / 60) / (10 / 20), 1e-9, 'Supply Es: line cutting the quantity axis, ₹20→₹30 gives 0.67');
+        ok(e('qaxis', 20, 30).verdictKey === 'inelastic' && e('paxis', 20, 30).verdictKey === 'elastic' && e('origin', 20, 30).verdictKey === 'unit', 'Supply Es: quantity-axis line inelastic, price-axis line elastic, origin line unit elastic');
+        let allUnit = true;
+        for (let a = 15; a <= 60; a += 5) for (let b = 15; b <= 60; b += 5) if (a !== b && Math.abs(e('origin', a, b).Es - 1) > 1e-9) allUnit = false;
+        ok(allUnit, 'Supply Es: a line through the origin gives Es = 1 for EVERY pair of prices');
+        let geo = true;
+        for (let a = 15; a <= 60; a += 5) for (let b = 15; b <= 60; b += 5) if (a !== b) { if (!(e('qaxis', a, b).Es < 1) || !(e('paxis', a, b).Es > 1)) geo = false; }
+        ok(geo, 'Supply Es: intercept rule holds for every price pair (quantity axis ⇒ Es < 1, price axis ⇒ Es > 1)');
+        ok(e('qaxis', 20, 20).Es === null && /Not defined/.test(esSim.compute({ kind: 'qaxis', p0: 20, p1: 20 }).readings), 'Supply Es: no price change → "Not defined", not 0');
+        ok(e('vertical', 20, 30).verdictKey === 'zero' && e('horizontal', 20, 30).EsInfinite === true && e('horizontal', 20, 30).Es === null, 'Supply Es: vertical Es = 0, horizontal Es = ∞ (metric stays finite)');
+    }
+
+    // 10j. Unit 6 — market supply (horizontal summation) and the supply determinants added to the Graph Lab.
+    {
+        const ms = findSim('micro-market-supply');
+        const rows = ms.dataLab.defaultRows;
+        const r = ms.dataLab.calculate(rows);
+        ok(r.metrics.market.every((m, i) => m === rows[i].qa + rows[i].qb + rows[i].qc), 'Market supply: market Qs is the sum of the firms\' quantities at the SAME price');
+        ok(r.metrics.lawOfSupply === true && r.metrics.marketAtMax === 28 && r.metrics.marketAtMin === 0, 'Market supply: sample data obeys the law of supply; 28 units at ₹12');
+        ok(JSON.stringify(r.metrics.kinkBands) === JSON.stringify([4, 6, 6, 8]), 'Market supply: kinks where Firm B (₹4–6) and Firm C (₹6–8) start supplying');
+        const bad = ms.dataLab.calculate(rows.map(x => x.price === 8 ? Object.assign({}, x, { qa: 1 }) : x));
+        ok(bad.metrics.lawOfSupply === false && /law of supply/.test(bad.interpretation), 'Market supply: a firm supplying LESS at a higher price is flagged as breaking the law of supply');
+        const noC = ms.dataLab.calculate(rows.map(x => Object.assign({}, x, { qc: 0 })));
+        ok(noC.metrics.market.every((m, i) => m <= r.metrics.market[i]), 'Market supply: removing a firm never raises supply at any price (curve shifts left)');
+        const sg = findSim('gl-supply-movement-shift').graphLab;
+        const base = Object.assign({}, ...sg.vars.map(v => ({ [v.id]: v.value })));
+        const q0 = sg.model(base).metrics.q;
+        ok(sg.model(Object.assign({}, base, { otherGood: 15 })).metrics.q < q0 && sg.model(Object.assign({}, base, { expect: 15 })).metrics.q < q0, 'Supply determinants: dearer other goods and an expected price rise both shift SS left (decrease in supply)');
+        ok(sg.scenarios.length === 7, 'Supply determinants: scenarios for other-goods price and expectations are present');
+    }
+
+    // 10k. Unit 6 — revenue: TR rises while MR > 0, peaks where MR = 0, falls after; MR below AR; price-taker AR = MR = P.
+    {
+        const rv = findSim('micro-revenue-curves');
+        const d = q => rv.compute({ market: 'down', q, price: 60 }).metrics;
+        let rel = true;
+        for (let q = 2; q <= 19; q++) {
+            const m = d(q), prev = d(q - 1);
+            if (!(m.MR < m.AR)) rel = false;
+            if (Math.abs(m.TR - q * m.AR) > 1e-9) rel = false;
+            if (m.MR >= 0 && !(m.TR > prev.TR)) rel = false;
+            if (m.MR < 0 && !(m.TR < prev.TR)) rel = false;
+        }
+        ok(rel, 'Revenue: AR = TR/Q, MR < AR at every output on a downward AR');
+        ok(d(10).TR === 500 && d(10).MR === 0 && d(9).TR < 500 && d(11).TR < 500, 'Revenue: TR is at its maximum (500) at Q = 10 where MR = 0, and lower on both sides');
+        ok(d(15).MR < 0 && d(15).TR < d(10).TR && /TR falls/.test(rv.compute({ market: 'down', q: 15, price: 60 }).readings), 'Revenue: MR < 0 ⇒ TR falls, and the reading says so');
+        const pt = rv.compute({ market: 'perfect', q: 7, price: 60 }).metrics;
+        ok(pt.AR === 60 && pt.MR === 60 && pt.TR === 420, 'Revenue: a price-taker has AR = MR = P and TR = P × Q');
+    }
+
+    // 10l. Unit 7 — price controls: binding vs non-binding, and only the short side trades.
+    {
+        const pcs = findSim('micro-price-controls');
+        const c = (kind, ctrl, demandShift = 0) => pcs.compute({ kind, ctrl, demandShift }).metrics;
+        ok(c('ceiling', 80).binding === false && c('ceiling', 80).gap === 0 && c('ceiling', 80).traded === 40, 'Price controls: a ceiling ABOVE equilibrium is not binding — no shortage, 40 units still trade');
+        ok(c('floor', 30).binding === false && c('floor', 30).gap === 0 && c('floor', 30).traded === 40, 'Price controls: a floor BELOW equilibrium is not binding — no surplus');
+        ok(c('ceiling', 40).binding && c('ceiling', 40).gap === 40 && c('ceiling', 40).traded === 20, 'Price controls: ceiling ₹40 ⇒ Qd 60, Qs 20, shortage 40, only Qs = 20 trades');
+        ok(c('floor', 80).binding && c('floor', 80).gap === 40 && c('floor', 80).traded === 20, 'Price controls: floor ₹80 ⇒ Qd 20, Qs 60, surplus 40, only Qd = 20 trades');
+        let shortSide = true;
+        for (let ctrl = 20; ctrl <= 100; ctrl += 5) for (const kind of ['auto', 'ceiling', 'floor']) {
+            const m = c(kind, ctrl), qd = Math.max(100 - ctrl, 0), qs = Math.max(ctrl - 20, 0);
+            if (m.binding && Math.abs(m.traded - Math.min(qd, qs)) > 1e-9) shortSide = false;
+            if (!m.binding && m.gap !== 0) shortSide = false;
+        }
+        ok(shortSide, 'Price controls: whenever a control binds, quantity traded = min(Qd, Qs); whenever it does not, the gap is zero');
+        ok(pcs.compute({ ctrl: 30, demandShift: 0 }).metrics.isCeiling === true && pcs.compute({ ctrl: 90, demandShift: 0 }).metrics.isCeiling === false, 'Price controls: with no type chosen the control price still decides ceiling vs floor (original behaviour)');
+    }
+
+    // 10m. Unit 7 — price-taking: one firm's output is ~1/N, its price effect shrinks as N grows; asking above P sells nothing.
+    {
+        const pt = findSim('micro-price-taker');
+        const m = (n, extra) => pt.compute(Object.assign({ view: 'market', n, dShift: 0, sShift: 0, ask: 0 }, extra || {})).metrics;
+        ok(Math.abs(m(100).P - 52) < 1e-9 && Math.abs(m(100).Q - 40) < 1e-9, 'Price-taker: market P = 52, Q = 40 (D: 100−1.2Q, S: 20+0.8Q)');
+        ok(Math.abs(m(100).firmQ - m(100).Q / 100) < 1e-12, 'Price-taker: one firm\'s output = Q*/N');
+        let shrink = true;
+        for (let n = 20; n <= 1000; n += 20) if (!(m(n).priceEffect < m(n - 10).priceEffect)) shrink = false;
+        ok(shrink, 'Price-taker: the price effect of one firm doubling output falls steadily as N rises');
+        ok(Math.abs(m(100).priceEffect - (1.2 * 0.8 / 2.0) * (m(100).Q / 100)) < 1e-12 && m(1000).priceEffectPct < 0.1 && m(10).priceEffectPct > 1, 'Price-taker: ΔP = b·d/(b+d) × Δ; negligible at N = 1000 and noticeable at N = 10');
+        const f = ask => pt.compute({ view: 'firm', n: 100, dShift: 0, sShift: 0, ask }).metrics;
+        ok(f(10).sold === 0 && f(10).revenue === 0 && f(0).sold > 0 && f(-10).sold === f(0).sold && f(-10).revenue < f(0).revenue, 'Price-taker: asking above the market price sells nothing; asking below sells the same for less revenue');
+        ok(m(100, { dShift: 10 }).P > 52 && m(100, { sShift: 10 }).P > 52 && m(100, { dShift: -10 }).P < 52, 'Price-taker: a rise in demand or a fall in supply raises the market price');
+    }
+
     // 11–12. No supply dead zones: every step of a supply-raising control moves the price.
     const sd = findSim('micro-supply-demand');
     let sdOk = true, prevP = Infinity;
@@ -1731,6 +1952,211 @@ function extractNodePos(html, label) {
     const r = sim.dataLab.calculate(rows);
     approx(r.metrics.GDP_VA, 250, 1e-9, 'National Income: Value Added Method = Σ(output − IC) = 250');
     approx(r.metrics.diff, 0, 1e-9, 'National Income: Value Added and Income methods match exactly (profit is a residual)');
+})();
+
+(function testUnit1Aggregates() {
+    const ag = findSim('macro-aggregates');
+    const base = { c: 600, inv: 200, g: 150, x: 100, m: 120, nfia: 20, dep: 80, nit: 70 };
+    const m = o => ag.compute(Object.assign({}, base, o)).metrics;
+    const b = m({});
+    approx(b.gdpMP, 930, 1e-9, 'Aggregates: GDP_MP = C + I + G + (X − M) = 930');
+    approx(b.gnpMP, 950, 1e-9, 'Aggregates: GNP_MP = GDP_MP + NFIA');
+    approx(b.ndpMP, 850, 1e-9, 'Aggregates: NDP_MP = GDP_MP − depreciation');
+    approx(b.nnpMP, 870, 1e-9, 'Aggregates: NNP_MP = GNP_MP − depreciation');
+    approx(b.gdpFC, 860, 1e-9, 'Aggregates: GDP_FC = GDP_MP − NIT');
+    approx(b.nnpFC, 800, 1e-9, 'Aggregates: National Income = NNP_FC = GDP_MP + NFIA − dep − NIT');
+    ok(m({ nfia: -40 }).gnpMP < m({ nfia: -40 }).gdpMP && m({ nfia: 40 }).gnpMP > m({ nfia: 40 }).gdpMP, 'Aggregates: GNP < GDP when NFIA < 0, GNP > GDP when NFIA > 0');
+    approx(m({ dep: 130 }).nnpFC, b.nnpFC - 50, 1e-9, 'Aggregates: +50 depreciation lowers every net aggregate by exactly 50');
+    approx(m({ dep: 130 }).gdpMP, b.gdpMP, 1e-9, 'Aggregates: depreciation does not change gross aggregates');
+    ok(m({ nit: -30 }).gdpFC > m({ nit: -30 }).gdpMP, 'Aggregates: net indirect taxes < 0 (subsidies exceed taxes) ⇒ factor cost above market price');
+    approx(m({ m: 160 }).gdpMP, b.gdpMP - 40, 1e-9, 'Aggregates: +40 imports lowers GDP by 40');
+    const rn = findSim('macro-real-nominal');
+    const rows = [{ year: 'B', nominal: 1000, real: 1000, pop: 100 }, { year: 'N', nominal: 1320, real: 1100, pop: 110 }];
+    const r = rn.dataLab.calculate(rows).metrics;
+    approx(r.deflator, 120, 1e-9, 'Real/Nominal: deflator = nominal ÷ real × 100 = 120');
+    approx(r.nominalGrowth, 32, 1e-9, 'Real/Nominal: nominal growth 32%');
+    approx(r.realGrowth, 10, 1e-9, 'Real/Nominal: real growth 10%');
+    approx(r.inflation, 20, 1e-9, 'Real/Nominal: inflation = % change in deflator = 20%');
+    approx(r.perCapita, 10, 1e-9, 'Real/Nominal: real GDP per person = 1100 ÷ 110 = 10');
+    approx((1 + r.realGrowth / 100) * (1 + r.inflation / 100) - 1, r.nominalGrowth / 100, 1e-9, 'Real/Nominal: (1 + real growth)(1 + inflation) = 1 + nominal growth');
+    const d0 = rn.dataLab.calculate([{ year: 'a', nominal: 100, real: 100, pop: 10 }, { year: 'b', nominal: 100, real: 100, pop: 10 }]).metrics;
+    ok(d0.deflator === 100 && d0.inflation === 0, 'Real/Nominal: base-year-style row gives deflator 100');
+})();
+
+(function testUnit2MoneyBanking() {
+    const ms = findSim('macro-money-supply');
+    const m = o => ms.compute(Object.assign({ issued: 2000, vault: 150, demand: 1500, interbank: 100 }, o)).metrics;
+    approx(m({}).currencyPublic, 1850, 1e-9, 'Money supply: currency with the public = issued − vault cash');
+    approx(m({}).ndd, 1400, 1e-9, 'Money supply: net demand deposits = demand − inter-bank');
+    approx(m({}).moneySupply, 3250, 1e-9, 'Money supply: M = currency with public + net demand deposits');
+    approx(m({ vault: 250, demand: 1600 }).moneySupply, m({}).moneySupply, 1e-9, 'Money supply: depositing cash (vault +100, deposits +100) leaves M unchanged');
+    approx(m({ interbank: 200 }).moneySupply, m({}).moneySupply - 100, 1e-9, 'Money supply: more inter-bank deposits lower net demand deposits');
+    const ri = findSim('macro-reserve-instruments');
+    const r = o => ri.compute(Object.assign({ crr: 4, slr: 18, omo: 0, margin: 25 }, o)).metrics;
+    approx(r({}).lendable, 7800, 1e-9, 'Reserve tools: baseline lendable funds = 10,000 × (1 − 0.22) = 7,800');
+    approx(r({ crr: 8 }).lendable, 7400, 1e-9, 'Reserve tools: CRR 4% → 8% lowers lendable funds by 400');
+    approx(r({ omo: -300 }).lendable, 7500, 1e-9, 'Reserve tools: OMO sale of 300 lowers lendable funds by 300');
+    approx(r({ omo: -300 }).omoEffect, -300 / 0.22, 1e-6, 'Reserve tools: potential money-supply change = OMO ÷ (CRR + SLR)');
+    approx(r({}).multiplier, 100 / 22, 1e-9, 'Reserve tools: credit multiplier = 1 ÷ (CRR + SLR)');
+    approx(r({ margin: 50 }).loanPer1000, 500, 1e-9, 'Reserve tools: loan = collateral × (1 − margin) = 500 at 50% margin');
+    ok(r({ slr: 22 }).lendable < r({}).lendable && r({ omo: 200 }).lendable > r({}).lendable, 'Reserve tools: higher SLR tightens, OMO purchase loosens');
+    const pr = findSim('macro-policy-rates');
+    const q = o => pr.compute(Object.assign({ repo: 6.5, gap: 0.65, premium: 0.25, spread: 2.5 }, o)).metrics;
+    approx(q({}).reverse, 5.85, 1e-9, 'Policy rates: reverse repo = repo − gap');
+    approx(q({}).bankRate, 6.75, 1e-9, 'Policy rates: bank rate = repo + premium');
+    approx(q({}).lending, 9, 1e-9, 'Policy rates: lending rate = repo + spread');
+    approx(q({ repo: 7.5 }).loanCost - q({}).loanCost, 10000, 1e-6, 'Policy rates: +1 point on repo adds ₹10,000 a year on a ₹10 lakh loan');
+    ok(q({}).reverse < 6.5 && q({ gap: 0.25 }).reverse < 6.5, 'Policy rates: reverse repo stays below repo');
+    const mc = findSim('macro-money-creation').compute({ rr: 20, deposit: 5000 }).metrics;
+    approx(mc.creditCreated, 20000, 1e-9, 'Money creation: credit created = D0/LRR − D0 = 20,000');
+})();
+
+(function testUnit3EquilibriumAndGaps() {
+    const eq = findSim('macro-equilibrium-si');
+    const e = o => eq.compute(Object.assign({ cbar: 60, mpc: 0.6, inv: 40, y: 350 }, o)).metrics;
+    approx(e({}).Ystar, 250, 1e-9, 'Equilibrium S=I: Y* = (C̄ + I) ÷ (1 − MPC) = 250');
+    approx(e({ y: 250 }).invChange, 0, 1e-9, 'Equilibrium S=I: at Y* there is no unplanned inventory change');
+    approx(e({}).saving, 80, 1e-9, 'Equilibrium S=I: S(350) = −60 + 0.4×350 = 80');
+    approx(e({}).invChange, e({}).saving - e({}).inv, 1e-9, 'Equilibrium S=I: unplanned inventory change = S − I');
+    approx(e({}).invChange, 350 - e({}).adAtY, 1e-9, 'Equilibrium S=I: unplanned inventory change = Y − AD');
+    ok(e({ y: 150 }).invChange < 0 && e({ y: 450 }).invChange > 0, 'Equilibrium S=I: stocks fall below Y*, rise above Y*');
+    approx(e({ inv: 60 }).Ystar - e({}).Ystar, 20 / 0.4, 1e-9, 'Equilibrium S=I: ΔI = 20 raises Y* by the multiplier 2.5 × 20');
+    let agree = true;
+    for (const mpc of [0.5, 0.6, 0.75, 0.9]) for (const inv of [20, 60, 120]) {
+        const m = e({ mpc, inv, y: 0 }); const y = m.Ystar;
+        const at = e({ mpc, inv, y }); if (Math.abs(at.saving - inv) > 1e-9 || Math.abs(at.adAtY - y) > 1e-9) agree = false;
+    }
+    ok(agree, 'Equilibrium S=I: at Y*, S = I and AD = Y for every MPC and I tried');
+    const gc = findSim('macro-gap-correction');
+    const g = o => gc.compute(Object.assign({ situation: 'deficient', size: 30, dg: 0, dt: 0, dm: 0 }, o)).metrics;
+    approx(g({}).gapBefore, -30, 1e-9, 'Gap correction: deficient demand of 30 is a gap of −30');
+    approx(g({ dg: 30 }).gapAfter, 0, 1e-9, 'Gap correction: ΔG = gap closes it');
+    approx(g({ dt: -50 }).gapAfter, 0, 1e-9, 'Gap correction: tax cut of gap ÷ MPC = 50 closes it');
+    approx(g({}).needT, -50, 1e-9, 'Gap correction: reported tax change needed = gap ÷ MPC');
+    approx(g({ dm: 30 }).gapAfter, 0, 1e-9, 'Gap correction: monetary investment change = gap closes it');
+    approx(g({ dg: 15, dt: -25 }).gapAfter, 0, 1e-9, 'Gap correction: a mix (ΔG 15 + tax cut 25 → 15 + 15) closes it');
+    approx(g({ situation: 'excess' }).gapBefore, 30, 1e-9, 'Gap correction: excess demand of 30 is a gap of +30');
+    approx(g({ situation: 'excess', dg: -30 }).gapAfter, 0, 1e-9, 'Gap correction: cutting G by the gap closes excess demand');
+    approx(g({ dg: 30 }).Ystar, 200, 1e-9, 'Gap correction: once closed, equilibrium income equals Y_F = 200');
+    approx(g({ dg: 10 }).Ystar, (80 - 30 + 10) / 0.4, 1e-9, 'Gap correction: income after a partial fix = A ÷ (1 − MPC)');
+    ok(g({ situation: 'excess', size: 60, dm: 0 }).Ystar <= 200, 'Gap correction: output never exceeds Y_F under excess demand');
+})();
+
+(function testUnit4Budget() {
+    const bb = findSim('macro-budget-balance');
+    const b = o => bb.compute(Object.assign({ rec: 200, exp: 190, debt0: 500, rate: 7 }, o)).metrics;
+    approx(b({}).pd1, -10, 1e-9, 'Budget: primary deficit = non-interest expenditure − receipts');
+    approx(b({}).interest1, 35, 1e-9, 'Budget: interest = rate × debt');
+    approx(b({}).fd1, 25, 1e-9, 'Budget: fiscal deficit = primary deficit + interest');
+    let dd = 500; for (let t = 0; t < 10; t++) dd = dd + (-10) + 0.07 * dd; // D + primary deficit + r·D
+    approx(b({}).debt10, dd, 1e-6, 'Budget: debt path D(t+1) = D(t) + primary deficit + r·D(t) over ten years');
+    approx(b({ exp: 200 }).fd1, b({ exp: 200 }).interest1, 1e-9, 'Budget: with a zero primary deficit the fiscal deficit equals the interest bill');
+    ok(b({ exp: 200 }).debt10 > 500, 'Budget: zero primary deficit still lets debt rise');
+    approx(b({ rec: 225 }).fd1, 0, 1e-9, 'Budget: receipts = non-interest spending + interest give a balanced budget');
+    approx(b({ rec: 225 }).debt10, 500, 1e-6, 'Budget: a primary surplus equal to interest keeps debt constant');
+    ok(b({ rec: 300 }).debt10 < 500 && b({ rate: 10 }).fd1 > b({}).fd1, 'Budget: a big surplus lowers debt; a higher rate raises the fiscal deficit');
+    approx(b({ rate: 10 }).pd1, b({}).pd1, 1e-9, 'Budget: the interest rate does not change the primary deficit');
+})();
+
+(function testUnit5BoP() {
+    const bb = findSim('macro-bop-balance');
+    const b = o => bb.compute(Object.assign({ xg: 150, mg: 230, xs: 110, ms: 60, tr: 25, ka: 30, eo: 0 }, o)).metrics;
+    approx(b({}).bot, -80, 1e-9, 'BoP: trade balance = exports of goods − imports of goods');
+    approx(b({}).invis, 75, 1e-9, 'BoP: services and transfers = (services receipts − payments) + net transfers');
+    approx(b({}).ca, -5, 1e-9, 'BoP: current account = trade balance + services + transfers');
+    approx(b({}).bop, 25, 1e-9, 'BoP: overall balance = current + capital + errors');
+    ok(b({ ka: 0 }).bop < 0, 'BoP: a current account deficit with no capital inflow is a BoP deficit');
+    ok(b({ xs: 190 }).ca > 0 && b({ xs: 190 }).bot < 0, 'BoP: large services receipts can give a current account surplus beside a trade deficit');
+    approx(b({ eo: 7 }).bop - b({}).bop, 7, 1e-9, 'BoP: errors and omissions enter the overall balance one for one');
+    const fx = findSim('macro-exrate-regimes');
+    const r = o => fx.compute(Object.assign({ regime: 'fixed', shock: 10, peg: 65, band: 3 }, o)).metrics;
+    approx(r({ regime: 'flexible', shock: 0 }).rate, 65, 1e-9, 'Forex: base market-clearing rate is 65');
+    approx(r({ regime: 'flexible' }).rate, 70, 1e-9, 'Forex: a +10 shock to demand lifts the flexible rate to 70');
+    approx(r({ regime: 'flexible' }).reserves, 0, 1e-9, 'Forex: flexible rate needs no reserves (Qd = Qs)');
+    approx(r({}).rate, 65, 1e-9, 'Forex: fixed rate stays at the peg');
+    approx(r({}).reserves, -20, 1e-9, 'Forex: fixed rate with +10 shock sells 20 million dollars');
+    approx(r({ shock: -10 }).reserves, 20, 1e-9, 'Forex: fixed rate with −10 shock buys 20 million dollars');
+    approx(r({ regime: 'managed' }).rate, 68, 1e-9, 'Forex: managed floating holds the rate at the band edge');
+    approx(r({ regime: 'managed' }).reserves, -8, 1e-9, 'Forex: managed floating uses less reserves than fixed');
+    approx(r({ regime: 'managed', shock: 4 }).rate, r({ regime: 'flexible', shock: 4 }).rate, 1e-9, 'Forex: inside the band the managed rate floats freely');
+    approx(r({ regime: 'managed', shock: 4 }).reserves, 0, 1e-9, 'Forex: no intervention inside the band');
+})();
+
+(function testUnit6Gst() {
+    const g = findSim('ied-gst-cascade');
+    const m = o => g.compute(Object.assign({ rate: 18, v1: 100, v2: 20, v3: 30 }, o)).metrics;
+    approx(m({}).taxGst, 27, 1e-9, 'GST: total tax = rate × sum of value added');
+    approx(m({}).priceGst, 177, 1e-9, 'GST: consumer price = pre-tax value + GST');
+    approx(m({}).taxOld, 18 + 0.18 * 138 + 0.18 * (138 * 1.18 + 30), 1e-9, 'GST lab: no-credit tax compounds on tax-inclusive cost');
+    ok(m({}).taxOld > m({}).taxGst, 'GST lab: cascading collects more tax than GST for the same margins');
+    approx(m({ rate: 0 }).taxOld, 0, 1e-9, 'GST lab: zero rate means zero tax in both systems');
+    ok(m({ rate: 28 }).taxOld - m({ rate: 28 }).taxGst > m({ rate: 12 }).taxOld - m({ rate: 12 }).taxGst, 'GST lab: the cascading gap widens with the rate');
+    approx(m({}).priceOld - m({}).taxOld, 150, 1e-9, 'GST lab: price without credit = pre-tax value + all tax');
+    approx(m({ v2: 0, v3: 0 }).taxGst, 18, 1e-9, 'GST: with all value added at the first stage GST collects rate × that value');
+    ok(m({ v2: 0, v3: 0 }).taxOld > 18, 'GST lab: without credit even a pure resale stage is taxed on the tax already paid');
+})();
+
+(function testUnit7Challenges() {
+    const w = findSim('ied-wpr-labour');
+    const m = o => w.compute(Object.assign({ emp: 400, unemp: 25, inf: 80 }, o)).metrics;
+    approx(m({}).wpr, 40, 1e-9, 'Employment: WPR = workers ÷ population × 100');
+    approx(m({}).lfpr, 42.5, 1e-9, 'Employment: labour force participation = (workers + unemployed) ÷ population');
+    approx(m({}).ur, 25 / 425 * 100, 1e-9, 'Employment: unemployment rate divides by the labour force');
+    approx(m({}).informalW, 320, 1e-9, 'Employment: informal workers = share × workers');
+    approx(m({ unemp: 0 }).wpr, 40, 1e-9, 'Employment: fewer job-seekers does not change WPR');
+    ok(m({ unemp: 0 }).lfpr < m({}).lfpr && m({ unemp: 0 }).ur === 0, 'Employment: job-seekers leaving lowers LFPR and the unemployment rate');
+    const c = findSim('ied-rural-credit-debt');
+    const k = o => c.compute(Object.assign({ loan: 50, mrate: 36, frate: 7, pay: 12 }, o)).metrics;
+    approx(k({}).interestM, 18, 1e-9, 'Rural credit: first-year interest = rate × loan');
+    ok(k({}).debtM > 50, 'Rural credit: repayment below interest makes debt grow (debt trap)');
+    approx(k({}).debtF, 0, 1e-9, 'Rural credit: the cheaper loan is cleared within ten years');
+    approx(k({ pay: 18 }).debtM, 50, 1e-9, 'Rural credit: repayment equal to interest keeps debt constant');
+    ok(k({ mrate: 24 }).debtM <= 50 + 1e-9, 'Rural credit: a lower rate stops the growth when repayment covers interest');
+    const r = findSim('ied-resource-sustainability');
+    const q = o => r.compute(Object.assign({ r: 20, h: 4 }, o)).metrics;
+    approx(q({}).msy, 5, 1e-9, 'Resource: maximum sustainable harvest = r × K ÷ 4');
+    approx(q({ r: 30 }).msy, 7.5, 1e-9, 'Resource: faster regrowth raises the sustainable limit');
+    approx(q({}).stock40, 50 * (1 + Math.sqrt(1 - 4 / 5)), 0.5, 'Resource: below the limit the stock settles at K/2 × (1 + √(1 − H/MSY))');
+    ok(q({ h: 6 }).stock40 < 50, 'Resource: a harvest above the limit pushes the stock below K/2, the point of no recovery');
+    approx(q({ h: 10 }).stock40, 0, 1e-9, 'Resource: a heavy harvest exhausts the stock within 40 years');
+    approx(q({ h: 0 }).stock40, 100, 1e-9, 'Resource: no harvest leaves the stock at capacity');
+})();
+
+(function testUnit8Neighbours() {
+    const g = findSim('ied-growth-per-capita');
+    const gm = o => g.compute(Object.assign({ g: 7, n: 1 }, o)).metrics;
+    approx(gm({}).pcg, (1.07 / 1.01 - 1) * 100, 1e-9, 'Neighbours: income per person grows (1+g)/(1+n) − 1');
+    approx(gm({}).dblGdp, Math.log(2) / Math.log(1.07), 1e-9, 'Neighbours: GDP doubling time = ln2 / ln(1+g)');
+    approx(gm({ g: 3, n: 3 }).pcg, 0, 1e-9, 'Neighbours: equal GDP and population growth leaves income per person unchanged');
+    approx(gm({ g: 3, n: 3 }).dblPc, 0, 1e-9, 'Neighbours: no per-person growth means no doubling (0 = never)');
+    ok(gm({ n: 2 }).pcg < gm({ n: 0.2 }).pcg, 'Neighbours: faster population growth lowers per-person growth at equal GDP growth');
+    approx(gm({}).pc30, 100 * Math.pow(1.07 / 1.01, 30), 1e-6, 'Neighbours: per-person index after 30 years compounds');
+    const h = findSim('ied-hdi-calculator');
+    const hm = o => h.compute(Object.assign({ le: 67.7, mys: 6.6, eys: 12.6, gni: 6951 }, o)).metrics;
+    ok(Math.abs(hm({}).hdi - 0.644) < 0.01, 'HDI: India-like inputs give about 0.64');
+    approx(hm({ le: 85, mys: 15, eys: 18, gni: 75000 }).hdi, 1, 1e-9, 'HDI: maximum inputs give exactly 1');
+    approx(hm({}).hdi, Math.cbrt(hm({}).lei * hm({}).ei * hm({}).ii), 1e-12, 'HDI is the geometric mean of the three indices');
+    approx(hm({ gni: 14000 }).ii - hm({ gni: 7000 }).ii, Math.log(2) / Math.log(750), 1e-9, 'HDI: doubling income always adds ln2/ln750 to the income index');
+    ok(hm({ mys: 3 }).hdi < hm({}).hdi && hm({ le: 75 }).hdi > hm({}).hdi, 'HDI rises with schooling and life expectancy');
+    ok(h.enrichment === true && h.enrichmentNote.length > 20, 'HDI formula lab is flagged enrichment with a note');
+    const sec = findSim('ied-sectoral-structure');
+    const sm = o => sec.compute(Object.assign({ ag: 17, ig: 28, ae: 44, ie: 25 }, o)).metrics;
+    approx(sm({}).pAg, 17 / 44, 1e-12, 'Sectors: output per worker = GDP share ÷ employment share');
+    approx(0.44 * sm({}).pAg + 0.25 * sm({}).pInd + 0.31 * sm({}).pServ, 1, 1e-9, 'Sectors: employment-weighted average relative output per worker is 1');
+    approx(sm({ ag: 20, ae: 20 }).pAg, 1, 1e-12, 'Sectors: equal GDP and employment shares mean average productivity');
+    ok(sm({ ae: 22 }).pAg > sm({}).pAg * 1.9, 'Sectors: fewer farm workers raise farm output per worker');
+})();
+
+(function testStatsIntroUnit1() {
+    const w = findSim('stats-intro-simplify');
+    const m = o => w.compute(Object.assign({ mA: 500, sA: 10, mB: 500, sB: 100 }, o)).metrics;
+    approx(m({}).meanA, 500, 1e-9, 'Stats intro: the ten values average exactly the chosen mean (A)');
+    approx(m({ mB: 650, sB: 70 }).meanB, 650, 1e-9, 'Stats intro: the ten values average exactly the chosen mean (B)');
+    ok(m({}).lowB < m({}).lowA && m({}).highB > m({}).highA, 'Stats intro: equal averages with larger spread give lower low and higher high');
+    approx(m({ sA: 0 }).lowA, 500, 1e-9, 'Stats intro: zero spread makes every value equal the average');
+    ok(w.enrichment === true && w.enrichmentNote.length > 20, 'Stats intro: spread preview is flagged enrichment');
+    const c = findSim('stats-intro-economics-cards');
+    ok(c.explorer.cards.length >= 15 && c.explorer.cards.every(k => k.correctIndex === 0 && k.options.length === 3), 'Stats intro: cards each have three options');
 })();
 
 (function testPropensity() {

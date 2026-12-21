@@ -49,15 +49,19 @@ const appMachine = createMachine({
         // from a sim leaves that sim; leaving it closes the run.
         const life = { target: 'life' };
         return {
-            home: { on: { OPEN_SIM: open, OPEN_LIFE: life, GO_HOME: 'home', GO_PROFILE: 'profile' }, enter: () => paintScreen('home') },
-            profile: { on: { OPEN_SIM: open, OPEN_LIFE: life, GO_HOME: 'home', GO_PROFILE: 'profile' }, enter: () => paintScreen('profile') },
+            home: { on: { OPEN_SIM: open, OPEN_LIFE: life, GO_HOME: 'home', GO_PROFILE: 'profile', GO_BOOK: 'book' }, enter: () => paintScreen('home') },
+            profile: { on: { OPEN_SIM: open, OPEN_LIFE: life, GO_HOME: 'home', GO_PROFILE: 'profile', GO_BOOK: 'book' }, enter: () => paintScreen('profile') },
+            book: {
+                on: { OPEN_SIM: open, OPEN_LIFE: life, GO_HOME: 'home', GO_PROFILE: 'profile', GO_BOOK: 'book' },
+                enter: () => { paintScreen('book'); if (typeof bookRender === 'function') bookRender(); }
+            },
             life: {
-                on: { OPEN_SIM: open, OPEN_LIFE: life, GO_HOME: 'home', GO_PROFILE: 'profile' },
+                on: { OPEN_SIM: open, OPEN_LIFE: life, GO_HOME: 'home', GO_PROFILE: 'profile', GO_BOOK: 'book' },
                 enter: () => paintScreen('life'),
                 exit: () => { if (typeof lifeClose === 'function') lifeClose(); }
             },
             sim: {
-                on: { OPEN_SIM: open, OPEN_LIFE: life, GO_HOME: 'home', GO_PROFILE: 'profile' },
+                on: { OPEN_SIM: open, OPEN_LIFE: life, GO_HOME: 'home', GO_PROFILE: 'profile', GO_BOOK: 'book' },
                 enter: () => paintScreen('sim'),
                 exit: ctx => {
                     const left = ctx.simId;
@@ -74,6 +78,7 @@ const appMachine = createMachine({
 function showScreen(screenId) {
     if (screenId === 'home') appMachine.send('GO_HOME');
     else if (screenId === 'profile') appMachine.send('GO_PROFILE');
+    else if (screenId === 'book') appMachine.send('GO_BOOK');
     else paintScreen(screenId); // 'sim' is entered only through openSim()
 }
 

@@ -23,7 +23,7 @@ if (typeof SIMS !== 'undefined') {
                     { value: 'single', label: 'Single Good (MU = Price)' },
                     { value: 'twogood', label: 'Two Goods (Equi-Marginal)' }
                 ], value: 'single' },
-                { id: 'q', label: 'Units Consumed (Q)', min: 0, max: 20, step: 1, value: 5, unit: '', showWhen: { id: 'view', equals: 'single' } },
+                { id: 'q', label: 'Units Consumed (Q)', min: 0, max: 24, step: 1, value: 5, unit: '', showWhen: { id: 'view', equals: 'single' } },
                 { id: 'price', label: 'Price per Unit (₹)', min: 2, max: 20, step: 1, value: 5, unit: '', showWhen: { id: 'view', equals: 'single' } },
                 { id: 'income', label: 'Money Income (M, ₹)', min: 20, max: 100, step: 10, value: 60, unit: '', showWhen: { id: 'view', equals: 'twogood' } },
                 { id: 'px', label: 'Price of X (₹)', min: 5, max: 20, step: 1, value: 5, unit: '', showWhen: { id: 'view', equals: 'twogood' } },
@@ -57,9 +57,18 @@ if (typeof SIMS !== 'undefined') {
                     });
                     const bestQy = Math.max((M - Px * bestQx) / Py, 0);
                     const bestMuPerRupee = (a - b * bestQx) / Px;
+                    // If even the best split leaves MUx/Px ≠ MUy/Py, there is NO interior
+                    // equi-marginal point: the consumer spends everything on one good
+                    // (a corner solution). Say so instead of calling it an equality.
+                    const corner = bestGap > 0.1;
+                    const cornerGood = bestQx >= qxMax - 1e-9 ? 'X' : 'Y';
 
                     const TU = (a * Qx - (b * Qx * Qx) / 2) + (a * Qy - (b * Qy * Qy) / 2);
-                    const verdict = Math.abs(diff) < 0.4
+                    const verdict = corner
+                        ? (cornerGood === 'X'
+                            ? 'Corner solution: even when all income goes to X, MUx/Px stays above MUy/Py, so the equality MUx/Px = MUy/Py cannot be reached — the best bundle spends the whole income on X'
+                            : 'Corner solution: even when all income goes to Y, MUy/Py stays above MUx/Px, so the equality MUx/Px = MUy/Py cannot be reached — the best bundle spends the whole income on Y')
+                        : Math.abs(diff) < 0.4
                         ? '✔ At (or very near) equilibrium — MUx/Px ≈ MUy/Py'
                         : diff > 0 ? '→ MUx/Px is higher: shift budget from Y to X'
                             : '→ MUy/Py is higher: shift budget from X to Y';
@@ -68,16 +77,16 @@ if (typeof SIMS !== 'undefined') {
                         traces: [
                             { x: qxs, y: muxSeries, mode: 'lines', name: 'MUx / Px', line: { color: '#2563eb', width: 3 } },
                             { x: qxs, y: muySeries, mode: 'lines', name: 'MUy / Py', line: { color: '#f59e0b', width: 3 } },
-                            { x: [bestQx], y: [bestMuPerRupee], mode: 'markers', name: 'Equi-Marginal Equilibrium', marker: { color: '#10b981', size: 13, symbol: 'star' } },
+                            { x: [bestQx], y: [bestMuPerRupee], mode: 'markers', name: corner ? 'Best affordable bundle (corner solution)' : 'Equi-Marginal Equilibrium', marker: { color: '#10b981', size: 13, symbol: 'star' } },
                             { x: [Qx], y: [muxPerRupee], mode: 'markers', name: 'Your MUx/Px', marker: { color: '#2563eb', size: 10 } },
                             { x: [Qx], y: [muyPerRupee], mode: 'markers', name: 'Your MUy/Py', marker: { color: '#f59e0b', size: 10 } }
                         ],
                         layout: { xaxis: { title: 'Units of X purchased (Qx)', range: [0, qxMax] }, yaxis: { title: 'Marginal Utility per Rupee' } },
-                        metrics: { Qx, Qy, muxPerRupee, muyPerRupee, diff, bestQx, bestQy, TU },
+                        metrics: { Qx, Qy, muxPerRupee, muyPerRupee, diff, bestQx, bestQy, TU, corner },
                         readings: `<div class="reading-row"><span>Your bundle</span><b>Qx = ${fmt(Qx, 1)}, Qy = ${fmt(Qy, 1)}</b></div>
                                    <div class="reading-row"><span>MUx / Px</span><b>${fmt(muxPerRupee)}</b></div>
                                    <div class="reading-row"><span>MUy / Py</span><b>${fmt(muyPerRupee)}</b></div>
-                                   <div class="reading-row"><span>Equi-Marginal Bundle</span><b>Qx = ${fmt(bestQx, 1)}, Qy = ${fmt(bestQy, 1)}</b></div>
+                                   <div class="reading-row"><span>${corner ? 'Best bundle (corner)' : 'Equi-Marginal Bundle'}</span><b>Qx = ${fmt(bestQx, 1)}, Qy = ${fmt(bestQy, 1)}</b></div>
                                    <div class="reading-row"><span>Total Utility (your bundle)</span><b>${fmt(TU)}</b></div>
                                    <div class="reading-row insight-row">💡 ${verdict}. Both goods together always spend the full ₹${M} income (Px·Qx + Py·Qy = M) — the question is only how to SPLIT it. The consumer maximizes total satisfaction exactly where the two MU-per-Rupee curves cross, because moving even ₹1 away from that split takes a rupee from the good giving MORE utility per rupee and gives it to the one giving less.</div>`
                     };
@@ -88,8 +97,11 @@ if (typeof SIMS !== 'undefined') {
                 // goes on until MU = 0 — true only for a FREE good; MU = 0 is where
                 // TOTAL utility peaks, and the price slider changed nothing.
                 const Q = v.q, P = v.price;
-                const qs = range(21);
+                // Run to Q = 24 so the part AFTER MU = 0 is visible: MU turns negative
+                // and total utility FALLS (the TU–MU relation the syllabus names).
+                const qs = range(25);
                 const mus = qs.map(q => a - b * q);
+                const tus = qs.map(q => a * q - (b * q * q) / 2);
                 const MU = a - b * Q;
                 const TU = a * Q - (b * Q * Q) / 2;
                 const muPerRupee = MU / P;
@@ -103,19 +115,22 @@ if (typeof SIMS !== 'undefined') {
                 return {
                     traces: [
                         { x: qs, y: mus, mode: 'lines', name: 'Marginal Utility (in ₹)', line: { color: '#2563eb', width: 3 } },
-                        { x: [0, 20], y: [P, P], mode: 'lines', name: `Price = ₹${P}`, line: { color: '#dc2626', width: 2.5, dash: 'dash' } },
+                        { x: [0, 24], y: [P, P], mode: 'lines', name: `Price = ₹${P}`, line: { color: '#dc2626', width: 2.5, dash: 'dash' } },
                         { x: [Qstar], y: [P], mode: 'markers', name: 'Equilibrium (MU = Price)', marker: { color: '#16a34a', size: 13, symbol: 'star' } },
                         { x: [20], y: [0], mode: 'markers', name: 'MU = 0 (TU at its maximum — you would stop here only if the good were free)', marker: { color: '#94a3b8', size: 9 } },
                         { x: [Q], y: [MU], mode: 'markers', name: 'Current MU', marker: { color: '#ef4444', size: 10 } },
-                        { x: qs, y: qs.map(() => 0), mode: 'lines', name: 'Zero Utility', line: { color: '#9ca3af', dash: 'dot' }, showlegend: false }
+                        { x: qs, y: tus, mode: 'lines', name: 'Total Utility (right axis)', yaxis: 'y2', line: { color: '#7c3aed', width: 2.5, dash: 'dot' } },
+                        { x: [Q], y: [TU], mode: 'markers', name: 'Current TU', yaxis: 'y2', showlegend: false, marker: { color: '#7c3aed', size: 9, symbol: 'diamond' } },
+                        { x: [0, 24], y: [0, 0], mode: 'lines', name: 'Zero Utility', line: { color: '#9ca3af', dash: 'dot' }, showlegend: false }
                     ],
-                    layout: { xaxis: { title: 'Units Consumed (Q)' }, yaxis: { title: 'Marginal Utility (₹ worth)', range: [-5, 22] } },
+                    layout: { xaxis: { title: 'Units Consumed (Q)', range: [0, 24] }, yaxis: { title: 'Marginal Utility (₹ worth)', range: [-5, 22] }, yaxis2: { title: 'Total Utility (₹ worth)', overlaying: 'y', side: 'right', range: [0, 230] } },
                     metrics: { MU, muPerRupee, TU, Qstar },
                     readings: `<div class="reading-row"><span>Marginal Utility at Q</span><b>₹${fmt(MU)}</b></div>
                                <div class="reading-row"><span>Price</span><b>₹${fmt(P)}</b></div>
                                <div class="reading-row"><span>Equilibrium Q* (where MU = Price)</span><b>${fmt(Qstar, 0)} units</b></div>
                                <div class="reading-row"><span>MU per Rupee (MU/P)</span><b>${fmt(muPerRupee)}</b></div>
                                <div class="reading-row"><span>Total Utility</span><b>${fmt(TU)}</b></div>
+                               <div class="reading-row"><span>What the next unit does to TU</span><b>${MU > 0 ? 'MU > 0: TU rises (at a falling rate)' : MU === 0 ? 'MU = 0: TU is at its maximum' : 'MU < 0: TU falls'}</b></div>
                                <div class="reading-row insight-row">💡 ${verdict} Total utility keeps rising until MU = 0 (Q = 20), but that is only where a consumer would stop if the good were free.</div>`
                 };
             },
@@ -188,17 +203,21 @@ if (typeof SIMS !== 'undefined') {
                             { x: Ls, y: Ls.map(ap), mode: 'lines', name: 'Average Product (AP)', line: { color: '#2563eb', width: 3 } },
                             { x: Ls, y: Ls.map(mp), mode: 'lines', name: 'Marginal Product (MP)', line: { color: '#f59e0b', width: 3 } },
                             { x: Ls, y: Ls.map(() => 0), mode: 'lines', name: 'Zero', line: { color: '#9ca3af', dash: 'dot' } },
-                            { x: [lMaxMP, lMaxMP], y: [-60, 260], mode: 'lines', name: 'Phase I / II boundary (MP at its maximum)', line: { color: '#94a3b8', width: 1, dash: 'dash' } },
-                            { x: [lStar2, lStar2], y: [-60, 260], mode: 'lines', name: 'Phase II / III boundary (MP = 0, TP max)', line: { color: '#94a3b8', width: 1, dash: 'dash' } },
+                            { x: [lMaxMP, lMaxMP], y: [-100, 340], mode: 'lines', name: 'Phase I / II boundary (MP at its maximum)', line: { color: '#94a3b8', width: 1, dash: 'dash' } },
+                            { x: [lStar2, lStar2], y: [-100, 340], mode: 'lines', name: 'Phase II / III boundary (MP = 0, TP max)', line: { color: '#94a3b8', width: 1, dash: 'dash' } },
                             { x: [lStar1], y: [apAtStar1], mode: 'markers', name: 'MP = AP (AP at its maximum)', marker: { color: '#10b981', size: 12, symbol: 'star' } },
                             { x: [L], y: [AP], mode: 'markers', name: 'AP at L', marker: { color: '#2563eb', size: 9 } },
-                            { x: [L], y: [MP], mode: 'markers', name: 'MP at L', marker: { color: '#f59e0b', size: 9 } }
+                            { x: [L], y: [MP], mode: 'markers', name: 'MP at L', marker: { color: '#f59e0b', size: 9 } },
+                            // TP is the curve AP and MP are derived from, so it belongs on the chart.
+                            // It is on its own (right) axis: TP reaches 4000 while MP peaks at 300.
+                            { x: Ls, y: Ls.map(tp), mode: 'lines', name: 'Total Product (TP, right axis)', yaxis: 'y2', line: { color: '#7c3aed', width: 2.5, dash: 'dot' } },
+                            { x: [L], y: [TP], mode: 'markers', name: 'TP at L', yaxis: 'y2', marker: { color: '#7c3aed', size: 9, symbol: 'diamond' } }
                         ],
                         layout: {
-                            xaxis: { title: 'Labour Units (L)' }, yaxis: { title: 'Product (units)', range: [-60, 260] },
+                            xaxis: { title: 'Labour Units (L)' }, yaxis: { title: 'AP and MP (units)', range: [-100, 340] }, yaxis2: { title: 'Total Product (units)', overlaying: 'y', side: 'right', range: [-133, 4533] },
                             annotations: [
-                                { x: lMaxMP, y: 245, showarrow: false, text: 'Phase I | Phase II', font: { color: '#64748b', size: 11 } },
-                                { x: lStar2, y: 245, showarrow: false, text: 'Phase II | Phase III', font: { color: '#64748b', size: 11 } }
+                                { x: lMaxMP, y: 325, showarrow: false, text: 'Phase I | Phase II', font: { color: '#64748b', size: 11 } },
+                                { x: lStar2, y: 325, showarrow: false, text: 'Phase II | Phase III', font: { color: '#64748b', size: 11 } }
                             ]
                         },
                         formulas: ['TP = f(L), other factors fixed', 'AP = TP / L', 'MP = ΔTP / ΔL', 'Law of Variable Proportions: MP rises, then falls, then turns negative', 'MP crosses AP exactly at AP\'s maximum — never before, never after'],
@@ -206,6 +225,7 @@ if (typeof SIMS !== 'undefined') {
                         readings: `<div class="reading-row"><span>Total Product (TP)</span><b>${fmt(TP, 0)}</b></div>
                                    <div class="reading-row"><span>Average Product (AP)</span><b>${fmt(AP)}</b></div>
                                    <div class="reading-row"><span>Marginal Product (MP)</span><b>${fmt(MP)}</b></div>
+                                   <div class="reading-row"><span>What the next worker does to TP</span><b>${MP > 0 ? 'MP > 0: TP rises' : MP === 0 ? 'MP = 0: TP is at its maximum' : 'MP < 0: TP falls'}</b></div>
                                    <div class="reading-row"><span>Phase</span><b>${stage}</b></div>
                                    <div class="reading-row insight-row">💡 ${stageNote}</div>`
                     };
@@ -251,7 +271,7 @@ if (typeof SIMS !== 'undefined') {
         },
         {
             id: 'micro-price-controls',
-            metricLabels: { gap: 'Shortage / Surplus' },
+            metricLabels: { gap: 'Shortage / Surplus', traded: 'Quantity actually traded' },
             module: 'micro',
             title: 'Price Ceiling & Price Floor',
             desc: 'See how government price controls create shortages or surpluses.',
@@ -261,6 +281,11 @@ if (typeof SIMS !== 'undefined') {
             concept: '<p>A <b>price ceiling</b> set below the free-market equilibrium price causes a shortage (quantity demanded exceeds quantity supplied). A <b>price floor</b> set above equilibrium causes a surplus (quantity supplied exceeds quantity demanded).</p>',
             formulas: ['Demand: P = 100 − Q (+ market demand shift)', 'Supply: P = 20 + Q', 'Shortage/Surplus = |Qd − Qs| at the controlled price'],
             controls: [
+                { id: 'kind', label: 'Type of control', type: 'select', value: 'auto', options: [
+                    { value: 'auto', label: 'Let the price decide (below equilibrium = ceiling, above = floor)' },
+                    { value: 'ceiling', label: 'Price ceiling (a maximum price)' },
+                    { value: 'floor', label: 'Price floor (a minimum price)' }
+                ] },
                 { id: 'ctrl', label: 'Government Price Control (₹)', min: 20, max: 100, step: 5, value: 60, unit: '' },
                 { id: 'demandShift', label: 'Market Demand Conditions', min: -20, max: 20, step: 5, value: 0, unit: '' }
             ],
@@ -270,8 +295,15 @@ if (typeof SIMS !== 'undefined') {
                 const ctrl = v.ctrl;
                 const qd = Math.max(a - b * ctrl, 0);
                 const qs = Math.max((ctrl - c) / d, 0);
-                const isCeiling = ctrl < Pe;
-                const gap = isCeiling ? qd - qs : qs - qd;
+                // 'auto' keeps the original behaviour (the control's position decides its
+                // type). A chosen ceiling set ABOVE equilibrium, or a floor set BELOW it,
+                // is legal but NOT BINDING: the market price is already on the allowed side.
+                const kind = v.kind || 'auto';
+                const isCeiling = kind === 'ceiling' || (kind === 'auto' && ctrl < Pe);
+                const binding = isCeiling ? ctrl < Pe - 1e-9 : ctrl > Pe + 1e-9;
+                const gap = !binding ? 0 : isCeiling ? qd - qs : qs - qd;
+                // At a binding control only the SHORT side of the market trades.
+                const traded = binding ? Math.min(qd, qs) : Qe;
                 const qsAxis = range(101);
                 const gapLo = Math.min(qd, qs), gapHi = Math.max(qd, qs);
                 const gapLabel = isCeiling ? 'Shortage (Qd − Qs)' : 'Surplus (Qs − Qd)';
@@ -279,37 +311,44 @@ if (typeof SIMS !== 'undefined') {
                     traces: [
                         { x: qsAxis, y: qsAxis.map(q => a - b * q), mode: 'lines', name: 'Demand', line: { color: '#2563eb', width: 3 } },
                         { x: qsAxis, y: qsAxis.map(q => c + d * q), mode: 'lines', name: 'Supply', line: { color: '#f59e0b', width: 3 } },
-                        { x: [0, 100], y: [ctrl, ctrl], mode: 'lines', name: isCeiling ? 'Price Ceiling' : 'Price Floor', line: { color: '#ef4444', width: 2, dash: 'dash' } },
+                        { x: [0, 100], y: [ctrl, ctrl], mode: 'lines', name: (isCeiling ? 'Price Ceiling' : 'Price Floor') + (binding ? '' : ' (not binding)'), line: { color: '#ef4444', width: 2, dash: 'dash' } },
                         { x: [Qe, Qe], y: [0, Pe], mode: 'lines', name: 'Free-Market Q (dotted)', line: { color: '#9ca3af', width: 1, dash: 'dot' }, showlegend: false },
                         { x: [0, Qe], y: [Pe, Pe], mode: 'lines', name: 'Free-Market P (dotted)', line: { color: '#9ca3af', width: 1, dash: 'dot' }, showlegend: false },
                         { x: [Qe], y: [Pe], mode: 'markers', name: 'Free-Market Equilibrium', marker: { color: '#10b981', size: 9 } },
                         // The gap itself, drawn as a thick bracket segment ON the control-price
                         // line between Qs and Qd — the shortage/surplus is a length a student
                         // can SEE, not just a number inferred from two crossing lines.
-                        { x: [gapLo, gapHi], y: [ctrl, ctrl], mode: 'lines+markers', name: gapLabel,
-                            line: { color: '#7c3aed', width: 7 },
-                            marker: { color: '#7c3aed', size: 9, symbol: 'line-ns-open' } },
-                        { x: [qd], y: [ctrl], mode: 'markers', name: `Qd = ${fmt(qd, 0)}`, marker: { color: '#2563eb', size: 8 } },
-                        { x: [qs], y: [ctrl], mode: 'markers', name: `Qs = ${fmt(qs, 0)}`, marker: { color: '#f59e0b', size: 8 } }
+                        ...(binding ? [
+                            { x: [gapLo, gapHi], y: [ctrl, ctrl], mode: 'lines+markers', name: gapLabel,
+                                line: { color: '#7c3aed', width: 7 },
+                                marker: { color: '#7c3aed', size: 9, symbol: 'line-ns-open' } },
+                            { x: [qd], y: [ctrl], mode: 'markers', name: `Qd = ${fmt(qd, 0)}`, marker: { color: '#2563eb', size: 8 } },
+                            { x: [qs], y: [ctrl], mode: 'markers', name: `Qs = ${fmt(qs, 0)}`, marker: { color: '#f59e0b', size: 8 } },
+                            { x: [traded], y: [ctrl], mode: 'markers', name: 'Quantity actually traded (the short side)', marker: { color: '#10b981', size: 12, symbol: 'diamond' } }
+                        ] : [])
                     ],
                     layout: {
                         xaxis: { title: 'Quantity', range: [0, 100] }, yaxis: { title: 'Price (₹)', range: [0, 100] },
-                        annotations: gap > 0.5 ? [{
+                        annotations: binding && gap > 0.5 ? [{
                             x: (gapLo + gapHi) / 2, y: ctrl, yshift: 16, showarrow: false,
                             text: `${gapLabel.split(' (')[0]}: ${fmt(gap, 0)} units`,
                             font: { color: '#7c3aed', size: 13 }
                         }] : []
                     },
-                    metrics: { gap: Math.max(gap, 0), isCeiling },
+                    metrics: { gap: Math.max(gap, 0), isCeiling, binding, traded },
                     readings: `<div class="reading-row"><span>Free-Market Equilibrium</span><b>₹${fmt(Pe)} / ${fmt(Qe)} units</b></div>
                                <div class="reading-row"><span>Control Type</span><b>${isCeiling ? 'Price Ceiling' : 'Price Floor'}</b></div>
+                               <div class="reading-row"><span>Is the control binding?</span><b>${binding ? 'Yes — it changes the outcome' : 'No — it has no effect'}</b></div>
                                <div class="reading-row"><span>${isCeiling ? 'Shortage' : 'Surplus'}</span><b>${fmt(Math.max(gap, 0))} units</b></div>
-                               <div class="reading-row insight-row">💡 ${isCeiling ? 'Setting the price below equilibrium (e.g. rent control) benefits some buyers but leaves demand unmet — a classic shortage.' : 'Setting the price above equilibrium (e.g. minimum wage, MSP) protects sellers but leaves excess supply unsold — a classic surplus.'}</div>`
+                               <div class="reading-row"><span>Quantity actually traded</span><b>${fmt(traded)} units at ₹${fmt(binding ? ctrl : Pe)}</b></div>
+                               <div class="reading-row insight-row">💡 ${!binding ? (isCeiling ? 'A price ceiling set at or above the equilibrium price is not binding: the market already clears at a lower price, so the control changes nothing.' : 'A price floor set at or below the equilibrium price is not binding: the market already clears at a higher price, so the control changes nothing.') : isCeiling ? 'Setting the price below equilibrium (e.g. rent control) benefits some buyers but leaves demand unmet — a classic shortage.' : 'Setting the price above equilibrium (e.g. minimum wage, MSP) protects sellers but leaves excess supply unsold — a classic surplus.'}${binding ? ' Only the short side of the market can trade, so the quantity actually traded is the smaller of Qd and Qs.' : ''}</div>`
                 };
             },
             practice: [
                 { prompt: 'Set the control price above the free-market equilibrium. Is that a ceiling or a floor?', hint: 'A control price ABOVE equilibrium is a Price Floor (creates a surplus) — the sim relabels automatically.' },
-                { prompt: 'Set the control exactly at the free-market equilibrium price. What is the shortage/surplus?', hint: 'Zero — a control at equilibrium changes nothing, since the market already clears there.' }
+                { prompt: 'Set the control exactly at the free-market equilibrium price. What is the shortage/surplus?', hint: 'Zero — a control at equilibrium changes nothing, since the market already clears there.' },
+                { prompt: 'Choose "Price ceiling" and set the control ABOVE the equilibrium price. What happens?', hint: 'Nothing: the ceiling is not binding, the market clears at the equilibrium price, and the readings say "No — it has no effect".' },
+                { prompt: 'Choose "Price ceiling" below equilibrium. How many units are actually traded, and is that Qd or Qs?', hint: 'Only the short side trades — Qs here (the green diamond). The shortage is Qd − Qs, but those units are never bought.' }
             ],
             challenge: {
                 prompt: 'Create a shortage of at least 30 units using a price ceiling.',
@@ -387,12 +426,12 @@ if (typeof SIMS !== 'undefined') {
         // ── MACROECONOMICS (Class XII, Part A) ─────────────────────
         {
             id: 'macro-money-creation',
-            metricLabels: { totalMoney: 'Total Money Created' },
+            metricLabels: { totalMoney: 'Total Money Created', creditCreated: 'Credit Created (loans)' },
             module: 'macro',
             title: 'Credit / Money Creation',
             desc: 'See how banks multiply an initial deposit through successive lending.',
             class: 'XII', part: 'A', unit: 2, unitTitle: 'Money and Banking', topicLabel: 'Money Creation by the Commercial Banking System',
-            syllabusIds: ['XII-A-U2-CREATION', 'XII-A-U2-CREDIT-CONTROL', 'XII-A-U2-MONEY', 'XII-A-U2-SUPPLY', 'XII-A-U2-CENTRAL-BANK'],
+            syllabusIds: ['XII-A-U2-CREATION'],
             mode: 'simulator',
             // "Picture story": explainers/money-creation.html, built from
             // tools/tinycharts/sheets/money-creation.* (same Rs 5,000 and LRR 20%).
@@ -432,9 +471,10 @@ if (typeof SIMS !== 'undefined') {
                         yaxis: { title: 'New Deposit This Round (₹)' },
                         yaxis2: { title: 'Cumulative Total (₹)', overlaying: 'y', side: 'right', range: [0, totalMoney * 1.15] }
                     },
-                    metrics: { multiplier: 1 / r, totalMoney },
+                    metrics: { multiplier: 1 / r, totalMoney, creditCreated: totalMoney - D0 },
                     readings: `<div class="reading-row"><span>Money Multiplier (1/LRR)</span><b>${fmt(1 / r)}</b></div>
                                <div class="reading-row"><span>Total Money Created</span><b>₹${fmt(totalMoney, 0)}</b></div>
+                               <div class="reading-row"><span>Credit Created (loans) = total − initial deposit</span><b>₹${fmt(totalMoney - D0, 0)}</b></div>
                                <div class="reading-row insight-row">💡 A lower Legal Reserve Ratio means banks hold back less and lend out more of every deposit — so each rupee gets re-lent more times, and the money multiplier grows larger. The orange cumulative line climbs toward, but never quite reaches, the green Total Money Created line — an infinite number of ever-shrinking rounds sums to a FINITE total.</div>`
                 };
             },
@@ -452,7 +492,7 @@ if (typeof SIMS !== 'undefined') {
             title: 'Government Budget',
             desc: 'Compare government receipts and expenditure and see the resulting deficits.',
             class: 'XII', part: 'A', unit: 4, unitTitle: 'Government Budget and the Economy', topicLabel: 'Receipts, Expenditure & Deficits',
-            syllabusIds: ['XII-A-U4-RECEIPTS', 'XII-A-U4-EXPENDITURE', 'XII-A-U4-DEFICITS', 'XII-A-U4-BUDGET'],
+            syllabusIds: ['XII-A-U4-DEFICITS'],
             mode: 'simulator',
             concept: '<p>The government budget is the government\'s annual statement of expected receipts and expenditure, presented with several objectives in mind — reallocating resources (e.g. taxing polluting activity, subsidising merit goods), redistributing income (progressive taxes, welfare spending), maintaining economic stability, and managing public enterprises. It records planned receipts (revenue + capital) and expenditure (revenue + capital) for the year. When expenditure exceeds receipts, the shortfall shows up as a deficit. The NCERT chapter names three: <b>Revenue Deficit</b> (routine expenses exceeding routine receipts), <b>Fiscal Deficit</b> (total borrowing requirement), and <b>Primary Deficit</b> (fiscal deficit excluding interest on past borrowing — showing the deficit from this year\'s policy alone).</p>',
             formulas: ['Revenue Deficit = Revenue Expenditure − Revenue Receipts', 'Fiscal Deficit = Total Expenditure − Total Receipts (excl. borrowings)', 'Primary Deficit = Fiscal Deficit − Interest Payments'],
@@ -533,7 +573,7 @@ if (typeof SIMS !== 'undefined') {
             title: 'Balance of Payments & Exchange Rate',
             desc: 'Current Account (Exports/Imports) and Capital Account (flows) each drive the exchange rate separately.',
             class: 'XII', part: 'A', unit: 5, unitTitle: 'Balance of Payments', topicLabel: 'BOP Accounts & Exchange Rate Determination',
-            syllabusIds: ['XII-A-U5-BOP', 'XII-A-U5-DETERMINATION', 'XII-A-U5-EXRATE', 'XII-A-U5-EVALUATION'],
+            syllabusIds: ['XII-A-U5-BOP', 'XII-A-U5-DETERMINATION'],
             mode: 'simulator',
             concept: '<p>This lab models a <b>flexible (floating) exchange rate</b> system, where the rate (₹ per US$) is set purely by market forces. The Balance of Payments splits into two named accounts, each modeled here as its own factor: the <b>Current Account</b> (Imports raise demand for $; Exports raise supply of $) and the <b>Capital Account</b> (Capital Outflow — Indians investing abroad — raises demand for $; Capital Inflow — FDI/FII into India — raises supply of $). The NCERT chapter also names two alternatives to this floating system: a <b>fixed exchange rate</b>, officially pegged by the central bank rather than market-determined; and <b>managed floating</b> — India\'s actual regime — where the rate mostly floats but the RBI intervenes occasionally to smooth volatility.</p><p><b>Weighing the systems:</b> a flexible rate self-corrects BOP imbalances automatically and needs no reserves to defend, but its unpredictability can discourage trade and investment. A fixed rate gives businesses certainty, but requires the central bank to hold large reserves to defend it and removes an automatic adjustment mechanism. Managed floating tries to combine flexibility with occasional stability — at the cost of needing constant RBI judgement calls about when to intervene.</p>',
             formulas: ['Demand for $ ↑ ⇒ Rupee depreciates (₹/$ rises)', 'Current Account: Imports (demand) vs Exports (supply)', 'Capital Account: Capital Outflow (demand) vs Capital Inflow (supply)', 'Equilibrium: Demand for $ = Supply of $'],
@@ -777,8 +817,12 @@ if (typeof SIMS !== 'undefined') {
                 calculate(rows) {
                     const sumP0 = rows.reduce((s, r) => s + r.p0, 0);
                     const sumP1 = rows.reduce((s, r) => s + r.p1, 0);
+                    // ΣP₀ = 0 has no index. 100 ("no change") is shown only so the chart still
+                    // draws; the interpretation below says the index is not defined.
                     const index = sumP0 > 0 ? (sumP1 / sumP0) * 100 : 100;
                     const inflation = index - 100;
+                    // The item whose price rise adds most to ΣP₁ − ΣP₀ (largest ΔP).
+                    const top = rows.length ? rows.reduce((a, r) => ((r.p1 - r.p0) > (a.p1 - a.p0) ? r : a), rows[0]) : null;
                     const categories = [...rows.map(r => r.commodity), 'Price Index'];
                     return {
                         traces: [
@@ -808,9 +852,11 @@ if (typeof SIMS !== 'undefined') {
                             { label: 'Price Index (Base = 100)', value: fmt(index) },
                             { label: 'Inflation Rate', value: (inflation >= 0 ? '+' : '') + fmt(inflation) + '%' }
                         ],
-                        metrics: { index, inflation, sumP0, sumP1 },
-                        interpretation: inflation > 0
-                            ? `The basket costs ${fmt(inflation)}% more than in the base year — the same commodities that cost ₹${fmt(sumP0, 0)} now cost ₹${fmt(sumP1, 0)}. That rise in the index is exactly what "inflation" measures.`
+                        metrics: { index, inflation, sumP0, sumP1, topContribution: top ? (top.p1 - top.p0) / sumP0 * 100 : 0 },
+                        interpretation: sumP0 <= 0
+                            ? 'The base-year total is 0, so the index is not defined. Enter base-year prices above 0.'
+                            : inflation > 0
+                            ? `The basket costs ${fmt(inflation)}% more than in the base year — the same commodities that cost ₹${fmt(sumP0, 0)} now cost ₹${fmt(sumP1, 0)}. That rise in the index since the base year is the (cumulative) inflation — not a rate per year.${top && top.p1 > top.p0 ? ` ${top.commodity} adds the most to the rise (+${fmt((top.p1 - top.p0) / sumP0 * 100)} index points of ${fmt(inflation)}) — a higher-priced item moves this unweighted index more; that is a limitation of the Simple Aggregative Method.` : ''}`
                             : inflation < 0
                                 ? `The basket costs ${fmt(Math.abs(inflation))}% LESS than in the base year — a falling price index (deflation) for this basket.`
                                 : 'The index is exactly 100 — this basket costs the same as in the base year.'
@@ -962,6 +1008,69 @@ if (typeof SIMS !== 'undefined') {
             challenge: {
                 prompt: 'In the Formal vs Informal view, push the Formal Sector share above 45%.',
                 check(state, metrics) { return metrics && metrics.view === 'formality' && metrics.formal > 45; }
+            }
+        }
+        ,{
+            id: 'stats-sampling-census',
+            metricLabels: { n: 'Households surveyed', margin: 'Margin of error (±)', cost: 'Survey cost', savingPct: 'Cost saved vs census', censusCost: 'Census cost' },
+            module: 'stats',
+            title: 'Sampling vs Census: Accuracy against Cost',
+            desc: 'Choose how much of a population to survey and see the sampling error fall and the survey cost rise — until a census removes the error but costs the most.',
+            class: 'XI', part: 'A', unit: 2, unitTitle: 'Collection, Organisation and Presentation of Data', topicLabel: 'Collection of Data — Sampling vs Census',
+            syllabusIds: ['XI-A-U2-COLLECTION'],
+            mode: 'simulator',
+            enrichment: true,
+            enrichmentNote: 'The 2026–27 taxonomy names sampling vs census only as concepts. The standard-error / margin-of-error relationship drawn here is standard statistics that goes beyond the named topic; it is used as an illustration of why sampling is a trade-off between accuracy and cost. Teacher review needed.',
+            concept: '<p>A <b>census</b> (complete enumeration) studies <b>every</b> unit of the population; <b>sampling</b> studies only a <b>representative part</b> and infers the rest. This lab shows the trade-off with a <b>made-up population of households</b> (illustrative numbers, not real data): a bigger sample is more accurate but costs more, and only a census has zero sampling error.</p><p>The curve falls steeply at first and then flattens: going from a 2% to a 20% sample improves accuracy a lot, while going from 80% to 100% buys little accuracy for a large extra cost. That is why most economic surveys use samples between census years.</p><p>💡 Sampling error applies to a <b>random, representative</b> sample. A biased sample (for example, asking only the households nearest the road) is wrong however large it is — the formula here does not protect against that.</p>',
+            formulas: ['Standard error: SE = (σ / √n) × √[(N − n) / (N − 1)]', 'Margin of error (95%) ≈ 1.96 × SE', 'Survey cost = cost per household × n', 'Census: n = N, so the sampling error is 0 and the cost is the largest', 'Assumes a random sample; the 1.96 rule is approximate for very small n (below about 30)'],
+            controls: [
+                { id: 'pop', label: 'Population size (N households)', min: 500, max: 5000, step: 500, value: 2000, unit: '' },
+                { id: 'spread', label: 'Spread of household income (σ, ₹ thousand)', min: 5, max: 30, step: 1, value: 15, unit: '' },
+                { id: 'pct', label: 'Sample as % of population', min: 2, max: 100, step: 1, value: 10, unit: '%' },
+                { id: 'unitCost', label: 'Cost to survey one household (₹)', min: 20, max: 200, step: 10, value: 60, unit: '' }
+            ],
+            compute(v) {
+                const N = v.pop, sigma = v.spread, c = v.unitCost;
+                const sizeAt = p => Math.min(N, Math.max(2, Math.round(N * p / 100)));
+                const marginAt = n => (n >= N ? 0 : 1.96 * (sigma / Math.sqrt(n)) * Math.sqrt((N - n) / (N - 1)));
+                const costAt = n => (n * c) / 1000; // ₹ thousand
+                const n = sizeAt(v.pct);
+                const margin = marginAt(n), cost = costAt(n), censusCost = costAt(N);
+                const savingPct = ((censusCost - cost) / censusCost) * 100;
+                const ps = range(99).map(i => i + 2); // 2%..100%
+                const marginCurve = ps.map(p => marginAt(sizeAt(p)));
+                const costCurve = ps.map(p => costAt(sizeAt(p)));
+                const insight = n >= N
+                    ? 'This is a census: every household is counted, so there is no sampling error — but it is the most expensive and slowest option.'
+                    : `Sample: ${fmt(n, 0)} / ${fmt(N, 0)} households → average income estimate within ±₹${fmt(margin)} thousand (95%); costs ${fmt(savingPct, 0)}% less than a census.`;
+                return {
+                    traces: [
+                        { x: ps, y: marginCurve, mode: 'lines', name: 'Margin of error (left axis)', line: { color: '#dc2626', width: 3 } },
+                        { x: ps, y: costCurve, mode: 'lines', name: 'Survey cost (right axis)', yaxis: 'y2', line: { color: '#2563eb', width: 3, dash: 'dash' } },
+                        { x: [v.pct], y: [margin], mode: 'markers', name: 'Your sample', marker: { color: '#dc2626', size: 12, symbol: 'circle' } },
+                        { x: [v.pct], y: [cost], mode: 'markers', name: 'Your sample cost', yaxis: 'y2', marker: { color: '#2563eb', size: 12, symbol: 'diamond' }, showlegend: false }
+                    ],
+                    layout: {
+                        xaxis: { title: 'Sample as % of population (100% = census)', range: [0, 102] },
+                        yaxis: { title: 'Margin of error (± ₹ thousand)', rangemode: 'tozero' },
+                        yaxis2: { title: 'Survey cost (₹ thousand)', overlaying: 'y', side: 'right', rangemode: 'tozero' }
+                    },
+                    metrics: { n, margin, cost, savingPct, censusCost },
+                    readings: `<div class="reading-row"><span>Households surveyed</span><b>${fmt(n, 0)} / ${fmt(N, 0)}</b></div>
+                               <div class="reading-row"><span>Margin of error (±, 95%)</span><b>₹${fmt(margin)} thousand</b></div>
+                               <div class="reading-row"><span>Survey cost</span><b>₹${fmt(cost)} thousand</b></div>
+                               <div class="reading-row"><span>Census cost</span><b>₹${fmt(censusCost)} thousand</b></div>
+                               <div class="reading-row"><span>Cost saved vs census</span><b>${fmt(savingPct, 0)}%</b></div>
+                               <div class="reading-row insight-row">💡 ${insight}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Raise the sample from 10% to 40%. Does the margin of error fall by a lot, and does the cost rise by the same factor?', hint: 'The cost rises 4 times (it is linear in n) but the margin of error falls by only about half — accuracy improves more slowly than cost grows.' },
+                { prompt: 'Set the sample to 100%. What is the margin of error, and what does this tell you about a census?', hint: 'It is 0 — a census has no sampling error. But it carries the highest cost (and takes the longest).' }
+            ],
+            challenge: {
+                prompt: 'Find the smallest sample % whose margin of error is below ₹1 thousand (with the default settings) — and note how much cheaper than a census it is.',
+                check(state, metrics) { return metrics && metrics.margin > 0 && metrics.margin < 1 && state.pct < 100; }
             }
         }
     );

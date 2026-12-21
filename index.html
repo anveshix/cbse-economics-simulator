@@ -77,6 +77,7 @@
       <span id="nav-xp">0 XP</span>
     </div>
     <div class="level-chip" id="nav-level">Lv 1</div>
+    <button class="icon-btn" id="book-nav-btn" aria-label="Economics book (अर्थशास्त्र पुस्तक)" onclick="showScreen('book')" title="Economics Book (पुस्तक)">📖</button>
     <button class="icon-btn" id="profile-nav-btn" aria-label="My profile (मेरी प्रोफ़ाइल)" onclick="showScreen('profile')" title="My Profile" data-i18n-title="nav.profileTitle">👤</button>
   </div>
 </nav>
@@ -101,7 +102,7 @@
       <div class="hero-stats-strip" title="Living Worlds you play a role in · Simulations, Graph Labs, Data Labs &amp; Explorers · Class XI &amp; XII · 4 Parts · a quiz for every lab" data-i18n-title="hero.statsTitle">
         <span><b id="hero-life-count">10</b> <span data-i18n="hero.lives">Lives</span></span>
         <span class="hstat-dot">·</span>
-        <span><b id="hero-lab-count">45</b> <span data-i18n="hero.labs">Labs</span></span>
+        <span><b id="hero-lab-count">92</b> <span data-i18n="hero.labs">Labs</span></span>
         <span class="hstat-dot">·</span>
         <span><b>2</b> <span data-i18n="hero.classes">Classes</span></span>
         <span class="hstat-dot">·</span>
@@ -136,7 +137,7 @@
           <div class="module-icon-badge stats-badge">σ</div>
           <div>
             <h2 class="module-title" data-i18n="module.stats.title">Statistics for Economics</h2>
-            <p class="module-sub" data-i18n="module.stats.sub">Class XI · Part A · Units 1–3 · 7 Labs</p>
+            <p class="module-sub" data-i18n="module.stats.sub">Class XI · Part A · Units 1–3 · 10 Labs</p>
           </div>
           <div class="module-progress-wrap">
             <svg class="ring-svg" viewBox="0 0 36 36">
@@ -155,7 +156,7 @@
           <div class="module-icon-badge micro-badge">μ</div>
           <div>
             <h2 class="module-title" data-i18n="module.micro.title">Introductory Microeconomics</h2>
-            <p class="module-sub" data-i18n="module.micro.sub">Class XI · Part B · Units 4–7 · 19 Labs</p>
+            <p class="module-sub" data-i18n="module.micro.sub">Class XI · Part B · Units 4–7 · 27 Labs</p>
           </div>
           <div class="module-progress-wrap">
             <svg class="ring-svg" viewBox="0 0 36 36">
@@ -181,7 +182,7 @@
           <div class="module-icon-badge macro-badge">M</div>
           <div>
             <h2 class="module-title" data-i18n="module.macro.title">Introductory Macroeconomics</h2>
-            <p class="module-sub" data-i18n="module.macro.sub">Class XII · Part A · Units 1–5 · 12 Labs</p>
+            <p class="module-sub" data-i18n="module.macro.sub">Class XII · Part A · Units 1–5 · 30 Labs</p>
           </div>
           <div class="module-progress-wrap">
             <svg class="ring-svg" viewBox="0 0 36 36">
@@ -200,7 +201,7 @@
           <div class="module-icon-badge india-badge">🇮🇳</div>
           <div>
             <h2 class="module-title" data-i18n="module.india.title">Indian Economic Development</h2>
-            <p class="module-sub" data-i18n="module.india.sub">Class XII · Part B · Units 6–8 · 7 Labs</p>
+            <p class="module-sub" data-i18n="module.india.sub">Class XII · Part B · Units 6–8 · 25 Labs</p>
           </div>
           <div class="module-progress-wrap">
             <svg class="ring-svg" viewBox="0 0 36 36">
@@ -347,6 +348,15 @@
   </div>
 </div><!-- end screen-life -->
 
+<div id="screen-book" class="screen">
+  <div class="sim-topbar">
+    <button class="back-btn" onclick="showScreen('home')" data-i18n="common.back">← Back</button>
+    <div class="sim-topbar-mid"><span class="sim-title-nav" role="heading" aria-level="1">📖 Economics Book (अर्थशास्त्र पुस्तक)</span></div>
+    <div></div>
+  </div>
+  <div class="book-wrap" id="book-root"></div>
+</div>
+
 <div id="screen-profile" class="screen">
   <div class="sim-topbar">
     <button class="back-btn" onclick="showScreen('home')" data-i18n="common.back">← Back</button>
@@ -434,34 +444,34 @@
 <script src="js/holo-mode.js?v=3"></script>
 <script src="js/graph-export.js?v=2"></script>
 <script src="js/story-mode.js?v=4"></script>
-<script src="js/simulations.js?v=13"></script>
-<script src="js/simulations_extended.js?v=12"></script>
-<script src="js/simulations_class11_micro.js?v=6"></script>
-<script src="js/simulations_statistics_datalab.js?v=3"></script>
-<script src="js/simulations_macro_datalab.js?v=3"></script>
-<script src="js/simulations_ied_class12.js?v=1"></script>
-<script src="js/simulations_graphlab.js?v=8"></script>
+<script src="js/simulations.js?v=14"></script>
+<script src="js/simulations_extended.js?v=20"></script>
+<script src="js/simulations_class11_micro.js?v=11"></script>
+<script src="js/simulations_statistics_datalab.js?v=6"></script>
+<script src="js/simulations_macro_datalab.js?v=10"></script>
+<script src="js/simulations_ied_class12.js?v=4"></script>
+<script src="js/simulations_graphlab.js?v=11"></script>
 <script src="js/simulations_graphlab_macro.js?v=6"></script>
 <script src="js/quiz-engine.js?v=4"></script>
 <script src="js/quiz-data.js?v=3"></script>
-<script src="js/quiz-data-extended.js?v=3"></script>
-<script src="js/quiz-data-class11-micro.js?v=4"></script>
-<script src="js/quiz-data-statistics.js?v=1"></script>
-<script src="js/quiz-data-macro-datalab.js?v=1"></script>
-<script src="js/quiz-data-ied.js?v=1"></script>
+<script src="js/quiz-data-extended.js?v=5"></script>
+<script src="js/quiz-data-class11-micro.js?v=8"></script>
+<script src="js/quiz-data-statistics.js?v=2"></script>
+<script src="js/quiz-data-macro-datalab.js?v=6"></script>
+<script src="js/quiz-data-ied.js?v=4"></script>
 <script src="js/quiz-data-graphlab.js?v=3"></script>
-<script src="js/i18n_engine.js?v=7"></script>
-<script src="js/i18n_hi.js?v=6"></script>
-<script src="js/i18n_hi_extended.js?v=4"></script>
-<script src="js/i18n_hi_class11_micro.js?v=4"></script>
-<script src="js/i18n_hi_statistics.js?v=3"></script>
-<script src="js/i18n_hi_macro_datalab.js?v=2"></script>
-<script src="js/i18n_hi_ied.js?v=1"></script>
-<script src="js/i18n_hi_graphlab.js?v=5"></script>
-<script src="js/i18n_hi_metrics.js?v=3"></script>
-<script src="js/i18n_hi_diagram.js?v=3"></script>
-<script src="js/i18n_hi_chapters.js?v=2"></script>
-<script src="js/i18n_hi_charts.js?v=2"></script>
+<script src="js/i18n_engine.js?v=22"></script>
+<script src="js/i18n_hi.js?v=7"></script>
+<script src="js/i18n_hi_extended.js?v=10"></script>
+<script src="js/i18n_hi_class11_micro.js?v=9"></script>
+<script src="js/i18n_hi_statistics.js?v=6"></script>
+<script src="js/i18n_hi_macro_datalab.js?v=7"></script>
+<script src="js/i18n_hi_ied.js?v=4"></script>
+<script src="js/i18n_hi_graphlab.js?v=7"></script>
+<script src="js/i18n_hi_metrics.js?v=18"></script>
+<script src="js/i18n_hi_diagram.js?v=5"></script>
+<script src="js/i18n_hi_chapters.js?v=16"></script>
+<script src="js/i18n_hi_charts.js?v=18"></script>
 <script src="js/mima-explain.js?v=3"></script>
 <script src="js/mima-voice.js?v=2"></script>
 <script src="js/mima-ui.js?v=2"></script>
@@ -470,7 +480,8 @@
 <script src="js/life-worlds-micro.js?v=2"></script>
 <script src="js/life-worlds-macro.js?v=1"></script>
 <script src="js/life-worlds-more.js?v=1"></script>
-<script src="js/app.js?v=11"></script>
+<script src="js/book-reader.js?v=1"></script>
+<script src="js/app.js?v=12"></script>
 <script src="js/classroom.js?v=1"></script>
 <script src="js/classroom-ui.js?v=1"></script>
 <script>

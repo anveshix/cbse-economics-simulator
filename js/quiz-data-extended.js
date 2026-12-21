@@ -200,6 +200,60 @@ if (typeof QUIZ_BANK !== 'undefined') {
                 ],
                 correctIndex: 0,
                 explain: { en: 'This is the classic ceiling trade-off: those who secure housing at the controlled rent benefit, but the resulting shortage leaves others unable to find housing at all.', hi: 'यह एक क्लासिक मूल्य-सीमा व्यापार-बंद (trade-off) है: नियंत्रित किराए पर आवास पाने वालों को लाभ होता है, लेकिन परिणामी कमी के कारण अन्य लोगों को आवास बिल्कुल नहीं मिल पाता।' }
+            },
+            {
+                level: 'understand',
+                question: { en: 'A price ceiling is fixed ABOVE the free-market equilibrium price. What happens?', hi: 'मुक्त-बाज़ार संतुलन कीमत से ऊपर मूल्य सीमा तय की जाती है। क्या होता है?' },
+                options: [
+                    { en: 'Nothing changes — the ceiling is not binding', hi: 'कुछ नहीं बदलता — सीमा प्रभावी नहीं है' },
+                    { en: 'A shortage appears', hi: 'कमी उत्पन्न होती है' },
+                    { en: 'A surplus appears', hi: 'अधिशेष उत्पन्न होता है' },
+                    { en: 'Price rises to the ceiling', hi: 'कीमत बढ़कर सीमा तक पहुँच जाती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The market already clears at a price below the ceiling, so the ceiling forbids nothing. Only a ceiling BELOW equilibrium is binding.', hi: 'बाज़ार पहले ही सीमा से नीचे की कीमत पर साफ़ हो जाता है, इसलिए सीमा कुछ वर्जित नहीं करती। केवल संतुलन से नीचे की सीमा ही प्रभावी होती है।' },
+                syllabusId: 'XI-B-U7-APPLICATIONS',
+                misconceptions: { 1: { en: 'A shortage needs the ceiling to be BELOW equilibrium.', hi: 'कमी के लिए सीमा का संतुलन से नीचे होना आवश्यक है।' } }
+            },
+            {
+                level: 'apply',
+                question: { en: 'Which of these is an example of a price FLOOR?', hi: 'इनमें से कौन मूल्य तल (Price Floor) का उदाहरण है?' },
+                options: [
+                    { en: 'Minimum Support Price for wheat', hi: 'गेहूँ का न्यूनतम समर्थन मूल्य' },
+                    { en: 'Rent control on city flats', hi: 'शहरी फ़्लैटों पर किराया नियंत्रण' },
+                    { en: 'A maximum retail price on essential medicines', hi: 'आवश्यक दवाओं पर अधिकतम खुदरा मूल्य' },
+                    { en: 'A cap on cooking-gas prices', hi: 'रसोई गैस कीमतों पर सीमा' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'MSP and minimum wages set a minimum price above equilibrium (floors). Rent control and maximum prices are ceilings.', hi: 'MSP और न्यूनतम मज़दूरी संतुलन से ऊपर न्यूनतम कीमत तय करते हैं (तल)। किराया नियंत्रण और अधिकतम मूल्य सीमाएँ हैं।' },
+                syllabusId: 'XI-B-U7-APPLICATIONS'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Demand is Qd = 100 − P and supply is Qs = P − 20. A ceiling of ₹40 is imposed. How many units are actually traded?', hi: 'माँग Qd = 100 − P और पूर्ति Qs = P − 20 है। ₹40 की मूल्य सीमा लगाई जाती है। वास्तव में कितनी इकाइयाँ बिकती हैं?' },
+                options: [
+                    { en: '20 units', hi: '20 इकाई' },
+                    { en: '60 units', hi: '60 इकाई' },
+                    { en: '40 units', hi: '40 इकाई' },
+                    { en: '80 units', hi: '80 इकाई' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'At ₹40: Qd = 60, Qs = 20. Only the short side trades, so 20 units are traded and there is a shortage of 40.', hi: '₹40 पर: Qd = 60, Qs = 20। केवल छोटा पक्ष लेन-देन करता है, इसलिए 20 इकाइयाँ बिकती हैं और 40 इकाई की कमी है।' },
+                syllabusId: 'XI-B-U7-APPLICATIONS',
+                misconceptions: { 1: { en: '60 is only the quantity buyers WANT; they cannot buy more than sellers supply (20).', hi: '60 केवल वह मात्रा है जो क्रेता चाहते हैं; वे विक्रेताओं की पूर्ति (20) से अधिक नहीं खरीद सकते।' } }
+            },
+            {
+                level: 'analyse',
+                question: { en: 'Under a binding price floor, which side of the market determines the quantity traded?', hi: 'बाध्यकारी मूल्य तल में, लेन-देन की मात्रा बाज़ार का कौन-सा पक्ष तय करता है?' },
+                options: [
+                    { en: 'Buyers (Qd), the smaller of the two', hi: 'क्रेता (Qd), जो दोनों में छोटा है' },
+                    { en: 'Sellers (Qs), the smaller of the two', hi: 'विक्रेता (Qs), जो दोनों में छोटा है' },
+                    { en: 'Neither — it equals the equilibrium quantity', hi: 'कोई नहीं — यह संतुलन मात्रा के बराबर है' },
+                    { en: 'The government', hi: 'सरकार' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Above equilibrium Qs > Qd, so sellers cannot find more buyers than Qd. The quantity traded is Qd, and the unsold surplus is Qs − Qd.', hi: 'संतुलन से ऊपर Qs > Qd है, इसलिए विक्रेताओं को Qd से अधिक क्रेता नहीं मिलते। बेची गई मात्रा Qd है और अनबिका अधिशेष Qs − Qd है।' },
+                syllabusId: 'XI-B-U7-APPLICATIONS'
             }
         ],
         applyTemplates: [
@@ -738,6 +792,67 @@ if (typeof QUIZ_BANK !== 'undefined') {
                         options,
                         correctIndex: 0,
                         explain: { en: `Agriculture share = 50 − 30×(Years/30), read from Live Readings: ${correct}%.`, hi: `कृषि हिस्सेदारी = 50 − 30×(वर्ष/30), Live Readings से पढ़ें: ${correct}%।` }
+                    };
+                }
+            }
+        ]
+    };
+
+    QUIZ_BANK['stats-sampling-census'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'A census differs from a sample survey because a census…', hi: 'जनगणना प्रतिचयन सर्वेक्षण से इस अर्थ में भिन्न है कि जनगणना…' },
+                options: [
+                    { en: 'covers every unit of the population', hi: 'जनसंख्या की हर इकाई को शामिल करती है' },
+                    { en: 'covers only a representative part', hi: 'केवल एक प्रतिनिधि हिस्से को शामिल करती है' },
+                    { en: 'uses only secondary data', hi: 'केवल द्वितीयक आँकड़ों का उपयोग करती है' },
+                    { en: 'is always cheaper', hi: 'हमेशा सस्ती होती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'A census (complete enumeration) studies every unit; a sample studies only a representative subset.', hi: 'जनगणना (पूर्ण गणना) हर इकाई का अध्ययन करती है; प्रतिचयन केवल एक प्रतिनिधि उपसमूह का।' },
+                syllabusId: 'XI-A-U2-COLLECTION'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Why do most economic surveys use sampling instead of a census?', hi: 'अधिकांश आर्थिक सर्वेक्षण जनगणना के बजाय प्रतिचयन क्यों अपनाते हैं?' },
+                options: [
+                    { en: 'It is faster and cheaper, and a good sample gives a close estimate', hi: 'यह तेज़ और सस्ता है, और अच्छा नमूना निकट अनुमान देता है' },
+                    { en: 'A sample has no error at all', hi: 'नमूने में कोई त्रुटि होती ही नहीं' },
+                    { en: 'A census is not allowed by law', hi: 'कानून जनगणना की अनुमति नहीं देता' },
+                    { en: 'Samples always use primary data only', hi: 'नमूने में हमेशा केवल प्राथमिक आँकड़े होते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Sampling saves time and money. The price is some sampling error, which shrinks as the sample grows.', hi: 'प्रतिचयन समय और धन बचाता है। इसकी कीमत कुछ प्रतिचयन त्रुटि है, जो नमूना बढ़ने पर घटती है।' },
+                syllabusId: 'XI-A-U2-COLLECTION',
+                misconceptions: { 1: { en: 'A sample always has some sampling error; only a census has none.', hi: 'नमूने में कुछ प्रतिचयन त्रुटि हमेशा होती है; केवल जनगणना में नहीं होती।' } }
+            },
+            {
+                level: 'analyse',
+                question: { en: 'As the sample grows from 80% to 100% of the population, what happens?', hi: 'नमूना जनसंख्या के 80% से 100% तक बढ़ने पर क्या होता है?' },
+                options: [
+                    { en: 'The error falls to zero but the cost keeps rising in proportion to n', hi: 'त्रुटि शून्य हो जाती है पर लागत n के अनुपात में बढ़ती रहती है' },
+                    { en: 'The error rises and the cost falls', hi: 'त्रुटि बढ़ती है और लागत घटती है' },
+                    { en: 'Neither error nor cost changes', hi: 'न त्रुटि बदलती है न लागत' },
+                    { en: 'The cost falls because fewer people are left to survey', hi: 'लागत घटती है क्योंकि सर्वेक्षण के लिए कम लोग बचते हैं' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Cost = cost per household × n, so it keeps rising; the sampling error reaches zero only at n = N (a census).', hi: 'लागत = प्रति परिवार लागत × n, अतः बढ़ती रहती है; प्रतिचयन त्रुटि केवल n = N (जनगणना) पर शून्य होती है।' },
+                syllabusId: 'XI-A-U2-COLLECTION'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.cost !== 'number') return null;
+                    const correct = Math.round(metrics.cost * 10) / 10;
+                    const options = quizNumericOptions(correct, [correct * 0.5 + 1, correct * 1.5 + 1, correct * 2 + 2], { round: 1, prefix: '₹' }).map(o => ({ en: `${o} thousand`, hi: `${o} हज़ार` }));
+                    return {
+                        question: { en: `Surveying ${metrics.n} households at ₹${state.unitCost} each, what is the survey cost?`, hi: `₹${state.unitCost} प्रति परिवार की दर से ${metrics.n} परिवारों का सर्वेक्षण करने पर कुल सर्वेक्षण लागत क्या है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `Cost = n × cost per household = ${metrics.n} × ₹${state.unitCost} = ₹${correct} thousand.`, hi: `लागत = n × प्रति परिवार लागत = ${metrics.n} × ₹${state.unitCost} = ₹${correct} हज़ार।` }
                     };
                 }
             }

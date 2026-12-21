@@ -46,7 +46,7 @@ const appGlobals = {
     flipbookAvailable: 'readonly', renderFlipbook: 'readonly', flipbookRestore: 'readonly', flipbookOnUpdate: 'readonly',
     cutawayMount: 'readonly', cutawayAvailable: 'readonly',
     // js/graph-lab-engine.js (mode: 'graphlab') + the Graph Lab sim files.
-    renderGraphLab: 'readonly', fitPlotlyLayout: 'readonly', glShowGhost: 'writable', glState: 'writable',
+    renderGraphLab: 'readonly', fitPlotlyLayout: 'readonly', bookRender: 'readonly', glShowGhost: 'writable', glState: 'writable',
     glSetVar: 'readonly', glVar: 'readonly', glRender: 'readonly',
     glLineSeg: 'readonly', GL_TERMS: 'readonly', glMoveShiftVerdict: 'readonly',
     glEsc: 'readonly', glSim: 'writable',

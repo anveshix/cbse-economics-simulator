@@ -12,7 +12,7 @@ if (typeof SIMS !== 'undefined') {
     SIMS.push(
         {
             id: 'micro-ppf',
-            metricLabels: { oppCost: 'Opportunity cost at this point', X: 'Good X at the point', Y: 'Good Y at the point', Yfrontier: 'Frontier Y at this X' },
+            metricLabels: { oppCost: 'Opportunity cost at this point', X: 'Good X at the point', Y: 'Good Y at the point', Yfrontier: 'Frontier Y at this X', nextCost: 'Cost of the next whole unit of X' },
             module: 'micro',
             title: 'Production Possibility Frontier & Opportunity Cost',
             desc: 'Choose a point on, inside, or outside the PPF and see the opportunity cost of producing more of one good in terms of the other.',
@@ -84,6 +84,15 @@ if (typeof SIMS !== 'undefined') {
                 // it is the MRT; inside, more X needs no sacrifice of Y at all
                 // (idle resources); outside, the point cannot be produced.
                 const oppCost = v.pointType === 'on' ? mrt : v.pointType === 'inefficient' ? 0 : null;
+                // Textbook (schedule) opportunity cost: what the NEXT WHOLE unit of X costs
+                // in Y, ΔY/ΔX with ΔX = 1 — (2X+1)/C on this frontier. It differs a little
+                // from the instantaneous MRT (2X/C) because the curve bends within the unit.
+                const nextCost = v.pointType === 'on' && X0 + 1 <= C ? Yfrontier - Math.max(0, C - ((X0 + 1) * (X0 + 1)) / C) : null;
+                // The tangent at the chosen frontier point: its slope IS the MRT, so the
+                // opportunity cost is a visible slope on the curve, not only a number.
+                const tangent = v.pointType === 'on' && X0 > 0 && X0 < C
+                    ? [Math.max(0, X0 - 3), Math.min(C, X0 + 3)].map(x => ({ x, y: Math.max(0, Yfrontier - mrt * (x - X0)) }))
+                    : null;
                 return {
                     traces: [
                         // Shading the ATTAINABLE region (on or inside the frontier)
@@ -91,13 +100,15 @@ if (typeof SIMS !== 'undefined') {
                         // visible area distinction, not something inferred only
                         // from where one point happens to sit relative to a line.
                         { x: xsAxis, y: frontierY, mode: 'lines', name: 'PPF (Efficient Frontier)', line: { color: '#2563eb', width: 3 }, fill: 'tozeroy', fillcolor: 'rgba(37, 99, 235, 0.08)' },
+                        ...(tangent ? [{ x: tangent.map(t => t.x), y: tangent.map(t => t.y), mode: 'lines', name: 'Slope = opportunity cost (MRT)', line: { color: '#f59e0b', width: 2, dash: 'dash' } }] : []),
                         { x: [X], y: [Y], mode: 'markers', name: 'Chosen Point', marker: { color: v.pointType === 'unattainable' ? '#ef4444' : v.pointType === 'inefficient' ? '#f59e0b' : '#10b981', size: 12 } }
                     ],
                     layout: { xaxis: { title: 'Good X (units)', range: [0, 38] }, yaxis: { title: 'Good Y (units)', range: [0, 38] } },
-                    metrics: { pointType: v.pointType, mrt, oppCost, X, Y, Yfrontier },
+                    metrics: { pointType: v.pointType, mrt, oppCost, nextCost, X, Y, Yfrontier },
                     readings: `<div class="reading-row"><span>Point Status</span><b>${label}</b></div>
                                <div class="reading-row"><span>Point (X, Y)</span><b>(${fmt(X, 1)}, ${fmt(Y, 1)})</b></div>
                                <div class="reading-row"><span>Opportunity Cost of 1 more X (in Y)</span><b>${v.pointType === 'on' ? fmt(mrt) : v.pointType === 'inefficient' ? '0 — idle resources: more X costs no Y' : 'not defined — this point cannot be produced'}</b></div>
+                               ${nextCost !== null ? `<div class="reading-row"><span>Cost of the next whole unit of X (in Y)</span><b>${fmt(nextCost)}</b></div>` : ''}
                                ${xCapped ? `<div class="reading-row"><span>Note</span><b>X = ${v.x} is more than this economy can make — with all resources in X it makes at most ${C}, so X is taken as ${C}.</b></div>` : ''}
                                <div class="reading-row insight-row">💡 ${note} ${X0 >= C
                                    ? `ON the frontier at X=${X0}, every resource is already making X (Y = 0), so no more X can be made at all. The MRT here, ${fmt(mrt)}, is the slope at the very end of the curve — the highest opportunity cost on the whole PPF.`
@@ -167,7 +178,7 @@ if (typeof SIMS !== 'undefined') {
         },
         {
             id: 'micro-indifference-curve',
-            metricLabels: { X: 'Good X at Equilibrium', Y: 'Good Y at Equilibrium', priceRatio: 'Price Ratio (Px/Py)' },
+            metricLabels: { X: 'Good X at Equilibrium', Y: 'Good Y at Equilibrium', priceRatio: 'Price Ratio (Px/Py)', mrsLeft: 'MRS with half the X', mrsRight: 'MRS with 1.5× the X' },
             module: 'micro',
             title: "Consumer Equilibrium: Indifference Curve Analysis",
             desc: 'Budget line meets the highest attainable indifference curve — drag Income and Prices and watch the tangency point move.',
@@ -189,6 +200,12 @@ if (typeof SIMS !== 'undefined') {
                 const Ustar = Math.pow(Xstar, a) * Math.pow(Ystar, 1 - a);
                 const mrs = (a / (1 - a)) * (Ystar / Xstar);
                 const priceRatio = Px / Py;
+                // Second condition: MRS must FALL as X rises along the IC (convexity).
+                // Read the MRS at two other bundles on the SAME curve, one with
+                // half as much X and one with 1.5 times as much.
+                const mrsAt = x => (a / (1 - a)) * (Math.pow(Ustar / Math.pow(x, a), 1 / (1 - a)) / x);
+                const xL = Xstar * 0.5, xR = Xstar * 1.5;
+                const mrsLeft = mrsAt(xL), mrsRight = mrsAt(xR);
 
                 const xMaxBudget = M / Px;
                 const xsBudget = range(41).map(i => (i / 40) * xMaxBudget);
@@ -209,15 +226,18 @@ if (typeof SIMS !== 'undefined') {
                         { x: icLow.xs, y: icLow.ys, mode: 'lines', name: 'Lower IC (attainable, not chosen)', line: { color: '#a5b4fc', width: 2, dash: 'dot' } },
                         { x: icMid.xs, y: icMid.ys, mode: 'lines', name: 'IC through Equilibrium', line: { color: '#6366f1', width: 3 } },
                         { x: icHigh.xs, y: icHigh.ys, mode: 'lines', name: 'Higher IC (unattainable)', line: { color: '#c4b5fd', width: 2, dash: 'dash' } },
-                        { x: xsBudget, y: ysBudget, mode: 'lines', name: 'Budget Line', line: { color: '#f59e0b', width: 3 } },
-                        { x: [Xstar], y: [Ystar], mode: 'markers', name: 'Consumer Equilibrium', marker: { color: '#ef4444', size: 12 } }
+                        { x: xsBudget, y: ysBudget, mode: 'lines', name: 'Budget Line (shaded = budget set)', fill: 'tozeroy', fillcolor: 'rgba(245, 158, 11, 0.10)', line: { color: '#f59e0b', width: 3 } },
+                        { x: [Xstar], y: [Ystar], mode: 'markers', name: 'Consumer Equilibrium', marker: { color: '#ef4444', size: 12 } },
+                        { x: [xL, xR], y: [xL, xR].map(x => Math.pow(Ustar / Math.pow(x, a), 1 / (1 - a))), mode: 'markers+text', name: 'Same IC: MRS falls as X rises', text: [`MRS ${fmt(mrsLeft)}`, `MRS ${fmt(mrsRight)}`], textposition: 'top right', marker: { color: '#6366f1', size: 8, symbol: 'diamond' } }
                     ],
                     layout: { xaxis: { title: 'Good X', range: [0, xMaxBudget * 1.3] }, yaxis: { title: 'Good Y', range: [0, yAxisMax] } },
-                    metrics: { X: Xstar, Y: Ystar, mrs, priceRatio },
+                    metrics: { X: Xstar, Y: Ystar, mrs, priceRatio, mrsLeft, mrsRight },
                     readings: `<div class="reading-row"><span>Equilibrium Quantity of X</span><b>${fmt(Xstar)}</b></div>
                                <div class="reading-row"><span>Equilibrium Quantity of Y</span><b>${fmt(Ystar)}</b></div>
                                <div class="reading-row"><span>MRS at Equilibrium</span><b>${fmt(mrs)}</b></div>
                                <div class="reading-row"><span>Price Ratio (Px/Py)</span><b>${fmt(priceRatio)}</b></div>
+                               <div class="reading-row"><span>MRS on the same curve: less X → at E → more X</span><b>${fmt(mrsLeft)} → ${fmt(mrs)} → ${fmt(mrsRight)}</b></div>
+                               <div class="reading-row insight-row">📉 Second condition: MRS must FALL as the consumer moves down the curve to more X (diminishing MRS), which is why the curve is convex to the origin. Here ${fmt(mrsLeft)} &gt; ${fmt(mrs)} &gt; ${fmt(mrsRight)}, so E is a true maximum and not a minimum.</div>
                                <div class="reading-row insight-row">💡 The budget line just touches (is tangent to) the middle indifference curve exactly at the red point — that's why MRS ≈ Price Ratio there (${fmt(mrs)} ≈ ${fmt(priceRatio)}). The lower curve is attainable but gives less satisfaction; the higher curve would be preferred but costs more than the budget allows.</div>`
                 };
             },
@@ -485,6 +505,536 @@ if (typeof SIMS !== 'undefined') {
             challenge: {
                 prompt: 'Find a Time Period + Price combination with Es > 1 (elastic supply).',
                 check(state, metrics) { return metrics && metrics.Es > 1; }
+            }
+        }
+        ,{
+            id: 'micro-central-problems',
+            module: 'micro',
+            title: 'Central Problems of an Economy: What, How, For Whom',
+            desc: 'Classify real choices as the central problem they belong to — what, how or for whom to produce — and see why scarcity forces every economy to choose.',
+            class: 'XI', part: 'B', unit: 4, unitTitle: 'Introduction', topicLabel: 'Central Problems of an Economy',
+            syllabusIds: ['XI-B-U4-CENTRAL-PROBLEMS'],
+            mode: 'explorer',
+            concept: '<p>An <b>economy</b> is the system through which a society produces, distributes and consumes goods and services. Resources (land, labour, capital) are <b>scarce</b> relative to wants, and they have <b>alternative uses</b>. So every economy must <b>choose</b> — and every choice has an <b>opportunity cost</b> (the next best alternative given up).</p><p>These choices fall into three <b>central problems</b>: <b>What</b> to produce (which goods and services, and how much of each), <b>How</b> to produce (which technique: labour-intensive or capital-intensive) and <b>For whom</b> to produce (how the output is shared among people). Every economy faces them, because every economy faces scarcity.</p><p>💡 Scarcity does <b>not</b> mean poverty — even a rich economy has limited resources compared with its wants. The PPF lab shows the <b>what</b> problem as a trade-off along a curve.</p>',
+            formulas: [],
+            explorer: {
+                type: 'cards',
+                cards: [
+                    { prompt: '"A government has a limited budget and must choose between building more hospitals or more schools."', options: ['What to produce', 'How to produce', 'For whom to produce'], correctIndex: 0, explain: 'What to produce — it is a choice of WHICH goods/services (and how much of each) the scarce resources go to.' },
+                    { prompt: '"A garment maker chooses between stitching machines (capital-intensive) and hiring more tailors (labour-intensive)."', options: ['What to produce', 'How to produce', 'For whom to produce'], correctIndex: 1, explain: 'How to produce — it is a choice of technique: which combination of inputs (capital vs labour) to use.' },
+                    { prompt: '"A state gives subsidised grain through ration shops only to low-income households."', options: ['What to produce', 'How to produce', 'For whom to produce'], correctIndex: 2, explain: 'For whom to produce — it decides how the output is shared among different groups of people.' },
+                    { prompt: '"A farmer can grow either wheat or sugarcane on the same field this season."', options: ['What to produce', 'How to produce', 'For whom to produce'], correctIndex: 0, explain: 'What to produce — the same land cannot grow both at once, so one crop is chosen over the other.' },
+                    { prompt: '"A cement factory decides to run on solar power instead of coal."', options: ['What to produce', 'How to produce', 'For whom to produce'], correctIndex: 1, explain: 'How to produce — it changes the method (the inputs and technology) used to make the same good.' },
+                    { prompt: '"How the total output of the economy is shared between richer and poorer households."', options: ['What to produce', 'How to produce', 'For whom to produce'], correctIndex: 2, explain: 'For whom to produce — distribution of output among the members of society.' }
+                ]
+            },
+            practice: [
+                { prompt: 'Pick one decision in your own home (for example how to use this month\'s budget). Which central problem does it resemble, and what is the opportunity cost?', hint: 'Choosing between two uses of the same money is a "what" choice; its opportunity cost is the next best use you gave up.' }
+            ]
+        }
+        ,{
+            id: 'micro-elasticity-methods',
+            metricLabels: { Ed: 'Price elasticity (percentage method)', pctQ: '% change in quantity', pctP: '% change in price', TE0: 'Total expenditure before', TE1: 'Total expenditure after' },
+            module: 'micro',
+            title: 'Measuring Price Elasticity: Percentage-Change & Total-Expenditure Methods',
+            desc: 'Change the price along a demand curve, then measure Ed two ways — percentage-change and total expenditure — and see the two extreme cases: perfectly elastic and perfectly inelastic demand.',
+            class: 'XI', part: 'B', unit: 5, unitTitle: "Consumer's Equilibrium and Demand", topicLabel: 'Measurement of Price Elasticity',
+            syllabusIds: ['XI-B-U5-ELASTICITY'],
+            mode: 'simulator',
+            concept: '<p><b>Price elasticity of demand (Ed)</b> measures how much the quantity demanded responds to a change in the good\'s own price. The syllabus names two ways to measure it.</p><p><b>1. Percentage-change method:</b> Ed = (percentage change in quantity demanded) ÷ (percentage change in price), with each change measured from the <b>starting</b> value. |Ed| &gt; 1 is <b>elastic</b>, |Ed| = 1 is <b>unit elastic</b>, |Ed| &lt; 1 is <b>inelastic</b>.</p><p><b>2. Total-expenditure method:</b> compare what buyers spend (P × Q) before and after a price change. If the price falls and total expenditure <b>rises</b> (or the price rises and it falls), demand is elastic; if total expenditure does not change, Ed = 1; if it moves in the <b>same</b> direction as price, demand is inelastic.</p><p>The two <b>extreme</b> cases are <b>perfectly inelastic</b> demand (Ed = 0, a vertical line: quantity does not change at all) and <b>perfectly elastic</b> demand (Ed = ∞, a horizontal line: buyers will buy any amount at one price and nothing above it).</p><p>💡 For a <b>large</b> price change the two methods can give different verdicts, because the percentage change is measured from the starting price. The smaller the change, the closer they agree.</p>',
+            formulas: ['Ed = (%ΔQ) / (%ΔP)', '%ΔQ = (Q₁ − Q₀) / Q₀ × 100 and %ΔP = (P₁ − P₀) / P₀ × 100', 'Total expenditure: TE = P × Q', 'Price ↓ and TE ↑ (or price ↑ and TE ↓) ⇒ elastic · TE unchanged ⇒ Ed = 1 · TE moves with price ⇒ inelastic', 'Perfectly inelastic: Ed = 0 (vertical) · Perfectly elastic: Ed = ∞ (horizontal)', 'Demand used here: Q = 100 − P (a straight line, so Ed changes along it)'],
+            controls: [
+                { id: 'kind', label: 'Demand curve', type: 'select', value: 'linear', options: [
+                    { value: 'linear', label: 'Downward-sloping straight line' },
+                    { value: 'inelastic', label: 'Perfectly inelastic (Ed = 0)' },
+                    { value: 'elastic', label: 'Perfectly elastic (Ed = ∞)' }
+                ] },
+                { id: 'p0', label: 'Initial price (₹)', min: 10, max: 90, step: 5, value: 60, unit: '', showWhen: { id: 'kind', equals: 'linear' } },
+                { id: 'p1', label: 'New price (₹)', min: 10, max: 90, step: 5, value: 50, unit: '', showWhen: { id: 'kind', equals: 'linear' } }
+            ],
+            compute(v) {
+                if (v.kind === 'inelastic') {
+                    const ps = [0, 100];
+                    return {
+                        traces: [
+                            { x: [50, 50], y: ps, mode: 'lines', name: 'Perfectly inelastic demand (Ed = 0)', line: { color: '#2563eb', width: 3 } }
+                        ],
+                        layout: { xaxis: { title: 'Quantity', range: [0, 100] }, yaxis: { title: 'Price (₹)', range: [0, 100] } },
+                        metrics: { Ed: 0, kind: 'inelastic' },
+                        readings: `<div class="reading-row"><span>Quantity demanded at any price</span><b>50 (it never changes)</b></div>
+                                   <div class="reading-row"><span>Price Elasticity (Ed)</span><b>0</b></div>
+                                   <div class="reading-row"><span>Classification</span><b>Perfectly inelastic</b></div>
+                                   <div class="reading-row insight-row">💡 The demand curve is vertical: whatever happens to the price, buyers take the same quantity, so %ΔQ = 0 and Ed = 0. Total expenditure rises one-for-one with the price. Real goods only come close (life-saving medicine, for example).</div>`
+                    };
+                }
+                if (v.kind === 'elastic') {
+                    return {
+                        traces: [
+                            { x: [0, 100], y: [50, 50], mode: 'lines', name: 'Perfectly elastic demand (Ed = ∞)', line: { color: '#2563eb', width: 3 } }
+                        ],
+                        layout: { xaxis: { title: 'Quantity', range: [0, 100] }, yaxis: { title: 'Price (₹)', range: [0, 100] } },
+                        metrics: { Ed: null, EdInfinite: true, kind: 'elastic' },
+                        readings: `<div class="reading-row"><span>Price buyers will pay</span><b>₹50 (only)</b></div>
+                                   <div class="reading-row"><span>Price Elasticity (Ed)</span><b>∞ (infinite)</b></div>
+                                   <div class="reading-row"><span>Classification</span><b>Perfectly elastic</b></div>
+                                   <div class="reading-row insight-row">💡 The demand curve is horizontal: at ₹50 buyers will buy any quantity, but at even a slightly higher price they buy nothing. A tiny price change causes an unlimited change in quantity, so Ed = ∞. A seller in a perfectly competitive market faces a demand curve like this.</div>`
+                    };
+                }
+                const Qof = P => 100 - P;
+                const P0 = v.p0, P1 = v.p1, Q0 = Qof(P0), Q1 = Qof(P1);
+                const TE0 = P0 * Q0, TE1 = P1 * Q1;
+                const pctQ = ((Q1 - Q0) / Q0) * 100, pctP = ((P1 - P0) / P0) * 100;
+                const same = P1 === P0;
+                const Ed = same ? null : pctQ / pctP;
+                const eps = 1e-9;
+                const verdictPct = same ? 'undefined' : Math.abs(Math.abs(Ed) - 1) <= eps ? 'unit' : Math.abs(Ed) > 1 ? 'elastic' : 'inelastic';
+                // Total-expenditure rule, read from the price direction and the change in TE.
+                const dTE = TE1 - TE0;
+                const verdictTE = same ? 'undefined' : Math.abs(dTE) <= eps ? 'unit' : (dTE > 0) === (P1 < P0) ? 'elastic' : 'inelastic';
+                const name = { undefined: 'Not defined', unit: 'Unit elastic (Ed = 1)', elastic: 'Elastic (|Ed| > 1)', inelastic: 'Inelastic (|Ed| < 1)' };
+                const agree = verdictPct === verdictTE;
+                const insight = same
+                    ? 'The price did not change, so there is no percentage change in price and Ed is not defined. Move the new price away from the initial price.'
+                    : agree
+                        ? `Both methods agree: demand is ${verdictPct === 'unit' ? 'unit elastic' : verdictPct} over this price change.`
+                        : 'The two methods give different verdicts here. The percentage change is measured from the starting price, so for a large price change it can differ from the total-expenditure test; make the price change smaller and the two agree.';
+                const ps = range(10).map(i => 10 + i * 10);
+                const rect = (P, Q) => ({ x: [0, Q, Q, 0, 0], y: [0, 0, P, P, 0] });
+                const r0 = rect(P0, Q0), r1 = rect(P1, Q1);
+                return {
+                    traces: [
+                        { x: ps.map(Qof), y: ps, mode: 'lines', name: 'Demand (Q = 100 − P)', line: { color: '#2563eb', width: 3 } },
+                        { x: r0.x, y: r0.y, mode: 'lines', name: 'Total expenditure before (P₀ × Q₀)', fill: 'toself', fillcolor: 'rgba(148, 163, 184, 0.22)', line: { color: '#94a3b8', width: 1.5, dash: 'dot' } },
+                        { x: r1.x, y: r1.y, mode: 'lines', name: 'Total expenditure after (P₁ × Q₁)', line: { color: '#16a34a', width: 2 } },
+                        { x: [Q0], y: [P0], mode: 'markers+text', text: ['Before'], textposition: 'top right', name: 'Before', showlegend: false, marker: { color: '#64748b', size: 11 } },
+                        { x: [Q1], y: [P1], mode: 'markers+text', text: ['After'], textposition: 'top right', name: 'After', showlegend: false, marker: { color: '#16a34a', size: 11 } }
+                    ],
+                    layout: { xaxis: { title: 'Quantity', range: [0, 105] }, yaxis: { title: 'Price (₹)', range: [0, 100] } },
+                    metrics: { Ed, pctQ, pctP, TE0, TE1, verdictPct, verdictTE, agree, kind: 'linear' },
+                    readings: `<div class="reading-row"><span>Quantity before → after</span><b>${fmt(Q0, 0)} → ${fmt(Q1, 0)}</b></div>
+                               <div class="reading-row"><span>% change in price</span><b>${same ? '0%' : fmt(pctP, 1) + '%'}</b></div>
+                               <div class="reading-row"><span>% change in quantity</span><b>${same ? '0%' : fmt(pctQ, 1) + '%'}</b></div>
+                               <div class="reading-row"><span>Price Elasticity (percentage method)</span><b>${same ? 'not defined' : fmt(Ed, 2)}</b></div>
+                               <div class="reading-row"><span>Verdict: percentage method</span><b>${name[verdictPct]}</b></div>
+                               <div class="reading-row"><span>Total expenditure before → after</span><b>₹${fmt(TE0, 0)} → ₹${fmt(TE1, 0)}</b></div>
+                               <div class="reading-row"><span>Verdict: total-expenditure method</span><b>${name[verdictTE]}</b></div>
+                               <div class="reading-row insight-row">💡 ${insight}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Set the initial price to ₹60 and the new price to ₹50. What is Ed by the percentage method, and does total expenditure agree?', hint: 'Q rises from 40 to 50 (+25%) while P falls 16.7%, so Ed = −1.5 (elastic). Total expenditure rises from ₹2,400 to ₹2,500 as the price falls — the TE method also says elastic.' },
+                { prompt: 'Now try ₹50 → ₹40. Compare the two verdicts.', hint: 'Percentage method: +20% ÷ −20% = −1 (unit elastic). But TE falls from ₹2,500 to ₹2,400, which says inelastic. The percentage change is measured from the starting price, so a big step can split the methods — try ₹50 → ₹45 and they agree more closely.' },
+                { prompt: 'Choose a price rise from ₹30 to ₹40. Is demand elastic or inelastic, and why?', hint: 'Q falls from 70 to 60 (−14.3%) while P rises 33.3%, so |Ed| = 0.43 (inelastic). TE rises from ₹2,100 to ₹2,400 with the price — it moves WITH the price, which means inelastic.' }
+            ],
+            challenge: {
+                prompt: 'Find a price change on the straight-line demand curve where demand is elastic by the percentage method.',
+                check(state, metrics) { return metrics && metrics.kind === 'linear' && metrics.verdictPct === 'elastic'; }
+            }
+        }
+        ,{
+            id: 'micro-total-costs',
+            metricLabels: { TFC: 'Total Fixed Cost', TVC: 'Total Variable Cost', TC: 'Total Cost', MC: 'Marginal Cost', gap: 'Gap between TC and TVC' },
+            module: 'micro',
+            title: 'Total Costs: TFC, TVC, TC and the Link to MC',
+            desc: 'Draw TFC, TVC and TC together. See why TC sits a fixed distance above TVC, and why both have the same slope — the marginal cost.',
+            class: 'XI', part: 'B', unit: 6, unitTitle: 'Producer Behaviour and Supply', topicLabel: 'Short-run Costs: Total Cost Curves',
+            syllabusIds: ['XI-B-U6-COST'],
+            mode: 'simulator',
+            concept: '<p>In the short run some inputs are fixed. <b>Total Fixed Cost (TFC)</b> is paid whatever the output, so it is a horizontal line (even at zero output). <b>Total Variable Cost (TVC)</b> starts at the origin and rises with output. <b>Total Cost (TC) = TFC + TVC</b>, so the TC curve is the TVC curve lifted up by exactly TFC — the vertical gap between them never changes.</p><p><b>Marginal Cost (MC)</b> is the extra cost of one more unit, ΔTC/ΔQ. Because TFC does not change when output changes, ΔTC = ΔTVC, so TC and TVC have the <b>same slope at every output</b>. That slope is MC. Under the law of variable proportions MC first falls then rises, so the cost curves first rise at a falling rate and then at a rising rate; the turning point (inflexion) is where MC is at its minimum.</p>',
+            formulas: ['TC = TFC + TVC', 'TC − TVC = TFC (the gap is the same at every output)', 'MC = ΔTC / ΔQ = ΔTVC / ΔQ (slope of TC = slope of TVC)', 'TFC is a horizontal line · TVC starts at the origin · TC starts at TFC', 'Inflexion of TVC and TC: where MC is at its minimum'],
+            controls: [
+                { id: 'q', label: 'Output (Q)', min: 1, max: 20, step: 1, value: 8, unit: '' },
+                { id: 'fc', label: 'Total Fixed Cost (₹)', min: 20, max: 200, step: 10, value: 100, unit: '' }
+            ],
+            compute(v) {
+                const Q = v.q, F = v.fc;
+                // TVC = 24Q − 3.6Q² + 0.2Q³ ⇒ MC = 24 − 7.2Q + 0.6Q² (minimum at Q = 6, where MC = 2.4 > 0).
+                const tvc = q => 24 * q - 3.6 * q * q + 0.2 * q * q * q;
+                const mc = q => 24 - 7.2 * q + 0.6 * q * q;
+                const qs = range(41).map(i => i * 0.5);
+                const TVC = tvc(Q), TC = F + TVC, MC = mc(Q), qInf = 6;
+                const tan = (y0, x0, m) => { const xa = Math.max(0, x0 - 3), xb = x0 + 3; return { x: [xa, xb], y: [y0 + m * (xa - x0), y0 + m * (xb - x0)] }; };
+                const tTC = tan(TC, Q, MC), tTVC = tan(TVC, Q, MC);
+                const shape = Q < qInf ? 'Slope falling (MC falling)' : Q === qInf ? 'Inflexion point (MC at its minimum)' : 'Slope rising (MC rising)';
+                return {
+                    traces: [
+                        { x: [0, 20], y: [F, F], mode: 'lines', name: 'Total Fixed Cost (TFC)', line: { color: '#94a3b8', width: 3 } },
+                        { x: qs, y: qs.map(tvc), mode: 'lines', name: 'Total Variable Cost (TVC)', line: { color: '#16a34a', width: 3 } },
+                        { x: qs, y: qs.map(q => F + tvc(q)), mode: 'lines', name: 'Total Cost (TC)', line: { color: '#2563eb', width: 3 } },
+                        { x: [Q, Q], y: [TVC, TC], mode: 'lines', name: 'TC − TVC = TFC (the gap never changes)', line: { color: '#dc2626', width: 3, dash: 'dot' } },
+                        { x: tTC.x, y: tTC.y, mode: 'lines', name: 'Slope of TC at this output = MC', line: { color: '#f59e0b', width: 2.5 } },
+                        { x: tTVC.x, y: tTVC.y, mode: 'lines', name: 'Slope of TVC at this output = MC (parallel)', line: { color: '#f59e0b', width: 2.5, dash: 'dash' } },
+                        { x: [qInf], y: [tvc(qInf)], mode: 'markers', name: 'Inflexion of TVC and TC (MC at its minimum)', marker: { color: '#10b981', size: 11, symbol: 'star' } },
+                        { x: [Q], y: [TC], mode: 'markers', name: 'Current TC', marker: { color: '#2563eb', size: 9 } },
+                        { x: [Q], y: [TVC], mode: 'markers', name: 'Current TVC', marker: { color: '#16a34a', size: 9 } }
+                    ],
+                    layout: { xaxis: { title: 'Output (Q)', range: [0, 20.5] }, yaxis: { title: 'Cost (₹)', range: [0, F + 680] } },
+                    metrics: { TFC: F, TVC, TC, MC, gap: TC - TVC },
+                    readings: `<div class="reading-row"><span>Total Fixed Cost (TFC)</span><b>₹${fmt(F, 0)}</b></div>
+                               <div class="reading-row"><span>Total Variable Cost (TVC)</span><b>₹${fmt(TVC, 1)}</b></div>
+                               <div class="reading-row"><span>Total Cost (TC = TFC + TVC)</span><b>₹${fmt(TC, 1)}</b></div>
+                               <div class="reading-row"><span>Marginal Cost (slope of TC and of TVC)</span><b>₹${fmt(MC, 2)}</b></div>
+                               <div class="reading-row"><span>Gap between TC and TVC</span><b>₹${fmt(TC - TVC, 0)} = TFC at every output</b></div>
+                               <div class="reading-row"><span>Shape of the TVC curve here</span><b>${shape}</b></div>
+                               <div class="reading-row insight-row">💡 Raise Fixed Cost: the TC curve moves up and the TFC line moves up, but the TVC curve and the slope (MC) do not change at all. TC and TVC stay parallel, so they have the same MC at every output.</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Raise Total Fixed Cost. Which curves move, and does Marginal Cost change?', hint: 'TFC and TC move up by the same amount; TVC does not move. MC does not change, because ΔTC = ΔTVC — fixed cost never changes with output.' },
+                { prompt: 'Move Output from 1 to 20. Where does the slope of TC (MC) stop falling and start rising?', hint: 'At Q = 6, the inflexion point (green star), where MC is at its minimum. Before it TC rises at a falling rate; after it, at a rising rate.' },
+                { prompt: 'At Q = 0 what are TFC, TVC and TC?', hint: 'TVC = 0 (nothing variable is used), but TFC is still paid, so TC = TFC. That is why the TC curve starts at the TFC level on the vertical axis, not at the origin.' }
+            ],
+            challenge: {
+                prompt: 'Set Output to the point where TC and TVC are rising at the slowest rate (MC at its minimum).',
+                check(state, metrics) { return metrics && state.q === 6; }
+            }
+        }
+        ,{
+            id: 'micro-elasticity-supply-methods',
+            metricLabels: { Es: 'Price elasticity of supply (percentage method)', pctQ: '% change in quantity supplied', pctP: '% change in price' },
+            module: 'micro',
+            title: 'Measuring Price Elasticity of Supply: Percentage-Change Method',
+            desc: 'Raise the price along a supply curve and measure Es — and see how where a straight supply line meets the axes decides whether supply is elastic, unit elastic or inelastic.',
+            class: 'XI', part: 'B', unit: 6, unitTitle: 'Producer Behaviour and Supply', topicLabel: 'Measurement of Price Elasticity of Supply',
+            syllabusIds: ['XI-B-U6-SUPPLY'],
+            mode: 'simulator',
+            concept: '<p><b>Price elasticity of supply (Es)</b> measures how much the quantity supplied responds to a change in the good\'s own price: <b>Es = %ΔQs ÷ %ΔP</b>, with both changes measured from the starting price and quantity. Es is positive because price and quantity supplied move in the same direction.</p><p>The syllabus names the <b>percentage-change method</b>. Supply is <b>elastic</b> if Es &gt; 1, <b>unit elastic</b> if Es = 1, <b>inelastic</b> if Es &lt; 1. The shape of the line tells you the answer without any arithmetic: a straight supply line that meets the <b>quantity axis</b> has Es &lt; 1; one that passes through the <b>origin</b> has Es = 1 at every point; one that meets the <b>price axis</b> has Es &gt; 1. A vertical line is perfectly inelastic (Es = 0); a horizontal line is perfectly elastic (Es = ∞).</p>',
+            formulas: ['Es = (%ΔQs) / (%ΔP)', '%ΔQs = (Q₁ − Q₀) / Q₀ × 100 and %ΔP = (P₁ − P₀) / P₀ × 100', 'Straight line cutting the quantity axis ⇒ Es < 1 · through the origin ⇒ Es = 1 · cutting the price axis ⇒ Es > 1', 'Perfectly inelastic: Es = 0 (vertical) · Perfectly elastic: Es = ∞ (horizontal)', 'Lines used here all have the same slope (ΔQ = 2 per ₹1), so only where they meet the axes differs'],
+            controls: [
+                { id: 'kind', label: 'Supply curve', type: 'select', value: 'qaxis', options: [
+                    { value: 'qaxis', label: 'Straight line cutting the quantity axis' },
+                    { value: 'origin', label: 'Straight line through the origin' },
+                    { value: 'paxis', label: 'Straight line cutting the price axis' },
+                    { value: 'vertical', label: 'Perfectly inelastic (Es = 0)' },
+                    { value: 'horizontal', label: 'Perfectly elastic (Es = ∞)' }
+                ] },
+                { id: 'p0', label: 'Initial price (₹)', min: 15, max: 60, step: 5, value: 20, unit: '' },
+                { id: 'p1', label: 'New price (₹)', min: 15, max: 60, step: 5, value: 30, unit: '', showWhen: { id: 'kind', equals: ['qaxis', 'origin', 'paxis'] } }
+            ],
+            compute(v) {
+                const same = v.p1 === v.p0;
+                const qOf = { qaxis: p => 20 + 2 * p, origin: p => 2 * p, paxis: p => 2 * p - 20, vertical: () => 60, horizontal: () => 60 }[v.kind];
+                const P0 = v.p0, P1 = v.p1;
+                const Q0 = qOf(P0), Q1 = v.kind === 'horizontal' ? Q0 : qOf(P1);
+                const ps = [0, 70];
+                const lineName = { qaxis: 'Supply cutting the quantity axis (Es < 1)', origin: 'Supply through the origin (Es = 1)', paxis: 'Supply cutting the price axis (Es > 1)', vertical: 'Perfectly inelastic supply (Es = 0)', horizontal: 'Perfectly elastic supply (Es = ∞)' }[v.kind];
+                const pStart = v.kind === 'paxis' ? 10 : 0;
+                let line;
+                if (v.kind === 'vertical') line = { x: [60, 60], y: ps };
+                else if (v.kind === 'horizontal') line = { x: [0, 170], y: [P0, P0] };
+                else line = { x: [qOf(pStart), qOf(70)], y: [pStart, 70] };
+                // Percentage method, from the starting point.
+                let pctQ = null, pctP = null, Es = null, infinite = false;
+                if (v.kind === 'horizontal') { Es = null; infinite = true; pctQ = null; pctP = 0; }
+                else if (!same) {
+                    pctP = (P1 - P0) / P0 * 100; pctQ = (Q1 - Q0) / Q0 * 100; Es = pctQ / pctP;
+                }
+                const unit = Es !== null && Math.abs(Es - 1) < 1e-9;
+                const verdict = v.kind === 'horizontal' ? 'Perfectly elastic (Es = ∞)' : v.kind === 'vertical' ? 'Perfectly inelastic (Es = 0)'
+                    : same ? 'Not defined (no price change)' : unit ? 'Unit elastic (Es = 1)' : Es > 1 ? 'Elastic (Es > 1)' : 'Inelastic (Es < 1)';
+                const verdictKey = v.kind === 'horizontal' ? 'infinite' : v.kind === 'vertical' ? 'zero' : same ? 'undefined' : unit ? 'unit' : Es > 1 ? 'elastic' : 'inelastic';
+                const traces = [{ x: line.x, y: line.y, mode: 'lines', name: lineName, line: { color: '#16a34a', width: 3 } }];
+                if (v.kind !== 'horizontal' && v.kind !== 'vertical') {
+                    traces.push({ x: [Q0, Q1], y: [P0, P1], mode: 'markers+text', name: 'Before → after', text: ['Before', same ? '' : 'After'], textposition: 'top left', marker: { color: ['#64748b', '#16a34a'], size: 11 } });
+                    if (v.kind === 'qaxis') traces.push({ x: [20], y: [0], mode: 'markers', name: 'Meets the quantity axis ⇒ Es < 1', marker: { color: '#dc2626', size: 10, symbol: 'diamond' } });
+                    if (v.kind === 'paxis') traces.push({ x: [0], y: [10], mode: 'markers', name: 'Meets the price axis ⇒ Es > 1', marker: { color: '#dc2626', size: 10, symbol: 'diamond' } });
+                    if (v.kind === 'origin') traces.push({ x: [0], y: [0], mode: 'markers', name: 'Passes through the origin ⇒ Es = 1', marker: { color: '#dc2626', size: 10, symbol: 'diamond' } });
+                } else if (v.kind === 'vertical') {
+                    traces.push({ x: [60], y: [P0], mode: 'markers', name: 'Same quantity at every price', marker: { color: '#64748b', size: 11 } });
+                } else {
+                    traces.push({ x: [60], y: [P0], mode: 'markers', name: 'Any quantity at this price', marker: { color: '#64748b', size: 11 } });
+                }
+                const insights = {
+                    qaxis: 'This line meets the quantity axis, so the starting quantity is large compared with the price. A given % rise in price brings a smaller % rise in quantity: Es is below 1 at every point.',
+                    origin: 'A straight line through the origin has Es = 1 at EVERY point, however far you move along it: Q is always in the same proportion to P, so %ΔQ = %ΔP.',
+                    paxis: 'This line meets the price axis, so quantity starts small. The same ₹ rise adds a big % to quantity: Es is above 1 at every point.',
+                    vertical: 'The supply curve is vertical: whatever the price, the quantity supplied is the same, so %ΔQ = 0 and Es = 0 (for example a fixed stock of perishable fish already landed on the beach).',
+                    horizontal: 'The supply curve is horizontal: at this price firms supply any quantity, at a lower price nothing. A tiny price change causes an unlimited change in quantity, so Es = ∞.'
+                };
+                return {
+                    traces,
+                    layout: { xaxis: { title: 'Quantity supplied', range: [0, 170] }, yaxis: { title: 'Price (₹)', range: [0, 70] } },
+                    metrics: { Es, pctQ, pctP, EsInfinite: infinite, verdictKey, kind: v.kind },
+                    readings: `<div class="reading-row"><span>Quantity supplied before → after</span><b>${v.kind === 'horizontal' ? 'any → any' : `${fmt(Q0, 0)} → ${fmt(Q1, 0)}`}</b></div>
+                               <div class="reading-row"><span>% change in price</span><b>${v.kind === 'horizontal' ? 'tiny' : same ? '0%' : fmt(pctP, 1) + '%'}</b></div>
+                               <div class="reading-row"><span>% change in quantity supplied</span><b>${v.kind === 'horizontal' ? 'unlimited' : same ? '0%' : fmt(pctQ, 1) + '%'}</b></div>
+                               <div class="reading-row"><span>Price elasticity of supply (percentage method)</span><b>${infinite ? '∞' : v.kind === 'vertical' ? '0' : same ? 'Not defined' : fmt(Es, 2)}</b></div>
+                               <div class="reading-row"><span>Verdict</span><b>${verdict}</b></div>
+                               <div class="reading-row insight-row">💡 ${same && v.kind !== 'horizontal' && v.kind !== 'vertical' ? 'The price did not change, so %ΔP = 0 and dividing by it is not defined. Choose a different new price.' : insights[v.kind]}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Choose the line cutting the quantity axis and change the price from ₹20 to ₹30. What is Es, and is supply elastic?', hint: 'Q rises from 60 to 80 (+33.3%) while P rises 50%, so Es = 0.67 — inelastic, as the shape of the line (meeting the quantity axis) predicts.' },
+                { prompt: 'Now choose the line through the origin and try several different price changes. What do you notice?', hint: 'Es = 1 every time, because Q is always proportional to P on a line through the origin.' },
+                { prompt: 'Choose the line cutting the price axis, ₹20 → ₹30. Compare with the first line.', hint: 'Q rises from 20 to 40 (+100%) for a 50% rise in price: Es = 2, elastic. Same slope as the first line, but a different elasticity — only where it meets the axes changed.' }
+            ],
+            challenge: {
+                prompt: 'Find a price change on a straight-line supply curve where supply is elastic (Es > 1).',
+                check(state, metrics) { return metrics && metrics.verdictKey === 'elastic'; }
+            }
+        }
+        ,{
+            // Taxonomy §9.E "Market supply" had no lab (market demand did). Same
+            // horizontal-summation idea as micro-market-demand, on the supply side.
+            id: 'micro-market-supply',
+            module: 'micro',
+            title: 'Individual and Market Supply Schedules',
+            desc: "Type each firm's supply schedule — the lab adds them sideways into the market supply schedule and curve.",
+            class: 'XI', part: 'B', unit: 6, unitTitle: 'Producer Behaviour and Supply', topicLabel: 'Individual & Market Supply',
+            syllabusIds: ['XI-B-U6-SUPPLY'],
+            mode: 'datalab',
+            concept: '<p>An <b>individual supply schedule</b> lists how much ONE firm would supply at each price. The <b>market supply schedule</b> lists how much ALL the firms together would supply at each price, so it is found by adding the firms\' quantities <b>at the same price</b>.</p><p>On a graph this is a <b>horizontal summation</b>: at each price, go across and add the quantities. Never add the prices at a given quantity. The market supply curve lies to the right of every individual curve and is flatter, and it bends (kinks) at each price where another firm starts supplying. Because it adds up firms, the <b>number of firms</b> is a determinant of market supply — more firms shift the market curve to the right.</p>',
+            formulas: ['Market supply at a price: Qs(market) = QsA + QsB + QsC', 'Add quantities at the SAME price (horizontal summation) — never add prices', 'Law of supply: as the price rises, quantity supplied rises (other things remaining constant)'],
+            dataLab: {
+                columns: [
+                    { id: 'price', label: 'Price (₹ per unit)', type: 'number', step: 1, min: 0, default: 5 },
+                    { id: 'qa', label: 'Firm A — Qs (units)', type: 'number', step: 1, min: 0, default: 0 },
+                    { id: 'qb', label: 'Firm B — Qs (units)', type: 'number', step: 1, min: 0, default: 0 },
+                    { id: 'qc', label: 'Firm C — Qs (units)', type: 'number', step: 1, min: 0, default: 0 }
+                ],
+                minRows: 3,
+                maxRows: 12,
+                // A: Qs = P − 2, B: Qs = 1.5(P − 4), C: Qs = P − 6. Each supplies
+                // nothing at or below its own lowest price (₹2, ₹4, ₹6), so the
+                // market curve starts at ₹4 (A) and kinks at ₹6 (B joins) and ₹8 (C joins).
+                defaultRows: [
+                    { price: 2, qa: 0, qb: 0, qc: 0 },
+                    { price: 4, qa: 2, qb: 0, qc: 0 },
+                    { price: 6, qa: 4, qb: 3, qc: 0 },
+                    { price: 8, qa: 6, qb: 6, qc: 2 },
+                    { price: 10, qa: 8, qb: 9, qc: 4 },
+                    { price: 12, qa: 10, qb: 12, qc: 6 }
+                ],
+                calculate(rows) {
+                    const FIRMS = [{ id: 'qa', name: 'Firm A', color: '#2563eb' }, { id: 'qb', name: 'Firm B', color: '#16a34a' }, { id: 'qc', name: 'Firm C', color: '#f59e0b' }];
+                    const num = n => (Number.isInteger(n) ? String(n) : fmt(n, 1));
+                    const market = rows.map(r => r.qa + r.qb + r.qc);
+                    // Read from the lowest price up, as a supply schedule is usually written.
+                    const order = rows.map((r, i) => i).sort((i, j) => rows[i].price - rows[j].price);
+                    const prices = order.map(i => rows[i].price);
+                    const dupPrices = prices.filter((p, k) => k > 0 && p === prices[k - 1]);
+                    // Law of supply, firm by firm: across two different prices, the
+                    // higher price must not bring a LOWER quantity.
+                    const breaks = FIRMS.filter(f => order.some((i, k) => k > 0 && rows[i].price > rows[order[k - 1]].price && rows[i][f.id] < rows[order[k - 1]][f.id]));
+                    const lawOfSupply = breaks.length === 0;
+                    const active = i => FIRMS.filter(f => rows[i][f.id] > 0).length;
+                    // A kink is where ANOTHER firm joins a market that is already
+                    // supplying: it supplies 0 at the lower price and > 0 at the next
+                    // higher one while the others already supply. A firm joining an
+                    // empty market is where the market curve starts, not a kink.
+                    const kinks = [];
+                    for (let k = 1; k < order.length; k++) {
+                        const loRow = rows[order[k - 1]], hiRow = rows[order[k]];
+                        if (hiRow.price === loRow.price || market[order[k - 1]] <= 0) continue;
+                        const joiners = FIRMS.filter(f => loRow[f.id] <= 0 && hiRow[f.id] > 0);
+                        if (joiners.length) kinks.push({ low: loRow.price, high: hiRow.price, who: joiners.map(f => f.name) });
+                    }
+                    const bottom = order[0], top = order[order.length - 1];
+                    const mid = order[Math.floor(order.length / 2)];
+                    const midSum = `${FIRMS.map(f => num(rows[mid][f.id])).join(' + ')} = ${num(market[mid])}`;
+
+                    const traces = FIRMS.filter(f => rows.some(r => r[f.id] > 0)).map(f => ({
+                        x: order.map(i => rows[i][f.id]), y: prices, mode: 'lines+markers', name: `${f.name} (SS)`,
+                        line: { color: f.color, width: 2 }, marker: { color: f.color, size: 7 }
+                    }));
+                    traces.push({
+                        x: order.map(i => market[i]), y: prices, mode: 'lines+markers', name: 'Market supply (sum)',
+                        line: { color: '#7c3aed', width: 4 }, marker: { color: '#7c3aed', size: 9 }
+                    });
+                    traces.push({
+                        x: [0, market[mid]], y: [rows[mid].price, rows[mid].price], mode: 'lines', name: `Price ₹${num(rows[mid].price)}: ${midSum} units`,
+                        line: { color: '#94a3b8', width: 2, dash: 'dot' }
+                    });
+
+                    const stats = order.map(i => ({ label: `Market Qs at ₹${num(rows[i].price)}`, value: `${FIRMS.map(f => num(rows[i][f.id])).join(' + ')} = ${num(market[i])}` }));
+                    stats.push({ label: 'Law of supply', value: lawOfSupply ? 'Holds for every firm' : `Broken by ${breaks.map(f => f.name).join(', ')}` });
+
+                    let interpretation = `Market supply adds what every firm supplies at the SAME price — a horizontal summation. Price ₹${num(rows[mid].price)} → ${midSum} units. `;
+                    interpretation += 'The market curve lies to the right of every firm\'s curve and is flatter, because a rise in price adds the extra output of all the firms together.';
+                    kinks.forEach(b => { interpretation += ` Kink between ₹${num(b.low)} and ₹${num(b.high)} (${b.who.join(', ')} ${b.who.length > 1 ? 'start' : 'starts'} supplying).`; });
+                    if (!lawOfSupply) interpretation += ` Check ${breaks.map(f => f.name).join(', ')}: a higher price brings a lower quantity in that schedule, which breaks the law of supply.`;
+                    if (dupPrices.length) interpretation += ` The price ₹${num(dupPrices[0])} appears twice — each price should appear only once in a supply schedule.`;
+
+                    return {
+                        traces,
+                        layout: { xaxis: { title: 'Quantity supplied (units)', rangemode: 'tozero' }, yaxis: { title: 'Price (₹ per unit)', rangemode: 'tozero' } },
+                        stats,
+                        interpretation,
+                        metrics: { market, lawOfSupply, marketAtMax: market[top], marketAtMin: market[bottom], sellersAtMax: active(top), kinkBands: kinks.flatMap(b => [b.low, b.high]) }
+                    };
+                }
+            },
+            practice: [
+                { prompt: 'At ₹10, read each firm\'s quantity and add them. Does your total match the market schedule?', hint: '8 + 9 + 4 = 21 units. Market supply adds quantities at the same price — a horizontal summation.' },
+                { prompt: 'Set every quantity of Firm C to 0 (C leaves the market). What happens to the market supply curve?', hint: 'It shifts LEFT: at every price the market supplies less. The number of firms is a determinant of market supply, not of any one firm\'s supply.' },
+                { prompt: 'Why does the market curve bend between ₹6 and ₹8 in the sample data?', hint: 'Firm C supplies nothing at ₹6 or less and starts supplying above ₹6. From there on, a price rise adds C\'s output too, so the market curve becomes flatter.' },
+                { prompt: 'Check the app by hand in Google Sheets or Excel: prices in column A, the three firms in B to D. What formula gives the market quantity in E2?', hint: '=SUM(B2:D2) (or =B2+C2+D2), then fill it down. Column E should match "Market Qs" for every price.' }
+            ],
+            challenge: {
+                prompt: 'Edit the schedules so the market supplies at least 40 units at the highest price, while the law of supply still holds for every firm.',
+                check(state, metrics) { return !!metrics && metrics.marketAtMax >= 40 && metrics.lawOfSupply === true; }
+            }
+        }
+        ,{
+            id: 'micro-revenue-curves',
+            metricLabels: { TR: 'Total Revenue', AR: 'Average Revenue', MR: 'Marginal Revenue' },
+            module: 'micro',
+            title: 'Revenue Curves: How TR, AR and MR Are Related',
+            desc: 'Move along the output axis and watch TR rise, peak and fall as MR falls through zero — for a price-taker and for a firm facing a downward-sloping AR.',
+            class: 'XI', part: 'B', unit: 6, unitTitle: 'Producer Behaviour and Supply', topicLabel: 'Revenue: TR, AR, MR Relationships',
+            syllabusIds: ['XI-B-U6-REVENUE'],
+            mode: 'simulator',
+            concept: '<p><b>Total Revenue (TR) = Price × Quantity</b>. <b>Average Revenue (AR) = TR ÷ Q</b>, which is always the price. <b>Marginal Revenue (MR) = ΔTR ÷ ΔQ</b>, the extra revenue from one more unit — the slope of the TR curve.</p><p>If the firm is a <b>price-taker</b> (perfect competition) every unit sells at the same price, so <b>AR = MR = Price</b> and TR is a straight line through the origin. If the firm must <b>cut the price to sell more</b>, AR slopes down and MR lies <b>below</b> AR, falling twice as fast. Then TR <b>rises while MR &gt; 0</b>, is at its <b>maximum where MR = 0</b>, and <b>falls once MR &lt; 0</b>.</p>',
+            formulas: ['TR = P × Q', 'AR = TR / Q = Price', 'MR = ΔTR / ΔQ (slope of TR)', 'Price-taker: AR = MR = P, TR a straight line through the origin', 'Downward-sloping AR: MR < AR; TR rises while MR > 0, is maximum at MR = 0, falls when MR < 0', 'Here AR = 100 − 5Q, so TR = 100Q − 5Q² and MR = 100 − 10Q'],
+            controls: [
+                { id: 'market', label: 'Firm faces', type: 'select', value: 'down', options: [
+                    { value: 'perfect', label: 'A constant price (price-taker)' },
+                    { value: 'down', label: 'A downward-sloping AR curve' }
+                ] },
+                { id: 'q', label: 'Output sold (Q)', min: 1, max: 19, step: 1, value: 6, unit: '' },
+                { id: 'price', label: 'Market price (₹)', min: 20, max: 100, step: 10, value: 60, unit: '', showWhen: { id: 'market', equals: 'perfect' } }
+            ],
+            compute(v) {
+                const perfect = v.market === 'perfect', Q = v.q;
+                const arOf = q => perfect ? v.price : 100 - 5 * q;
+                const mrOf = q => perfect ? v.price : 100 - 10 * q;
+                const trOf = q => q * arOf(q);
+                const qs = range(21).map(i => i);
+                const AR = arOf(Q), MR = mrOf(Q), TR = trOf(Q);
+                const trMax = perfect ? v.price * 20 * 1.05 : 540;
+                const effect = perfect ? 'MR = Price: TR rises at a constant rate' : MR > 0 ? 'MR > 0: TR rises (at a falling rate)' : MR === 0 ? 'MR = 0: TR is at its maximum' : 'MR < 0: TR falls';
+                return {
+                    traces: [
+                        { x: qs, y: qs.map(arOf), mode: 'lines', name: 'Average Revenue (AR = price)', line: { color: '#2563eb', width: 3 } },
+                        { x: qs, y: qs.map(mrOf), mode: 'lines', name: 'Marginal Revenue (MR)', line: { color: '#10b981', width: 3, dash: perfect ? 'dot' : 'solid' } },
+                        { x: [0, 20], y: [0, 0], mode: 'lines', name: 'Zero', line: { color: '#9ca3af', dash: 'dot' }, showlegend: false },
+                        { x: qs, y: qs.map(trOf), mode: 'lines', name: 'Total Revenue (TR, right axis)', yaxis: 'y2', line: { color: '#7c3aed', width: 2.5, dash: 'dot' } },
+                        { x: [Q], y: [TR], mode: 'markers', name: 'Current TR', yaxis: 'y2', marker: { color: '#7c3aed', size: 10, symbol: 'diamond' } },
+                        { x: [Q], y: [AR], mode: 'markers', name: 'Current AR', marker: { color: '#2563eb', size: 9 } },
+                        { x: [Q], y: [MR], mode: 'markers', name: 'Current MR', marker: { color: '#10b981', size: 9 } }
+                    ],
+                    layout: { xaxis: { title: 'Output (Q)', range: [0, 20] }, yaxis: { title: 'AR and MR (₹ per unit)', range: [-110, 110] }, yaxis2: { title: 'Total Revenue (₹)', overlaying: 'y', side: 'right', range: [0, trMax] } },
+                    metrics: { TR, AR, MR, perfect },
+                    readings: `<div class="reading-row"><span>Total Revenue (TR = P × Q)</span><b>₹${fmt(TR, 0)}</b></div>
+                               <div class="reading-row"><span>Average Revenue (AR = TR ÷ Q)</span><b>₹${fmt(AR, 1)}</b></div>
+                               <div class="reading-row"><span>Marginal Revenue (slope of TR)</span><b>₹${fmt(MR, 1)}</b></div>
+                               <div class="reading-row"><span>What one more unit does to TR</span><b>${effect}</b></div>
+                               <div class="reading-row insight-row">💡 ${perfect ? 'A price-taker sells every unit at the same price, so AR and MR are the same horizontal line and TR is a straight line through the origin.' : 'To sell one more unit the firm must lower the price on ALL units, so MR is below AR and falls twice as fast. TR peaks at Q = 10 where MR = 0 and then falls.'}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Choose the downward-sloping AR curve and move Output from 1 to 19. Where is TR at its maximum, and what is MR there?', hint: 'At Q = 10, TR = ₹500, and MR = 0. Before that MR > 0 and TR rises; after it MR < 0 and TR falls.' },
+                { prompt: 'Switch to a price-taker and change the price. What happens to AR, MR and TR?', hint: 'AR = MR = the price at every output, and TR is a straight line through the origin — it never has a maximum.' },
+                { prompt: 'With the downward-sloping AR, compare MR with AR at Q = 4.', hint: 'AR = ₹80 but MR = ₹60: MR is below AR, because lowering the price to sell the 4th unit loses revenue on the first three as well.' }
+            ],
+            challenge: {
+                prompt: 'Find the output where Total Revenue is at its maximum on the downward-sloping AR curve.',
+                check(state, metrics) { return !!metrics && metrics.perfect === false && metrics.MR === 0; }
+            }
+        }
+        ,{
+            id: 'micro-pc-features',
+            module: 'micro',
+            title: 'Perfect Competition: Meaning and Features',
+            desc: 'Match real situations to the feature of perfect competition they show — or the feature that is missing.',
+            class: 'XI', part: 'B', unit: 7, unitTitle: 'Perfect Competition — Price Determination and Simple Applications', topicLabel: 'Perfect Competition: Meaning & Features',
+            syllabusIds: ['XI-B-U7-PERFECT-COMP'],
+            mode: 'explorer',
+            concept: '<p><b>Perfect competition</b> is a market in which many small firms sell an identical product to many small buyers. Each firm is a <b>price-taker</b>: the price is set by the whole market (demand and supply together), and the firm can sell as much as it likes at that price but nothing at a higher one.</p><p>The features that make this happen: <b>(1) a large number of buyers and sellers</b>, so none can influence the price; <b>(2) homogeneous (identical) products</b>, so buyers do not prefer any seller; <b>(3) free entry and exit</b> of firms; and <b>(4) perfect knowledge</b> of prices and quality on both sides. With these, the firm\'s demand curve is a horizontal line at the market price (AR = MR = Price). See the <b>Price-Taker</b> lab for why one firm cannot move the market price.</p>',
+            formulas: ['Price is set by market demand and supply, not by one firm', 'Firm\'s demand curve: horizontal at the market price (perfectly elastic)', 'AR = MR = Price for a price-taking firm'],
+            explorer: {
+                type: 'cards',
+                cards: [
+                    { prompt: '"A wheat mandi has thousands of farmers. No single farmer\'s output is big enough to move the market price." Which feature of perfect competition is at work?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 0, explain: 'Many buyers and sellers — each one is so small a part of the market that none can influence the price; every firm is a price-taker.' },
+                    { prompt: '"Wheat of a given grade from any farmer is a perfect substitute for wheat from any other, so buyers do not care whom they buy from." Which feature is this?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 1, explain: 'Identical (homogeneous) products — no brand or quality difference, so a seller who asks even slightly more loses every buyer.' },
+                    { prompt: '"A new farmer can start growing wheat next season, and a loss-making farmer can quit, with no legal barrier either way." Which feature is this?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 2, explain: 'Free entry and exit — profits attract new firms and losses push firms out, so abnormal profits cannot last in the long run.' },
+                    { prompt: '"Every buyer and seller knows the going price, so nobody pays or charges more than others." Which feature is this?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 3, explain: 'Perfect information — everyone knows prices and quality, so the market has a single price.' },
+                    { prompt: '"A toothpaste maker advertises that her brand is special, and some buyers pay more for it." Which feature of perfect competition is MISSING?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 1, explain: 'Identical products are missing — a differentiated product gives the seller some power over price.' },
+                    { prompt: '"A licence is needed to open a pharmacy in a town and only five licences are ever issued." Which feature is MISSING?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 2, explain: 'Free entry and exit is missing — a legal barrier keeps new firms out, so existing firms can keep abnormal profits.' },
+                    { prompt: '"Shoppers do not know the prices in other shops, so one shop charges more than its rivals and still sells." Which feature is MISSING?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 3, explain: 'Perfect information is missing — buyers who do not know cheaper prices let a seller charge more.' },
+                    { prompt: '"Only three firms supply cement and each can change the price by changing its own output." Which feature is MISSING?', options: ['Many buyers and sellers', 'Identical (homogeneous) products', 'Free entry and exit', 'Perfect information'], correctIndex: 0, explain: 'Many buyers and sellers is missing — with few sellers each has market power, so firms are not price-takers.' }
+                ]
+            },
+            practice: [
+                { prompt: 'Think of a market near you (vegetables, wheat, loose milk). Which of the four features does it have, and which is the weakest?', hint: 'Loose vegetables come close on many sellers and identical goods, but information and branding are weaker. Few real markets are perfectly competitive; it is the benchmark.' }
+            ]
+        }
+        ,{
+            id: 'micro-price-taker',
+            metricLabels: { P: 'Market price', Q: 'Market quantity', firmQ: "One firm's output", priceEffect: 'Price fall if this firm doubles output', priceEffectPct: 'Price fall (% of market price)', sold: 'Units sold', revenue: 'Revenue at the asked price', revenueMkt: 'Revenue at the market price' },
+            module: 'micro',
+            title: 'Why a Firm in Perfect Competition Is a Price-Taker',
+            desc: 'Market demand and supply fix the price. Then see why one firm among many cannot move it — and why asking even a little more sells nothing.',
+            class: 'XI', part: 'B', unit: 7, unitTitle: 'Perfect Competition — Price Determination and Simple Applications', topicLabel: 'Price-Taking Firms',
+            syllabusIds: ['XI-B-U7-PERFECT-COMP'],
+            mode: 'simulator',
+            concept: '<p>In perfect competition the price comes from the <b>market</b>: it is where market demand meets market supply. A single firm is only one of N similar firms, so its output is only a small share (about 1/N) of the market quantity.</p><p>If one firm <b>doubles its output</b>, the market supply curve shifts right by only that firm\'s extra output, and the price falls by a tiny amount — smaller and smaller as N grows. The firm therefore treats the price as given. And because products are identical and buyers are well informed, a firm that asks <b>more than the market price sells nothing</b>, while it has no reason to ask less. So the firm\'s own demand curve is a <b>horizontal line at the market price</b>: perfectly elastic, AR = MR = Price.</p>',
+            formulas: ['Market equilibrium: Qd = Qs fixes the price', 'Output of one firm ≈ Q* / N', 'Effect on price if one firm adds Δ units: ΔP = (b·d / (b + d)) × Δ  (b, d = slopes of demand and supply)', 'Firm\'s demand curve: horizontal at the market price (AR = MR = P)', 'Demand: P = 100 − 1.2Q + demand shift · Supply: P = 20 + 0.8Q + supply shift'],
+            controls: [
+                { id: 'view', label: 'View', type: 'select', value: 'market', options: [
+                    { value: 'market', label: 'The whole market' },
+                    { value: 'firm', label: 'One firm in the market' }
+                ] },
+                { id: 'n', label: 'Number of firms in the market (N)', min: 10, max: 1000, step: 10, value: 100, unit: '' },
+                { id: 'dShift', label: 'Demand shift', min: -20, max: 20, step: 5, value: 0, unit: '', showWhen: { id: 'view', equals: 'market' } },
+                { id: 'sShift', label: 'Supply shift (+ = supply falls)', min: -20, max: 20, step: 5, value: 0, unit: '', showWhen: { id: 'view', equals: 'market' } },
+                { id: 'ask', label: 'Price the firm asks, % above (+) or below (−) the market price', min: -30, max: 30, step: 10, value: 0, unit: '%', showWhen: { id: 'view', equals: 'firm' } }
+            ],
+            compute(v) {
+                const b = 1.2, d = 0.8;
+                const a = 100 + v.dShift, c = 20 + v.sShift;
+                const { Q, P } = lineIntersect(a, b, c, d);
+                const N = v.n, firmQ = Q / N;
+                const priceEffect = (b * d / (b + d)) * firmQ;           // fall in price if this firm adds as much again
+                const priceEffectPct = priceEffect / P * 100;
+                const qs = range(81);
+                if (v.view === 'firm') {
+                    const askPrice = P * (1 + v.ask / 100);
+                    const sold = v.ask > 0 ? 0 : firmQ;
+                    const revenue = askPrice * sold, revenueMkt = P * firmQ;
+                    const xMax = Math.max(firmQ * 3, 1);
+                    const verdict = v.ask > 0 ? 'Asks more than the market price: sells nothing' : v.ask < 0 ? 'Asks less: sells the same output but earns less' : 'Asks the market price: sells all its output';
+                    return {
+                        traces: [
+                            { x: [0, xMax], y: [P, P], mode: 'lines', name: "Firm's demand curve (horizontal at the market price)", line: { color: '#2563eb', width: 3 } },
+                            { x: [firmQ], y: [P], mode: 'markers', name: "Firm's output at the market price", marker: { color: '#10b981', size: 11 } },
+                            { x: [v.ask > 0 ? 0 : firmQ], y: [askPrice], mode: 'markers', name: v.ask > 0 ? 'Price asked: no buyers' : v.ask < 0 ? 'Price asked: below the market price' : 'Price asked = market price', marker: { color: '#ef4444', size: 10, symbol: 'diamond' } }
+                        ],
+                        layout: { xaxis: { title: "Firm's output (units)", range: [0, xMax] }, yaxis: { title: 'Price (₹)', range: [0, Math.max(P, askPrice) * 1.3] } },
+                        metrics: { P, Q, firmQ, priceEffect, priceEffectPct, sold, revenue, revenueMkt, view: 'firm' },
+                        readings: `<div class="reading-row"><span>Market price (set by the market)</span><b>₹${fmt(P)}</b></div>
+                                   <div class="reading-row"><span>Firm's output (1/N of the market)</span><b>${fmt(firmQ, 2)} units</b></div>
+                                   <div class="reading-row"><span>Price the firm asks</span><b>₹${fmt(askPrice)}</b></div>
+                                   <div class="reading-row"><span>Units it sells</span><b>${fmt(sold, 2)}</b></div>
+                                   <div class="reading-row"><span>Revenue at this price / at the market price</span><b>₹${fmt(revenue)} / ₹${fmt(revenueMkt)}</b></div>
+                                   <div class="reading-row"><span>What happens</span><b>${verdict}</b></div>
+                                   <div class="reading-row insight-row">💡 The firm's demand curve is horizontal at the market price: it can sell all it wants there, and nothing at a higher price because buyers can get an identical product elsewhere. It would gain nothing by asking less. So it is a price-taker.</div>`
+                    };
+                }
+                return {
+                    traces: [
+                        { x: qs, y: qs.map(q => a - b * q), mode: 'lines', name: 'Market demand', line: { color: '#2563eb', width: 3 } },
+                        { x: qs, y: qs.map(q => c + d * q), mode: 'lines', name: 'Market supply', line: { color: '#f59e0b', width: 3 } },
+                        { x: qs, y: qs.map(q => c + d * (q - firmQ)), mode: 'lines', name: 'Supply if one firm doubles its output', line: { color: '#10b981', width: 2, dash: 'dot' } },
+                        { x: [Q], y: [P], mode: 'markers', name: 'Market equilibrium', marker: { color: '#ef4444', size: 11 } }
+                    ],
+                    layout: { xaxis: { title: 'Market quantity', range: [0, 80] }, yaxis: { title: 'Price (₹)', range: [0, 160] } },
+                    metrics: { P, Q, firmQ, priceEffect, priceEffectPct, view: 'market' },
+                    readings: `<div class="reading-row"><span>Equilibrium price</span><b>₹${fmt(P)}</b></div>
+                               <div class="reading-row"><span>Equilibrium quantity</span><b>${fmt(Q)} units</b></div>
+                               <div class="reading-row"><span>One firm's output (1/N of the market)</span><b>${fmt(firmQ, 2)} units</b></div>
+                               <div class="reading-row"><span>Price fall if this firm doubles its output</span><b>₹${fmt(priceEffect, 2)} (${fmt(priceEffectPct, 2)}% of the price)</b></div>
+                               <div class="reading-row insight-row">💡 ${priceEffectPct < 0.5 ? 'The change is negligible, so the firm treats the market price as given — it is a price-taker.' : priceEffectPct < 3 ? 'The effect is small but noticeable. With more firms it would shrink to almost nothing.' : 'With so few firms, one firm\'s output visibly moves the price: it is NOT a price-taker. Raise the number of firms.'} Move N up and watch the green dotted curve merge into the supply curve.</div>`
+                };
+            },
+            practice: [
+                { prompt: 'In the market view set N = 10, then N = 1000. What happens to the price fall if one firm doubles its output?', hint: 'It falls in proportion to 1/N: from about 3.7% of the price to about 0.04%. With many firms no single firm can move the price.' },
+                { prompt: 'Switch to the firm view and set the asking price 10% above the market price. How many units does the firm sell?', hint: 'None: products are identical and buyers are informed, so every buyer goes to a rival at the market price.' },
+                { prompt: 'In the firm view ask 10% below the market price. Does the firm gain?', hint: 'No: it sells no more than before (it can already sell all it wants at the market price) and earns less on every unit.' }
+            ],
+            challenge: {
+                prompt: 'Find a number of firms for which one firm doubling its output moves the price by less than 0.1%.',
+                check(state, metrics) { return !!metrics && metrics.view === 'market' && metrics.priceEffectPct < 0.1; }
             }
         }
     );

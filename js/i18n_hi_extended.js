@@ -58,12 +58,15 @@ if (typeof SIM_I18N_HI !== 'undefined') {
             concept: '<p>मुक्त-बाजार संतुलन कीमत से नीचे निर्धारित एक <b>मूल्य सीमा (price ceiling)</b> कमी पैदा करती है (माँगी गई मात्रा आपूर्ति की गई मात्रा से अधिक होती है)। संतुलन से ऊपर निर्धारित एक <b>मूल्य तल (price floor)</b> अधिशेष पैदा करती है (आपूर्ति की गई मात्रा माँगी गई मात्रा से अधिक होती है)।</p>',
             formulas: ['माँग: P = 100 − Q (+ बाजार माँग शिफ्ट)', 'आपूर्ति: P = 20 + Q', 'कमी/अधिशेष = नियंत्रित कीमत पर |Qd − Qs|'],
             controls: {
+                kind: { label: 'नियंत्रण का प्रकार', options: { auto: 'कीमत तय करे (संतुलन से नीचे = सीमा, ऊपर = तल)', ceiling: 'मूल्य सीमा (अधिकतम कीमत)', floor: 'मूल्य तल (न्यूनतम कीमत)' } },
                 ctrl: { label: 'सरकारी मूल्य नियंत्रण (₹)' },
                 demandShift: { label: 'बाजार माँग स्थितियाँ' }
             },
             practice: [
                 { prompt: 'नियंत्रण कीमत को मुक्त-बाजार संतुलन से ऊपर सेट करें। क्या यह सीमा है या तल?', hint: 'संतुलन से ऊपर एक नियंत्रण कीमत एक मूल्य तल है (अधिशेष पैदा करता है) — सिम स्वतः पुनः लेबल करता है।' },
                 { prompt: 'नियंत्रण को ठीक मुक्त-बाजार संतुलन कीमत पर सेट करें। कमी/अधिशेष क्या है?', hint: 'शून्य — संतुलन पर एक नियंत्रण कुछ नहीं बदलता, क्योंकि बाजार पहले से ही वहाँ समाशोधित होता है।' }
+                ,{ prompt: '"मूल्य सीमा" चुनें और नियंत्रण को संतुलन कीमत से ऊपर रखें। क्या होता है?', hint: 'कुछ नहीं: सीमा प्रभावी नहीं है, बाज़ार संतुलन कीमत पर साफ़ होता है, और रीडिंग कहती है "नहीं — इसका कोई प्रभाव नहीं"।' },
+                { prompt: '"मूल्य सीमा" चुनें और संतुलन से नीचे रखें। वास्तव में कितनी इकाइयाँ बिकती हैं, और वह Qd है या Qs?', hint: 'केवल छोटा पक्ष लेन-देन करता है — यहाँ Qs (हरा हीरा)। कमी Qd − Qs है, पर वे इकाइयाँ कभी खरीदी नहीं जातीं।' }
             ],
             challenge: { prompt: 'मूल्य सीमा का उपयोग करके कम से कम 30 इकाइयों की कमी बनाएँ।' }
         },
@@ -166,6 +169,25 @@ if (typeof SIM_I18N_HI !== 'undefined') {
             challenge: { prompt: 'विचरण गुणांक को 20% से ऊपर धकेलें।' }
         },
 
+        'stats-sampling-census': {
+            title: 'प्रतिचयन बनाम जनगणना: सटीकता और लागत',
+            desc: 'जनसंख्या का कितना हिस्सा सर्वेक्षित करना है चुनें और देखें कि प्रतिचयन त्रुटि घटती है और सर्वेक्षण लागत बढ़ती है — जनगणना त्रुटि मिटा देती है पर सबसे महँगी होती है।',
+            enrichmentNote: 'वर्ष 2026–27 की वर्गीकरण-सूची प्रतिचयन बनाम जनगणना को केवल अवधारणा के रूप में नामित करती है। यहाँ दिखाया गया मानक त्रुटि / त्रुटि-सीमा संबंध मानक सांख्यिकी है जो नामित विषय से आगे जाता है; इसे यह समझाने के लिए उदाहरण के रूप में लिया गया है कि प्रतिचयन सटीकता और लागत के बीच एक समझौता है। शिक्षक समीक्षा आवश्यक।',
+            concept: '<p><b>जनगणना</b> (पूर्ण गणना) जनसंख्या की <b>हर</b> इकाई का अध्ययन करती है; <b>प्रतिचयन</b> केवल एक <b>प्रतिनिधि हिस्से</b> का अध्ययन करके बाकी का अनुमान लगाता है। यह लैब <b>परिवारों की एक काल्पनिक जनसंख्या</b> (उदाहरण के आँकड़े, वास्तविक नहीं) के साथ यह समझौता दिखाती है: बड़ा नमूना अधिक सटीक होता है पर अधिक महँगा भी, और केवल जनगणना में प्रतिचयन त्रुटि शून्य होती है।</p><p>वक्र पहले तेज़ी से गिरता है और फिर समतल हो जाता है: 2% से 20% नमूने तक जाने पर सटीकता बहुत सुधरती है, जबकि 80% से 100% तक जाने पर बहुत अधिक अतिरिक्त लागत पर सटीकता थोड़ी ही बढ़ती है। इसीलिए जनगणना के बीच के वर्षों में अधिकांश आर्थिक सर्वेक्षण नमूनों का उपयोग करते हैं।</p><p>💡 प्रतिचयन त्रुटि <b>यादृच्छिक, प्रतिनिधि</b> नमूने पर लागू होती है। पक्षपाती नमूना (जैसे केवल सड़क के पास के परिवारों से पूछना) कितना भी बड़ा हो, गलत ही रहता है — यहाँ का सूत्र इससे सुरक्षा नहीं देता।</p>',
+            formulas: ['मानक त्रुटि: SE = (σ / √n) × √[(N − n) / (N − 1)]', 'त्रुटि-सीमा (95%) ≈ 1.96 × SE', 'सर्वेक्षण लागत = प्रति परिवार लागत × n', 'जनगणना: n = N, अतः प्रतिचयन त्रुटि 0 और लागत सबसे अधिक', 'यादृच्छिक नमूना माना गया है; बहुत छोटे n (लगभग 30 से कम) के लिए 1.96 का नियम अनुमानित है'],
+            controls: {
+                pop: { label: 'जनसंख्या का आकार (N परिवार)' },
+                spread: { label: 'परिवार आय का फैलाव (σ, ₹ हज़ार)' },
+                pct: { label: 'जनसंख्या का % जितना नमूना' },
+                unitCost: { label: 'एक परिवार के सर्वेक्षण की लागत (₹)' }
+            },
+            practice: [
+                { prompt: 'नमूने को 10% से 40% करें। क्या त्रुटि-सीमा बहुत घटती है, और क्या लागत उतने ही गुना बढ़ती है?', hint: 'लागत 4 गुना बढ़ती है (यह n में रैखिक है) पर त्रुटि-सीमा लगभग आधी ही घटती है — सटीकता लागत से धीमे सुधरती है।' },
+                { prompt: 'नमूने को 100% पर सेट करें। त्रुटि-सीमा क्या है, और यह जनगणना के बारे में क्या बताती है?', hint: 'यह 0 है — जनगणना में प्रतिचयन त्रुटि नहीं होती। पर उसकी लागत सबसे अधिक (और समय सबसे अधिक) होता है।' }
+            ],
+            challenge: { prompt: 'वह सबसे छोटा नमूना % खोजें जिसकी त्रुटि-सीमा (डिफ़ॉल्ट सेटिंग में) ₹1 हज़ार से कम हो — और देखें कि वह जनगणना से कितना सस्ता है।' }
+        },
+
         'stats-index-numbers': {
             title: 'सूचकांक संख्याएँ: सरल समग्रात्मक विधि',
             desc: 'अपनी खुद की वस्तु टोकरी (आधार-वर्ष और चालू-वर्ष कीमतें) दर्ज करें और एक मूल्य सूचकांक लाइव गणना होते देखें।',
@@ -222,6 +244,13 @@ if (typeof SIM_I18N_HI !== 'undefined') {
 if (typeof READINGS_I18N_HI !== 'undefined') {
     Object.assign(READINGS_I18N_HI, {
         'micro-consumer-equilibrium': [
+            ['What the next unit does to TU', 'अगली इकाई TU पर क्या असर डालती है'],
+            ['MU > 0: TU rises (at a falling rate)', 'MU > 0: TU बढ़ती है (घटती दर से)'],
+            ['MU = 0: TU is at its maximum', 'MU = 0: TU अधिकतम है'],
+            ['MU < 0: TU falls', 'MU < 0: TU घटती है'],
+            ['Best bundle (corner)', 'सर्वोत्तम बंडल (कोने का हल)'],
+            ['Corner solution: even when all income goes to X, MUx/Px stays above MUy/Py, so the equality MUx/Px = MUy/Py cannot be reached — the best bundle spends the whole income on X', 'कोने का हल: पूरी आय X पर लगाने पर भी MUx/Px, MUy/Py से ऊपर रहता है, इसलिए MUx/Px = MUy/Py की समानता प्राप्त नहीं हो सकती — सर्वोत्तम बंडल पूरी आय X पर खर्च करता है'],
+            ['Corner solution: even when all income goes to Y, MUy/Py stays above MUx/Px, so the equality MUx/Px = MUy/Py cannot be reached — the best bundle spends the whole income on Y', 'कोने का हल: पूरी आय Y पर लगाने पर भी MUy/Py, MUx/Px से ऊपर रहता है, इसलिए MUx/Px = MUy/Py की समानता प्राप्त नहीं हो सकती — सर्वोत्तम बंडल पूरी आय Y पर खर्च करता है'],
             ['Marginal Utility at Q', 'Q पर सीमांत उपयोगिता'],
             ['MU per Rupee (MU/P)', 'प्रति रुपया MU (MU/P)'],
             ['Total Utility', 'कुल उपयोगिता'],
@@ -249,6 +278,10 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['Total Product (TP)', 'कुल उत्पाद (TP)'],
             ['Average Product (AP)', 'औसत उत्पाद (AP)'],
             ['Marginal Product (MP)', 'सीमांत उत्पाद (MP)'],
+            ['What the next worker does to TP', 'अगला श्रमिक TP पर क्या असर डालता है'],
+            ['MP > 0: TP rises', 'MP > 0: TP बढ़ता है'],
+            ['MP = 0: TP is at its maximum', 'MP = 0: TP अधिकतम है'],
+            ['MP < 0: TP falls', 'MP < 0: TP घटता है'],
             ['Phase I: Increasing Returns to a Factor', 'अवस्था I: साधन के बढ़ते प्रतिफल'],
             ['Phase II: Diminishing Returns to a Factor', 'अवस्था II: साधन के ह्रासमान प्रतिफल'],
             ['Phase III: Negative Returns to a Factor', 'अवस्था III: साधन के ऋणात्मक प्रतिफल'],
@@ -273,6 +306,13 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['Free-Market Equilibrium', 'मुक्त-बाजार संतुलन'],
             [' units', ' इकाइयाँ'],
             ['Control Type', 'नियंत्रण प्रकार'],
+            ['Is the control binding?', 'क्या नियंत्रण प्रभावी (बाध्यकारी) है?'],
+            ['Yes — it changes the outcome', 'हाँ — यह परिणाम बदलता है'],
+            ['No — it has no effect', 'नहीं — इसका कोई प्रभाव नहीं'],
+            ['Quantity actually traded', 'वास्तव में बेची-खरीदी गई मात्रा'],
+            ['A price ceiling set at or above the equilibrium price is not binding: the market already clears at a lower price, so the control changes nothing.', 'संतुलन कीमत पर या उससे ऊपर तय की गई मूल्य सीमा प्रभावी नहीं होती: बाज़ार पहले ही कम कीमत पर साफ़ हो जाता है, इसलिए नियंत्रण कुछ नहीं बदलता।'],
+            ['A price floor set at or below the equilibrium price is not binding: the market already clears at a higher price, so the control changes nothing.', 'संतुलन कीमत पर या उससे नीचे तय किया गया मूल्य तल प्रभावी नहीं होता: बाज़ार पहले ही ऊँची कीमत पर साफ़ हो जाता है, इसलिए नियंत्रण कुछ नहीं बदलता।'],
+            [' Only the short side of the market can trade, so the quantity actually traded is the smaller of Qd and Qs.', ' बाज़ार का केवल छोटा पक्ष ही लेन-देन कर सकता है, इसलिए वास्तव में बेची-खरीदी गई मात्रा Qd और Qs में से छोटी होती है।'],
             ['Price Ceiling', 'मूल्य सीमा'],
             ['Price Floor', 'मूल्य तल'],
             ['Shortage', 'कमी'],
@@ -293,6 +333,7 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
         'macro-money-creation': [
             ['Money Multiplier (1/LRR)', 'मुद्रा गुणक (1/LRR)'],
             ['Total Money Created', 'कुल निर्मित मुद्रा'],
+            ['Credit Created (loans) = total − initial deposit', 'सृजित साख (ऋण) = कुल − प्रारंभिक जमा'],
             ['A lower Legal Reserve Ratio means banks hold back less and lend out more of every deposit — so each rupee gets re-lent more times, and the money multiplier grows larger.', 'एक निम्न कानूनी आरक्षित अनुपात का अर्थ है बैंक कम रोकते हैं और हर जमा का अधिक हिस्सा उधार देते हैं — इसलिए हर रुपया अधिक बार पुनः उधार दिया जाता है, और मुद्रा गुणक बड़ा होता जाता है।']
         ],
         'macro-govt-budget': [
@@ -360,6 +401,19 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['Coefficient of Variation', 'विचरण गुणांक'],
             ["Range and QD only use the extreme/positional values, so they're quick but ignore most of the data. SD and CV use every value, so they're more reliable — CV is best for comparing the consistency of two datasets with different means.", 'परिसर और QD केवल चरम/स्थितीय मानों का उपयोग करते हैं, इसलिए वे तेज़ हैं लेकिन अधिकांश डेटा को अनदेखा करते हैं। SD और CV हर मान का उपयोग करते हैं, इसलिए वे अधिक विश्वसनीय हैं — अलग-अलग माध्य वाले दो डेटासेट की स्थिरता की तुलना के लिए CV सबसे अच्छा है।']
         ],
+        'stats-sampling-census': [
+            ['Households surveyed', 'सर्वेक्षित परिवार'],
+            ['Margin of error (±, 95%)', 'त्रुटि-सीमा (±, 95%)'],
+            ['Survey cost', 'सर्वेक्षण लागत'],
+            ['Census cost', 'जनगणना लागत'],
+            ['Cost saved vs census', 'जनगणना की तुलना में बचत'],
+            ['Sample: ', 'नमूना: '],
+            [' households → average income estimate within ±₹', ' परिवार → औसत आय का अनुमान ±₹'],
+            [' thousand (95%); costs ', ' हज़ार (95%) के भीतर; लागत जनगणना से '],
+            ['% less than a census.', '% कम।'],
+            [' thousand', ' हज़ार'],
+            ['This is a census: every household is counted, so there is no sampling error — but it is the most expensive and slowest option.', 'यह जनगणना है: हर परिवार गिना जाता है, इसलिए कोई प्रतिचयन त्रुटि नहीं — पर यह सबसे महँगा और सबसे धीमा विकल्प है।']
+        ],
         'stats-index-numbers': [
             ['ΣP₀ (Base Year Total)', 'ΣP₀ (आधार वर्ष कुल)'],
             ['ΣP₁ (Current Year Total)', 'ΣP₁ (चालू वर्ष कुल)'],
@@ -368,7 +422,11 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['The basket costs ', 'टोकरी की कीमत आधार वर्ष की तुलना में '],
             ['% more than in the base year — the same commodities that cost ₹', '% अधिक है — वही वस्तुएँ जिनकी कीमत ₹'],
             [' now cost ₹', ' थी अब ₹'],
-            ['. That rise in the index is exactly what "inflation" measures.', ' हो गई है। सूचकांक में यह वृद्धि ठीक वही है जो "मुद्रास्फीति" मापती है।'],
+            ['. That rise in the index since the base year is the (cumulative) inflation — not a rate per year.', ' हो गई है। आधार वर्ष से सूचकांक में यह वृद्धि ही (संचयी) मुद्रास्फीति है — प्रति वर्ष की दर नहीं।'],
+            [' adds the most to the rise (+', ' सबसे अधिक वृद्धि जोड़ता है (+'],
+            [' index points of ', ' सूचकांक अंक, कुल '],
+            [') — a higher-priced item moves this unweighted index more; that is a limitation of the Simple Aggregative Method.', ') — अधिक कीमत वाली वस्तु इस अभारित सूचकांक को अधिक हिलाती है; यह सरल समग्रात्मक विधि की एक सीमा है।'],
+            ['The base-year total is 0, so the index is not defined. Enter base-year prices above 0.', 'आधार-वर्ष का कुल 0 है, इसलिए सूचकांक परिभाषित नहीं है। आधार-वर्ष की कीमतें 0 से अधिक दर्ज करें।'],
             ['% LESS than in the base year — a falling price index (deflation) for this basket.', '% कम है — इस टोकरी के लिए एक गिरता मूल्य सूचकांक (अवस्फीति)।'],
             ['The index is exactly 100 — this basket costs the same as in the base year.', 'सूचकांक ठीक 100 है — यह टोकरी आधार वर्ष जितनी ही कीमत रखती है।']
         ],

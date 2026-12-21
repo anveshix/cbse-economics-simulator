@@ -186,9 +186,10 @@ function renderCardsExplorer(sim, panel, overlay) {
         });
 
         const s = score();
+        const claims = sim.id === 'micro-positive-normative'; // only this lab is about claims vs value judgements
         explorerReadings(`<div class="reading-row"><span>${tEngine('engine.answered', 'Answered')}</span><b>${s.answered} / ${s.total}</b></div>
             <div class="reading-row"><span>${tEngine('engine.correct', 'Correct')}</span><b>${s.correct} / ${s.total}</b></div>
-            <div class="reading-row insight-row">💡 ${s.answered === 0 ? tEngine('engine.cardsInsightStart', 'Classify each statement — there is no single "right feeling", only whether it makes a testable claim (positive) or a value judgement (normative).') : s.correct === s.total ? tEngine('engine.cardsInsightAllCorrect', "All correct — you're reliably telling a testable claim apart from a value judgement.") : tEngine('engine.cardsInsightSomeWrong', 'Re-read any card marked ❌ — the explanation under it says exactly what tips a statement from one category to the other.')}</div>`);
+            <div class="reading-row insight-row">💡 ${s.answered === 0 ? (claims ? tEngine('engine.cardsInsightStartClaims', 'Classify each statement — there is no single "right feeling", only whether it makes a testable claim (positive) or a value judgement (normative).') : tEngine('engine.cardsInsightStart', 'Work through the cards — each explanation names the test that decides the answer.')) : s.correct === s.total ? (claims ? tEngine('engine.cardsInsightAllCorrectClaims', "All correct — you're reliably telling a testable claim apart from a value judgement.") : tEngine('engine.cardsInsightAllCorrect', 'All correct — you are applying the tests reliably. Try the quiz next.')) : tEngine('engine.cardsInsightSomeWrong', 'Re-read any card marked ❌ — the explanation under it says exactly what tips a statement from one category to the other.')}</div>`);
         if (typeof refreshChallenge === 'function') refreshChallenge(sim, s);
     }
     draw();

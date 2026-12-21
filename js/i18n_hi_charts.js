@@ -53,6 +53,8 @@ const CHART_I18N_HI = {
         ['Cumulative % of Income', 'आय का संचयी %']
     ],
     'micro-consumer-equilibrium': [
+        ['Total Utility (right axis)', 'कुल उपयोगिता (दायाँ अक्ष)'], ['Total Utility (₹ worth)', 'कुल उपयोगिता (₹ मूल्य)'],
+        ['Best affordable bundle (corner solution)', 'सर्वोत्तम वहनीय बंडल (कोने का हल)'], ['Current TU', 'वर्तमान TU'],
         ['Marginal Utility (in ₹)', 'सीमांत उपयोगिता (₹ में)'],
         ['(TU at its maximum — you would stop here only if the good were free)', '(TU अधिकतम — रुकने का बिंदु केवल तब, जब वस्तु मुफ़्त हो)'],
         ['Zero Utility', 'शून्य उपयोगिता'], ['Units Consumed', 'उपभोग की गई इकाइयाँ'],
@@ -61,12 +63,13 @@ const CHART_I18N_HI = {
     ],
     'micro-producer-costs': [
         ['Average Cost', 'औसत लागत'], ['Marginal Cost', 'सीमांत लागत'], ['(Minimum Average Cost)', '(न्यूनतम औसत लागत)'],
-        ['Average Product', 'औसत उत्पाद'], ['Marginal Product', 'सीमांत उत्पाद'], ['Zero', 'शून्य'],
+        ['Total Product (TP, right axis)', 'कुल उत्पाद (TP, दायाँ अक्ष)'], ['TP at L', 'L पर TP'], ['Average Product', 'औसत उत्पाद'], ['Marginal Product', 'सीमांत उत्पाद'], ['Zero', 'शून्य'],
         ['Phase I / II boundary (MP at its maximum)', 'अवस्था I / II की सीमा (MP अधिकतम)'],
         ['Phase II / III boundary (MP = 0, TP max)', 'अवस्था II / III की सीमा (MP = 0, TP अधिकतम)'],
-        ['Labour Units', 'श्रम इकाइयाँ'], ['Product (units)', 'उत्पाद (इकाइयाँ)'], ['(AP at its maximum)', '(AP अधिकतम)'], ['Phase', 'अवस्था']
+        ['Labour Units', 'श्रम इकाइयाँ'], ['AP and MP (units)', 'AP और MP (इकाइयाँ)'], ['Total Product (units)', 'कुल उत्पाद (इकाइयाँ)'], ['(AP at its maximum)', '(AP अधिकतम)'], ['Phase', 'अवस्था']
     ],
     'micro-price-controls': [
+        ['Quantity actually traded (the short side)', 'वास्तव में बेची-खरीदी गई मात्रा (छोटा पक्ष)'], ['Price Floor (not binding)', 'न्यूनतम कीमत सीमा (प्रभावी नहीं)'], ['Price Ceiling (not binding)', 'उच्चतम कीमत सीमा (प्रभावी नहीं)'],
         ['Price Floor', 'न्यूनतम कीमत सीमा'], ['Price Ceiling', 'उच्चतम कीमत सीमा'], ['Free-Market', 'मुक्त-बाज़ार'],
         ['Surplus', 'अधिशेष'], ['Shortage', 'कमी']
     ],
@@ -95,6 +98,10 @@ const CHART_I18N_HI = {
         ['cr', 'करोड़'], ['Where AD would meet AS — beyond full employment, unattainable', 'जहाँ AD, AS से मिलती — पूर्ण रोज़गार से आगे, अप्राप्य']
     ],
     'stats-dispersion': [['Range', 'परिसर'], ['Data Point', 'आँकड़ा बिंदु']],
+    'stats-sampling-census': [
+        ['Margin of error (left axis)', 'त्रुटि-सीमा (बायाँ अक्ष)'], ['Survey cost (right axis)', 'सर्वेक्षण लागत (दायाँ अक्ष)'], ['Your sample cost', 'आपके नमूने की लागत'], ['Your sample', 'आपका नमूना'],
+        ['Sample as % of population (100% = census)', 'जनसंख्या का % जितना नमूना (100% = जनगणना)'], ['Margin of error (± ₹ thousand)', 'त्रुटि-सीमा (± ₹ हज़ार)'], ['Survey cost (₹ thousand)', 'सर्वेक्षण लागत (₹ हज़ार)']
+    ],
     'stats-index-numbers': [
         ['Base Year Price', 'आधार वर्ष की कीमत'], ['Current Year Price', 'चालू वर्ष की कीमत'], ['Base Year', 'आधार वर्ष'],
         ['Price Index', 'कीमत सूचकांक'], ['Current Index', 'चालू सूचकांक'], ['Commodity', 'वस्तु'], ['Base', 'आधार']
@@ -109,10 +116,45 @@ const CHART_I18N_HI = {
         ['Formal Sector', 'औपचारिक क्षेत्र'], ['Informal now', 'अभी अनौपचारिक'], ['Formal now', 'अभी औपचारिक'],
         ['Share of Workforce', 'कार्यबल में हिस्सा']
     ],
-    'micro-ppf': [['(Efficient Frontier)', '(कुशल सीमा)'], ['Chosen Point', 'चुना गया बिंदु']],
+    'micro-revenue-curves': [
+        ['Average Revenue (AR = price)', 'औसत आगम (AR = कीमत)'], ['Marginal Revenue (MR)', 'सीमांत आगम (MR)'], ['Zero', 'शून्य'],
+        ['Total Revenue (TR, right axis)', 'कुल आगम (TR, दायाँ अक्ष)'], ['Current TR', 'वर्तमान TR'], ['Current AR', 'वर्तमान AR'], ['Current MR', 'वर्तमान MR'],
+        ['AR and MR (₹ per unit)', 'AR और MR (₹ प्रति इकाई)'], ['Total Revenue (₹)', 'कुल आगम (₹)']
+    ],
+    'micro-price-taker': [
+        ['Market demand', 'बाज़ार माँग'], ['Market supply', 'बाज़ार पूर्ति'], ['Supply if one firm doubles its output', 'यदि एक फ़र्म उत्पादन दुगुना करे तो पूर्ति'],
+        ['Market equilibrium', 'बाज़ार संतुलन'], ["Firm's demand curve (horizontal at the market price)", 'फ़र्म का माँग वक्र (बाज़ार कीमत पर क्षैतिज)'],
+        ["Firm's output at the market price", 'बाज़ार कीमत पर फ़र्म का उत्पादन'], ['Price asked: no buyers', 'माँगी कीमत: कोई क्रेता नहीं'],
+        ['Price asked: below the market price', 'माँगी कीमत: बाज़ार कीमत से नीचे'], ['Price asked = market price', 'माँगी कीमत = बाज़ार कीमत'],
+        ['Market quantity', 'बाज़ार मात्रा'], ["Firm's output (units)", 'फ़र्म का उत्पादन (इकाई)']
+    ],
+    'micro-total-costs': [
+        ['Total Fixed Cost (TFC)', 'कुल स्थिर लागत (TFC)'], ['Total Variable Cost (TVC)', 'कुल परिवर्ती लागत (TVC)'], ['Total Cost (TC)', 'कुल लागत (TC)'],
+        ['TC − TVC = TFC (the gap never changes)', 'TC − TVC = TFC (अंतर कभी नहीं बदलता)'], ['Slope of TC at this output = MC', 'इस उत्पादन पर TC की ढलान = MC'],
+        ['Slope of TVC at this output = MC (parallel)', 'इस उत्पादन पर TVC की ढलान = MC (समानांतर)'], ['Inflexion of TVC and TC (MC at its minimum)', 'TVC और TC का विभंग (MC न्यूनतम)'],
+        ['Current TC', 'वर्तमान TC'], ['Current TVC', 'वर्तमान TVC']
+    ],
+    'micro-elasticity-supply-methods': [
+        ['Supply cutting the quantity axis (Es < 1)', 'मात्रा अक्ष को काटती पूर्ति (Es < 1)'], ['Supply through the origin (Es = 1)', 'मूल बिंदु से गुज़रती पूर्ति (Es = 1)'],
+        ['Supply cutting the price axis (Es > 1)', 'कीमत अक्ष को काटती पूर्ति (Es > 1)'], ['Perfectly inelastic supply (Es = 0)', 'पूर्णतः बेलोचदार पूर्ति (Es = 0)'],
+        ['Perfectly elastic supply (Es = ∞)', 'पूर्णतः लोचदार पूर्ति (Es = ∞)'], ['Meets the quantity axis ⇒ Es < 1', 'मात्रा अक्ष से मिलती है ⇒ Es < 1'],
+        ['Meets the price axis ⇒ Es > 1', 'कीमत अक्ष से मिलती है ⇒ Es > 1'], ['Passes through the origin ⇒ Es = 1', 'मूल बिंदु से गुज़रती है ⇒ Es = 1'],
+        ['Same quantity at every price', 'हर कीमत पर वही मात्रा'], ['Any quantity at this price', 'इस कीमत पर कोई भी मात्रा'],
+        ['Before → after', 'पहले → बाद में'], ['Before', 'पहले'], ['After', 'बाद में'], ['Quantity supplied', 'पूर्ति की मात्रा']
+    ],
+    'micro-elasticity-methods': [
+        ['Perfectly inelastic demand (Ed = 0)', 'पूर्णतः बेलोचदार माँग (Ed = 0)'], ['Perfectly elastic demand (Ed = ∞)', 'पूर्णतः लोचदार माँग (Ed = ∞)'],
+        ['Demand (Q = 100 − P)', 'माँग (Q = 100 − P)'], ['Total expenditure before (P₀ × Q₀)', 'कुल व्यय पहले (P₀ × Q₀)'],
+        ['Total expenditure after (P₁ × Q₁)', 'कुल व्यय बाद में (P₁ × Q₁)'], ['Before', 'पहले'], ['After', 'बाद में']
+    ],
+    'micro-ppf': [['(Efficient Frontier)', '(कुशल सीमा)'], ['Chosen Point', 'चुना गया बिंदु'], ['Slope = opportunity cost (MRT)', 'ढलान = अवसर लागत (MRT)']],
     'micro-indifference-curve': [
         ['Lower IC (attainable, not chosen)', 'निचला IC (प्राप्य, पर चुना नहीं गया)'], ['IC through Equilibrium', 'संतुलन से गुज़रता IC'],
-        ['Higher IC (unattainable)', 'ऊँचा IC (अप्राप्य)'], ['Budget Line', 'बजट रेखा'], ['Consumer Equilibrium', 'उपभोक्ता संतुलन']
+        ['Higher IC (unattainable)', 'ऊँचा IC (अप्राप्य)'], ['Same IC: MRS falls as X rises', 'उसी IC पर: X बढ़ने पर MRS घटता है'], ['Budget Line (shaded = budget set)', 'बजट रेखा (छायांकित = बजट समुच्चय)'], ['Budget Line', 'बजट रेखा'], ['Consumer Equilibrium', 'उपभोक्ता संतुलन']
+    ],
+    'micro-market-supply': [
+        ['Firm A (SS)', 'फ़र्म A (SS)'], ['Firm B (SS)', 'फ़र्म B (SS)'], ['Firm C (SS)', 'फ़र्म C (SS)'],
+        ['Market supply (sum)', 'बाज़ार पूर्ति (योग)'], ['Quantity supplied', 'पूर्ति की मात्रा'], ['₹ per unit', '₹ प्रति इकाई']
     ],
     'micro-market-demand': [
         ['Household A (DD)', 'परिवार A (DD)'], ['Household B (DD)', 'परिवार B (DD)'], ['Household C (DD)', 'परिवार C (DD)'],
@@ -126,7 +168,7 @@ const CHART_I18N_HI = {
         ['Market Period Supply', 'बाज़ार अवधि की पूर्ति'], ['Short Run Supply', 'अल्पकालीन पूर्ति'],
         ['Long Run Supply', 'दीर्घकालीन पूर्ति'], ['Quantity Supplied', 'पूर्ति की गई मात्रा']
     ],
-    'stats-central-tendency': [['Marks', 'अंक'], ['Student', 'छात्र']],
+    'stats-central-tendency': [['Marks', 'अंक'], ['Student', 'छात्र'], ['Mode', 'बहुलक']],
     'stats-data-organisation': [
         ['Histogram', 'आयतचित्र'], ['Frequency Polygon', 'आवृत्ति बहुभुज'], ['Ogive (Less Than)', 'तोरण (से कम)'],
         ['(read from Ogive)', '(तोरण से पढ़ी गई)'], ['Class Interval (midpoint / upper boundary)', 'वर्ग अंतराल (मध्य बिंदु / ऊपरी सीमा)'],
@@ -134,10 +176,68 @@ const CHART_I18N_HI = {
     ],
     'stats-data-presentation': [['Bar Diagram', 'दंड आरेख'], ['Pie Diagram', 'वृत्त आरेख'], ['Category', 'श्रेणी']],
     'macro-national-income-methods': [
-        ['Value Added Method', 'मूल्य वर्धित विधि'], ['Income Method', 'आय विधि'], ['Expenditure Method', 'व्यय विधि'],
-        ['(illustrative split)', '(उदाहरणात्मक विभाजन)'], ['Method', 'विधि']
+        ['Value Added Method', 'मूल्य वर्धित विधि'], ['Income Method', 'आय विधि'], ['Method', 'विधि']
+    ],
+    'macro-money-supply': [
+        ['Items', 'मदें'], ['Currency issued', 'जारी करेंसी'], ['Cash in bank vaults (not counted)', 'बैंक तिजोरी में नकद (गिना नहीं जाता)'], ['Currency held by the public', 'जनता के पास करेंसी'],
+        ['Demand deposits (gross)', 'माँग जमा (सकल)'], ['Inter-bank deposits (not counted)', 'अंतर-बैंक जमा (गिनी नहीं जाती)'], ['Net demand deposits', 'निवल माँग जमा'], ['Money supply', 'मुद्रा पूर्ति'],
+        ['Component', 'घटक'], ['Amount (₹ crore)', 'राशि (₹ करोड़)']
+    ],
+    'macro-reserve-instruments': [
+        ['Baseline (CRR 4%, SLR 18%, no OMO, margin 25%)', 'आधार-रेखा (CRR 4%, SLR 18%, OMO नहीं, सीमांत आवश्यकता 25%)'], ['With your settings', 'आपकी सेटिंग के साथ'],
+        ['Lendable funds with banks (₹ crore)', 'बैंकों के पास उधार योग्य निधि (₹ करोड़)'], ['Potential money-supply change from OMO (₹ crore)', 'OMO से मुद्रा पूर्ति में संभावित परिवर्तन (₹ करोड़)'],
+        ['Loan against ₹1,000 collateral (₹)', '₹1,000 की जमानत पर ऋण (₹)'], ['Measure', 'माप'], ['Amount', 'राशि']
+    ],
+    'macro-policy-rates': [
+        ['Baseline (repo 6.5%)', 'आधार-रेखा (रेपो 6.5%)'], ['With your settings', 'आपकी सेटिंग के साथ'], ['Reverse repo rate', 'रिवर्स रेपो दर'], ['Repo rate', 'रेपो दर'],
+        ['Bank rate', 'बैंक दर'], ['Bank lending rate', 'बैंक की उधार दर'], ['Interest rate (% per year)', 'ब्याज दर (% प्रति वर्ष)'], ['Rate', 'दर']
+    ],
+    'macro-equilibrium-si': [
+        ['Saving (S)', 'बचत (S)'], ['Planned investment (I)', 'नियोजित निवेश (I)'], ['Equilibrium (S = I)', 'संतुलन (S = I)'], ['Output chosen', 'चुना गया उत्पादन'],
+        ['Gap = unplanned inventory change', 'अंतर = मालसूची में अनियोजित परिवर्तन'], ['Output / Income (Y, ₹ crore)', 'उत्पादन / आय (Y, ₹ करोड़)'], ['Saving / Investment (₹ crore)', 'बचत / निवेश (₹ करोड़)']
+    ],
+    'macro-gap-correction': [
+        ['Aggregate Supply (45° line)', 'समग्र पूर्ति (45° रेखा)'], ['AD before policy', 'नीति से पहले AD'], ['AD after policy', 'नीति के बाद AD'], ['AD that gives full employment', 'पूर्ण रोज़गार देने वाली AD'],
+        ['Full employment (Y_F)', 'पूर्ण रोज़गार (Y_F)'], ['Remaining inflationary gap', 'शेष स्फीतिक अंतराल'], ['Remaining deflationary gap', 'शेष अवस्फीतिक अंतराल'],
+        ['Income / Output (Y, ₹ crore)', 'आय / उत्पादन (Y, ₹ करोड़)'], ['Aggregate Demand (₹ crore)', 'समग्र माँग (₹ करोड़)']
+    ],
+    'macro-budget-balance': [
+        ['Public debt', 'सार्वजनिक ऋण'], ['Interest payments that year', 'उस वर्ष का ब्याज भुगतान'], ['Opening debt', 'प्रारंभिक ऋण'], ['Years from now', 'अब से वर्ष'], ['₹ thousand crore', '₹ हज़ार करोड़']
+    ],
+    'macro-bop-balance': [
+        ['Trade balance (goods)', 'व्यापार संतुलन (वस्तुएँ)'], ['Services and transfers', 'सेवाएँ और अंतरण'], ['Current account', 'चालू खाता'], ['Capital account', 'पूँजी खाता'], ['Errors and omissions', 'त्रुटियाँ और चूक'], ['Overall BoP', 'कुल BoP'], ['Balance', 'शेष'], ['$ billion', '$ अरब']
+    ],
+    'macro-exrate-regimes': [
+        ['Demand for $', '$ की माँग'], ['Supply of $', '$ की पूर्ति'], ['Rate in force', 'प्रचलित दर'], ['Market-clearing rate', 'बाज़ार-संतुलन दर'], ['Central bank intervention', 'केंद्रीय बैंक का दख़ल'],
+        ['Quantity of US$ (millions)', 'US$ की मात्रा (मिलियन)'], ['Exchange Rate (₹/$)', 'विनिमय दर (₹/$)']
+    ],
+    'macro-aggregates': [
+        ['Aggregates', 'समुच्चय'], ['GDP at market price', 'बाज़ार कीमत पर GDP'], ['GNP at market price', 'बाज़ार कीमत पर GNP'], ['NDP at market price', 'बाज़ार कीमत पर NDP'],
+        ['NNP at market price', 'बाज़ार कीमत पर NNP'], ['GDP at factor cost', 'साधन लागत पर GDP'], ['NNP at factor cost (National Income)', 'साधन लागत पर NNP (राष्ट्रीय आय)'],
+        ['Aggregate', 'समुच्चय'], ['Value (₹ crore)', 'मूल्य (₹ करोड़)']
+    ],
+    'macro-real-nominal': [
+        ['Nominal GDP', 'मौद्रिक GDP'], ['Real GDP (base-year prices)', 'वास्तविक GDP (आधार-वर्ष कीमतें)'], ['GDP deflator (right axis)', 'GDP अपस्फीतिक (दायाँ अक्ष)'],
+        ['GDP deflator (base = 100)', 'GDP अपस्फीतिक (आधार = 100)'], ['GDP (₹ thousand crore)', 'GDP (₹ हज़ार करोड़)'], ['Year', 'वर्ष']
     ],
     'macro-propensity': [['Fitted Consumption Line', 'आसंजित उपभोग रेखा']],
+    'ied-wpr-labour': [
+        ['Per 1,000 people', 'प्रति 1,000 लोग'], ['Formal workers', 'औपचारिक कामगार'], ['Informal workers', 'अनौपचारिक कामगार'], ['Unemployed', 'बेरोज़गार'], ['Outside the labour force', 'श्रम बल से बाहर'], ['People per 1,000', 'प्रति 1,000 लोग']
+    ],
+    'ied-rural-credit-debt': [
+        ['Moneylender loan', 'साहूकार का ऋण'], ['Institutional loan', 'संस्थागत ऋण'], ['Years from now', 'अब से वर्ष'], ['₹ thousand owed', '₹ हज़ार बकाया']
+    ],
+    'ied-resource-sustainability': [
+        ['Resource stock', 'संसाधन भंडार'], ['Carrying capacity', 'वहन-क्षमता'], ['Years from now', 'अब से वर्ष'], ['Stock (% of the original)', 'भंडार (मूल का %)']
+    ],
+    "ied-growth-per-capita": [["Income per person", "प्रति व्यक्ति आय"], ["Population", "जनसंख्या"], ["Years from now", "अब से वर्ष"], ["Index (start = 100)", "सूचकांक (आरंभ = 100)"]],
+    "ied-hdi-calculator": [["Index (0 to 1)", "सूचकांक (0 से 1)"], ["Education", "शिक्षा"], ["Health", "स्वास्थ्य"], ["Income", "आय"], ["Index", "सूचकांक"]],
+    "ied-sectoral-structure": [["Share of employment (%)", "रोज़गार में हिस्सा (%)"], ["Share of GDP (%)", "GDP में हिस्सा (%)"], ["Share (%)", "हिस्सा (%)"], ["Agriculture", "कृषि"], ["Industry", "उद्योग"], ["Services", "सेवाएँ"]],
+    'stats-intro-simplify': [["Pocket money (₹ a month)", "जेब-खर्ची (₹ मासिक)"], ["Households (B)", "परिवार (B)"], ["Households", "परिवार"], ["Average", "औसत"], ["Area A", "क्षेत्र A"], ["Area B", "क्षेत्र B"]],
+    'ied-gst-cascade': [
+        ['Manufacturer', 'निर्माता'], ['Wholesaler', 'थोक व्यापारी'], ['Retailer', 'खुदरा विक्रेता'],
+        ['Without input credit (tax on tax)', 'आगत क्रेडिट के बिना (कर पर कर)'], ['GST (value added only)', 'GST (केवल मूल्यवर्धन)'], ['₹ tax paid at the stage', '₹ उस चरण पर चुकाया कर']
+    ],
     'ied-comparison-neighbours': [
         ['GDP Growth Rate', 'GDP संवृद्धि दर'], ['Value (% or HDI × 100)', 'मान (% या HDI × 100)'], ['Agriculture Share of GDP', 'GDP में कृषि का हिस्सा'],
         ['Country', 'देश'], ['Agriculture Share', 'कृषि का हिस्सा']

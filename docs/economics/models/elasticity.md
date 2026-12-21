@@ -106,3 +106,17 @@ other control change) is a small, safe follow-up — not yet implemented.
 `inputs (type selector + one mode-specific slider) → mechanism (compute()) → outputs
 (traces, metrics, readings) → visual feedback (live Plotly redraw)`. The `sim.predict`
 card is the PREDICT mechanism here (continuous slider, not a discrete scenario).
+
+## Measuring Ed — `micro-elasticity-methods`
+
+Demand Q = 100 − P (linear), or the extremes Ed = 0 (vertical) and Ed = ∞ (horizontal).
+
+- Percentage method: `Ed = %ΔQ / %ΔP`, both measured from the *initial* price and quantity.
+- Total-expenditure method: compare `TE = P·Q` before and after; price ↓ & TE ↑ ⇒ elastic,
+  TE unchanged ⇒ unit elastic, price ↓ & TE ↓ ⇒ inelastic (mirror for a price rise).
+- On a large change the methods can disagree (50 → 40: %-method gives |Ed| = 1 but TE falls 2500 → 2400,
+  i.e. inelastic) because the percentage base is the starting point while TE uses the actual before/after
+  values. The lab says so explicitly. For small changes they agree.
+- Same price → `Ed` is *not defined* (`metrics.Ed = null`), never 0. Ed = ∞ is reported as `EdInfinite: true`
+  with `Ed = null` so metrics stay finite.
+- Tests: `tools/test-curriculum.js` block 10f.

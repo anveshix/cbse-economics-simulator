@@ -874,7 +874,10 @@ const SIMS = [
                     dy2 += (ys[i] - ybar) ** 2;
                 }
                 const denom = Math.sqrt(dx2 * dy2);
-                const pearsonR = denom === 0 ? 0 : num / denom;
+                // r is undefined when either variable never varies (denominator 0): it is
+                // reported as "not defined", never as a fake 0 ("no correlation").
+                const rDefined = denom > 0;
+                const pearsonR = rDefined ? num / denom : 0;
 
                 // Spearman: average ("mid") rank for ties, per NCERT's
                 // repeated-ranks treatment.
@@ -925,11 +928,13 @@ const SIMS = [
                     layout: { xaxis: { title: 'Study Hours / Week' }, yaxis: { title: 'Test Score (%)' } },
                     stats: [
                         { label: 'n (data points)', value: n },
-                        { label: "Karl Pearson's r", value: fmt(pearsonR) },
-                        { label: "Spearman's Rank r", value: fmt(spearmanR) + (hasTies ? ' (ties averaged)' : '') }
+                        { label: "Karl Pearson's r", value: rDefined ? fmt(pearsonR) : 'not defined' },
+                        { label: "Spearman's Rank r", value: rDefined ? fmt(spearmanR) + (hasTies ? ' (ties averaged)' : '') : 'not defined' }
                     ],
-                    metrics: { pearsonR, spearmanR, n, slope, intercept },
-                    interpretation: `${strength(pearsonR)} ${direction(pearsonR)} correlation (Pearson r = ${fmt(pearsonR)}). Spearman's rank r (${fmt(spearmanR)}) is close to it here because the data has few reversals in rank order — the two methods can diverge more with outliers or non-linear patterns, which is exactly why NCERT teaches both. Correlation never proves that one variable causes the other.`
+                    metrics: { pearsonR, spearmanR, n, slope, intercept, rDefined },
+                    interpretation: !rDefined
+                        ? 'Correlation is not defined here: one of the two columns has the same value in every row, so there is no variation to measure. Change at least one value.'
+                        : `${strength(pearsonR)} ${direction(pearsonR)} correlation (Pearson r = ${fmt(pearsonR)}). Spearman's rank r (${fmt(spearmanR)}${Math.abs(pearsonR - spearmanR) < 0.1 ? ') is close to it — the rank order and the raw values tell the same story. ' : ') differs noticeably from it — an outlier or a non-linear pattern is affecting one measure more than the other. '}Correlation never proves that one variable causes the other.`
                 };
             }
         },

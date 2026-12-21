@@ -42,13 +42,20 @@ if (typeof SIMS !== 'undefined') {
                     const modeLabel = maxFreq <= 1 ? 'No mode (all values unique)' : modes.sort((a, b) => a - b).join(', ');
                     const modeValue = maxFreq <= 1 ? null : modes[0];
 
-                    const skew = mean > median + 0.5 ? 'Positively skewed (a few high values pull the mean above the median)'
-                        : mean < median - 0.5 ? 'Negatively skewed (a few low values pull the mean below the median)'
+                    // "Roughly symmetric" is judged RELATIVE to the data's own spread
+                    // (10% of the range), not by a fixed ±0.5 that only suits marks.
+                    const tol = 0.10 * (sorted[n - 1] - sorted[0]);
+                    const skew = mean > median + tol ? 'Positively skewed (a few high values pull the mean above the median)'
+                        : mean < median - tol ? 'Negatively skewed (a few low values pull the mean below the median)'
                             : 'Roughly symmetric (mean ≈ median)';
+                    const skewed = mean > median + tol || mean < median - tol;
 
                     const traces = [{ x: rows.map(r => r.label), y: values, type: 'bar', name: 'Marks', marker: { color: '#2563eb' } }];
                     if (isFinite(mean)) traces.push({ x: rows.map(r => r.label), y: rows.map(() => mean), mode: 'lines', name: 'Mean', line: { color: '#10b981', width: 2, dash: 'dash' } });
                     if (isFinite(median)) traces.push({ x: rows.map(r => r.label), y: rows.map(() => median), mode: 'lines', name: 'Median', line: { color: '#f59e0b', width: 2, dash: 'dot' } });
+                    // The Mode is drawn too (every tied mode), so Mean, Median and Mode can be
+                    // compared on one picture — the syllabus's "comparison of mean, median, mode".
+                    if (maxFreq > 1) modes.slice(0, 3).forEach((mv, k) => traces.push({ x: rows.map(r => r.label), y: rows.map(() => mv), mode: 'lines', name: 'Mode', showlegend: k === 0, line: { color: '#7c3aed', width: 2, dash: 'dashdot' } }));
 
                     return {
                         traces,
@@ -60,7 +67,7 @@ if (typeof SIMS !== 'undefined') {
                             { label: 'Mode', value: modeLabel }
                         ],
                         metrics: { mean, median, mode: modeValue, n },
-                        interpretation: `${skew}. ${maxFreq <= 1 ? 'With every value unique here, the mode doesn\'t summarise this dataset well — mean or median are more useful.' : `${maxFreq} students share the modal value of ${modeLabel} — the single most common score.`}`
+                        interpretation: `${skew}. ${maxFreq <= 1 ? 'With every value unique here, the mode doesn\'t summarise this dataset well — mean or median are more useful.' : `${maxFreq} students share the modal value of ${modeLabel} — the single most common score.`}${skewed ? ' In economics, for skewed data such as incomes, prices or wages, the median is usually the better "typical" value because the mean is pulled toward the extreme values.' : ''}`
                     };
                 }
             },
@@ -287,7 +294,7 @@ if (typeof SIMS !== 'undefined') {
                             { heading: 'Census (Complete Enumeration)', items: ['Covers every unit — most accurate, but expensive and slow', 'India\'s Census of India is conducted once every 10 years'] },
                             { heading: 'Sampling', items: ['Studies a smaller, representative subset', 'Much faster and cheaper — used for most economic surveys', 'NSSO (now within the NSO) conducts large-scale nationwide sample surveys, such as the Periodic Labour Force Survey, between Census years'] }
                         ],
-                        insight: 'The 8–20 rows you can enter in this app\'s Data Labs are a small sample, not a census — exactly the trade-off (speed & cost vs completeness) this topic is about.'
+                        insight: 'The 8–20 rows you can enter in this app\'s Data Labs are a small sample, not a census — exactly the trade-off (speed & cost vs completeness) this topic is about. Open the "Sampling vs Census" lab to see that trade-off as a graph: accuracy rises and cost rises with the sample size.'
                     }
                 ]
             },
@@ -295,6 +302,71 @@ if (typeof SIMS !== 'undefined') {
                 { prompt: 'Which data source would you use to study your own class\'s average marks — primary or secondary?', hint: 'Primary — you would collect it yourself, directly, for your own purpose.' },
                 { prompt: 'Which data source would you use to study India\'s population by state — primary or secondary?', hint: 'Secondary — you would use the already-published Census of India figures rather than counting yourself.' }
             ]
+        }
+        ,{
+            id: 'stats-intro-economics-cards',
+            module: 'stats',
+            title: 'Economics and Statistics: Meaning, Functions, Importance',
+            desc: 'Cards on the meaning and scope of economics, quantitative vs qualitative information, statistical vs non-statistical statements, and what statistics does for economics.',
+            class: 'XI', part: 'A', unit: 1, unitTitle: 'Introduction', topicLabel: 'Meaning, Functions & Importance',
+            syllabusIds: ['XI-A-U1-ECONOMICS', 'XI-A-U1-STATS-ROLE'],
+            mode: 'explorer',
+            concept: '<p><b>Economics</b> studies how people and societies use scarce resources to satisfy unlimited wants; its scope runs from single households and firms (<b>micro</b>) to a whole economy (<b>macro</b>). Economic information can be <b>quantitative</b> (numbers) or <b>qualitative</b> (descriptions, views, institutions). <b>Statistics</b> is both the numerical facts and the methods of collecting, organising, presenting, analysing and interpreting them. Its functions: present facts in a definite form, simplify complex data, allow comparison, test economic ideas and forecast. Economics asks the questions; statistics supplies the tools to answer them.</p>',
+            formulas: ['Statistics = collection, organisation, presentation, analysis, interpretation of data', 'Statistical statement = definite and numerical'],
+            explorer: { type: 'cards', cards: [ { "prompt": "Economics is the study of…", "options": [ "How people and societies use scarce resources to satisfy unlimited wants", "Only how to earn money", "Only the government's budget" ], "correctIndex": 0, "explain": "Scarcity forces choice, and choice is the core of economics." }, { "prompt": "Economics is called a social science because it…", "options": [ "Studies human behaviour in society using evidence and reasoning", "Studies only natural forces", "Has no theories to test" ], "correctIndex": 0, "explain": "It explains choices of people living together, and checks ideas against data." }, { "prompt": "Studying how one household or one firm makes its decisions belongs to…", "options": [ "Microeconomics", "Macroeconomics", "Statistics only" ], "correctIndex": 0, "explain": "Micro looks at individual decision makers and markets." }, { "prompt": "Studying a country's GDP, inflation and unemployment belongs to…", "options": [ "Macroeconomics", "Microeconomics", "Statistics only" ], "correctIndex": 0, "explain": "Macro looks at the economy as a whole." }, { "prompt": "Which is quantitative economic information?", "options": [ "Retail inflation was 5% last year", "People are unhappy about prices", "The market looked crowded" ], "correctIndex": 0, "explain": "Quantitative information is expressed in numbers." }, { "prompt": "Which is qualitative economic information?", "options": [ "Farmers feel the new rule is unfair", "Wheat output was 110 million tonnes", "GDP grew by 7%" ], "correctIndex": 0, "explain": "Qualitative information describes views, quality or institutions without numbers." }, { "prompt": "Statistics in the singular (as a method) means…", "options": [ "Collecting, organising, presenting, analysing and interpreting numerical data", "Only a table of figures", "Only the average of some numbers" ], "correctIndex": 0, "explain": "Statistics is both the numbers and the methods used on them." }, { "prompt": "Statistics in the plural sense means…", "options": [ "Numerical facts, such as a table of prices", "The methods used to analyse data", "Experts' opinions" ], "correctIndex": 0, "explain": "The plural sense is the data themselves." }, { "prompt": "Which is a statistical statement?", "options": [ "The price of rice rose from ₹40 to ₹44 a kg", "Rice has become very costly", "Rice is the staple food of many people" ], "correctIndex": 0, "explain": "A statistical statement is definite and numerical." }, { "prompt": "Replacing \"many people are poor\" with \"22% of people live below the poverty line\" shows which function of statistics?", "options": [ "Presenting facts in a definite form", "Forecasting", "Hiding information" ], "correctIndex": 0, "explain": "Numbers make a vague claim precise and checkable." }, { "prompt": "Using an average to describe 10,000 household incomes shows which function?", "options": [ "Simplifying complex data into a few figures", "Collecting data", "Printing data" ], "correctIndex": 0, "explain": "An average condenses a large mass of data." }, { "prompt": "Comparing per-person income of two states is possible because statistics…", "options": [ "Puts data in a comparable form", "Makes all states equal", "Removes differences" ], "correctIndex": 0, "explain": "Common measures allow comparison across places and times." }, { "prompt": "Checking whether demand really falls when price rises is an example of…", "options": [ "Using statistics to test an economic idea", "Forecasting the weather", "Printing a report" ], "correctIndex": 0, "explain": "Data are used to confirm or reject a theory." }, { "prompt": "Using past trends to estimate next year's demand is…", "options": [ "Forecasting", "Census taking", "Classification of goods" ], "correctIndex": 0, "explain": "Statistics helps estimate future values from past patterns." }, { "prompt": "Economics supplies the questions; statistics supplies…", "options": [ "The tools to measure and test the answers", "The scarcity of resources", "The government budget" ], "correctIndex": 0, "explain": "The two work together." }, { "prompt": "Why does the government need statistics?", "options": [ "To plan and make policy using data on population, income and prices", "To avoid collecting any data", "Only to print reports" ], "correctIndex": 0, "explain": "Good policy needs reliable facts." }, { "prompt": "A newspaper says \"unemployment is a big problem\". To make this statistical you would add…", "options": [ "The number or rate of unemployed from a survey", "A stronger adjective", "A photograph" ], "correctIndex": 0, "explain": "Evidence means a measured figure, not a stronger word." } ] },
+            practice: [
+                { prompt: 'Rewrite "prices are very high these days" as a statistical statement.', hint: 'Add a measured figure, e.g. "retail inflation was 6% over the last year" — definite, numerical and checkable.' }
+            ]
+        }
+        ,{
+            id: 'stats-intro-simplify',
+            module: 'stats',
+            title: 'One Number or the Whole Picture?',
+            desc: 'Ten households in each of two areas: see how an average simplifies and compares the data — and what it can hide.',
+            class: 'XI', part: 'A', unit: 1, unitTitle: 'Introduction', topicLabel: 'Simplifying and Comparing Data',
+            syllabusIds: ['XI-A-U1-STATS-ROLE'],
+            mode: 'simulator',
+            enrichment: true,
+            enrichmentNote: 'The simplifying and comparing functions of statistics are in the taxonomy; showing that equal averages can hide very different spreads previews dispersion, which is not a syllabus topic, so this lab is enrichment.',
+            metricLabels: { meanA: 'Average pocket money, Area A (₹)', meanB: 'Average pocket money, Area B (₹)', lowA: 'Lowest, Area A (₹)', highA: 'Highest, Area A (₹)', lowB: 'Lowest, Area B (₹)', highB: 'Highest, Area B (₹)' },
+            concept: '<p>Statistics <b>simplifies</b> ten (or ten thousand) numbers into one, and lets us <b>compare</b> two groups by comparing their averages. Here ten children in each of two areas have monthly pocket money. Move the averages to compare the areas; move the spread to see that two areas can have the <b>same average</b> yet very different children at the top and bottom. A single figure is a useful summary, not the whole story. Illustrative numbers.</p>',
+            formulas: ['Average = sum of values ÷ number of values'],
+            controls: [
+                { id: 'mA', label: 'Area A: average pocket money (₹ a month)', min: 200, max: 800, step: 10, value: 500, unit: '' },
+                { id: 'sA', label: 'Area A: how spread out the amounts are (₹)', min: 0, max: 100, step: 10, value: 10, unit: '' },
+                { id: 'mB', label: 'Area B: average pocket money (₹ a month)', min: 200, max: 800, step: 10, value: 500, unit: '' },
+                { id: 'sB', label: 'Area B: how spread out the amounts are (₹)', min: 0, max: 100, step: 10, value: 100, unit: '' }
+            ],
+            compute(v) {
+                const z = [-1.6, -1.2, -0.8, -0.4, -0.1, 0.1, 0.4, 0.8, 1.2, 1.6];
+                const a = z.map(k => v.mA + v.sA * k), b = z.map(k => v.mB + v.sB * k);
+                const avg = x => x.reduce((p, q) => p + q, 0) / x.length;
+                const meanA = avg(a), meanB = avg(b);
+                const lowA = Math.min(...a), highA = Math.max(...a), lowB = Math.min(...b), highB = Math.max(...b);
+                const same = Math.abs(meanA - meanB) < 1e-9;
+                return {
+                    traces: [
+                        { x: a.map(() => 'Area A'), y: a, mode: 'markers', name: 'Households', marker: { color: '#2563eb', size: 9 } },
+                        { x: b.map(() => 'Area B'), y: b, mode: 'markers', name: 'Households (B)', marker: { color: '#f59e0b', size: 9 }, showlegend: false },
+                        { x: ['Area A', 'Area B'], y: [meanA, meanB], mode: 'markers', name: 'Average', marker: { color: '#111827', size: 16, symbol: 'diamond' } }
+                    ],
+                    layout: { xaxis: { title: '' }, yaxis: { title: 'Pocket money (₹ a month)', range: [0, 1000] } },
+                    metrics: { meanA, meanB, lowA, highA, lowB, highB },
+                    readings: `<div class="reading-row"><span>Average, Area A</span><b>₹${fmt(meanA, 0)}</b></div>
+                               <div class="reading-row"><span>Average, Area B</span><b>₹${fmt(meanB, 0)}</b></div>
+                               <div class="reading-row"><span>Lowest and highest, Area A</span><b>₹${fmt(lowA, 0)} – ₹${fmt(highA, 0)}</b></div>
+                               <div class="reading-row"><span>Lowest and highest, Area B</span><b>₹${fmt(lowB, 0)} – ₹${fmt(highB, 0)}</b></div>
+                               <div class="reading-row insight-row">💡 ${same ? 'The two averages are equal, yet the children at the top and bottom differ a lot. The average simplifies and compares, but it cannot show everything.' : (meanA > meanB ? 'Area A has the higher average: the comparison is simple because each area is summarised by one number.' : 'Area B has the higher average: the comparison is simple because each area is summarised by one number.')}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'With the defaults, are the two areas the same or different? What does the average say, and what does it miss?', hint: 'Both averages are ₹500, so the average says "same". It misses that Area B ranges from ₹340 to ₹660 while Area A stays close to ₹500.' },
+                { prompt: 'Raise Area A\'s average to ₹600. What does the comparison now show?', hint: 'Area A is higher on average — one number each makes comparison easy.' }
+            ],
+            challenge: {
+                prompt: 'Make the two averages equal but Area B\'s lowest amount at least ₹150 lower than Area A\'s.',
+                check(state, metrics) { return !!metrics && Math.abs(metrics.meanA - metrics.meanB) < 1e-9 && metrics.lowA - metrics.lowB >= 150; }
+            }
         }
     );
 }
