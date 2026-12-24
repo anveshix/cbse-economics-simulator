@@ -618,7 +618,7 @@ header, .sim-topbar {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.reset-btn:hover { transform: rotate(-18deg) scale(1.05); box-shadow: 0 4px 10px rgba(139, 92, 246, 0.25); }
+.reset-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(139, 92, 246, 0.25); }
 
 /* ── generic simulator-mode PREDICT card (sim.predict) ──────── */
 .predict-card {
