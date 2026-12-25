@@ -112,19 +112,17 @@ Class XII — Part A: Introductory Macroeconomics (Units 1–5)
   All four modes share: Reset, a generic "🔄 What changed" diff line (computed from the
   previous vs. current control state — no per-sim code needed), and an optional
   `practice` checklist + auto-checked `challenge`.
-- `js/panel-collapse.js` — every panel (home screen module blocks; the sim screen's
-  Concept/Formulas/Readings/Practice/Challenge cards; the controls panel) is collapsible by
-  clicking its header, with the choice persisted per-panel (not per-sim) in `localStorage`
-  and a "Collapse All" master switch on each screen — see `initPanelCollapse()`,
-  `initStaticPanelCollapse()`, `wireCollapseAllToggle()`. Static panels (module blocks, the
-  five info cards) are wired once in `app.js`'s `initApp()`; the controls panel is rebuilt
-  from scratch on every sim switch (and, for Data Labs, every add/remove row), so
-  `buildControls()`/`renderDataLabTable()`/the explorer render functions each re-call
-  `initPanelCollapse()` on their freshly-built header — it's idempotent, so this never
-  stacks duplicate listeners. Defaults: Concept/Formulas/Practice/Challenge start collapsed
-  (secondary/reference content); Live Readings and the controls panel start expanded (the
-  core interactive loop) — chosen so a lab's whole screen fits with minimal scrolling
-  without hiding the parts a student needs first.
+- `js/panel-collapse.js` — only the controls panel still collapses (more room for the graph).
+- **One screen, no scrolling (एक स्क्रीन, बिना स्क्रॉल).** No screen may scroll, at any size. Three files own this:
+  - `css/one-screen.css` (loaded last) locks `body` to the window height and lays out Home, Lab, Book, Profile, Life.
+  - `js/one-screen.js` — Home tabs + unit chips, and the lab **dock**: Controls / Pages / Readings / Concept / Formulas /
+    Exam / Practice / Challenge / TLM / Tutor as tabs, one card at a time (`dockShow(key)`, `dockRefresh()`).
+  - `js/fit-pager.js` + `css/fit-pager.css` — any box whose content is taller than it is gets ◀ 1/3 ▶ and is turned page by
+    page at line and card boundaries. Use `fitPager(el)`, `fitPagerShow(el, child)` (turn to the page holding `child`) and
+    `fitPagerReset(el)`. Never add `overflow: auto` for height; make the box pageable instead.
+  - A new panel or widget is done only when `tools/smoke.js`'s "No scrolling on any screen" sweep passes at all four sizes.
+- `js/progress.js` — XP, levels, rings and badges, kept in localStorage (`econsim-progress`). XP is derived from what was
+  done, never stored. Motivation only: a student can edit it, so never treat it as marks.
 - `js/simulations.js`, `js/simulations_extended.js`, `js/simulations_class11_micro.js`,
   `js/simulations_statistics_datalab.js`, `js/simulations_macro_datalab.js`,
   `js/simulations_ied_class12.js`, `js/simulations_graphlab.js`,
@@ -225,11 +223,10 @@ so a Graph Lab is a diagram the student physically moves:
 The full `graphLab` data contract is documented at the top of `js/graph-lab-engine.js`.
 Three points that are load-bearing rather than stylistic:
 
-1. **The variable strip renders BELOW the diagram, inside the same stage** — a compact
-   horizontal chip grid, not the tall stacked slider column in `#controls-panel` that the
-   other modes use. That column pushed the diagram off-screen, so cause and effect could
-   never be watched together. `#controls-panel` carries only optional
-   `graphLab.scenarios` presets, and is hidden outright when a lab declares none.
+1. **The variable strip and the diagram are always on screen together.** The strip is a compact
+   chip list that `osGraphDock()` seats in the dock's Controls tab, beside the diagram (under it on
+   phones). In fullscreen it goes back below the diagram, inside the stage. Optional
+   `graphLab.scenarios` presets sit in the same tab.
 2. **Every drag goes through one generic rule.** A `handle` declares `{bind, axis, k,
    invert}`; dragging it by Δ data units writes `vars[bind] = start + Δ/k`, clamped and
    step-snapped. There is no per-sim drag code, and `tools/smoke.js` performs a real
@@ -621,7 +618,7 @@ serverless proxy holding the key), it should replace the FAQ/answer logic in
 
 - **📎 Assign** (sim top bar) copies `index.html#a=<b64url JSON>` carrying sim id, language, current control values (simulator controls or Graph Lab vars) and a ≤140-char note. Opening it (also on `hashchange`) opens the sim, applies the values through the same DOM/`glSetVar` paths a student uses, and shows the note (textContent only).
 - **🎫 Exit ticket** appears on quiz results: `ES1.<payload>.<checksum>` (sim, name, score/total, day). The checksum catches typos and edits only — **it is forgeable; never describe it as secure or use it for high-stakes marks.**
-- `teacher.html` pastes codes → per-lab averages, student table, CSV (formula-injection-safe). Nothing is uploaded.
+- `teacher.html` pastes codes → per-lab averages, student table, CSV (formula-injection-safe). Nothing is uploaded. One screen: long lists turn page by page.
 - The codec is pure and tested in `tools/test-classroom.js`. Backlog: per-misconception tags in tickets, class heatmap by concept, Data Lab survey sharing.
 
 ## Working conventions
