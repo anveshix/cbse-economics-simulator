@@ -15,9 +15,6 @@ is still thinner than that number suggests. Update it when a gap closes.
 
 ## 2. Still open
 
-- **CPI split outside food is an estimate.** `stats-wpi-cpi-iip` uses the 2026 weights for WPI, IIP and CPI food; how the
-  rest of the CPI divides into fuel, goods and services needs the official item table
-  (`docs/economics/models/xi-unit3-index-numbers.md`).
 - **Teacher review.** New quiz questions, explanations and Hindi text are original drafts until a teacher checks them.
 - **Contemporary figures.** `ied-comparison-neighbours` and `india-poverty` ship editable, labelled illustrative figures,
   not a live official feed.

@@ -380,12 +380,11 @@ function weightedIndex(weights, changes) {
 }
 
 // India's 2026 series, rounded to whole numbers (each basket adds to 100):
-// WPI and IIP on base 2022-23, CPI on base 2024. Only food is an official CPI
-// figure; how the other 63 divides into fuel, goods and services is this lab's
-// own estimate. Sources: docs/economics/models/xi-unit3-index-numbers.md.
+// WPI and IIP on base 2022-23, CPI on base 2024. The CPI's 12 divisions are
+// grouped into four so that they match the WPI groups. Working and sources: docs/economics/models/xi-unit3-index-numbers.md.
 const INDEX_BASKETS = {
     wpi: { food: 23, fuel: 14, goods: 63 },
-    cpi: { food: 37, fuel: 8, goods: 15, services: 40 },
+    cpi: { food: 37, fuel: 9, goods: 14, services: 40 },
     iip: { mining: 11, mfg: 76, elec: 13 }
 };
 
@@ -400,7 +399,7 @@ if (typeof SIMS !== 'undefined') {
             syllabusIds: ['XI-A-U3-INDEX'],
             mode: 'simulator',
             metricLabels: { wpi: 'Wholesale Price Index (WPI)', cpi: 'Consumer Price Index (CPI)', iip: 'Index of Industrial Production (IIP)', foodInCpi: 'Points added to CPI by food' },
-            concept: '<p>The <b>Wholesale Price Index (WPI)</b> follows prices of goods in bulk trade. It has <b>no services</b>. The <b>Consumer Price Index (CPI)</b> follows the retail prices that households pay, for goods <b>and services</b> such as rent, health and transport. The <b>Index of Industrial Production (IIP)</b> is not a price index at all: it follows the <b>quantity</b> produced by mining, manufacturing and electricity (since 2026 also gas and water supply).</p><p>Each index gives every group a <b>weight</b>, its importance in that basket. Food matters most in the CPI, manufactured goods in the WPI. So the same price rise moves the two indices by different amounts. <b>Inflation</b> since the base year is the rise of a price index above 100.</p><p><b>About the numbers:</b> the weights are rounded from the series India began in 2026 (WPI and IIP on base 2022-23, CPI on base 2024). In the CPI only the weight of food is an official figure; the split of the rest into fuel, goods and services is an estimate. In the WPI, food stands for all primary articles. The lab also uses one price change for both wholesale and retail trade; in real life the two can differ.</p>',
+            concept: '<p>The <b>Wholesale Price Index (WPI)</b> follows prices of goods in bulk trade. It has <b>no services</b>. The <b>Consumer Price Index (CPI)</b> follows the retail prices that households pay, for goods <b>and services</b> such as rent, health and transport. The <b>Index of Industrial Production (IIP)</b> is not a price index at all: it follows the <b>quantity</b> produced by mining, manufacturing and electricity (since 2026 also gas and water supply).</p><p>Each index gives every group a <b>weight</b>, its importance in that basket. Food matters most in the CPI, manufactured goods in the WPI. So the same price rise moves the two indices by different amounts. <b>Inflation</b> since the base year is the rise of a price index above 100.</p><p><b>About the numbers:</b> the weights are rounded from the series India began in 2026 (WPI and IIP on base 2022-23, CPI on base 2024). The 12 CPI divisions are joined into four groups here, so “housing and services” also holds a few goods such as medicines and phones. In the WPI, food stands for all primary articles. The lab also uses one price change for both wholesale and retail trade; in real life the two can differ.</p>',
             formulas: ['Index = Σ(Weight × (100 + % change)) ÷ ΣWeight', 'Inflation since the base year (%) = Price index − 100', 'Points added by a group = Weight × % change ÷ ΣWeight'],
             controls: [
                 { id: 'food', label: 'Food prices since base year (%)', min: -20, max: 50, step: 1, value: 10, unit: '%' },

@@ -1135,10 +1135,10 @@ if (typeof QUIZ_BANK !== 'undefined') {
                     const correct = Math.round(metrics.cpi * 10) / 10;
                     const options = quizNumericOptions(correct, [2.5, -3, 6], { round: 1 });
                     return {
-                        question: { en: `In this lab, CPI weights are food 37, fuel 8, manufactured goods 15, housing and services 40. Prices changed by ${state.food}%, ${state.fuel}%, ${state.goods}% and ${state.services}% in that order. What is the CPI (base = 100)?`, hi: `इस लैब में CPI के भार हैं: खाद्य 37, ईंधन 8, विनिर्मित वस्तुएँ 15, आवास व सेवाएँ 40। कीमतें इसी क्रम में ${state.food}%, ${state.fuel}%, ${state.goods}% और ${state.services}% बदलीं। CPI (आधार = 100) कितना है?` },
+                        question: { en: `In this lab, CPI weights are food 37, fuel 9, manufactured goods 14, housing and services 40. Prices changed by ${state.food}%, ${state.fuel}%, ${state.goods}% and ${state.services}% in that order. What is the CPI (base = 100)?`, hi: `इस लैब में CPI के भार हैं: खाद्य 37, ईंधन 9, विनिर्मित वस्तुएँ 14, आवास व सेवाएँ 40। कीमतें इसी क्रम में ${state.food}%, ${state.fuel}%, ${state.goods}% और ${state.services}% बदलीं। CPI (आधार = 100) कितना है?` },
                         options,
                         correctIndex: 0,
-                        explain: { en: `100 + (37 × ${state.food} + 8 × ${state.fuel} + 15 × ${state.goods} + 40 × ${state.services}) ÷ 100 = ${correct}.`, hi: `100 + (37 × ${state.food} + 8 × ${state.fuel} + 15 × ${state.goods} + 40 × ${state.services}) ÷ 100 = ${correct}।` },
+                        explain: { en: `100 + (37 × ${state.food} + 9 × ${state.fuel} + 14 × ${state.goods} + 40 × ${state.services}) ÷ 100 = ${correct}.`, hi: `100 + (37 × ${state.food} + 9 × ${state.fuel} + 14 × ${state.goods} + 40 × ${state.services}) ÷ 100 = ${correct}।` },
                         syllabusId: 'XI-A-U3-INDEX'
                     };
                 }
