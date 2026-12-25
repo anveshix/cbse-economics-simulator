@@ -192,8 +192,12 @@ function fitPlotlyLayout(layout, traces, host) {
     const H = (host && host.clientHeight) || 380;
     const isProjector = typeof document !== 'undefined' && document.body && document.body.classList.contains('projector-mode');
     const narrow = W < 520;
-    const tickSize = isProjector ? 15 : (narrow ? 11 : 12.5);
-    const legendSize = isProjector ? 15 : (narrow ? 11.5 : 12.5);
+    // A small phone, or a laptop with a short window: smaller type and tighter
+    // margins, so the plot itself keeps most of the height.
+    const short = H < 260 && !isProjector;
+    const tickSize = isProjector ? 15 : (short ? 10 : narrow ? 11 : 12.5);
+    const legendSize = isProjector ? 15 : (short ? 10 : narrow ? 11.5 : 12.5);
+    const titleSize = short ? 11 : 14;
     const chars = (t) => String(t).replace(/<[^>]*>/g, '').length;
     const wrap = (text, width) => {
         const lines = []; let line = '';
@@ -209,6 +213,9 @@ function fitPlotlyLayout(layout, traces, host) {
         const y1 = layout.yaxis || {};
         layout.yaxis2 = styledAxisTitle(Object.assign({ tickfont: y1.tickfont, automargin: true, showline: true, linewidth: 2, linecolor: y1.linecolor, showgrid: false, zeroline: false }, layout.yaxis2));
     }
+
+    // A value written above a bar stays whole even where it leaves the plot area.
+    (traces || []).forEach(t => { if (t && t.type === 'bar' && t.text) t.cliponaxis = false; });
 
     // Category x-axis: wrap long names so neighbours never collide.
     let tickLines = 1;
@@ -277,7 +284,7 @@ function fitPlotlyLayout(layout, traces, host) {
                 used += w; lineRows = Math.max(lineRows, lines.length);
             });
             rows += lineRows;
-            legendH = rows * (legendSize + 9) + 8;
+            legendH = rows * (legendSize + (short ? 6 : 9)) + (short ? 2 : 8);
             layout.legend = Object.assign({}, layout.legend, {
                 orientation: 'h', yref: 'container', y: 0, yanchor: 'bottom', x: 0.5, xanchor: 'center',
                 font: { size: legendSize, color: '#0f172a' }
@@ -286,7 +293,17 @@ function fitPlotlyLayout(layout, traces, host) {
             layout.showlegend = false;
         }
     }
-    margin.b = stackedPie ? 28 : legendH + (isProjector ? 70 : 62) + (tickLines - 1) * Math.round(tickSize * 1.15) + rotatedExtra;
+    margin.b = stackedPie ? 28 : legendH + (isProjector ? 70 : short ? 40 : 62) + (tickLines - 1) * Math.round(tickSize * 1.15) + rotatedExtra;
+    if (short) {
+        margin.t = Math.min(margin.t || 24, 14);
+        ['xaxis', 'yaxis', 'yaxis2'].forEach(k => {
+            const t = layout[k] && layout[k].title;
+            if (t && typeof t === 'object') layout[k].title = Object.assign({}, t, { font: Object.assign({}, t.font, { size: titleSize }), standoff: 5 });
+        });
+    }
+    // However many legend rows there are, some plot must be left to draw in:
+    // Plotly throws when the margins are taller than the chart.
+    margin.b = Math.max(20, Math.min(margin.b, H - (margin.t || 24) - 60));
     layout.margin = margin;
 
     // y-axis titles: wrap to what the plot height can actually hold.
@@ -923,11 +940,14 @@ function buildControls(sim) {
     });
 
     // Textbook pages (js/flipbook.js), only for a lab that has a book: they
-    // sit above the sliders and open on the page the student last read.
+    // have their own dock tab (above the sliders on a page without the dock)
+    // and open on the page the student last read.
     if (typeof flipbookAvailable === 'function' && flipbookAvailable(sim)) {
         const book = renderFlipbook(sim);
         const first = panel.querySelector('.predict-card, .control-row');
-        panel.insertBefore(book, first || null);
+        const card = document.getElementById('flip-card');
+        if (card) { document.getElementById('flip-body').replaceChildren(book); card.classList.remove('hidden'); }
+        else panel.insertBefore(book, first || null);
         flipbookRestore(sim);
     }
 
@@ -1267,8 +1287,11 @@ function getExamBridgeTraps(sim, isHi) {
             ? '⚠️ परीक्षक चेतावनी: कार्ल पियर्सन सहसंबंध गुणांक (r) हमेशा −1 से +1 के बीच रहता है और यह इकाइयों से स्वतंत्र (unit-free) होता है।'
             : '⚠️ Examiner Trap: Karl Pearson’s r always lies between −1 and +1 and is completely independent of units of measurement.',
         'stats-index-numbers': isHi
-            ? '⚠️ परीक्षक चेतावनी: लास्पेयर सूचकांक में आधार वर्ष की मात्रा (q₀) भार होती है, जबकि पाशे में चालू वर्ष की मात्रा (q₁) भार होती है।'
-            : '⚠️ Examiner Trap: Laspeyres uses base-year quantities (q₀) as weights; Paasche uses current-year quantities (q₁) as weights.',
+            ? '⚠️ परीक्षक चेतावनी: सरल समूही विधि में सूत्र (ΣP₁ ÷ ΣP₀) × 100 है; ऊपर चालू वर्ष लिखें। सूचकांक 118 का अर्थ है आधार वर्ष से 18% वृद्धि, 118% नहीं।'
+            : '⚠️ Examiner Trap: In the Simple Aggregative Method the current year goes on top: (ΣP₁ ÷ ΣP₀) × 100. An index of 118 means an 18% rise since the base year, not 118%.',
+        'stats-wpi-cpi-iip': isHi
+            ? '⚠️ परीक्षक चेतावनी: IIP कीमत नहीं, उत्पादन की मात्रा मापता है। WPI में सेवाएँ नहीं होतीं, CPI में होती हैं।'
+            : '⚠️ Examiner Trap: IIP measures the quantity of output, not prices. WPI has no services; CPI includes them.',
         'ied-five-year-plans': isHi
             ? '⚠️ परीक्षक चेतावनी: 1950–1990 की योजनाओं के चार दीर्घकालिक लक्ष्य लिखें: संवृद्धि, आधुनिकीकरण, आत्मनिर्भरता और समता (Growth, Modernisation, Self-reliance, Equity)।'
             : '⚠️ Examiner Trap: State all four long-term goals of Five-Year Plans (1950–1990): Growth, Modernisation, Self-reliance, and Equity.',
@@ -1409,6 +1432,9 @@ function renderSim(sim) {
     // so this class scopes the compact multi-column control grid (see
     // css/styles.css) to exactly the layout it was designed for.
     if (simScreen) simScreen.classList.toggle('screen-sim-compact-controls', !sim.mode || sim.mode === 'simulator');
+
+    const flipCard = document.getElementById('flip-card');
+    if (flipCard) { flipCard.classList.add('hidden'); document.getElementById('flip-body').textContent = ''; }
 
     simEngineState = {};
     prevSimEngineState = {};

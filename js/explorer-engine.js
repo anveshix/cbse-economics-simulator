@@ -109,6 +109,7 @@ function renderTimelineExplorer(sim, panel, overlay) {
                 ${era.tags ? `<div class="explorer-tags">${era.tags.map(t => `<span class="explorer-tag">${t}</span>`).join('')}</div>` : ''}
                 <div class="explorer-progress-dots">${eras.map((_, idx) => `<span class="explorer-dot${idx === i ? ' active' : ''}"></span>`).join('')}</div>
             </div>`;
+        if (typeof fitPager === 'function') fitPager(overlay.querySelector('.explorer-timeline-card'));
         explorerFade(overlay);
 
         const changed = i === 0 ? '' : `<div class="reading-row whatchanged-row">🔄 <span>${tEngine('engine.whatChanged', 'What changed:')}</span> ${tEngine('engine.movedTo', 'moved to')} "${era.title}" (${era.period}).</div>`;
@@ -145,7 +146,7 @@ function renderCardsExplorer(sim, panel, overlay) {
                 <button type="button" class="reset-btn" id="explorer-reset">${tEngine('engine.reset', '↺ Reset')}</button>
                 <span class="panel-chevron" aria-hidden="true">⌄</span>
             </div>
-            <p class="controls-panel-hint">${tEngine('engine.cardsHint', "Pick an answer for each card on the right — you'll see the correct classification and a short explanation immediately.")}</p>`;
+            <p class="controls-panel-hint">${tEngine('engine.cardsHint', "Pick an answer for each card on the left — you'll see the correct classification and a short explanation immediately.")}</p>`;
         const cardsResetBtn = document.getElementById('explorer-reset');
         cardsResetBtn.addEventListener('click', (e) => e.stopPropagation());
         cardsResetBtn.addEventListener('click', () => { explorerState.cardAnswers = {}; draw(); });
@@ -154,6 +155,7 @@ function renderCardsExplorer(sim, panel, overlay) {
         const liveScore = score();
         const scorePct = liveScore.answered === 0 ? 0 : liveScore.correct / liveScore.answered;
         const ringCirc = 100.5; // 2*pi*16, matches r=16 below
+        const oldList = overlay.querySelector('.explorer-cards-list'); // stay on the page being answered
         overlay.innerHTML = `<div class="explorer-cards-stage">
         <div class="explorer-score-ring" title="${liveScore.correct} / ${liveScore.total} correct so far" role="img" aria-label="${liveScore.correct} of ${liveScore.total} correct">
             <svg viewBox="0 0 36 36" width="52" height="52">
@@ -174,6 +176,7 @@ function renderCardsExplorer(sim, panel, overlay) {
             </div>`;
         }).join('')}</div>
         </div>`;
+        if (typeof fitPager === 'function') fitPager(overlay.querySelector('.explorer-cards-list'), oldList);
         explorerFade(overlay);
 
         overlay.querySelectorAll('.explorer-card-opt').forEach(btn => {
@@ -250,6 +253,7 @@ function renderScenarioExplorer(sim, panel, overlay) {
         </div>`;
         // An optional hands-on picture for a scenario (js/live-graph.js).
         if (typeof scenarioPicture === 'function') scenarioPicture(sim, current.id, overlay);
+        if (typeof fitPager === 'function') fitPager(overlay.querySelector('.explorer-scenario-card'));
         explorerFade(overlay);
 
         const prevLabel = explorerState.__prevScenarioLabel;

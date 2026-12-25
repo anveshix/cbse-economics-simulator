@@ -18,10 +18,12 @@
   <meta name="description" content="Free interactive CBSE Economics (030) simulator for Class XI and XII: demand and supply, national income, multiplier, statistics and Indian economy.">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
   <link rel="stylesheet" href="css/live-graph.css?v=3" />
   <link rel="stylesheet" href="css/flipbook.css?v=1" />
   <link rel="stylesheet" href="css/cutaway.css?v=1" />
+  <link rel="stylesheet" href="css/fit-pager.css?v=1" />
+  <link rel="stylesheet" href="css/one-screen.css?v=1" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0b2545" />
@@ -114,7 +116,7 @@
       <div class="hero-stats-strip" title="Living Worlds you play a role in · Simulations, Graph Labs, Data Labs &amp; Explorers · Class XI &amp; XII · 4 Parts · a quiz for every lab" data-i18n-title="hero.statsTitle">
         <span><b id="hero-life-count">10</b> <span data-i18n="hero.lives">Lives</span></span>
         <span class="hstat-dot">·</span>
-        <span><b id="hero-lab-count">92</b> <span data-i18n="hero.labs">Labs</span></span>
+        <span><b id="hero-lab-count">93</b> <span data-i18n="hero.labs">Labs</span></span>
         <span class="hstat-dot">·</span>
         <span><b>2</b> <span data-i18n="hero.classes">Classes</span></span>
         <span class="hstat-dot">·</span>
@@ -125,123 +127,122 @@
     </div>
   </section>
 
-  <section class="modules-section">
-    <!-- Living Economy hub — built by js/life-engine.js (lifeBuildHub) -->
-    <section class="life-hub" id="life-hub" aria-live="off"></section>
-
-    <div class="panel-toolbar">
-      <div class="class-filter-bar" id="class-filter-bar" role="group" aria-label="Filter by CBSE Class">
-        <button type="button" class="class-filter-btn active" data-class-filter="all">All (XI–XII)</button>
-        <button type="button" class="class-filter-btn" data-class-filter="12">Class XII Boards (Macro + India)</button>
-        <button type="button" class="class-filter-btn" data-class-filter="11">Class XI (Micro + Stats)</button>
-      </div>
-      <button type="button" class="panel-toolbar-btn" id="home-collapse-toggle">🗂️ Collapse All</button>
+  <!-- One screen, no scrolling: the tabs pick a book, the unit chips pick a
+       chapter, and the cards that do not fit are on the next page
+       (js/one-screen.js + js/fit-pager.js). -->
+  <div class="home-shell">
+    <div class="home-tabs" id="home-tabs" role="tablist" aria-orientation="vertical" aria-label="Books and activities (पुस्तकें और गतिविधियाँ)">
+      <button type="button" class="home-tab" role="tab" id="tab-life" data-home-tab="life" aria-controls="life-hub" aria-selected="false" tabindex="-1">
+        <span class="home-tab-icon life-badge" aria-hidden="true">🌏</span>
+        <span class="home-tab-text"><span class="home-tab-name" data-i18n-html="tab.life">Live the Economy <span class="home-tab-hi">(जीकर सीखें)</span></span></span>
+      </button>
+      <span class="home-tabs-class" role="presentation" data-i18n="tab.classXI">Class XI (कक्षा 11)</span>
+      <button type="button" class="home-tab" role="tab" id="tab-stats" data-home-tab="stats" aria-controls="module-stats" aria-selected="false" tabindex="-1">
+        <span class="home-tab-icon stats-badge" aria-hidden="true">σ</span>
+        <span class="home-tab-text"><span class="home-tab-name" data-i18n-html="tab.stats">Statistics <span class="home-tab-hi">(सांख्यिकी)</span></span><span class="home-tab-sub" data-i18n="tab.statsSub">Part A · Units 1–3</span></span><span class="home-tab-pct" id="tab-pct-stats">0%</span>
+      </button>
+      <button type="button" class="home-tab" role="tab" id="tab-micro" data-home-tab="micro" aria-controls="module-micro" aria-selected="false" tabindex="-1">
+        <span class="home-tab-icon micro-badge" aria-hidden="true">μ</span>
+        <span class="home-tab-text"><span class="home-tab-name" data-i18n-html="tab.micro">Microeconomics <span class="home-tab-hi">(व्यष्टि)</span></span><span class="home-tab-sub" data-i18n="tab.microSub">Part B · Units 4–7</span></span><span class="home-tab-pct" id="tab-pct-micro">0%</span>
+      </button>
+      <span class="home-tabs-class" role="presentation" data-i18n="tab.classXII">Class XII (कक्षा 12)</span>
+      <button type="button" class="home-tab" role="tab" id="tab-macro" data-home-tab="macro" aria-controls="module-macro" aria-selected="false" tabindex="-1">
+        <span class="home-tab-icon macro-badge" aria-hidden="true">M</span>
+        <span class="home-tab-text"><span class="home-tab-name" data-i18n-html="tab.macro">Macroeconomics <span class="home-tab-hi">(समष्टि)</span></span><span class="home-tab-sub" data-i18n="tab.macroSub">Part A · Units 1–5</span></span><span class="home-tab-pct" id="tab-pct-macro">0%</span>
+      </button>
+      <button type="button" class="home-tab" role="tab" id="tab-india" data-home-tab="india" aria-controls="module-india" aria-selected="false" tabindex="-1">
+        <span class="home-tab-icon india-badge" aria-hidden="true">IN</span>
+        <span class="home-tab-text"><span class="home-tab-name" data-i18n-html="tab.india">Indian Economy <span class="home-tab-hi">(भारत)</span></span><span class="home-tab-sub" data-i18n="tab.indiaSub">Part B · Units 6–8</span></span><span class="home-tab-pct" id="tab-pct-india">0%</span>
+      </button>
+      <button type="button" class="home-tab" role="tab" id="tab-badges" data-home-tab="badges" aria-controls="module-badges" aria-selected="false" tabindex="-1">
+        <span class="home-tab-icon badges-badge" aria-hidden="true">🏆</span>
+        <span class="home-tab-text"><span class="home-tab-name" data-i18n-html="tab.badges">Achievements <span class="home-tab-hi">(उपलब्धियाँ)</span></span></span>
+      </button>
+      <p class="home-tabs-foot">&copy; PP creations by Paras Pranav</p>
     </div>
-
-    <div class="class-block">
-      <div class="class-block-header">
-        <h2 class="class-title" data-i18n-html="class.xi.title">Class XI <span class="class-title-sub">— Subject Code 030</span></h2>
-        <p class="class-title-parts" data-i18n="class.xi.parts">Part A: Statistics for Economics · Part B: Introductory Microeconomics</p>
-      </div>
-
-      <div class="module-block" id="module-stats">
-        <div class="module-header collapsible-header" data-panel-key="module-stats" role="button" tabindex="0" aria-expanded="true">
-          <div class="module-icon-badge stats-badge">σ</div>
+    <div class="home-main">
+      <!-- Living Economy hub — built by js/life-engine.js (lifeBuildHub) -->
+      <section class="life-hub home-panel" id="life-hub" data-home-panel="life" role="tabpanel" aria-labelledby="tab-life" aria-live="off"></section>
+      <section class="module-block home-panel" id="module-stats" data-home-panel="stats" role="tabpanel" aria-labelledby="tab-stats">
+        <div class="module-header">
+          <div class="module-icon-badge stats-badge" aria-hidden="true">σ</div>
           <div>
             <h2 class="module-title" data-i18n="module.stats.title">Statistics for Economics</h2>
-            <p class="module-sub" data-i18n="module.stats.sub">Class XI · Part A · Units 1–3 · 10 Labs</p>
+            <p class="module-sub" data-i18n="module.stats.sub">Class XI · Part A · Units 1–3 · 11 Labs</p>
           </div>
-          <div class="module-progress-wrap">
-            <svg class="ring-svg" viewBox="0 0 36 36">
+          <div class="module-progress-wrap" title="Labs passed (पूरे किए लैब)">
+            <svg class="ring-svg" viewBox="0 0 36 36" aria-hidden="true">
               <circle class="ring-bg" cx="18" cy="18" r="15.9"/>
               <circle class="ring-fg stats-ring" cx="18" cy="18" r="15.9" id="ring-stats"/>
             </svg>
             <span class="ring-pct" id="pct-stats">0%</span>
           </div>
-          <span class="panel-chevron" aria-hidden="true">⌄</span>
         </div>
+        <div class="unit-chips" id="units-stats" role="group" aria-label="Units (इकाइयाँ)"></div>
         <div class="sims-grid" id="grid-stats"></div>
-      </div>
-
-      <div class="module-block" id="module-micro">
-        <div class="module-header collapsible-header" data-panel-key="module-micro" role="button" tabindex="0" aria-expanded="true">
-          <div class="module-icon-badge micro-badge">μ</div>
+      </section>
+      <section class="module-block home-panel" id="module-micro" data-home-panel="micro" role="tabpanel" aria-labelledby="tab-micro">
+        <div class="module-header">
+          <div class="module-icon-badge micro-badge" aria-hidden="true">μ</div>
           <div>
             <h2 class="module-title" data-i18n="module.micro.title">Introductory Microeconomics</h2>
             <p class="module-sub" data-i18n="module.micro.sub">Class XI · Part B · Units 4–7 · 27 Labs</p>
           </div>
-          <div class="module-progress-wrap">
-            <svg class="ring-svg" viewBox="0 0 36 36">
+          <div class="module-progress-wrap" title="Labs passed (पूरे किए लैब)">
+            <svg class="ring-svg" viewBox="0 0 36 36" aria-hidden="true">
               <circle class="ring-bg" cx="18" cy="18" r="15.9"/>
               <circle class="ring-fg micro-ring" cx="18" cy="18" r="15.9" id="ring-micro"/>
             </svg>
             <span class="ring-pct" id="pct-micro">0%</span>
           </div>
-          <span class="panel-chevron" aria-hidden="true">⌄</span>
         </div>
+        <div class="unit-chips" id="units-micro" role="group" aria-label="Units (इकाइयाँ)"></div>
         <div class="sims-grid" id="grid-micro"></div>
-      </div>
-    </div>
-
-    <div class="class-block">
-      <div class="class-block-header">
-        <h2 class="class-title" data-i18n-html="class.xii.title">Class XII <span class="class-title-sub">— Subject Code 030</span></h2>
-        <p class="class-title-parts" data-i18n="class.xii.parts">Part A: Introductory Macroeconomics · Part B: Indian Economic Development</p>
-      </div>
-
-      <div class="module-block" id="module-macro">
-        <div class="module-header collapsible-header" data-panel-key="module-macro" role="button" tabindex="0" aria-expanded="true">
-          <div class="module-icon-badge macro-badge">M</div>
+      </section>
+      <section class="module-block home-panel" id="module-macro" data-home-panel="macro" role="tabpanel" aria-labelledby="tab-macro">
+        <div class="module-header">
+          <div class="module-icon-badge macro-badge" aria-hidden="true">M</div>
           <div>
             <h2 class="module-title" data-i18n="module.macro.title">Introductory Macroeconomics</h2>
             <p class="module-sub" data-i18n="module.macro.sub">Class XII · Part A · Units 1–5 · 30 Labs</p>
           </div>
-          <div class="module-progress-wrap">
-            <svg class="ring-svg" viewBox="0 0 36 36">
+          <div class="module-progress-wrap" title="Labs passed (पूरे किए लैब)">
+            <svg class="ring-svg" viewBox="0 0 36 36" aria-hidden="true">
               <circle class="ring-bg" cx="18" cy="18" r="15.9"/>
               <circle class="ring-fg macro-ring" cx="18" cy="18" r="15.9" id="ring-macro"/>
             </svg>
             <span class="ring-pct" id="pct-macro">0%</span>
           </div>
-          <span class="panel-chevron" aria-hidden="true">⌄</span>
         </div>
+        <div class="unit-chips" id="units-macro" role="group" aria-label="Units (इकाइयाँ)"></div>
         <div class="sims-grid" id="grid-macro"></div>
-      </div>
-
-      <div class="module-block" id="module-india">
-        <div class="module-header collapsible-header" data-panel-key="module-india" role="button" tabindex="0" aria-expanded="true">
-          <div class="module-icon-badge india-badge">🇮🇳</div>
+      </section>
+      <section class="module-block home-panel" id="module-india" data-home-panel="india" role="tabpanel" aria-labelledby="tab-india">
+        <div class="module-header">
+          <div class="module-icon-badge india-badge" aria-hidden="true">IN</div>
           <div>
             <h2 class="module-title" data-i18n="module.india.title">Indian Economic Development</h2>
             <p class="module-sub" data-i18n="module.india.sub">Class XII · Part B · Units 6–8 · 25 Labs</p>
           </div>
-          <div class="module-progress-wrap">
-            <svg class="ring-svg" viewBox="0 0 36 36">
+          <div class="module-progress-wrap" title="Labs passed (पूरे किए लैब)">
+            <svg class="ring-svg" viewBox="0 0 36 36" aria-hidden="true">
               <circle class="ring-bg" cx="18" cy="18" r="15.9"/>
               <circle class="ring-fg india-ring" cx="18" cy="18" r="15.9" id="ring-india"/>
             </svg>
             <span class="ring-pct" id="pct-india">0%</span>
           </div>
-          <span class="panel-chevron" aria-hidden="true">⌄</span>
         </div>
+        <div class="unit-chips" id="units-india" role="group" aria-label="Units (इकाइयाँ)"></div>
         <div class="sims-grid" id="grid-india"></div>
-      </div>
+      </section>
+      <section class="achievements-section home-panel" id="module-badges" data-home-panel="badges" role="tabpanel" aria-labelledby="tab-badges">
+        <h2 class="section-title" data-i18n="achievements.title">🏆 Achievements (उपलब्धियाँ)</h2>
+        <div class="badges-row" id="recent-badges">
+          <p class="empty-hint" data-i18n="achievements.emptyHint">Complete your first simulation to earn a badge!</p>
+        </div>
+      </section>
     </div>
-
-  </section>
-
-  <section class="achievements-section">
-    <h2 class="section-title" data-i18n="achievements.title">🏆 Recent Achievements</h2>
-    <div class="badges-row" id="recent-badges">
-      <p class="empty-hint" data-i18n="achievements.emptyHint">Complete your first simulation to earn a badge!</p>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <span data-i18n="footer.tagline">EconSim Pro — CBSE Economics Lab</span>
-    <span><a href="learn/" style="color:inherit">All syllabus topics (सभी विषय)</a></span>
-    <span>&copy; PP creations by Paras Pranav</span>
-  </footer>
+  </div>
 
 </div><!-- end screen-home -->
 
@@ -256,13 +257,15 @@
       <span class="sim-module-tag" id="sim-module-tag">Microeconomics</span>
       <span class="sim-title-nav" id="sim-title-nav">Supply & Demand</span>
     </div>
-    <div class="sim-topbar-actions">
+    <button type="button" class="icon-btn sim-more-btn" id="sim-more" aria-expanded="false" aria-controls="sim-actions" aria-label="More actions (और विकल्प)">⋯</button>
+    <div class="sim-topbar-actions" id="sim-actions">
       <span class="graph-export" role="group" aria-label="Save graph">
         <span class="graph-export-status" id="graph-export-status" role="status" aria-live="polite"></span>
         <button type="button" class="graph-export-btn" data-graph-export="png" data-i18n="common.savePng" data-i18n-title="common.savePngHint" title="Save this graph as a PNG picture — for your project file" disabled>🖼️ Save PNG</button>
         <button type="button" class="graph-export-btn" data-graph-export="svg" data-i18n="common.saveSvg" data-i18n-title="common.saveSvgHint" title="Save this graph as an SVG (sharp at any size; opens in a browser, Word or Google Docs)" disabled>SVG</button>
       </span>
       <a class="graph-export-btn explainer-link" id="sim-explainer" href="#" target="_blank" rel="noopener" data-i18n="common.explainer" data-i18n-title="common.explainerHint" title="Open a hand-drawn, step-by-step picture of this idea in a new tab (the lettering on the picture is in English)" hidden>✏️ Picture story</a>
+      <button type="button" class="graph-export-btn phone-only" onclick="toggleLanguage()">🌐 English / हिन्दी</button>
       <button type="button" class="projector-btn" id="projector-toggle" title="Classroom / Projector Mode (Press P)" aria-pressed="false">📽️ Projector</button>
       <div class="sim-xp-tag" id="sim-xp-tag">+100 XP</div>
     </div>
@@ -278,44 +281,46 @@
     </div>
 
     <div class="sim-right">
-      <div class="panel-toolbar">
-        <button type="button" class="panel-toolbar-btn" id="sim-collapse-toggle">🗂️ Collapse All</button>
+      <div class="dock-tabs" id="dock-tabs" role="tablist" aria-label="Lab panels (लैब पैनल)"></div>
+      <div class="info-card hidden" id="flip-card" role="tabpanel">
+        <div class="info-card-header" data-panel-key="flip"></div>
+        <div class="info-card-body" id="flip-body"></div>
       </div>
-      <div class="info-card collapsed" id="concept-card">
-        <div class="info-card-header collapsible-header" data-panel-key="concept" role="button" tabindex="0" aria-expanded="false"><span data-i18n="card.concept">📚 Concept</span><span class="panel-chevron" aria-hidden="true">⌄</span></div>
-        <div class="info-card-body" id="concept-body"></div>
+      <div class="info-card" id="concept-card" role="tabpanel">
+        <div class="info-card-header" data-panel-key="concept"><span data-i18n="card.concept">📚 Concept</span></div>
+        <div class="info-card-body" id="concept-body" role="tabpanel"></div>
       </div>
-      <div class="info-card collapsed" id="formulas-card">
-        <div class="info-card-header collapsible-header" data-panel-key="formulas" role="button" tabindex="0" aria-expanded="false"><span data-i18n="card.formulas">📐 Key Formulas</span><span class="panel-chevron" aria-hidden="true">⌄</span></div>
-        <div class="info-card-body formula-body" id="formula-body"></div>
+      <div class="info-card" id="formulas-card" role="tabpanel">
+        <div class="info-card-header" data-panel-key="formulas"><span data-i18n="card.formulas">📐 Key Formulas</span></div>
+        <div class="info-card-body formula-body" id="formula-body" role="tabpanel"></div>
       </div>
-      <div class="info-card readings-card" id="readings-card">
-        <div class="info-card-header collapsible-header" data-panel-key="readings" role="button" tabindex="0" aria-expanded="true"><span data-i18n="card.readings">📊 Live Readings</span><span class="panel-chevron" aria-hidden="true">⌄</span></div>
+      <div class="info-card readings-card" id="readings-card" role="tabpanel">
+        <div class="info-card-header" data-panel-key="readings"><span data-i18n="card.readings">📊 Live Readings</span></div>
         <div class="readings-body" id="readings-body"></div>
       </div>
-      <div class="info-card collapsed" id="exam-bridge-card">
-        <div class="info-card-header collapsible-header" data-panel-key="examBridge" role="button" tabindex="0" aria-expanded="false"><span data-i18n="card.examBridge">📝 Board Exam Corner (3–6 Marks)</span><span class="panel-chevron" aria-hidden="true">⌄</span></div>
-        <div class="info-card-body exam-bridge-body" id="exam-bridge-body"></div>
+      <div class="info-card" id="exam-bridge-card" role="tabpanel">
+        <div class="info-card-header" data-panel-key="examBridge"><span data-i18n="card.examBridge">📝 Board Exam Corner (3–6 Marks)</span></div>
+        <div class="info-card-body exam-bridge-body" id="exam-bridge-body" role="tabpanel"></div>
       </div>
-      <div class="info-card hidden collapsed" id="practice-card">
-        <div class="info-card-header collapsible-header" data-panel-key="practice" role="button" tabindex="0" aria-expanded="false"><span data-i18n="card.practice">🧩 Guided Practice</span><span class="panel-chevron" aria-hidden="true">⌄</span></div>
-        <div class="info-card-body" id="practice-body"></div>
+      <div class="info-card hidden" id="practice-card" role="tabpanel">
+        <div class="info-card-header" data-panel-key="practice"><span data-i18n="card.practice">🧩 Guided Practice</span></div>
+        <div class="info-card-body" id="practice-body" role="tabpanel"></div>
       </div>
-      <div class="info-card hidden collapsed" id="challenge-card">
-        <div class="info-card-header collapsible-header" data-panel-key="challenge" role="button" tabindex="0" aria-expanded="false"><span data-i18n="card.challenge">🎯 Challenge</span><span class="panel-chevron" aria-hidden="true">⌄</span></div>
-        <div class="info-card-body" id="challenge-body"></div>
+      <div class="info-card hidden" id="challenge-card" role="tabpanel">
+        <div class="info-card-header" data-panel-key="challenge"><span data-i18n="card.challenge">🎯 Challenge</span></div>
+        <div class="info-card-body" id="challenge-body" role="tabpanel"></div>
       </div>
-      <div class="info-card hidden collapsed" id="tlm-card">
-        <div class="info-card-header collapsible-header" data-panel-key="tlm" role="button" tabindex="0" aria-expanded="false"><span data-i18n="card.tlm">🧑‍🏫 Teaching &amp; Learning Toolkit</span><span class="panel-chevron" aria-hidden="true">⌄</span></div>
-        <div class="info-card-body" id="tlm-body"></div>
+      <div class="info-card hidden" id="tlm-card" role="tabpanel">
+        <div class="info-card-header" data-panel-key="tlm"><span data-i18n="card.tlm">🧑‍🏫 Teaching &amp; Learning Toolkit</span></div>
+        <div class="info-card-body" id="tlm-body" role="tabpanel"></div>
       </div>
-      <div class="info-card hidden collapsed ai-tutor-card" id="ai-tutor-card">
-        <div class="info-card-header collapsible-header" data-panel-key="aiTutor" role="button" tabindex="0" aria-expanded="false">
+      <div class="info-card hidden ai-tutor-card" id="ai-tutor-card" role="tabpanel">
+        <div class="info-card-header" data-panel-key="aiTutor">
           <span data-i18n="card.aiTutor">🤖 AI Tutor</span>
           <button type="button" class="ai-tutor-theme-btn" id="ai-tutor-theme-btn" title="Toggle tutor theme" aria-label="Toggle tutor theme">🌙</button>
-          <span class="panel-chevron" aria-hidden="true">⌄</span>
+          
         </div>
-        <div class="info-card-body" id="ai-tutor-body">
+        <div class="info-card-body" id="ai-tutor-body" role="tabpanel">
           <div class="ai-tutor-scenario" id="ai-tutor-scenario"></div>
           <div class="ai-tutor-missions" id="ai-tutor-missions"></div>
           <div class="ai-tutor-log" id="ai-tutor-log"></div>
@@ -328,9 +333,6 @@
         </div>
       </div>
       <button class="quiz-launch-btn" id="quiz-launch-btn" data-i18n="sim.takeQuiz">🎯 Take the Quiz  →</button>
-      <div class="sim-copyright">
-        &copy; PP creations by Paras Pranav
-      </div>
     </div>
   </div>
 
@@ -344,6 +346,7 @@
     <button type="button" class="back-btn" id="life-back">← All lives</button>
     <div class="life-title" id="life-title"></div>
     <div class="life-round" id="life-round"></div>
+    <button type="button" class="life-side-btn" id="life-side-btn" aria-expanded="false" aria-controls="life-side" data-i18n="life.record">📒 My record</button>
   </div>
   <div class="life-progress-track"><div class="life-progress" id="life-progress"></div></div>
   <div class="life-layout">
@@ -351,7 +354,7 @@
       <div class="life-stage" id="life-stage"></div>
       <div class="life-panel" id="life-panel"></div>
     </div>
-    <aside class="life-side">
+    <aside class="life-side" id="life-side">
       <div class="life-side-card" id="life-ledger"></div>
       <div class="life-side-card">
         <h3 class="life-side-title" id="life-chart-title"></h3>
@@ -365,7 +368,7 @@
   <div class="sim-topbar">
     <button class="back-btn" onclick="showScreen('home')" data-i18n="common.back">← Back</button>
     <div class="sim-topbar-mid"><span class="sim-title-nav" role="heading" aria-level="1">📖 Economics Book (अर्थशास्त्र पुस्तक)</span></div>
-    <div></div>
+    <button type="button" class="back-btn book-toc-btn" id="book-toc-btn" aria-expanded="false">☰ Contents (विषय-सूची)</button>
   </div>
   <div class="book-wrap" id="book-root"></div>
 </div>
@@ -376,13 +379,13 @@
     <div class="sim-topbar-mid"><span class="sim-title-nav" role="heading" aria-level="1" data-i18n="profile.title">My Profile</span></div>
     <div></div>
   </div>
-  <div class="profile-wrap">
+  <div class="profile-wrap" id="profile-main">
     <div class="profile-hero-card">
       <div class="p-avatar" id="p-avatar">🎓</div>
       <div class="p-name" id="p-name" data-i18n="profile.nameDefault">Economist</div>
-      <div class="p-level" id="p-level-text" data-i18n="profile.levelText">Level 1 — Novice</div>
+      <div class="p-level" id="p-level-text">Level 1 — Novice</div>
       <div class="xp-progress-bar"><div class="xp-fill" id="xp-fill"></div></div>
-      <div class="xp-label" id="xp-label" data-i18n="profile.xpLabel">0 / 500 XP to next level</div>
+      <div class="xp-label" id="xp-label">0 / 500 XP to next level</div>
     </div>
     <div class="profile-stats-grid">
       <div class="pstat"><span class="pstat-n" id="ps-totalxp">0</span><span class="pstat-l" data-i18n="profile.totalXp">Total XP</span></div>
@@ -390,18 +393,15 @@
       <div class="pstat"><span class="pstat-n" id="ps-quizzes">0</span><span class="pstat-l" data-i18n="profile.quizzesPassed">Quizzes Passed</span></div>
       <div class="pstat"><span class="pstat-n" id="ps-badges">0</span><span class="pstat-l" data-i18n="profile.badges">Badges</span></div>
     </div>
+    <div class="profile-actions"><button type="button" class="reset-btn" id="progress-reset" data-i18n="profile.reset">Clear my progress (प्रगति मिटाएँ)</button></div>
     <div class="all-badges-section">
       <h3 class="section-title" data-i18n="profile.allAchievements">All Achievements</h3>
       <div class="all-badges-grid" id="all-badges-grid">
-        <p class="empty-hint" data-i18n="profile.badgesEmpty">Badges you earn will appear here.</p>
+        <p class="empty-hint">Badges you earn will appear here.</p>
       </div>
     </div>
   </div>
 
-  <footer class="site-footer site-footer--flush">
-    <span>EconSim Pro Profile</span>
-    <span>&copy; PP creations by Paras Pranav</span>
-  </footer>
 
 </div>
 
@@ -443,58 +443,61 @@
 
 <script src="js/state-machine.js?v=1"></script>
 <script src="js/curriculum-data.js?v=3"></script>
-<script src="js/panel-collapse.js?v=1"></script>
+<script src="js/panel-collapse.js?v=2"></script>
+<script src="js/fit-pager.js?v=1"></script>
 <script src="js/plotly.min.js?v=2"></script>
 <script src="js/transition-layer.js?v=2"></script>
 <script src="js/mima-context.js?v=1"></script>
-<script src="js/sim-engine.js?v=8"></script>
+<script src="js/sim-engine.js?v=9"></script>
 <script src="js/datalab-engine.js?v=6"></script>
 <script src="js/live-graph.js?v=3"></script>
 <script src="js/flipbook.js?v=1"></script>
-<script src="js/cutaway.js?v=1"></script>
-<script src="js/explorer-engine.js?v=3"></script>
-<script src="js/graph-lab-engine.js?v=8"></script>
+<script src="js/cutaway.js?v=2"></script>
+<script src="js/explorer-engine.js?v=4"></script>
+<script src="js/graph-lab-engine.js?v=9"></script>
 <script src="js/holo-mode.js?v=3"></script>
 <script src="js/graph-export.js?v=2"></script>
-<script src="js/story-mode.js?v=4"></script>
+<script src="js/story-mode.js?v=5"></script>
 <script src="js/simulations.js?v=14"></script>
 <script src="js/simulations_extended.js?v=20"></script>
 <script src="js/simulations_class11_micro.js?v=11"></script>
-<script src="js/simulations_statistics_datalab.js?v=6"></script>
-<script src="js/simulations_macro_datalab.js?v=10"></script>
+<script src="js/simulations_statistics_datalab.js?v=7"></script>
+<script src="js/simulations_macro_datalab.js?v=11"></script>
 <script src="js/simulations_ied_class12.js?v=4"></script>
 <script src="js/simulations_graphlab.js?v=11"></script>
 <script src="js/simulations_graphlab_macro.js?v=6"></script>
-<script src="js/quiz-engine.js?v=4"></script>
+<script src="js/quiz-engine.js?v=5"></script>
 <script src="js/quiz-data.js?v=3"></script>
 <script src="js/quiz-data-extended.js?v=5"></script>
 <script src="js/quiz-data-class11-micro.js?v=8"></script>
-<script src="js/quiz-data-statistics.js?v=2"></script>
+<script src="js/quiz-data-statistics.js?v=3"></script>
 <script src="js/quiz-data-macro-datalab.js?v=6"></script>
 <script src="js/quiz-data-ied.js?v=4"></script>
 <script src="js/quiz-data-graphlab.js?v=3"></script>
-<script src="js/i18n_engine.js?v=22"></script>
+<script src="js/i18n_engine.js?v=23"></script>
 <script src="js/i18n_hi.js?v=7"></script>
 <script src="js/i18n_hi_extended.js?v=10"></script>
 <script src="js/i18n_hi_class11_micro.js?v=9"></script>
-<script src="js/i18n_hi_statistics.js?v=6"></script>
+<script src="js/i18n_hi_statistics.js?v=7"></script>
 <script src="js/i18n_hi_macro_datalab.js?v=7"></script>
 <script src="js/i18n_hi_ied.js?v=4"></script>
 <script src="js/i18n_hi_graphlab.js?v=7"></script>
 <script src="js/i18n_hi_metrics.js?v=18"></script>
 <script src="js/i18n_hi_diagram.js?v=5"></script>
-<script src="js/i18n_hi_chapters.js?v=16"></script>
-<script src="js/i18n_hi_charts.js?v=18"></script>
+<script src="js/i18n_hi_chapters.js?v=17"></script>
+<script src="js/i18n_hi_charts.js?v=19"></script>
 <script src="js/mima-explain.js?v=3"></script>
 <script src="js/mima-voice.js?v=2"></script>
 <script src="js/mima-ui.js?v=2"></script>
 <script src="js/ai-tutor.js?v=2"></script>
-<script src="js/life-engine.js?v=1"></script>
+<script src="js/life-engine.js?v=2"></script>
 <script src="js/life-worlds-micro.js?v=2"></script>
 <script src="js/life-worlds-macro.js?v=1"></script>
 <script src="js/life-worlds-more.js?v=1"></script>
-<script src="js/book-reader.js?v=1"></script>
-<script src="js/app.js?v=12"></script>
+<script src="js/book-reader.js?v=2"></script>
+<script src="js/progress.js?v=1"></script>
+<script src="js/one-screen.js?v=1"></script>
+<script src="js/app.js?v=13"></script>
 <script src="js/classroom.js?v=1"></script>
 <script src="js/classroom-ui.js?v=1"></script>
 <script>

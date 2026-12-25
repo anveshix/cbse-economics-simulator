@@ -274,6 +274,7 @@ function lifeBuildHub() {
         card.addEventListener('click', () => lifeOpen(w.id));
         grid.appendChild(card);
     });
+    if (typeof fitPager === 'function') fitPager(grid);
 }
 
 // ── Opening / leaving ─────────────────────────────────────────────
@@ -441,7 +442,7 @@ function lifeRender() {
         if (!lifeDebriefCache) lifeDebriefCache = w.debrief(run.history, run.state);
         const d = lifeDebriefCache;
         const lived = d.insights.filter(i => i.holds).length;
-        if (!lifeJournaled) { lifeJournalRecord(w.id, d.score, lived, d.insights.length); lifeJournaled = true; }
+        if (!lifeJournaled) { lifeJournalRecord(w.id, d.score, lived, d.insights.length); lifeJournaled = true; if (typeof progressLifeDone === 'function') progressLifeDone(w.id); }
         const labs = (w.labs || []).map(id => (typeof SIMS !== 'undefined' ? SIMS.find(s => s.id === id) : null)).filter(Boolean);
         stage.innerHTML = `
             <div class="life-debrief-head">
@@ -516,8 +517,6 @@ function lifeWire() {
             if (lifeRun.done) lifeMachine.send('FINISH');
             else { lifeDraft = Object.assign(lifeDecisionDefaults(lifeRun), lifeKeepDraft()); lifeMachine.send('NEXT'); }
             lifeRender();
-            const top = lifeEl('screen-life');
-            if (top && typeof top.scrollIntoView === 'function') top.scrollIntoView({ block: 'start' });
         } else if (t.id === 'life-speak') {
             lifeToggleVoice();
         } else if (t.id === 'life-replay') {

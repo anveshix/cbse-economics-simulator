@@ -2685,6 +2685,8 @@ require('./test-live-graph.js')({ ok });
 require('./test-flipbook.js')({ ok });
 // Cutaway scenes (the Correlation chai stall).
 require('./test-cutaway.js')({ ok });
+// One-screen paging and the progress rules.
+require('./test-one-screen.js')({ ok, SIMS });
 
 console.log(`\n${checks} assertions run, ${failures} failed, ${warnings} warnings.`);
 if (failures > 0) {

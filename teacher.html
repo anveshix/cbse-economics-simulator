@@ -12,15 +12,22 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EconSim — Teacher roster</title>
-<style>body{font:16px system-ui;max-width:820px;margin:24px auto;padding:0 16px;color:#111}textarea{width:100%;height:140px}
-table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bbb;padding:6px 8px;text-align:left}th{background:#eef}
-.bar{height:10px;background:#2563eb;border-radius:5px}button{padding:8px 14px}small{color:#444}</style></head><body>
-<h1>Teacher roster</h1>
-<p>Paste students' exit-ticket codes (one per line, or space-separated). Everything stays in this browser — nothing is uploaded.
+<link rel="stylesheet" href="css/fit-pager.css?v=1">
+<style>*{box-sizing:border-box}body{font:16px system-ui;height:100vh;height:100dvh;margin:0;padding:14px 18px;color:#111;overflow:hidden;
+display:grid;gap:8px 18px;grid-template:auto auto minmax(0,1fr) auto/minmax(240px,1fr) minmax(0,2fr);grid-template-areas:"top top" "note out" "in out" "act out"}
+header{grid-area:top}h1{font-size:22px;margin:0}h2{font-size:16px;margin:8px 0 4px}#note{grid-area:note;margin:0;font-size:14px}#in{grid-area:in;width:100%;height:100%;min-height:0;resize:none}
+#act{grid-area:act;margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#out{grid-area:out;min-height:0;border:1px solid #bbb;border-radius:8px;padding:4px 12px;--fit-bg:#fff}
+table{border-collapse:collapse;width:100%;margin:0 0 8px}#bysim th:last-child{width:34%}td,th{border:1px solid #bbb;padding:5px 8px;text-align:left}th{background:#eef}
+.bar{height:10px;background:#2563eb;border-radius:5px}button{padding:8px 14px;min-height:40px}small{color:#444}
+@media(max-width:700px){body{padding:10px;grid-template:auto auto 84px auto minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"top" "note" "in" "act" "out"}#note{font-size:12.5px}td,th{padding:5px 6px;overflow-wrap:anywhere}}
+@media print{body{display:block;height:auto;overflow:visible}#in,#act,#note{display:none}.fit-paged{overflow:visible!important;height:auto!important}.fit-bar{display:none!important}}</style></head><body>
+<header><h1>Teacher roster (शिक्षक सूची)</h1></header>
+<p id="note">Paste students' exit-ticket codes (एग्ज़िट टिकट कोड), one per line or space-separated. Everything stays in this browser; nothing is uploaded.
 <br><small>Codes carry a typo/edit checksum only; they can be forged, so don't use them for graded marks.</small></p>
-<textarea id="in" placeholder="ES1.…"></textarea>
-<p><button id="csv">⬇ Download CSV</button> <span id="msg"></span></p>
-<h2>By lab</h2><table id="bysim"></table><h2>Students</h2><table id="rows"></table>
+<textarea id="in" placeholder="ES1.…" aria-label="Exit-ticket codes (एग्ज़िट टिकट कोड)"></textarea>
+<p id="act"><button id="csv">⬇ Download CSV</button> <span id="msg" role="status"></span></p>
+<main id="out"><h2>By lab (लैब के अनुसार)</h2><table id="bysim"></table><h2>Students (विद्यार्थी)</h2><table id="rows"></table></main>
+<script src="js/fit-pager.js?v=1"></script>
 <script src="js/classroom.js"></script>
 <script>
 const $=id=>document.getElementById(id);let last=[];
@@ -32,6 +39,6 @@ function draw(){const s=Classroom.summarise($('in').value);last=s.rows;
   const bar=document.createElement('div');bar.className='bar';bar.style.width=v.pct+'%';cell(r,'').appendChild(bar);b.appendChild(r)});
  const t=$('rows');t.innerHTML='';h=document.createElement('tr');['Name','Lab','Score','%'].forEach(x=>cell(h,x,'th'));t.appendChild(h);
  s.rows.forEach(x=>{const r=document.createElement('tr');cell(r,x.name||'—');cell(r,x.simId);cell(r,x.score+' / '+x.total);cell(r,Math.round(100*x.score/x.total));t.appendChild(r)})}
-$('in').addEventListener('input',draw);
+$('in').addEventListener('input',draw);fitPager($('out'));
 $('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Classroom.toCSV(last)],{type:'text/csv'}));a.download='roster.csv';a.click()};
 </script></body></html>

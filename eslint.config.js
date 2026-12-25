@@ -57,7 +57,12 @@ const appGlobals = {
     storyRenderLauncher: 'readonly', storyContexts: 'readonly',
     GL_DEMAND_STORY_OPTIONS: 'readonly', glDemandStoryAnswer: 'readonly',
     GL_MARKET_STORY_OPTIONS: 'readonly', glMarketStoryAnswer: 'readonly',
-    initPanelCollapse: 'readonly', initStaticPanelCollapse: 'readonly', wireCollapseAllToggle: 'readonly',
+    initPanelCollapse: 'readonly',
+    // js/fit-pager.js, js/one-screen.js, js/progress.js.
+    NodeFilter: 'readonly', ResizeObserver: 'readonly', lifeMachine: 'readonly',
+    fitPager: 'readonly', fitPagerReset: 'readonly', fitPagerShow: 'readonly', fitPagerRefreshAll: 'readonly',
+    homeUnitsRefresh: 'readonly', simUnits: 'readonly', dockRefresh: 'readonly', dockShow: 'readonly', osGraphDock: 'readonly', osNarrow: 'readonly', oneScreenInit: 'readonly',
+    progressQuizDone: 'readonly', progressLifeDone: 'readonly', progressRender: 'readonly', progressLabStatus: 'readonly',
     loadPanelCollapsed: 'readonly', savePanelCollapsed: 'readonly', setPanelCollapsed: 'readonly',
     SIMS: 'writable',
     showScreen: 'readonly', openSim: 'readonly', applyLanguage: 'readonly',

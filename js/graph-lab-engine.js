@@ -58,10 +58,9 @@
 //
 // Renders into the same #sim-dom-overlay / #readings-body surfaces as the
 // simulator and Data Lab engines, so a Graph Lab is the same app. The
-// variable strip is deliberately rendered INSIDE the graph shell, directly
-// below the diagram, as a compact horizontal chip row — not as the tall
-// stacked slider column in #controls-panel, which pushed the diagram off
-// screen. See CLAUDE.md.
+// variable strip is a compact chip list built with the shell; osGraphDock()
+// (js/one-screen.js) then seats it in the dock beside the diagram, so both
+// are on screen together. In fullscreen it goes back under the diagram.
 // ══════════════════════════════════════════════════════════════
 
 const GL_PAD = { t: 26, r: 118, b: 62, l: 78 };
@@ -140,13 +139,19 @@ function glAxes(cfg, s) {
     // horizontal axis belongs at y = 0, where the origin O is — not at the bottom
     // of the plot, where it would read as "Saving = −100".
     const yZero = cfg.y.min < 0 && cfg.y.max > 0 ? s.sy(0) : y0;
+    // On a phone the labels are drawn larger, so the title lies flat at the top
+    // of its axis (as on paper) and leaves the margin to the price labels.
+    const flat = typeof osNarrow !== 'undefined' && osNarrow.matches;
+    const yTitle = flat
+        ? `<text class="gl-axis-title" x="${x0 + 12}" y="16">${glEsc(glDiagramText(cfg.y.label).replace(/→\s*$/, '↑'))}</text>`
+        : `<text class="gl-axis-title" x="${x0 - 50}" y="${(y0 + yEnd) / 2}" text-anchor="middle"
+          transform="rotate(-90 ${x0 - 50} ${(y0 + yEnd) / 2})">${glEsc(glDiagramText(cfg.y.label))}</text>`;
     return `
     <line class="gl-axis" x1="${x0}" y1="${yZero}" x2="${xEnd}" y2="${yZero}" marker-end="url(#gl-axis-arrow)"></line>
     <line class="gl-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${yEnd}" marker-end="url(#gl-axis-arrow)"></line>
     <text class="gl-origin" x="${x0 - 13}" y="${yZero + 17}">O</text>
     <text class="gl-axis-title" x="${(x0 + xEnd) / 2}" y="${y0 + 44}" text-anchor="middle">${glEsc(glDiagramText(cfg.x.label))}</text>
-    <text class="gl-axis-title" x="${x0 - 50}" y="${(y0 + yEnd) / 2}" text-anchor="middle"
-          transform="rotate(-90 ${x0 - 50} ${(y0 + yEnd) / 2})">${glEsc(glDiagramText(cfg.y.label))}</text>`;
+    ${yTitle}`;
 }
 
 function glCurve(c, s) {
@@ -657,7 +662,7 @@ function glRender(sim, syncChips, opts) {
             <div class="gl-verdict-host" id="gl-verdict-host"></div>
             <div class="gl-var-strip" id="gl-var-strip"></div>
             <div class="gl-strip-foot">
-                <span class="gl-strip-hint">${tEngine('gl.dragHint', '✋ Drag the ● handles on the diagram, or scrub a chip below — both move the same variable.')}</span>
+                <span class="gl-strip-hint">${tEngine('gl.dragHint', '✋ Drag the ● handles on the diagram, or use a slider — both change the same variable.')}</span>
                 <span class="gl-strip-actions">
                     <span class="gl-layers" role="group" aria-label="${tEngine('gl.layers', 'Diagram layers')}">
                         <label class="gl-layer"><input type="checkbox" id="gl-layer-points" checked> ${tEngine('gl.layerPoints', 'Points (बिंदु)')}</label>
@@ -684,6 +689,7 @@ function glRender(sim, syncChips, opts) {
         const gb = host.querySelector('#gl-ghost-btn');
         gb.addEventListener('click', () => { glShowGhost = !glShowGhost; glRender(sim, false); });
         if (typeof holoAttach === 'function') holoAttach(host);
+        if (typeof osGraphDock === 'function') osGraphDock();
         host.querySelector('.gl-svg').addEventListener('pointerdown', () => {
             if (glGlide) glGlide.finish();
         }, true);
@@ -796,6 +802,7 @@ function renderGraphLab(sim) {
     glRender(sim, true);
     // After the shell exists: the story card mounts inside it.
     if (typeof storyRenderLauncher === 'function') storyRenderLauncher(sim, panel);
+    if (typeof osGraphDock === 'function') osGraphDock(); // sliders sit beside the diagram
 }
 
 // One-tap "show me the exam question" presets. Each sets several variables
@@ -982,6 +989,7 @@ function glOpenPredictGate(sim, sc, applyScenario) {
                 ? tEngine('gl.predictCorrectPrefix', '✅ Correct! It really was:')
                 : tEngine('gl.predictWrongPrefix', '❌ Not quite — it was actually:');
             resultEl.innerHTML = `<b>${prefix}</b> ${glLocalVerdict(answerVerdict).title}`;
+            if (typeof fitPagerShow === 'function') fitPagerShow(gate.closest('.fit-paged'), resultEl);
         }
         gate.querySelectorAll('.gl-predict-btn, .gl-predict-skip').forEach(b => { b.disabled = true; });
     };
@@ -991,4 +999,6 @@ function glOpenPredictGate(sim, sc, applyScenario) {
     });
     const skipBtn = gate.querySelector('.gl-predict-skip');
     if (skipBtn) skipBtn.addEventListener('click', () => finish(null));
+    // The gate sits below the scenarios; turn the dock to the page it is on.
+    if (typeof fitPagerShow === 'function') fitPagerShow(gate.closest('.fit-paged'), gate);
 }

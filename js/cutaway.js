@@ -175,6 +175,7 @@ function cutawayMount(sim) {
     card.setAttribute('aria-label', cwT('badge'));
     left.insertBefore(card, left.firstChild);
     CUTAWAYS[sim.id].build(card);
+    if (typeof fitPager === 'function') fitPager(card.querySelector('.cw-side'));
     return card;
 }
 
