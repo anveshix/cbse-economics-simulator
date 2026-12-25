@@ -991,3 +991,158 @@ if (typeof QUIZ_BANK !== 'undefined') {
         ]
     };
 }
+
+// WPI, CPI and IIP — original questions; teacher review needed.
+if (typeof QUIZ_BANK !== 'undefined') {
+    QUIZ_BANK['stats-wpi-cpi-iip'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: "Which index follows the retail prices that households pay?", hi: "कौन-सा सूचकांक परिवारों द्वारा चुकाई गई खुदरा कीमतें दिखाता है?" },
+                options: [
+                    { en: "CPI", hi: "CPI" },
+                    { en: "WPI", hi: "WPI" },
+                    { en: "IIP", hi: "IIP" },
+                    { en: "None of these", hi: "इनमें से कोई नहीं" }
+                ],
+                correctIndex: 0,
+                explain: { en: "The Consumer Price Index follows retail prices of the goods and services households buy.", hi: "उपभोक्ता कीमत सूचकांक परिवारों द्वारा खरीदी वस्तुओं और सेवाओं की खुदरा कीमतें दिखाता है।" },
+                syllabusId: 'XI-A-U3-INDEX'
+            },
+            {
+                level: 'remember',
+                question: { en: "What does the IIP measure?", hi: "IIP क्या मापता है?" },
+                options: [
+                    { en: "Change in the quantity of industrial output", hi: "औद्योगिक उत्पादन की मात्रा में परिवर्तन" },
+                    { en: "Change in retail prices", hi: "खुदरा कीमतों में परिवर्तन" },
+                    { en: "Change in factory wages", hi: "कारख़ाने की मज़दूरी में परिवर्तन" },
+                    { en: "Change in wholesale prices", hi: "थोक कीमतों में परिवर्तन" }
+                ],
+                correctIndex: 0,
+                explain: { en: "IIP covers the output of mining, manufacturing and electricity. It is a quantity index.", hi: "IIP खनन, विनिर्माण और बिजली के उत्पादन का सूचकांक है। यह मात्रा सूचकांक है।" },
+                syllabusId: 'XI-A-U3-INDEX'
+            },
+            {
+                level: 'remember',
+                question: { en: "Which index leaves out services completely?", hi: "किस सूचकांक में सेवाएँ बिल्कुल नहीं होतीं?" },
+                options: [
+                    { en: "WPI", hi: "WPI" },
+                    { en: "CPI", hi: "CPI" },
+                    { en: "Both WPI and CPI", hi: "WPI और CPI दोनों" },
+                    { en: "Neither WPI nor CPI", hi: "न WPI, न CPI" }
+                ],
+                correctIndex: 0,
+                explain: { en: "WPI covers goods in wholesale trade only.", hi: "WPI में केवल थोक व्यापार की वस्तुएँ होती हैं।" },
+                syllabusId: 'XI-A-U3-INDEX'
+            },
+            {
+                level: 'understand',
+                question: { en: "Why does each group in an index get a weight?", hi: "सूचकांक में हर समूह को भार क्यों दिया जाता है?" },
+                options: [
+                    { en: "To show how important the group is in that basket", hi: "यह दिखाने के लिए कि उस टोकरी में समूह कितना महत्त्वपूर्ण है" },
+                    { en: "To make the index equal to 100 every year", hi: "ताकि सूचकांक हर साल 100 रहे" },
+                    { en: "To convert kilograms into litres", hi: "किलोग्राम को लीटर में बदलने के लिए" },
+                    { en: "To remove inflation", hi: "महँगाई हटाने के लिए" }
+                ],
+                correctIndex: 0,
+                explain: { en: "A rise in the price of something people spend a lot on should move the index more.", hi: "जिस वस्तु पर लोग अधिक खर्च करते हैं, उसकी कीमत बढ़ने पर सूचकांक अधिक हिलना चाहिए।" },
+                syllabusId: 'XI-A-U3-INDEX'
+            },
+            {
+                level: 'understand',
+                question: { en: "A price index moves from 100 to 107. What does it mean?", hi: "कीमत सूचकांक 100 से 107 हो जाता है। इसका क्या अर्थ है?" },
+                options: [
+                    { en: "Prices are on average 7% higher than in the base year", hi: "कीमतें आधार वर्ष से औसतन 7% अधिक हैं" },
+                    { en: "Every price rose by exactly 7%", hi: "हर कीमत ठीक 7% बढ़ी" },
+                    { en: "Prices are 107% higher", hi: "कीमतें 107% अधिक हैं" },
+                    { en: "Output rose by 7%", hi: "उत्पादन 7% बढ़ा" }
+                ],
+                correctIndex: 0,
+                explain: { en: "An index is an average. Single prices may have risen more, less, or even fallen.", hi: "सूचकांक एक औसत है। अलग-अलग कीमतें अधिक, कम बढ़ी या घटी भी हो सकती हैं।" },
+                syllabusId: 'XI-A-U3-INDEX'
+            },
+            {
+                level: 'understand',
+                question: { en: "House rents rise while all other prices stay the same. What happens?", hi: "मकान का किराया बढ़ता है, बाकी सभी कीमतें समान रहती हैं। क्या होता है?" },
+                options: [
+                    { en: "CPI rises, WPI does not change", hi: "CPI बढ़ता है, WPI नहीं बदलता" },
+                    { en: "WPI rises, CPI does not change", hi: "WPI बढ़ता है, CPI नहीं बदलता" },
+                    { en: "Both rise equally", hi: "दोनों बराबर बढ़ते हैं" },
+                    { en: "IIP rises", hi: "IIP बढ़ता है" }
+                ],
+                correctIndex: 0,
+                explain: { en: "Rent is a housing service. It is in the CPI basket but not in the WPI basket.", hi: "किराया आवास सेवा है। यह CPI की टोकरी में है, WPI की टोकरी में नहीं।" },
+                syllabusId: 'XI-A-U3-INDEX'
+            },
+            {
+                level: 'apply',
+                question: { en: "Food has weight 46 in a basket of 100. Food prices rise 10% and nothing else changes. The index becomes…", hi: "100 की टोकरी में खाद्य का भार 46 है। खाद्य कीमतें 10% बढ़ती हैं और कुछ नहीं बदलता। सूचकांक हो जाता है…" },
+                options: [
+                    { en: "104.6", hi: "104.6" },
+                    { en: "110", hi: "110" },
+                    { en: "146", hi: "146" },
+                    { en: "100.46", hi: "100.46" }
+                ],
+                correctIndex: 0,
+                explain: { en: "Points added = 46 × 10 ÷ 100 = 4.6, so the index is 104.6.", hi: "जुड़े अंक = 46 × 10 ÷ 100 = 4.6, इसलिए सूचकांक 104.6 है।" },
+                syllabusId: 'XI-A-U3-INDEX'
+            },
+            {
+                level: 'apply',
+                question: { en: "Which index helps most to decide a rise in dearness allowance for workers?", hi: "श्रमिकों का महँगाई भत्ता तय करने में कौन-सा सूचकांक सबसे अधिक काम आता है?" },
+                options: [
+                    { en: "CPI, because it follows what families pay", hi: "CPI, क्योंकि यह वह दिखाता है जो परिवार चुकाते हैं" },
+                    { en: "IIP, because it follows factories", hi: "IIP, क्योंकि यह कारख़ानों को दिखाता है" },
+                    { en: "WPI, because it includes rent", hi: "WPI, क्योंकि इसमें किराया है" },
+                    { en: "Any of the three", hi: "तीनों में से कोई भी" }
+                ],
+                correctIndex: 0,
+                explain: { en: "Dearness allowance protects purchasing power, so it is linked to consumer prices.", hi: "महँगाई भत्ता क्रय-शक्ति बचाता है, इसलिए यह उपभोक्ता कीमतों से जुड़ा होता है।" },
+                syllabusId: 'XI-A-U3-INDEX'
+            },
+            {
+                level: 'analyse',
+                question: { en: "CPI inflation is 8% and WPI inflation is 3%. Which explanation fits best?", hi: "CPI महँगाई 8% और WPI महँगाई 3% है। कौन-सा कारण सबसे ठीक बैठता है?" },
+                options: [
+                    { en: "Food and services rose more than manufactured goods", hi: "खाद्य और सेवाएँ विनिर्मित वस्तुओं से अधिक महँगी हुईं" },
+                    { en: "Manufactured goods rose more than food", hi: "विनिर्मित वस्तुएँ खाद्य से अधिक महँगी हुईं" },
+                    { en: "Industrial output fell by 5%", hi: "औद्योगिक उत्पादन 5% घटा" },
+                    { en: "One of the two must be wrong", hi: "दोनों में से एक ग़लत होगा" }
+                ],
+                correctIndex: 0,
+                explain: { en: "The two baskets have different weights, so both figures can be right together.", hi: "दोनों टोकरियों के भार अलग हैं, इसलिए दोनों आँकड़े एक साथ सही हो सकते हैं।" },
+                syllabusId: 'XI-A-U3-INDEX'
+            },
+            {
+                level: 'analyse',
+                question: { en: "CPI rises from 100 to 120 while IIP falls from 100 to 95. This shows…", hi: "CPI 100 से 120 और IIP 100 से 95 हो जाता है। इससे पता चलता है कि…" },
+                options: [
+                    { en: "prices rose while industrial output fell", hi: "कीमतें बढ़ीं जबकि औद्योगिक उत्पादन घटा" },
+                    { en: "people bought 20% more goods", hi: "लोगों ने 20% अधिक वस्तुएँ खरीदीं" },
+                    { en: "industry grew because prices rose", hi: "कीमतें बढ़ने से उद्योग बढ़ा" },
+                    { en: "inflation was 5%", hi: "महँगाई 5% थी" }
+                ],
+                correctIndex: 0,
+                explain: { en: "CPI speaks about prices and IIP about quantity, so they can move in opposite directions.", hi: "CPI कीमतों के बारे में बताता है और IIP मात्रा के बारे में, इसलिए दोनों विपरीत दिशा में जा सकते हैं।" },
+                syllabusId: 'XI-A-U3-INDEX'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.cpi !== 'number') return null;
+                    const correct = Math.round(metrics.cpi * 10) / 10;
+                    const options = quizNumericOptions(correct, [2.5, -3, 6], { round: 1 });
+                    return {
+                        question: { en: `CPI weights are food 46, fuel 7, manufactured goods 9, housing and services 38. Prices changed by ${state.food}%, ${state.fuel}%, ${state.goods}% and ${state.services}% in that order. What is the CPI (base = 100)?`, hi: `CPI में भार हैं: खाद्य 46, ईंधन 7, विनिर्मित वस्तुएँ 9, आवास व सेवाएँ 38। कीमतें इसी क्रम में ${state.food}%, ${state.fuel}%, ${state.goods}% और ${state.services}% बदलीं। CPI (आधार = 100) कितना है?` },
+                        options,
+                        correctIndex: 0,
+                        explain: { en: `100 + (46 × ${state.food} + 7 × ${state.fuel} + 9 × ${state.goods} + 38 × ${state.services}) ÷ 100 = ${correct}.`, hi: `100 + (46 × ${state.food} + 7 × ${state.fuel} + 9 × ${state.goods} + 38 × ${state.services}) ÷ 100 = ${correct}।` },
+                        syllabusId: 'XI-A-U3-INDEX'
+                    };
+                }
+            }
+        ]
+    };
+}

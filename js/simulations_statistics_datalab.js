@@ -370,3 +370,87 @@ if (typeof SIMS !== 'undefined') {
         }
     );
 }
+
+// Weighted average of percentage changes, on a base of 100 — the shape every
+// official index shares: Index = Σ(weight × (100 + % change)) / Σweight.
+function weightedIndex(weights, changes) {
+    let sw = 0, swr = 0;
+    Object.keys(weights).forEach(k => { sw += weights[k]; swr += weights[k] * (100 + changes[k]); });
+    return swr / sw;
+}
+
+// Rounded model weights (each basket adds to 100), close to India's 2011-12 /
+// 2012 base series. The official series were re-based in 2026, so these teach
+// how a basket works; they are not the current official weights.
+const INDEX_BASKETS = {
+    wpi: { food: 23, fuel: 13, goods: 64 },
+    cpi: { food: 46, fuel: 7, goods: 9, services: 38 },
+    iip: { mining: 14, mfg: 78, elec: 8 }
+};
+
+if (typeof SIMS !== 'undefined') {
+    SIMS.push(
+        {
+            id: 'stats-wpi-cpi-iip',
+            module: 'stats',
+            title: 'Three Indices: WPI, CPI and IIP',
+            desc: 'Change prices and production, and see why wholesale inflation, retail inflation and industrial growth do not move together.',
+            class: 'XI', part: 'A', unit: 3, unitTitle: 'Statistical Tools and Interpretation', topicLabel: 'WPI, CPI, IIP and Inflation',
+            syllabusIds: ['XI-A-U3-INDEX'],
+            mode: 'simulator',
+            metricLabels: { wpi: 'Wholesale Price Index (WPI)', cpi: 'Consumer Price Index (CPI)', iip: 'Index of Industrial Production (IIP)', foodInCpi: 'Points added to CPI by food' },
+            concept: '<p>The <b>Wholesale Price Index (WPI)</b> follows prices of goods in bulk trade. It has <b>no services</b>. The <b>Consumer Price Index (CPI)</b> follows the retail prices that households pay, for goods <b>and services</b> such as rent, health and transport. The <b>Index of Industrial Production (IIP)</b> is not a price index at all: it follows the <b>quantity</b> produced by mining, manufacturing and electricity.</p><p>Each index gives every group a <b>weight</b>, its importance in that basket. Food matters most in the CPI, manufactured goods in the WPI. So the same price rise moves the two indices by different amounts. <b>Inflation</b> since the base year is the rise of a price index above 100.</p><p><b>About the numbers:</b> the weights are rounded for learning and are close to the older 2011-12 and 2012 base series. The official indices got new base years and new weights in 2026. The lab also uses one price change for both wholesale and retail trade; in real life the two can differ.</p>',
+            formulas: ['Index = Σ(Weight × (100 + % change)) ÷ ΣWeight', 'Inflation since the base year (%) = Price index − 100', 'Points added by a group = Weight × % change ÷ ΣWeight'],
+            controls: [
+                { id: 'food', label: 'Food prices since base year (%)', min: -20, max: 50, step: 1, value: 10, unit: '%' },
+                { id: 'fuel', label: 'Fuel prices since base year (%)', min: -20, max: 50, step: 1, value: 5, unit: '%' },
+                { id: 'goods', label: 'Manufactured goods prices since base year (%)', min: -20, max: 50, step: 1, value: 4, unit: '%' },
+                { id: 'services', label: 'Housing and services prices since base year (%)', min: -20, max: 50, step: 1, value: 6, unit: '%' },
+                { id: 'mining', label: 'Mining output since base year (%)', min: -20, max: 50, step: 1, value: 2, unit: '%' },
+                { id: 'mfg', label: 'Manufacturing output since base year (%)', min: -20, max: 50, step: 1, value: 5, unit: '%' },
+                { id: 'elec', label: 'Electricity output since base year (%)', min: -20, max: 50, step: 1, value: 4, unit: '%' }
+            ],
+            compute(v) {
+                const B = INDEX_BASKETS;
+                const wpi = weightedIndex(B.wpi, v), cpi = weightedIndex(B.cpi, v), iip = weightedIndex(B.iip, v);
+                const foodInCpi = B.cpi.food * v.food / 100;
+                const names = ['WPI', 'CPI', 'IIP'], idx = [wpi, cpi, iip];
+                const signed = x => (x >= 0 ? '+' : '−') + fmt(Math.abs(x), 1);
+                const gap = cpi - wpi;
+                const insight = Math.abs(gap) < 0.05
+                    ? 'Wholesale and retail prices have moved by the same amount overall.'
+                    : gap > 0
+                        ? 'CPI is above WPI: the groups that weigh more for households (food, housing and services) rose more than manufactured goods and fuel.'
+                        : 'WPI is above CPI: manufactured goods or fuel, which weigh more in wholesale trade, rose more than food, housing and services.';
+                return {
+                    traces: [
+                        // Each bar starts AT the base value 100, so its length is the change itself.
+                        { x: names, y: idx.map(i => i - 100), base: [100, 100, 100], type: 'bar', name: 'Change since base year', width: 0.5,
+                            marker: { color: ['#2563eb', '#dc2626', '#0f766e'] },
+                            text: idx.map(i => fmt(i, 1)), textposition: 'outside', hoverinfo: 'x+text' },
+                        { x: names, y: [100, 100, 100], type: 'scatter', mode: 'lines', name: 'Base year = 100', line: { color: '#6b7280', dash: 'dash', width: 2 } }
+                    ],
+                    layout: { xaxis: { title: '' }, yaxis: { title: 'Index (base year = 100)', range: [70, 160] } },
+                    metrics: { wpi, cpi, iip, foodInCpi },
+                    readings: `<div class="reading-row"><span>WPI (wholesale prices)</span><b>${fmt(wpi, 1)}</b></div>
+                               <div class="reading-row"><span>CPI (retail prices)</span><b>${fmt(cpi, 1)}</b></div>
+                               <div class="reading-row"><span>IIP (industrial output)</span><b>${fmt(iip, 1)}</b></div>
+                               <div class="reading-row"><span>Wholesale inflation since base year</span><b>${signed(wpi - 100)}%</b></div>
+                               <div class="reading-row"><span>Retail inflation since base year</span><b>${signed(cpi - 100)}%</b></div>
+                               <div class="reading-row"><span>Points added to CPI by food</span><b>${signed(foodInCpi)}</b></div>
+                               <div class="reading-row insight-row">💡 ${insight}</div>`
+                };
+            },
+            practice: [
+                { prompt: 'Set all prices to 0% and then raise only food by 10%. By how much does each price index rise?', hint: 'CPI rises by 46 × 10 ÷ 100 = 4.6 points; WPI by 23 × 10 ÷ 100 = 2.3 points. Food has twice the weight in this CPI basket.' },
+                { prompt: 'Raise only the price of housing and services. Which index does not move, and why?', hint: 'WPI does not move: it covers goods only. IIP does not move either, because it measures output, not prices.' },
+                { prompt: 'Raise every price by 20% and set all three outputs to −10%. What do the indices say about the economy?', hint: 'WPI = CPI = 120 and IIP = 90: prices are up while industrial output is down. A price index alone cannot tell you about production.' },
+                { prompt: 'A family\'s income has risen 5% since the base year and CPI is 107.6. Is the family better off?', hint: 'No. Prices they pay rose 7.6%, more than their income, so their purchasing power fell.' }
+            ],
+            challenge: {
+                prompt: 'Make retail inflation (CPI) more than 10% while wholesale inflation (WPI) stays below 5%.',
+                check(state, metrics) { return !!metrics && metrics.cpi > 110 && metrics.wpi < 105; }
+            }
+        }
+    );
+}

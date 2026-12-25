@@ -194,3 +194,39 @@ if (typeof SIM_I18N_HI !== 'undefined') {
 if (typeof READINGS_I18N_HI !== 'undefined') {
     Object.assign(READINGS_I18N_HI, {"stats-intro-simplify": [["The two averages are equal, yet the children at the top and bottom differ a lot. The average simplifies and compares, but it cannot show everything.", "दोनों औसत समान हैं, फिर भी शीर्ष और तल के बच्चे बहुत भिन्न हैं। औसत सरल बनाता और तुलना कराता है, पर सब कुछ नहीं दिखा सकता।"], ["Area A has the higher average: the comparison is simple because each area is summarised by one number.", "क्षेत्र A का औसत अधिक है: तुलना सरल है क्योंकि हर क्षेत्र को एक संख्या में समेटा गया है।"], ["Area B has the higher average: the comparison is simple because each area is summarised by one number.", "क्षेत्र B का औसत अधिक है: तुलना सरल है क्योंकि हर क्षेत्र को एक संख्या में समेटा गया है।"], ["Lowest and highest, Area A", "न्यूनतम और अधिकतम, क्षेत्र A"], ["Lowest and highest, Area B", "न्यूनतम और अधिकतम, क्षेत्र B"], ["Average, Area A", "औसत, क्षेत्र A"], ["Average, Area B", "औसत, क्षेत्र B"]]});
 }
+
+// ── WPI, CPI, IIP lab ──
+if (typeof SIM_I18N_HI !== 'undefined') {
+    SIM_I18N_HI['stats-wpi-cpi-iip'] = {
+        title: 'तीन सूचकांक: WPI, CPI और IIP',
+        desc: 'कीमतें और उत्पादन बदलें, और देखें कि थोक महँगाई, खुदरा महँगाई और औद्योगिक वृद्धि साथ-साथ क्यों नहीं चलतीं।',
+        concept: '<p><b>थोक कीमत सूचकांक (WPI)</b> थोक व्यापार में वस्तुओं की कीमतें दिखाता है। इसमें <b>सेवाएँ नहीं</b> होतीं। <b>उपभोक्ता कीमत सूचकांक (CPI)</b> वे खुदरा कीमतें दिखाता है जो परिवार चुकाते हैं — वस्तुओं की <b>और सेवाओं</b> की भी, जैसे किराया, स्वास्थ्य और परिवहन। <b>औद्योगिक उत्पादन सूचकांक (IIP)</b> कीमत का सूचकांक है ही नहीं: यह खनन, विनिर्माण और बिजली के <b>उत्पादन की मात्रा</b> दिखाता है।</p><p>हर सूचकांक हर समूह को एक <b>भार</b> देता है, यानी उस टोकरी में उसका महत्त्व। CPI में खाद्य सबसे भारी है, WPI में विनिर्मित वस्तुएँ। इसलिए एक ही कीमत-वृद्धि दोनों सूचकांकों को अलग-अलग मात्रा में बढ़ाती है। आधार वर्ष से <b>मुद्रास्फीति (महँगाई)</b> का अर्थ है कीमत सूचकांक का 100 से ऊपर जाना।</p><p><b>आँकड़ों के बारे में:</b> भार सीखने के लिए पूर्णांक में रखे गए हैं और पुरानी 2011-12 तथा 2012 आधार वाली शृंखलाओं के निकट हैं। 2026 में आधिकारिक सूचकांकों के आधार वर्ष और भार नए हो गए। लैब थोक और खुदरा दोनों के लिए एक ही कीमत-परिवर्तन लेती है; वास्तव में दोनों अलग हो सकते हैं।</p>',
+        formulas: ['सूचकांक = Σ(भार × (100 + % परिवर्तन)) ÷ Σभार', 'आधार वर्ष से मुद्रास्फीति (%) = कीमत सूचकांक − 100', 'किसी समूह से जुड़े अंक = भार × % परिवर्तन ÷ Σभार'],
+        metricLabels: { wpi: 'थोक कीमत सूचकांक (WPI)', cpi: 'उपभोक्ता कीमत सूचकांक (CPI)', iip: 'औद्योगिक उत्पादन सूचकांक (IIP)', foodInCpi: 'खाद्य से CPI में जुड़े अंक' },
+        controls: {
+            food: { label: 'आधार वर्ष से खाद्य कीमतें (%)' }, fuel: { label: 'आधार वर्ष से ईंधन कीमतें (%)' },
+            goods: { label: 'आधार वर्ष से विनिर्मित वस्तुओं की कीमतें (%)' }, services: { label: 'आधार वर्ष से आवास व सेवाओं की कीमतें (%)' },
+            mining: { label: 'आधार वर्ष से खनन उत्पादन (%)' }, mfg: { label: 'आधार वर्ष से विनिर्माण उत्पादन (%)' }, elec: { label: 'आधार वर्ष से बिजली उत्पादन (%)' }
+        },
+        practice: [
+            { prompt: 'सभी कीमतें 0% करें, फिर केवल खाद्य को 10% बढ़ाएँ। हर कीमत सूचकांक कितना बढ़ता है?', hint: 'CPI 46 × 10 ÷ 100 = 4.6 अंक बढ़ता है; WPI 23 × 10 ÷ 100 = 2.3 अंक। इस CPI टोकरी में खाद्य का भार दोगुना है।' },
+            { prompt: 'केवल आवास व सेवाओं की कीमत बढ़ाएँ। कौन-सा सूचकांक नहीं हिलता, और क्यों?', hint: 'WPI नहीं हिलता: इसमें केवल वस्तुएँ हैं। IIP भी नहीं हिलता, क्योंकि वह कीमत नहीं, उत्पादन मापता है।' },
+            { prompt: 'हर कीमत 20% बढ़ाएँ और तीनों उत्पादन −10% करें। सूचकांक अर्थव्यवस्था के बारे में क्या कहते हैं?', hint: 'WPI = CPI = 120 और IIP = 90: कीमतें ऊपर हैं जबकि औद्योगिक उत्पादन नीचे। अकेला कीमत सूचकांक उत्पादन के बारे में नहीं बता सकता।' },
+            { prompt: 'आधार वर्ष से एक परिवार की आय 5% बढ़ी है और CPI 107.6 है। क्या परिवार की स्थिति बेहतर है?', hint: 'नहीं। उनकी चुकाई कीमतें 7.6% बढ़ीं, आय से अधिक, इसलिए उनकी क्रय-शक्ति घटी।' }
+        ],
+        challenge: { prompt: 'खुदरा महँगाई (CPI) 10% से अधिक करें, जबकि थोक महँगाई (WPI) 5% से कम रहे।' }
+    };
+}
+if (typeof READINGS_I18N_HI !== 'undefined') {
+    READINGS_I18N_HI['stats-wpi-cpi-iip'] = [
+        ['Wholesale and retail prices have moved by the same amount overall.', 'थोक और खुदरा कीमतें कुल मिलाकर बराबर बदली हैं।'],
+        ['CPI is above WPI: the groups that weigh more for households (food, housing and services) rose more than manufactured goods and fuel.', 'CPI, WPI से ऊपर है: परिवारों के लिए अधिक भार वाले समूह (खाद्य, आवास व सेवाएँ) विनिर्मित वस्तुओं और ईंधन से अधिक बढ़े।'],
+        ['WPI is above CPI: manufactured goods or fuel, which weigh more in wholesale trade, rose more than food, housing and services.', 'WPI, CPI से ऊपर है: विनिर्मित वस्तुएँ या ईंधन, जिनका थोक व्यापार में भार अधिक है, खाद्य, आवास व सेवाओं से अधिक बढ़े।'],
+        ['WPI (wholesale prices)', 'WPI (थोक कीमतें)'],
+        ['CPI (retail prices)', 'CPI (खुदरा कीमतें)'],
+        ['IIP (industrial output)', 'IIP (औद्योगिक उत्पादन)'],
+        ['Wholesale inflation since base year', 'आधार वर्ष से थोक महँगाई'],
+        ['Retail inflation since base year', 'आधार वर्ष से खुदरा महँगाई'],
+        ['Points added to CPI by food', 'खाद्य से CPI में जुड़े अंक']
+    ];
+}

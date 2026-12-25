@@ -267,8 +267,8 @@ if (typeof SIMS !== 'undefined') {
             dataLab: {
                 columns: [
                     { id: 'year', label: 'Year (first row = base year)', type: 'text', default: 'Year' },
-                    { id: 'nominal', label: 'Nominal GDP (₹ thousand crore)', type: 'number', step: 10, min: 1, default: 1000 },
-                    { id: 'real', label: 'Real GDP at base-year prices (₹ thousand crore)', type: 'number', step: 10, min: 1, default: 1000 },
+                    { id: 'nominal', label: 'Nominal GDP (₹ thousand crore)', type: 'number', step: 10, min: 10, default: 1000 },
+                    { id: 'real', label: 'Real GDP at base-year prices (₹ thousand crore)', type: 'number', step: 10, min: 10, default: 1000 },
                     { id: 'pop', label: 'Population (crore)', type: 'number', step: 1, min: 1, default: 130 }
                 ],
                 minRows: 2,
