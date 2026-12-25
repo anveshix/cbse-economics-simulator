@@ -22,7 +22,7 @@ const FIT_PAGERS = new Map();
 const FIT_ATOMS = 'button, input, select, textarea, img, svg, canvas, summary, .js-plotly-plot';
 // Kept whole when they fit on a page, unless that would leave this page mostly
 // empty; then split between lines.
-const FIT_KEEP = 'p, tr, li, h2, h3, h4, article, .control-row, .sim-card, .life-card, .explorer-card, .gl-scenario-btn, .gl-var-group, '
+const FIT_KEEP = 'p, tr, td, li, h2, h3, h4, article, .control-row, .sim-card, .life-card, .explorer-card, .gl-scenario-btn, .gl-var-group, '
     + '.reading-row, .formula-line, .exam-bridge-step, .exam-bridge-trap, .story-launcher, .predict-card, .gl-predict-gate, .datalab-toolbar, '
     + '.life-decision, .life-stats, .life-predict, .life-news, .life-nudge, .life-actions, .book-obj, .book-chips, .book-pager, .badge-tile, .cw-controls, .cw-meaning, .cw-quiz';
 
@@ -47,7 +47,7 @@ function fitPagerBreaks(boxes, contentEnd, avail) {
         const y0 = starts[starts.length - 1];
         if (contentEnd <= y0 + avail + 1) break;
         let y = cut(y0, whole);
-        if (y - y0 < avail * 0.35) y = cut(y0, atoms);
+        if (y - y0 < avail * 0.42) y = cut(y0, atoms);
         if (y - y0 < 24) y = y0 + avail; // one unbreakable thing taller than the page
         starts.push(y);
     }
@@ -78,7 +78,7 @@ function fitPagerBoxes(el, bar) {
             for (const r of range.getClientRects()) push(r, false);
         } else if (n.matches(FIT_ATOMS)) push(n.getBoundingClientRect(), false);
         // A heading is kept with the first line under it.
-        else if (n.matches(FIT_KEEP)) push(n.getBoundingClientRect(), true, /^H[234]$/.test(n.tagName) ? 30 : 0);
+        else if (n.matches(FIT_KEEP)) push(n.getBoundingClientRect(), true, /^H[234]$/.test(n.tagName) || n.closest('thead') ? 30 : 0);
     }
     return boxes;
 }

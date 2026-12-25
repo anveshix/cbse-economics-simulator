@@ -120,7 +120,7 @@ Class XII — Part A: Introductory Macroeconomics (Units 1–5)
   - `js/fit-pager.js` + `css/fit-pager.css` — any box whose content is taller than it is gets ◀ 1/3 ▶ and is turned page by
     page at line and card boundaries. Use `fitPager(el)`, `fitPagerShow(el, child)` (turn to the page holding `child`) and
     `fitPagerReset(el)`. Never add `overflow: auto` for height; make the box pageable instead.
-  - A new panel or widget is done only when `tools/smoke.js`'s "No scrolling on any screen" sweep passes at all four sizes.
+  - A new panel or widget is done only when `tools/smoke.js`'s "No scrolling on any screen" sweep passes at all five sizes.
 - `js/progress.js` — XP, levels, rings and badges, kept in localStorage (`econsim-progress`). XP is derived from what was
   done, never stored. Motivation only: a student can edit it, so never treat it as marks.
 - `js/simulations.js`, `js/simulations_extended.js`, `js/simulations_class11_micro.js`,

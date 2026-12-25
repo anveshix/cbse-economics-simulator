@@ -112,7 +112,7 @@ if (typeof SIMS !== 'undefined') {
                 columns: [
                     { id: 'period', label: 'Period', type: 'text', default: 'Year' },
                     { id: 'y', label: 'Income (Y)', type: 'number', step: 10, min: 0, default: 100 },
-                    { id: 'c', label: 'Consumption (C)', type: 'number', step: 10, min: 0, default: 100 }
+                    { id: 'c', label: 'Consumption (C)', type: 'number', step: 5, min: 0, default: 100 }
                 ],
                 minRows: 3,
                 maxRows: 10,

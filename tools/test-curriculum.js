@@ -2042,25 +2042,31 @@ function extractNodePos(html, label) {
     ok(g({ situation: 'excess', size: 60, dm: 0 }).Ystar <= 200, 'Gap correction: output never exceeds Y_F under excess demand');
 })();
 
+// A lab's own starting figures must be valid in its own table: a cell whose
+// step does not fit its value shows red although nothing is wrong.
+SIMS.filter(s => s.dataLab).forEach(s => s.dataLab.columns.filter(c => c.type === 'number').forEach(c => s.dataLab.defaultRows.forEach(r => {
+    const v = r[c.id], n = (v - (typeof c.min === 'number' ? c.min : 0)) / (c.step || 1);
+    ok(Math.abs(n - Math.round(n)) < 1e-6 && !(v < c.min) && !(v > c.max), `${s.id}: starting value ${c.id} = ${v} fits its column (step ${c.step || 1}, min ${c.min}, max ${c.max})`);
+})));
 (function testThreeIndices() {
     const sim = findSim('stats-wpi-cpi-iip');
     const zero = { food: 0, fuel: 0, goods: 0, services: 0, mining: 0, mfg: 0, elec: 0 };
     const m = o => sim.compute(Object.assign({}, zero, o)).metrics;
     Object.entries(vm.runInContext('INDEX_BASKETS', context)).forEach(([k, w]) => approx(Object.values(w).reduce((a, b) => a + b, 0), 100, 1e-9, `Three indices: ${k} weights add up to 100`));
     ok(['wpi', 'cpi', 'iip'].every(k => m({})[k] === 100), 'Three indices: no change since the base year gives exactly 100 for all three');
-    approx(m({ food: 10 }).cpi, 104.6, 1e-9, 'Three indices: food +10% adds 4.6 points to CPI (weight 46)');
+    approx(m({ food: 10 }).cpi, 103.7, 1e-9, 'Three indices: food +10% adds 3.7 points to CPI (weight 37)');
     approx(m({ food: 10 }).wpi, 102.3, 1e-9, 'Three indices: food +10% adds 2.3 points to WPI (weight 23)');
     approx(m({ services: 25 }).wpi, 100, 1e-9, 'Three indices: WPI ignores services');
-    approx(m({ services: 25 }).cpi, 109.5, 1e-9, 'Three indices: CPI includes services');
+    approx(m({ services: 25 }).cpi, 110, 1e-9, 'Three indices: CPI includes services');
     const all = m({ food: 20, fuel: 20, goods: 20, services: 20, mining: -10, mfg: -10, elec: -10 });
     approx(all.wpi, 120, 1e-9, 'Three indices: every price +20% gives WPI 120'); approx(all.cpi, 120, 1e-9, 'Three indices: … and CPI 120');
     approx(all.iip, 90, 1e-9, 'Three indices: IIP follows output, not prices');
     const d = m({ food: 10, fuel: 5, goods: 4, services: 6, mining: 2, mfg: 5, elec: 4 });
-    approx(d.wpi, 105.51, 1e-9, 'Three indices: default WPI'); approx(d.cpi, 107.59, 1e-9, 'Three indices: default CPI'); approx(d.iip, 104.5, 1e-9, 'Three indices: default IIP');
+    approx(d.wpi, 105.52, 1e-9, 'Three indices: default WPI'); approx(d.cpi, 107.1, 1e-9, 'Three indices: default CPI'); approx(d.iip, 104.54, 1e-9, 'Three indices: default IIP');
     const far = { food: 5, services: 25 };
     ok(sim.challenge.check(far, m(far)) && !sim.challenge.check({}, d), 'Three indices: the challenge can be met, and is not met at the start');
     const t = sim.compute(Object.assign({}, zero, { food: 10 })).traces[0];
-    approx(t.base[1] + t.y[1], 104.6, 1e-9, 'Three indices: the CPI bar runs from 100 to the index the reading shows');
+    approx(t.base[1] + t.y[1], 103.7, 1e-9, 'Three indices: the CPI bar runs from 100 to the index the reading shows');
 })();
 (function testUnit4Budget() {
     const bb = findSim('macro-budget-balance');

@@ -335,7 +335,7 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
     }
 
     // ── No scrolling on any screen, at the sizes students use ─────
-    for (const [w, h] of [[1280, 633], [390, 844], [360, 640], [844, 390]]) {
+    for (const [w, h] of [[1280, 633], [1024, 768], [390, 844], [360, 640], [844, 390]]) {
         const p = await browser.newPage({ viewport: { width: w, height: h } });
         const thrown = [];
         p.on('pageerror', e => thrown.push(e.message));
@@ -354,11 +354,17 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
                 openSim(s.id); await wait(30); check(s.id);
                 const stage = document.getElementById('canvas-shell'), scene = document.querySelector('.cw-inner:not([hidden])');
                 if (!scene && stage.clientHeight < 170) small.push(s.id + ' ' + stage.clientHeight);
+                // The plot itself, not only its box: a long key or tilted names must not eat it.
+                const plot = stage.querySelector('.nsewdrag');
+                if (plot && plot.getClientRects().length && plot.getBoundingClientRect().height < 80) small.push(s.id + ' plot ' + Math.round(plot.getBoundingClientRect().height));
+                document.querySelectorAll('.datalab-table-wrap, .cw-table-wrap').forEach(t => { if (t.clientWidth && t.scrollWidth > t.clientWidth + 3) small.push(s.id + ' table wider than the screen'); });
+                const head = document.querySelector('#controls-panel > .controls-panel-header');
+                if (head && head.querySelector('.reset-btn') && head.getClientRects().length && head.offsetHeight < 20) small.push(s.id + ' controls heading squeezed');
             }
             return { bad, small };
         });
         ok(res.bad.length === 0, `${w}x${h}: home, book, profile, every life and every lab fit without scrolling${res.bad.length ? ' — not: ' + res.bad.join(', ') : ''}`);
-        ok(res.small.length === 0, `${w}x${h}: every lab keeps a usable graph${res.small.length ? ' — too small: ' + res.small.join(', ') : ''}`);
+        ok(res.small.length === 0, `${w}x${h}: every lab keeps a usable graph and tables that fit${res.small.length ? ' — not: ' + res.small.join(', ') : ''}`);
         ok(thrown.length === 0, `${w}x${h}: no page errors${thrown.length ? ' — ' + thrown.slice(0, 3).join('; ') : ''}`);
         await p.close();
     }

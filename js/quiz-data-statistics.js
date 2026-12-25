@@ -1076,15 +1076,15 @@ if (typeof QUIZ_BANK !== 'undefined') {
             },
             {
                 level: 'apply',
-                question: { en: "Food has weight 46 in a basket of 100. Food prices rise 10% and nothing else changes. The index becomes…", hi: "100 की टोकरी में खाद्य का भार 46 है। खाद्य कीमतें 10% बढ़ती हैं और कुछ नहीं बदलता। सूचकांक हो जाता है…" },
+                question: { en: "Food has weight 37 in a basket of 100. Food prices rise 10% and nothing else changes. The index becomes…", hi: "100 की टोकरी में खाद्य का भार 37 है। खाद्य कीमतें 10% बढ़ती हैं और कुछ नहीं बदलता। सूचकांक हो जाता है…" },
                 options: [
-                    { en: "104.6", hi: "104.6" },
+                    { en: "103.7", hi: "103.7" },
                     { en: "110", hi: "110" },
-                    { en: "146", hi: "146" },
-                    { en: "100.46", hi: "100.46" }
+                    { en: "137", hi: "137" },
+                    { en: "100.37", hi: "100.37" }
                 ],
                 correctIndex: 0,
-                explain: { en: "Points added = 46 × 10 ÷ 100 = 4.6, so the index is 104.6.", hi: "जुड़े अंक = 46 × 10 ÷ 100 = 4.6, इसलिए सूचकांक 104.6 है।" },
+                explain: { en: "Points added = 37 × 10 ÷ 100 = 3.7, so the index is 103.7.", hi: "जुड़े अंक = 37 × 10 ÷ 100 = 3.7, इसलिए सूचकांक 103.7 है।" },
                 syllabusId: 'XI-A-U3-INDEX'
             },
             {
@@ -1135,10 +1135,10 @@ if (typeof QUIZ_BANK !== 'undefined') {
                     const correct = Math.round(metrics.cpi * 10) / 10;
                     const options = quizNumericOptions(correct, [2.5, -3, 6], { round: 1 });
                     return {
-                        question: { en: `CPI weights are food 46, fuel 7, manufactured goods 9, housing and services 38. Prices changed by ${state.food}%, ${state.fuel}%, ${state.goods}% and ${state.services}% in that order. What is the CPI (base = 100)?`, hi: `CPI में भार हैं: खाद्य 46, ईंधन 7, विनिर्मित वस्तुएँ 9, आवास व सेवाएँ 38। कीमतें इसी क्रम में ${state.food}%, ${state.fuel}%, ${state.goods}% और ${state.services}% बदलीं। CPI (आधार = 100) कितना है?` },
+                        question: { en: `In this lab, CPI weights are food 37, fuel 8, manufactured goods 15, housing and services 40. Prices changed by ${state.food}%, ${state.fuel}%, ${state.goods}% and ${state.services}% in that order. What is the CPI (base = 100)?`, hi: `इस लैब में CPI के भार हैं: खाद्य 37, ईंधन 8, विनिर्मित वस्तुएँ 15, आवास व सेवाएँ 40। कीमतें इसी क्रम में ${state.food}%, ${state.fuel}%, ${state.goods}% और ${state.services}% बदलीं। CPI (आधार = 100) कितना है?` },
                         options,
                         correctIndex: 0,
-                        explain: { en: `100 + (46 × ${state.food} + 7 × ${state.fuel} + 9 × ${state.goods} + 38 × ${state.services}) ÷ 100 = ${correct}.`, hi: `100 + (46 × ${state.food} + 7 × ${state.fuel} + 9 × ${state.goods} + 38 × ${state.services}) ÷ 100 = ${correct}।` },
+                        explain: { en: `100 + (37 × ${state.food} + 8 × ${state.fuel} + 15 × ${state.goods} + 40 × ${state.services}) ÷ 100 = ${correct}.`, hi: `100 + (37 × ${state.food} + 8 × ${state.fuel} + 15 × ${state.goods} + 40 × ${state.services}) ÷ 100 = ${correct}।` },
                         syllabusId: 'XI-A-U3-INDEX'
                     };
                 }

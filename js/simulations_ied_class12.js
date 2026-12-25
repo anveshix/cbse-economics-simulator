@@ -187,7 +187,7 @@ if (typeof SIMS !== 'undefined') {
                 columns: [
                     { id: 'country', label: 'Country', type: 'text', default: 'Country' },
                     { id: 'growth', label: 'GDP Growth Rate', type: 'number', step: 0.1, min: -10, max: 15, unit: '%', default: 5 },
-                    { id: 'population', label: 'Population', type: 'number', step: 10, min: 0, unit: 'million', default: 100 },
+                    { id: 'population', label: 'Population', type: 'number', step: 1, min: 0, unit: 'million', default: 100 },
                     { id: 'agriShare', label: 'Agriculture Share of GDP', type: 'number', step: 0.5, min: 0, max: 60, unit: '%', default: 15 },
                     { id: 'hdi', label: 'HDI', type: 'number', step: 0.01, min: 0, max: 1, default: 0.6 }
                 ],

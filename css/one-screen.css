@@ -100,6 +100,7 @@ body { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; display: 
 #screen-sim.dock-controls #controls-panel.dock-on:not(:has(.control-row)) { display: block; }
 #screen-sim .control-row, #screen-sim .control-row + .control-row { margin-top: 0; }
 #screen-sim .controls-panel-header { margin-bottom: 4px; }
+#screen-sim #controls-panel { grid-auto-rows: max-content; }
 #screen-sim .control-row { min-width: 0; }
 #screen-sim .segmented-btn { white-space: normal; min-width: 0; }
 #screen-sim .datalab-table th { white-space: normal; padding: 5px 7px; line-height: 1.25; }
@@ -306,7 +307,47 @@ body { padding-bottom: 0; }
   body:has(#screen-sim.active) #main-nav { display: none; }
   #screen-sim .phone-only { display: inline-flex; }
 }
-@media (max-width: 960px) and (max-height: 740px) { #screen-sim .dock-tab { min-height: 36px; } }
+/* Tables fit the width of the phone, held upright or sideways. */
+@media (max-width: 640px), (max-width: 960px) and (max-height: 520px) {
+  #screen-sim .datalab-table th { padding: 4px; font-size: 11.5px; overflow-wrap: anywhere; }
+  #screen-sim .datalab-table td { padding: 4px 3px; }
+  #screen-sim .datalab-cell { min-width: 0; padding: 6px 4px; }
+  #screen-sim .cw-table { font-size: 10.5px; }
+  #screen-sim .cw-table th, #screen-sim .cw-table td { padding: 3px 2px; }
+  #screen-sim .cw-table th { white-space: normal; }
+  /* Five columns or more: one card per row, each figure under its own name. */
+  #screen-sim .many-cols .datalab-table, #screen-sim .many-cols tbody { display: block; }
+  #screen-sim .many-cols thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #screen-sim .many-cols tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 6px; padding: 7px 8px; position: relative; break-inside: avoid; }
+  #screen-sim .many-cols tr + tr { border-top: 2px solid var(--border1); }
+  #screen-sim .many-cols td { display: flex; flex-direction: column; justify-content: flex-end; padding: 0; border: 0; min-width: 0; }
+  #screen-sim .many-cols td::before { content: attr(data-label); font-size: 10.5px; line-height: 1.2; font-weight: 700; color: var(--text2); }
+  #screen-sim .many-cols td:first-child { grid-column: 1 / -1; padding-right: 34px; }
+  #screen-sim .many-cols td:last-child { position: absolute; right: 8px; top: 16px; }
+}
+@media (max-width: 380px), (min-width: 961px) and (max-width: 1240px) {
+  #screen-sim .cw-table { font-size: 10px; }
+  #screen-sim .cw-table th, #screen-sim .cw-table td { padding: 3px 1px; }
+  #screen-sim .cw-table th { white-space: normal; }
+}
+/* A short phone: one row of tabs (icons, the open one named) and a taller graph. */
+@media (max-width: 640px) and (max-height: 740px) and (orientation: portrait) {
+  #screen-sim .dock-tabs { display: flex; }
+  #screen-sim .dock-tab { flex: 1 1 0; min-width: 0; min-height: 40px; flex-direction: row; gap: 4px; padding: 0 4px; font-size: 11.5px; }
+  #screen-sim .dock-tab > span:first-child { font-size: 16px; }
+  #screen-sim .dock-tab[aria-selected="false"] > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #screen-sim .dock-tab[aria-selected="true"] { flex: 0 0 auto; padding: 0 10px; }
+  #screen-sim .sim-body { grid-template-rows: minmax(0, 58fr) auto minmax(0, 42fr) 44px; }
+  #screen-sim #controls-panel .controls-panel-header { min-height: 34px; margin: 0 0 2px; padding-block: 0; }
+  #screen-sim #controls-panel .reset-btn { min-height: 34px; padding: 4px 10px; }
+  #screen-sim .cw-stories { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding-bottom: 5px; }
+  #screen-sim .cw-stories > * { padding: 4px 8px; font-size: 12px; min-width: 0; }
+}
+.chart-key { position: absolute; left: 8px; right: 8px; bottom: 4px; display: flex; flex-wrap: wrap; justify-content: center; gap: 1px 10px; font: 500 10.5px/1.4 Inter, 'Noto Sans Devanagari', sans-serif; color: #0f172a; pointer-events: none; }
+.chart-key span { display: inline-flex; align-items: center; gap: 4px; }
+.chart-key i { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 2px; }
+.chart-key i.line { width: 18px; height: 0; border-radius: 0; }
+.chart-key i.dot { border-radius: 50%; }
 
 /* Upright phones and tablets: a card quiz or an open cutaway scene needs more height. */
 @media (max-width: 960px) and (orientation: portrait), (max-width: 960px) and (min-height: 521px) {

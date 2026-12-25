@@ -379,13 +379,14 @@ function weightedIndex(weights, changes) {
     return swr / sw;
 }
 
-// Rounded model weights (each basket adds to 100), close to India's 2011-12 /
-// 2012 base series. The official series were re-based in 2026, so these teach
-// how a basket works; they are not the current official weights.
+// India's 2026 series, rounded to whole numbers (each basket adds to 100):
+// WPI and IIP on base 2022-23, CPI on base 2024. Only food is an official CPI
+// figure; how the other 63 divides into fuel, goods and services is this lab's
+// own estimate. Sources: docs/economics/models/xi-unit3-index-numbers.md.
 const INDEX_BASKETS = {
-    wpi: { food: 23, fuel: 13, goods: 64 },
-    cpi: { food: 46, fuel: 7, goods: 9, services: 38 },
-    iip: { mining: 14, mfg: 78, elec: 8 }
+    wpi: { food: 23, fuel: 14, goods: 63 },
+    cpi: { food: 37, fuel: 8, goods: 15, services: 40 },
+    iip: { mining: 11, mfg: 76, elec: 13 }
 };
 
 if (typeof SIMS !== 'undefined') {
@@ -399,7 +400,7 @@ if (typeof SIMS !== 'undefined') {
             syllabusIds: ['XI-A-U3-INDEX'],
             mode: 'simulator',
             metricLabels: { wpi: 'Wholesale Price Index (WPI)', cpi: 'Consumer Price Index (CPI)', iip: 'Index of Industrial Production (IIP)', foodInCpi: 'Points added to CPI by food' },
-            concept: '<p>The <b>Wholesale Price Index (WPI)</b> follows prices of goods in bulk trade. It has <b>no services</b>. The <b>Consumer Price Index (CPI)</b> follows the retail prices that households pay, for goods <b>and services</b> such as rent, health and transport. The <b>Index of Industrial Production (IIP)</b> is not a price index at all: it follows the <b>quantity</b> produced by mining, manufacturing and electricity.</p><p>Each index gives every group a <b>weight</b>, its importance in that basket. Food matters most in the CPI, manufactured goods in the WPI. So the same price rise moves the two indices by different amounts. <b>Inflation</b> since the base year is the rise of a price index above 100.</p><p><b>About the numbers:</b> the weights are rounded for learning and are close to the older 2011-12 and 2012 base series. The official indices got new base years and new weights in 2026. The lab also uses one price change for both wholesale and retail trade; in real life the two can differ.</p>',
+            concept: '<p>The <b>Wholesale Price Index (WPI)</b> follows prices of goods in bulk trade. It has <b>no services</b>. The <b>Consumer Price Index (CPI)</b> follows the retail prices that households pay, for goods <b>and services</b> such as rent, health and transport. The <b>Index of Industrial Production (IIP)</b> is not a price index at all: it follows the <b>quantity</b> produced by mining, manufacturing and electricity (since 2026 also gas and water supply).</p><p>Each index gives every group a <b>weight</b>, its importance in that basket. Food matters most in the CPI, manufactured goods in the WPI. So the same price rise moves the two indices by different amounts. <b>Inflation</b> since the base year is the rise of a price index above 100.</p><p><b>About the numbers:</b> the weights are rounded from the series India began in 2026 (WPI and IIP on base 2022-23, CPI on base 2024). In the CPI only the weight of food is an official figure; the split of the rest into fuel, goods and services is an estimate. In the WPI, food stands for all primary articles. The lab also uses one price change for both wholesale and retail trade; in real life the two can differ.</p>',
             formulas: ['Index = Σ(Weight × (100 + % change)) ÷ ΣWeight', 'Inflation since the base year (%) = Price index − 100', 'Points added by a group = Weight × % change ÷ ΣWeight'],
             controls: [
                 { id: 'food', label: 'Food prices since base year (%)', min: -20, max: 50, step: 1, value: 10, unit: '%' },
@@ -408,7 +409,7 @@ if (typeof SIMS !== 'undefined') {
                 { id: 'services', label: 'Housing and services prices since base year (%)', min: -20, max: 50, step: 1, value: 6, unit: '%' },
                 { id: 'mining', label: 'Mining output since base year (%)', min: -20, max: 50, step: 1, value: 2, unit: '%' },
                 { id: 'mfg', label: 'Manufacturing output since base year (%)', min: -20, max: 50, step: 1, value: 5, unit: '%' },
-                { id: 'elec', label: 'Electricity output since base year (%)', min: -20, max: 50, step: 1, value: 4, unit: '%' }
+                { id: 'elec', label: 'Electricity, gas and water output since base year (%)', min: -20, max: 50, step: 1, value: 4, unit: '%' }
             ],
             compute(v) {
                 const B = INDEX_BASKETS;
@@ -442,10 +443,10 @@ if (typeof SIMS !== 'undefined') {
                 };
             },
             practice: [
-                { prompt: 'Set all prices to 0% and then raise only food by 10%. By how much does each price index rise?', hint: 'CPI rises by 46 × 10 ÷ 100 = 4.6 points; WPI by 23 × 10 ÷ 100 = 2.3 points. Food has twice the weight in this CPI basket.' },
+                { prompt: 'Set all prices to 0% and then raise only food by 10%. By how much does each price index rise?', hint: 'CPI rises by 37 × 10 ÷ 100 = 3.7 points; WPI by 23 × 10 ÷ 100 = 2.3 points. Food weighs more in the CPI basket.' },
                 { prompt: 'Raise only the price of housing and services. Which index does not move, and why?', hint: 'WPI does not move: it covers goods only. IIP does not move either, because it measures output, not prices.' },
                 { prompt: 'Raise every price by 20% and set all three outputs to −10%. What do the indices say about the economy?', hint: 'WPI = CPI = 120 and IIP = 90: prices are up while industrial output is down. A price index alone cannot tell you about production.' },
-                { prompt: 'A family\'s income has risen 5% since the base year and CPI is 107.6. Is the family better off?', hint: 'No. Prices they pay rose 7.6%, more than their income, so their purchasing power fell.' }
+                { prompt: 'A family\'s income has risen 5% since the base year and CPI is 107.1. Is the family better off?', hint: 'No. Prices they pay rose 7.1%, more than their income, so their purchasing power fell.' }
             ],
             challenge: {
                 prompt: 'Make retail inflation (CPI) more than 10% while wholesale inflation (WPI) stays below 5%.',

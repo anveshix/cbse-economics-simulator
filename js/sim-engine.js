@@ -186,7 +186,7 @@ function plotlyDefaultLayout() {
 //   - a long y-axis title wraps instead of being clipped by the chart height,
 //   - the legend sits at the very bottom, in a margin sized for its real
 //     number of rows, so it never overprints the x-axis labels or title.
-function fitPlotlyLayout(layout, traces, host) {
+function fitPlotlyLayout(layout, traces, host, tight) {
     if (!layout) return layout;
     const W = (host && host.clientWidth) || 600;
     const H = (host && host.clientHeight) || 380;
@@ -194,7 +194,7 @@ function fitPlotlyLayout(layout, traces, host) {
     const narrow = W < 520;
     // A small phone, or a laptop with a short window: smaller type and tighter
     // margins, so the plot itself keeps most of the height.
-    const short = H < 260 && !isProjector;
+    const short = (tight || H < 260) && !isProjector;
     const tickSize = isProjector ? 15 : (short ? 10 : narrow ? 11 : 12.5);
     const legendSize = isProjector ? 15 : (short ? 10 : narrow ? 11.5 : 12.5);
     const titleSize = short ? 11 : 14;
@@ -226,7 +226,9 @@ function fitPlotlyLayout(layout, traces, host) {
     let rotatedExtra = 0;
     let stackedPie = false;
     if (layout.xaxis && cats.length && !layout.xaxis.ticktext && !layout.xaxis.tickvals) {
-        const plotW = Math.max(120, W - 110);
+        const plotW = Math.max(120, W - (narrow ? 75 : 110));
+        // The axis title of a list of names ("Measure") says nothing the names do not.
+        if (short && narrow && layout.xaxis.title) layout.xaxis.title = { text: '' };
         const perSlot = Math.max(4, Math.floor((plotW / cats.length) / (tickSize * 0.58)));
         const longestWord = Math.max.apply(null, cats.map(c => Math.max.apply(null, String(c).split(' ').map(chars))));
         if (cats.some(c => chars(c) > perSlot)) {
@@ -240,9 +242,11 @@ function fitPlotlyLayout(layout, traces, host) {
             } else {
                 // Words are wider than a slot: one tilted line each (never wrapped
                 // AND tilted — the lines of neighbouring labels then collide).
-                const longest = Math.max.apply(null, cats.map(chars));
+                // On a phone the tilted name is shortened; the readings give it in full.
+                const names = narrow ? cats.map(c => { const n = String(c).replace(/ *\([^)]*\)$/, ''); return chars(n) > 20 ? n.slice(0, 19) + '…' : n; }) : cats.slice();
+                const longest = Math.max.apply(null, names.map(chars));
                 layout.xaxis.tickvals = cats;
-                layout.xaxis.ticktext = cats.slice();
+                layout.xaxis.ticktext = names;
                 layout.xaxis.tickangle = -45;
                 rotatedExtra = Math.round(longest * tickSize * 0.58 * 0.71) - tickSize;
             }
@@ -269,6 +273,7 @@ function fitPlotlyLayout(layout, traces, host) {
     // Legend: anchored to the bottom of the whole chart, margin sized to fit.
     const margin = Object.assign({}, layout.margin);
     let legendH = 0;
+    if (host) host._chartKey = null;
     if (layout.showlegend !== false) {
         const legendTraces = (traces || []).filter(t => t && t.showlegend !== false && t.name);
         if (legendTraces.length) {
@@ -289,6 +294,9 @@ function fitPlotlyLayout(layout, traces, host) {
                 orientation: 'h', yref: 'container', y: 0, yanchor: 'bottom', x: 0.5, xanchor: 'center',
                 font: { size: legendSize, color: '#0f172a' }
             });
+            // Plotly gives every entry the width of the longest one, so on a small
+            // phone the key would take half the chart. drawChartKey() packs it instead.
+            if (short && narrow && host) { host._chartKey = legendTraces; layout.showlegend = false; }
         } else {
             layout.showlegend = false;
         }
@@ -301,6 +309,9 @@ function fitPlotlyLayout(layout, traces, host) {
             if (t && typeof t === 'object') layout[k].title = Object.assign({}, t, { font: Object.assign({}, t.font, { size: titleSize }), standoff: 5 });
         });
     }
+    // Many legend rows on a phone: start again with the small type, so the
+    // graph itself stays tall enough to read.
+    if (!short && !isProjector && H - (margin.t || 24) - margin.b < 150) return fitPlotlyLayout(layout, traces, host, true);
     // However many legend rows there are, some plot must be left to draw in:
     // Plotly throws when the margins are taller than the chart.
     margin.b = Math.max(20, Math.min(margin.b, H - (margin.t || 24) - 60));
@@ -316,6 +327,27 @@ function fitPlotlyLayout(layout, traces, host) {
         }
     });
     return layout;
+}
+
+// The key (legend) of a chart on a small phone: small entries, packed side by side.
+function drawChartKey(host) {
+    if (!host || !host.querySelectorAll) return;
+    host.querySelectorAll('.chart-key').forEach(k => k.remove());
+    if (!host._chartKey) return;
+    const first = v => (Array.isArray(v) ? v[0] : v);
+    const key = document.createElement('div');
+    key.className = 'chart-key';
+    host._chartKey.forEach(t => {
+        const line = t.type !== 'bar' && t.mode !== 'markers';
+        const color = first((line ? t.line && t.line.color : t.marker && t.marker.color) || (t.marker && t.marker.color) || (t.line && t.line.color) || t.fillcolor || '#64748b');
+        const item = document.createElement('span'), mark = document.createElement('i');
+        mark.className = line ? 'line' : t.mode === 'markers' ? 'dot' : 'box';
+        if (line) mark.style.borderTop = `3px ${t.line && t.line.dash && t.line.dash !== 'solid' ? (/dot/.test(t.line.dash) ? 'dotted' : 'dashed') : 'solid'} ${color}`;
+        else mark.style.background = color;
+        item.append(mark, String(t.name).replace(/<[^>]*>/g, ' '));
+        key.appendChild(item);
+    });
+    host.appendChild(key);
 }
 
 function styledAxisTitle(axis) {
@@ -1120,6 +1152,7 @@ function renderSimChart(sim) {
             const shown = localizeChart(sim, ghosts.concat(result.traces || []), layout);
             fitPlotlyLayout(shown.layout, shown.traces, overlay);
             Plotly.react(overlay, shown.traces, shown.layout, { displayModeBar: false, responsive: true }).catch(() => {});
+            drawChartKey(overlay);
         }
         if (sim.predict) checkPredictReveal(sim, result);
     } else {
