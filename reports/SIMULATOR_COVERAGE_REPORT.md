@@ -46,6 +46,7 @@
 | XI·A·U1 | `stats-intro-economics-cards` | Concept Explorer | 17 classification statements | Narrative readings panel | Classification cards | ✅ (per-era/card/scenario insight) | ✅ 1 prompt(s) | — | ✅ Pass (`tools/test-curriculum.js` sweep, `tools/smoke.js` headless UI pass) |
 | XI·A·U1 | `stats-intro-simplify` | Simulator | Area A: average pocket money (₹ a month) [200–800]; Area A: how spread out the amounts are (₹) [0–100]; Area B: average pocket money (₹ a month) [200–800]; Area B: how spread out the amounts are (₹) [0–100] | meanA, meanB, lowA, highA, lowB, highB | Plotly (live-updating) | ✅ | ✅ 2 prompt(s) | ✅ auto-checked | ✅ Pass (`tools/test-curriculum.js` sweep, `tools/smoke.js` headless UI pass) |
 | XI·A·U3 | `stats-wpi-cpi-iip` | Simulator | Food prices since base year (%) [-20–50]; Fuel prices since base year (%) [-20–50]; Manufactured goods prices since base year (%) [-20–50]; Housing and services prices since base year (%) [-20–50]; Mining output since base year (%) [-20–50]; Manufacturing output since base year (%) [-20–50]; Electricity, gas and water output since base year (%) [-20–50] | wpi, cpi, iip, foodInCpi | Plotly (live-updating) | ✅ | ✅ 4 prompt(s) | ✅ auto-checked | ✅ Pass (`tools/test-curriculum.js` sweep, `tools/smoke.js` headless UI pass) |
+| XI·A·U3 | `stats-central-tendency-grouped` | Data Lab | Editable table — columns: Wage from (₹), Wage below (₹), Workers (f) (3–12 rows) | N (total frequency), Mean, direct method, Mean, assumed mean method, Mean, step deviation method, Median class, Median, Mode, Working 200.00–300.00, Working 300.00–400.00, Working 400.00–500.00, Working 500.00–600.00, Working 600.00–700.00 | Plotly (live-updating) | ✅ | ✅ 3 prompt(s) | ✅ auto-checked | ✅ Pass (`tools/test-curriculum.js` sweep, `tools/smoke.js` headless UI pass) |
 | XII·A·U1 | `macro-national-income-methods` | Data Lab | Editable table — columns: Firm / Sector, Value of Output, Intermediate Consumption, Wages Paid, Rent Paid, Interest Paid (2–8 rows) | GDP — Value Added Method, GDP — Income Method, Implied Total Profit | Plotly (live-updating) | ✅ | ✅ 3 prompt(s) | ✅ auto-checked | ✅ Pass (`tools/test-curriculum.js` sweep + targeted formula assertions, `tools/smoke.js` headless UI pass) |
 | XII·A·U1 | `macro-basic-concepts` | Concept Explorer | 8 classification statements | Narrative readings panel | Classification cards | ✅ (per-era/card/scenario insight) | ✅ 1 prompt(s) | — | ✅ Pass (`tools/test-curriculum.js` sweep, `tools/smoke.js` headless UI pass) |
 | XII·A·U3 | `macro-propensity` | Data Lab | Editable table — columns: Period, Income (Y), Consumption (C) (3–10 rows) | MPC (fitted slope), MPS, APC (latest period), APS (latest period), Break-even Income | Plotly (live-updating) | ✅ | ✅ 3 prompt(s) | ✅ auto-checked | ✅ Pass (`tools/test-curriculum.js` sweep + targeted formula assertions, `tools/smoke.js` headless UI pass) |
@@ -103,10 +104,10 @@
 ## Summary
 
 - Simulator: **44**
-- Data Lab: **11**
+- Data Lab: **12**
 - Concept Explorer: **28**
 - undefined: **10**
-- Total labs: **93**
-- Labs with a Guided Practice checklist: **93 / 93**
-- Labs with a Challenge: **66 / 93** (of which **66** are live auto-checked against the student's current inputs, not just a static prompt)
+- Total labs: **94**
+- Labs with a Guided Practice checklist: **94 / 94**
+- Labs with a Challenge: **67 / 94** (of which **67** are live auto-checked against the student's current inputs, not just a static prompt)
 - "What changed?" and "Reset" are provided **generically by the shared engine** for all 34 labs (`js/sim-engine.js`, `js/datalab-engine.js`, `js/explorer-engine.js`) — not re-implemented per sim, so there is no per-sim gap to track for those two.

@@ -1322,6 +1322,9 @@ function getExamBridgeTraps(sim, isHi) {
         'stats-index-numbers': isHi
             ? '⚠️ परीक्षक चेतावनी: सरल समूही विधि में सूत्र (ΣP₁ ÷ ΣP₀) × 100 है; ऊपर चालू वर्ष लिखें। सूचकांक 118 का अर्थ है आधार वर्ष से 18% वृद्धि, 118% नहीं।'
             : '⚠️ Examiner Trap: In the Simple Aggregative Method the current year goes on top: (ΣP₁ ÷ ΣP₀) × 100. An index of 118 means an 18% rise since the base year, not 118%.',
+        'stats-central-tendency-grouped': isHi
+            ? '⚠️ परीक्षक चेतावनी: माध्यिका में cf माध्यिका वर्ग से पहले वाले वर्ग की संचयी आवृत्ति है, माध्यिका वर्ग की नहीं।'
+            : '⚠️ Examiner Trap: In the median formula, cf is the cumulative frequency of the class before the median class.',
         'stats-wpi-cpi-iip': isHi
             ? '⚠️ परीक्षक चेतावनी: IIP कीमत नहीं, उत्पादन की मात्रा मापता है। WPI में सेवाएँ नहीं होतीं, CPI में होती हैं।'
             : '⚠️ Examiner Trap: IIP measures the quantity of output, not prices. WPI has no services; CPI includes them.',

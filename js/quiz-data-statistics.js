@@ -1146,3 +1146,131 @@ if (typeof QUIZ_BANK !== 'undefined') {
         ]
     };
 }
+
+if (typeof QUIZ_BANK !== 'undefined') {
+    QUIZ_BANK['stats-central-tendency-grouped'] = {
+        static: [
+            {
+                level: 'remember',
+                question: { en: 'In a continuous series, the value used to represent a class when finding the mean is its…', hi: 'सतत श्रेणी में माध्य निकालते समय किसी वर्ग को किस मान से दर्शाते हैं?' },
+                options: [
+                    { en: 'Mid-value', hi: 'मध्य-मान' },
+                    { en: 'Lower limit', hi: 'निचली सीमा' },
+                    { en: 'Upper limit', hi: 'ऊपरी सीमा' },
+                    { en: 'Frequency', hi: 'आवृत्ति' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Mid-value = (lower limit + upper limit) ÷ 2.', hi: 'मध्य-मान = (निचली सीमा + ऊपरी सीमा) ÷ 2।' },
+                syllabusId: 'XI-A-U3-CENTRAL-TENDENCY'
+            },
+            {
+                level: 'remember',
+                question: { en: 'In the median formula, cf stands for the cumulative frequency of the…', hi: 'माध्यिका सूत्र में cf किस वर्ग की संचयी आवृत्ति है?' },
+                options: [
+                    { en: 'class before the median class', hi: 'माध्यिका वर्ग से पहले वाले वर्ग की' },
+                    { en: 'median class', hi: 'माध्यिका वर्ग की' },
+                    { en: 'class after the median class', hi: 'माध्यिका वर्ग के बाद वाले वर्ग की' },
+                    { en: 'last class', hi: 'अंतिम वर्ग की' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'cf counts the values that lie before the median class.', hi: 'cf माध्यिका वर्ग से पहले के मानों की गिनती है।' },
+                syllabusId: 'XI-A-U3-CENTRAL-TENDENCY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'The direct, assumed mean and step deviation methods give…', hi: 'प्रत्यक्ष, कल्पित माध्य और पद-विचलन विधियाँ देती हैं…' },
+                options: [
+                    { en: 'the same mean', hi: 'एक ही माध्य' },
+                    { en: 'three different means', hi: 'तीन अलग माध्य' },
+                    { en: 'the mean, median and mode', hi: 'माध्य, माध्यिका और बहुलक' },
+                    { en: 'the same mean only if A is zero', hi: 'एक ही माध्य केवल जब A शून्य हो' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The other two methods only make the arithmetic shorter.', hi: 'बाकी दो विधियाँ केवल गणना छोटी करती हैं।' },
+                syllabusId: 'XI-A-U3-CENTRAL-TENDENCY'
+            },
+            {
+                level: 'understand',
+                question: { en: 'Why is the mean of a continuous series only an estimate?', hi: 'सतत श्रेणी का माध्य केवल अनुमान क्यों है?' },
+                options: [
+                    { en: 'Each value is replaced by its class mid-value', hi: 'हर मान की जगह उसके वर्ग का मध्य-मान लिया जाता है' },
+                    { en: 'Frequencies are not counted', hi: 'आवृत्तियाँ गिनी नहीं जातीं' },
+                    { en: 'The highest class is left out', hi: 'सबसे ऊँचा वर्ग छोड़ दिया जाता है' },
+                    { en: 'The median is used in place of the mean', hi: 'माध्य की जगह माध्यिका ली जाती है' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The original values inside a class are not known.', hi: 'वर्ग के भीतर के मूल मान ज्ञात नहीं होते।' },
+                syllabusId: 'XI-A-U3-CENTRAL-TENDENCY'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Classes 0–10, 10–20, 20–30 have frequencies 2, 6, 2. The mean is…', hi: 'वर्ग 0–10, 10–20, 20–30 की आवृत्तियाँ 2, 6, 2 हैं। माध्य है…' },
+                options: [
+                    { en: '15', hi: '15' },
+                    { en: '10', hi: '10' },
+                    { en: '20', hi: '20' },
+                    { en: '16', hi: '16' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'Σfm = 2×5 + 6×15 + 2×25 = 150; N = 10; mean = 15.', hi: 'Σfm = 2×5 + 6×15 + 2×25 = 150; N = 10; माध्य = 15।' },
+                syllabusId: 'XI-A-U3-CENTRAL-TENDENCY'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Median class 20–30, N = 50, cf = 13, f = 15. The median is…', hi: 'माध्यिका वर्ग 20–30, N = 50, cf = 13, f = 15। माध्यिका है…' },
+                options: [
+                    { en: '28', hi: '28' },
+                    { en: '25', hi: '25' },
+                    { en: '22', hi: '22' },
+                    { en: '30', hi: '30' }
+                ],
+                correctIndex: 0,
+                explain: { en: '20 + ((25 − 13) ÷ 15) × 10 = 28.', hi: '20 + ((25 − 13) ÷ 15) × 10 = 28।' },
+                syllabusId: 'XI-A-U3-CENTRAL-TENDENCY'
+            },
+            {
+                level: 'apply',
+                question: { en: 'Modal class 30–40 with f₁ = 20, f₀ = 12, f₂ = 8. The mode is…', hi: 'बहुलक वर्ग 30–40, f₁ = 20, f₀ = 12, f₂ = 8। बहुलक है…' },
+                options: [
+                    { en: '34', hi: '34' },
+                    { en: '36', hi: '36' },
+                    { en: '35', hi: '35' },
+                    { en: '38', hi: '38' }
+                ],
+                correctIndex: 0,
+                explain: { en: '30 + ((20 − 12) ÷ (40 − 12 − 8)) × 10 = 34.', hi: '30 + ((20 − 12) ÷ (40 − 12 − 8)) × 10 = 34।' },
+                syllabusId: 'XI-A-U3-CENTRAL-TENDENCY'
+            },
+            {
+                level: 'analyse',
+                question: { en: 'The open top class of an income table is given a much higher upper limit. Which measure changes?', hi: 'आय तालिका के सबसे ऊँचे वर्ग की ऊपरी सीमा बहुत बढ़ा दी गई (मध्य वर्ग वही)। कौन-सा माप बदलता है?' },
+                options: [
+                    { en: 'Mean, but not the median', hi: 'माध्य, पर माध्यिका नहीं' },
+                    { en: 'Median, but not the mean', hi: 'माध्यिका, पर माध्य नहीं' },
+                    { en: 'Neither of them', hi: 'दोनों में से कोई नहीं' },
+                    { en: 'Both by the same amount', hi: 'दोनों बराबर मात्रा में' }
+                ],
+                correctIndex: 0,
+                explain: { en: 'The mean uses the top mid-value; the median uses only the median class.', hi: 'माध्य ऊपरी वर्ग के मध्य-मान का उपयोग करता है; माध्यिका केवल माध्यिका वर्ग का।' },
+                syllabusId: 'XI-A-U3-CENTRAL-TENDENCY'
+            }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.median !== 'number') return null;
+                    const r = x => String(Math.round(x * 100) / 100);
+                    const m = metrics.median;
+                    return {
+                        question: { en: 'For the table on screen, what is the median wage (₹)?', hi: 'स्क्रीन की तालिका के लिए माध्यिका मज़दूरी (₹) क्या है?' },
+                        options: [r(m), r(m + 25), r(m - 25), r(m + 50)].map(v => ({ en: v, hi: v })),
+                        correctIndex: 0,
+                        explain: { en: 'Find the class where cumulative frequency first reaches N/2, then use L + ((N/2 − cf) / f) × h.', hi: 'वह वर्ग खोजें जहाँ संचयी आवृत्ति पहली बार N/2 तक पहुँचे, फिर L + ((N/2 − cf) / f) × h लगाएँ।' },
+                        syllabusId: 'XI-A-U3-CENTRAL-TENDENCY'
+                    };
+                }
+            }
+        ]
+    };
+}

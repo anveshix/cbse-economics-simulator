@@ -454,3 +454,118 @@ if (typeof SIMS !== 'undefined') {
         }
     );
 }
+
+// Mean, Median and Mode of a continuous series (class intervals with frequencies).
+// Exclusive classes: the lower limit is inside a class, the upper limit is not.
+// See docs/economics/models/central-tendency.md.
+function groupedStats(rows) {
+    const classes = rows.map(r => ({ l: r.lower, u: r.upper, f: Math.round(r.f) })).sort((a, b) => a.l - b.l);
+    const n = classes.reduce((s, c) => s + c.f, 0);
+    const problem = classes.some(c => !(c.u > c.l)) ? 'limits'
+        : classes.some((c, i) => i > 0 && Math.abs(c.l - classes[i - 1].u) > 1e-9) ? 'gaps'
+            : n <= 0 ? 'empty' : null;
+    if (problem) return { problem, classes, n };
+    let cf = 0, sumFm = 0;
+    classes.forEach(c => { c.m = (c.l + c.u) / 2; c.h = c.u - c.l; c.cfBefore = cf; cf += c.f; c.cf = cf; sumFm += c.f * c.m; });
+    const mean = sumFm / n;
+    const equal = classes.every(c => Math.abs(c.h - classes[0].h) < 1e-9);
+    // Assumed mean: the mid-value of the middle class. Step deviation divides by the common width.
+    const A = classes[Math.floor((classes.length - 1) / 2)].m;
+    const step = equal ? classes[0].h : 1;
+    const sumFd = classes.reduce((s, c) => s + c.f * (c.m - A), 0);
+    classes.forEach(c => { c.d = (c.m - A) / step; });
+    const sumFdStep = classes.reduce((s, c) => s + c.f * c.d, 0);
+    const mi = classes.findIndex(c => c.cf >= n / 2);
+    const mc = classes[mi];
+    const median = mc.l + ((n / 2 - mc.cfBefore) / mc.f) * mc.h;
+    const maxF = Math.max(...classes.map(c => c.f));
+    const modal = classes.filter(c => c.f === maxF);
+    let mode = null, modeNote = null, k = null;
+    if (!equal) modeNote = 'unequal';
+    else if (modal.length > 1) modeNote = 'tie';
+    else {
+        k = classes.indexOf(modal[0]);
+        const f1 = maxF, f0 = k > 0 ? classes[k - 1].f : 0, f2 = k < classes.length - 1 ? classes[k + 1].f : 0;
+        mode = modal[0].l + ((f1 - f0) / (2 * f1 - f0 - f2)) * modal[0].h;
+    }
+    return { problem, classes, n, sumFm, mean, equal, A, step, sumFd, sumFdStep, mi, median, mode, modeNote, modalIndex: k };
+}
+
+if (typeof SIMS !== 'undefined') {
+    SIMS.push({
+        id: 'stats-central-tendency-grouped',
+        module: 'stats',
+        title: 'Grouped Data: Mean, Median and Mode',
+        desc: 'Enter class intervals and frequencies; see the mean by three methods, the median and the mode worked out step by step.',
+        class: 'XI', part: 'A', unit: 3, unitTitle: 'Statistical Tools and Interpretation', topicLabel: 'Mean, Median, Mode: Continuous Series',
+        syllabusIds: ['XI-A-U3-CENTRAL-TENDENCY'],
+        mode: 'datalab',
+        concept: '<p>In a <b>continuous series</b> we know how many values fall in each class, not the values themselves. For the <b>Mean</b>, every class is represented by its <b>mid-value</b>. The <b>direct</b>, <b>assumed mean</b> and <b>step deviation</b> methods are three routes to the same answer. The <b>Median</b> is found in the class where the cumulative frequency first reaches N/2. The <b>Mode</b> is found inside the class with the highest frequency. Because values are assumed to be spread inside each class, these results are estimates.</p>',
+        formulas: ['Mean: direct x̄ = Σfm / N; assumed mean x̄ = A + Σfd / N; step deviation x̄ = A + (Σfd′ / N) × h', 'Median = L + ((N/2 − cf) / f) × h', 'Mode = L + ((f₁ − f₀) / (2f₁ − f₀ − f₂)) × h (equal class widths)'],
+        dataLab: {
+            columns: [
+                { id: 'lower', label: 'Wage from (₹)', type: 'number', step: 10, min: 0, max: 100000, default: 0 },
+                { id: 'upper', label: 'Wage below (₹)', type: 'number', step: 10, min: 0, max: 100000, default: 100 },
+                { id: 'f', label: 'Workers (f)', type: 'number', step: 1, min: 0, max: 10000, default: 1 }
+            ],
+            minRows: 3,
+            maxRows: 12,
+            addRowDefault: { lower: 700, upper: 800, f: 4 },
+            defaultRows: [
+                { lower: 200, upper: 300, f: 5 }, { lower: 300, upper: 400, f: 8 }, { lower: 400, upper: 500, f: 15 },
+                { lower: 500, upper: 600, f: 16 }, { lower: 600, upper: 700, f: 6 }
+            ],
+            calculate(rows) {
+                const g = groupedStats(rows);
+                if (g.problem) {
+                    const why = g.problem === 'limits' ? 'Each upper limit must be more than its lower limit.'
+                        : g.problem === 'gaps' ? 'Classes must follow one another with no gap or overlap (200–300, 300–400 …). For classes like 200–299, 300–399 enter the boundaries 199.5–299.5, 299.5–399.5.'
+                            : 'Enter at least one worker.';
+                    return { traces: [], layout: {}, stats: [], metrics: { n: g.n }, interpretation: why };
+                }
+                const r2 = x => String(+x.toFixed(2)); // 400, not 400.00
+                const minH = Math.min(...g.classes.map(c => c.h));
+                // With unequal widths the bar height is frequency density, so area still shows frequency.
+                const heights = g.classes.map(c => c.f * minH / c.h);
+                const top = Math.max(...heights) * 1.15;
+                const line = (x, name, color, dash) => ({ x: [x, x], y: [0, top], mode: 'lines', name, line: { color, width: 2, dash } });
+                const traces = [
+                    { x: g.classes.map(c => c.m), y: heights, type: 'bar', name: 'Workers', width: g.classes.map(c => c.h * 0.96), marker: { color: '#93c5fd' } },
+                    line(g.mean, 'Mean', '#10b981', 'dash'),
+                    line(g.median, 'Median', '#f59e0b', 'dot')
+                ];
+                if (g.mode !== null) traces.push(line(g.mode, 'Mode', '#7c3aed', 'dashdot'));
+                const mc = g.classes[g.mi];
+                const stats = [
+                    { label: 'N (total frequency)', value: g.n },
+                    { label: 'Mean, direct method', value: r2(g.sumFm / g.n) },
+                    { label: 'Mean, assumed mean method', value: `${r2(g.A + g.sumFd / g.n)} (A = ${r2(g.A)}, Σfd = ${r2(g.sumFd)})` },
+                    { label: 'Mean, step deviation method', value: g.equal ? `${r2(g.A + (g.sumFdStep / g.n) * g.step)} (Σfd′ = ${r2(g.sumFdStep)}, h = ${r2(g.step)})` : 'needs equal class widths' },
+                    { label: 'Median class', value: `${r2(mc.l)}–${r2(mc.u)} (cf = ${mc.cfBefore}, f = ${mc.f})` },
+                    { label: 'Median', value: r2(g.median) },
+                    { label: 'Mode', value: g.mode !== null ? r2(g.mode) : g.modeNote === 'unequal' ? 'needs equal class widths' : 'two or more classes share the highest frequency: use the grouping method' }
+                ].concat(g.classes.map(c => ({ label: `Working ${r2(c.l)}–${r2(c.u)}`, value: `m = ${r2(c.m)}, fm = ${r2(c.f * c.m)}, cf = ${c.cf}` })));
+                const gap = g.mean - g.median, tol = 0.01 * (g.classes[g.classes.length - 1].u - g.classes[0].l);
+                const skew = gap > tol ? 'The mean is above the median: a few high wages pull the average up (positive skew).'
+                    : gap < -tol ? 'The mean is below the median: a few low wages pull the average down (negative skew).'
+                        : 'The mean and median are close: the wages are roughly symmetric.';
+                return {
+                    traces,
+                    layout: { xaxis: { title: 'Daily wage (₹)' }, yaxis: { title: 'Workers (adjusted for class width)', range: [0, top] } },
+                    stats,
+                    metrics: { n: g.n, mean: g.mean, median: g.median, mode: g.mode },
+                    interpretation: `${skew} Half of the workers earn less than the median wage.`
+                };
+            }
+        },
+        practice: [
+            { prompt: 'Change the frequency of the highest class from 6 to 26. Which moves more, the mean or the median?', hint: 'The mean rises from 470 to about 521; the median rises from 480 to 543.75. Here the extra workers move the middle position into a higher class, so the median moves more.' },
+            { prompt: 'Move the upper limit of the last class from 700 to 1100. What happens to the mean, median and mode?', hint: 'The mean rises from 470 to 494. The median stays 480 and the mode stays about 509.09 while the widths they use are unchanged. The classes are now unequal, so the mode formula is not used.' },
+            { prompt: 'Make two classes share the highest frequency. Why does the lab not give one mode?', hint: 'The formula needs one modal class. With a tie, find the modal class by the grouping method first.' }
+        ],
+        challenge: {
+            prompt: 'Change the frequencies so the mean wage is at least ₹15 above the median.',
+            check(state, metrics) { return !!metrics && metrics.mean - metrics.median >= 15; }
+        }
+    });
+}

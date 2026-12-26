@@ -2073,6 +2073,27 @@ SIMS.filter(s => s.dataLab).forEach(s => s.dataLab.columns.filter(c => c.type ==
     const t = sim.compute(Object.assign({}, zero, { food: 10 })).traces[0];
     approx(t.base[1] + t.y[1], 103.7, 1e-9, 'Three indices: the CPI bar runs from 100 to the index the reading shows');
 })();
+(function testGroupedCentralTendency() {
+    const lab = findSim('stats-central-tendency-grouped').dataLab;
+    const table = f => f.map((v, i) => ({ lower: i * 10, upper: (i + 1) * 10, f: v }));
+    const m = rows => lab.calculate(rows).metrics;
+    const a = m(table([5, 8, 15, 16, 6]));
+    approx(a.mean, 27, 1e-9, 'Grouped: mean = Σfm / N'); approx(a.median, 28, 1e-9, 'Grouped: median formula'); approx(a.mode, 30 + 10 / 11, 1e-9, 'Grouped: mode formula');
+    const d = m(lab.defaultRows);
+    approx(d.mean, 470, 1e-9, 'Grouped: default mean'); approx(d.median, 480, 1e-9, 'Grouped: default median'); approx(d.mode, 500 + 100 / 11, 1e-9, 'Grouped: default mode');
+    const three = lab.calculate(lab.defaultRows).stats.filter(s => s.label.startsWith('Mean,')).map(s => parseFloat(s.value));
+    ok(three.length === 3 && three.every(v => v === 470), 'Grouped: direct, assumed mean and step deviation agree');
+    const skewed = m(table([5, 8, 15, 16, 6]).concat({ lower: 50, upper: 200, f: 6 }));
+    ok(skewed.mode === null && skewed.mean > skewed.median, 'Grouped: unequal widths give no mode by formula; a long top class pulls the mean up');
+    ok(m(table([4, 9, 9, 2])).mode === null, 'Grouped: two modal classes give no single mode');
+    ok(m(table([9, 4, 1])).mode < 10 && m(table([1, 4, 9])).mode > 20, 'Grouped: the modal class may be first or last');
+    ok(m([{ lower: 0, upper: 10, f: 2 }, { lower: 20, upper: 30, f: 2 }, { lower: 30, upper: 40, f: 2 }]).mean === undefined, 'Grouped: a gap between classes is refused, not computed');
+    ok(m(table([0, 0, 0])).mean === undefined, 'Grouped: no observations is refused');
+    ok(m(table([5, 8, 15, 16, 6]).reverse()).median === 28, 'Grouped: row order does not matter');
+    const hint = m(lab.defaultRows.map((r, i) => (i === 4 ? { lower: r.lower, upper: r.upper, f: 26 } : r)));
+    approx(hint.mean, 36500 / 70, 1e-9, 'Grouped: practice hint mean'); approx(hint.median, 543.75, 1e-9, 'Grouped: practice hint median');
+    approx(m(lab.defaultRows.map((r, i) => (i === 4 ? { lower: 600, upper: 1100, f: 6 } : r))).mean, 494, 1e-9, 'Grouped: practice hint, long top class');
+})();
 (function testUnit4Budget() {
     const bb = findSim('macro-budget-balance');
     const b = o => bb.compute(Object.assign({ rec: 200, exp: 190, debt0: 500, rate: 7 }, o)).metrics;
