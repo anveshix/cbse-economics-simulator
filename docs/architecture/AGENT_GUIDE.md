@@ -539,22 +539,19 @@ verification to the end of a session.
 
 A sim with `explainer: '<name>'` shows a **✏️ Picture story** link in the sim top bar
 (`#sim-explainer`, set in `openSim()`), which opens `explainers/<name>.html` in a new tab:
-one self-contained, offline page with a step-by-step drawing, buttons and Play all. There
+one self-contained, offline page with a step-by-step diagram, buttons and Play all. There
 are four: `multiplier-rounds` (from `macro-multiplier`), `money-creation` (from
 `macro-money-creation`), `circular-flow` (from `macro-gdp`, two-sector only) and
 `national-income` (from `macro-national-income-methods`).
 
-- They are built on a developer's machine with the fan-made tinycharts generator
-  (Bun + `node tools/tinycharts/make.js`), like the Python oracle: sources in
-  `tools/tinycharts/sheets/`, built pages committed. `npm run verify` never needs it.
-- **Licence:** the generator is PolyForm **Noncommercial** 1.0.0. Allowed because the app
-  is free and non-commercial; if that ever changes, remove or redraw these pages. Never
-  copy the generator's code into `js/`. Every page must keep its notice (the test checks).
-  No rights to the tinycharts design or name: the app calls them "Picture story".
-- Lettering on a sheet is English only (a generator rule); the link and its tooltip are
-  bilingual. Use the sim's own numbers, and add economics checks for every new sheet to
-  `tools/test-explainers.js`. If a sim's model changes, rebuild its sheet.
-- How to build and add one: `tools/tinycharts/README.md`.
+- They are our own code: `tools/explainers/kit.js` (diagram, steps, buttons, ledger) plus one
+  sheet per page in `tools/explainers/sheets/<name>.js` (a pure model at the top, then a VIEW).
+  `node tools/explainers/build.js` writes the self-contained pages; commit them.
+- **Licence:** no third-party code, generator or fonts. Don't bring back the old tinycharts
+  generator (PolyForm Noncommercial), which was removed so the app can be sold.
+- Use the sim's own numbers, and add economics checks for every new sheet to
+  `tools/test-explainers.js` (it also fails if a page is stale). If a sim's model changes,
+  rebuild its page.
 
 ## The AI Tutor ("Multiplier Coach", `js/ai-tutor.js`) — a per-sim rule-based coach
 

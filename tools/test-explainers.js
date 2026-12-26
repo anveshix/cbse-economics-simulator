@@ -1,16 +1,14 @@
 // ══════════════════════════════════════════════════════════════
-// Explainer sheets (explainers/*.html, built from tools/tinycharts/sheets/
-// by tools/tinycharts/make.js with the fan-made tinycharts generator).
+// Explainer "Picture story" pages (explainers/*.html, built from
+// tools/explainers/sheets/ by tools/explainers/build.js, our own code).
 //
-// The pages are committed, so this needs no Bun, no tinycharts checkout and
-// no browser. It checks:
-//   • every sheet source has its built page, its rule result (all rules
-//     hold) and a page title — and no page is left without a source;
-//   • each page carries the PolyForm Noncommercial terms URL, the Required
-//     Notice line and the third-party notices, and the way back to the app;
+// The pages are committed, so this needs no browser. It checks:
+//   • every sheet source has its built page (and no page is left without one),
+//     and each page is exactly what build.js makes from the current sources;
+//   • each page has a real title, the credit line and the way back to the app,
+//     and carries no third-party generator, licence or font;
 //   • each page is self-contained (no external scripts, styles, fonts or
 //     images), so it works offline from the service worker cache;
-//   • each page embeds the current sheet source (no stale build);
 //   • the economics: the sheet's own model, run in a VM, agrees with the
 //     simulator it explains (multiplier-rounds ↔ macro-multiplier,
 //     money-creation ↔ macro-money-creation, circular-flow ↔ macro-gdp,
@@ -22,15 +20,14 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRC = path.join(ROOT, 'tools', 'tinycharts', 'sheets');
+const SRC = path.join(ROOT, 'tools', 'explainers', 'sheets');
 const OUT = path.join(ROOT, 'explainers');
 
-// Load a sheet's top-level model (constants and pure functions) without the
-// tinycharts kit: drawing is only ever called from draw()/init().
+// Load a sheet's top-level model (constants and pure functions); the view
+// is plain data and functions that only run in the page.
 function loadSheet(name, names) {
     const code = fs.readFileSync(path.join(SRC, name + '.js'), 'utf8');
-    // PAL (the kit's palette) is only read for colours, so an empty stand-in will do
-    const ctx = vm.createContext({ Math, JSON, String, Number, Array, Object, PAL: {} });
+    const ctx = vm.createContext({ Math, JSON, String, Number, Array, Object });
     vm.runInContext(`${code}\n;this.__sheet = { ${names.join(', ')} };`, ctx, { filename: name + '.js' });
     return ctx.__sheet;
 }
@@ -38,48 +35,37 @@ function loadSheet(name, names) {
 module.exports = function testExplainers({ ok, SIMS }) {
     const findSim = id => SIMS.find(s => s.id === id);
     const near = (a, b, eps = 1e-9) => Math.abs(a - b) < eps;
-    const sources = fs.readdirSync(SRC).filter(f => f.endsWith('.check.mjs')).map(f => f.replace(/\.check\.mjs$/, ''));
+    const sources = fs.readdirSync(SRC).filter(f => f.endsWith('.js')).map(f => f.replace(/\.js$/, ''));
     const pages = fs.existsSync(OUT) ? fs.readdirSync(OUT).filter(f => f.endsWith('.html')).map(f => f.replace(/\.html$/, '')) : [];
-    const make = fs.readFileSync(path.join(ROOT, 'tools', 'tinycharts', 'make.js'), 'utf8');
+    const build = fs.readFileSync(path.join(ROOT, 'tools', 'explainers', 'build.js'), 'utf8');
+    const kit = fs.readFileSync(path.join(ROOT, 'tools', 'explainers', 'kit.js'), 'utf8');
     let n = 0;
 
-    ok(sources.length > 0, 'Explainers: at least one sheet in tools/tinycharts/sheets/');
-    const lic = path.join(OUT, 'LICENSES');
-    const poly = path.join(lic, 'tinycharts-PolyForm-Noncommercial-1.0.0.txt');
-    ok(fs.existsSync(poly) && /Required Notice: Copyright 2026 TLT/.test(fs.readFileSync(poly, 'utf8')) && /PolyForm Noncommercial License 1\.0\.0/.test(fs.readFileSync(poly, 'utf8')),
-        'Explainers: explainers/LICENSES/ has the PolyForm terms with the Required Notice');
-    ['OFL-youngserif.txt', 'OFL-gaegu.txt', 'OFL-dmsans.txt'].forEach(f => ok(fs.existsSync(path.join(lic, f)), `Explainers: explainers/LICENSES/${f} ships with the pages`));
-    pages.forEach(p => ok(sources.includes(p), `Explainers: explainers/${p}.html has a source in tools/tinycharts/sheets/`));
+    ok(sources.length > 0, 'Explainers: at least one sheet in tools/explainers/sheets/');
+    ok(!fs.existsSync(path.join(ROOT, 'tools', 'tinycharts')) && !fs.existsSync(path.join(OUT, 'LICENSES')), 'Explainers: no third-party generator or its licence files remain');
+    pages.forEach(p => ok(sources.includes(p), `Explainers: explainers/${p}.html has a source in tools/explainers/sheets/`));
 
     sources.forEach(name => {
-        for (const ext of ['.mmd', '.js', '.json']) ok(fs.existsSync(path.join(SRC, name + ext)), `Explainers: ${name}${ext} is committed`);
-        ok(new RegExp(`['"]${name}['"]\\s*:`).test(make), `Explainers: ${name} has a page title in tools/tinycharts/make.js`);
+        ok(new RegExp(`['"]${name}['"]\\s*:`).test(build), `Explainers: ${name} has a page title in tools/explainers/build.js`);
         const file = path.join(OUT, name + '.html');
         if (!ok(fs.existsSync(file), `Explainers: explainers/${name}.html is built and committed`)) return;
         n++;
         const html = fs.readFileSync(file, 'utf8');
-        const res = JSON.parse(fs.readFileSync(path.join(SRC, name + '.json'), 'utf8'));
-        ok(/All \d+ rules hold\./.test(res.checked), `Explainers: ${name}: every rule of its statechart holds (${res.checked})`);
-
-        // licence and notices travel with every copy
-        ok(html.includes('https://polyformproject.org/licenses/noncommercial/1.0.0'), `Explainers: ${name}: carries the PolyForm Noncommercial 1.0.0 URL`);
-        ok(html.includes('Required Notice: Copyright 2026 TLT (https://github.com/tunglt1810)'), `Explainers: ${name}: carries the Required Notice line`);
-        ok(/statechart-art \(MIT/.test(html) && /pele \(MIT/.test(html) && /SIL Open\s+Font License/.test(html), `Explainers: ${name}: carries the third-party notices`);
-        ok(html.includes('class="econsim-credit"'), `Explainers: ${name}: shows the visible credit line`);
+        ok(html.includes('class="econsim-credit"'), `Explainers: ${name}: shows the credit line`);
         ok(html.includes('<a id="back" href="../index.html">'), `Explainers: ${name}: links back to the app`);
-        ok(!html.includes('<title>' + name + '</title>') && !html.includes(`"name":${JSON.stringify(name)}`), `Explainers: ${name}: has a real page title (in <title> and in the shell's META)`);
+        ok(/<title>[^<]+ · EconSim Pro<\/title>/.test(html), `Explainers: ${name}: has a real page title`);
+        ok(!/polyform|tinycharts|Required Notice/i.test(html), `Explainers: ${name}: carries no third-party generator or licence`);
 
         // self-contained: nothing loaded from outside the file
         ok(!/<script[^>]+\bsrc=/i.test(html), `Explainers: ${name}: no external scripts`);
         ok(!/<link[^>]+\bhref=/i.test(html), `Explainers: ${name}: no external stylesheets`);
         ok(!/url\(\s*['"]?(https?:)?\/\//i.test(html), `Explainers: ${name}: no external fonts or images in CSS`);
         ok(!/<(img|image|iframe|audio|video|source)[^>]+\b(src|href)=["'](https?:)?\/\//i.test(html), `Explainers: ${name}: no external media`);
-        ok(!/\bfetch\(\s*['"`]https?:/.test(html), `Explainers: ${name}: no network fetches`);
+        ok(!/\bfetch\(/.test(html), `Explainers: ${name}: no network fetches`);
 
-        // the page was built from the current source
+        // the page was built from the current sources
         const src = fs.readFileSync(path.join(SRC, name + '.js'), 'utf8');
-        ok(html.includes(src.trim().split('\n').slice(-12).join('\n')) && html.includes(src.trim().split('\n').slice(0, 12).join('\n')),
-            `Explainers: ${name}: the page embeds the current tools/tinycharts/sheets/${name}.js (rebuild with tools/tinycharts/make.js)`);
+        ok(html.includes(src) && html.includes(kit), `Explainers: ${name}: the page embeds the current kit.js and sheets/${name}.js (rebuild with node tools/explainers/build.js)`);
     });
 
     // ── the app opens them: sim.explainer → explainers/<name>.html
@@ -197,35 +183,24 @@ module.exports = function testExplainers({ ok, SIMS }) {
     // ── the national-income sheet against the National Income Data Lab
     if (sources.includes('national-income')) {
         const sim = findSim('macro-national-income-methods');
-        const S = loadSheet('national-income', ['FIRMS', 'MORE', 'N', 'INCOMES', 'VA', 'firmsOf', 'track', 'layout', 'EFFECT', 'S', 'TOP']);
+        const S = loadSheet('national-income', ['FIRMS', 'MORE', 'INCOMES', 'firmsOf', 'EFFECT', 'fresh']);
         const rows = sim.dataLab.defaultRows;
         ok(rows.length === S.FIRMS.length && rows.every((r, i) => ['output', 'ic', 'wages', 'rent', 'interest'].every(k => r[k] === S.FIRMS[i][k])), 'Explainers: national-income: the farmer, mill and bakery are the Data Lab\'s default rows');
         [false, true].forEach(more => {
             const tag = more ? 'mill pays 20 more' : 'default rows';
-            const fs = S.firmsOf({ k: 0, more });
-            const simRows = rows.map((r, i) => Object.assign({}, r, { wages: fs[i].wages }));
-            const res = sim.dataLab.calculate(simRows);
-            const va = fs.reduce((a, f) => a + f.va, 0), inc = S.INCOMES.reduce((a, i) => a + fs.reduce((b, f) => b + f[i], 0), 0);
+            const fs2 = S.firmsOf(more);
+            const res = sim.dataLab.calculate(rows.map((r, i) => Object.assign({}, r, { wages: fs2[i].wages })));
+            const va = fs2.reduce((a, f) => a + f.va, 0), inc = S.INCOMES.reduce((a, k) => a + fs2.reduce((b2, f) => b2 + f[k], 0), 0);
             ok(va === res.metrics.GDP_VA && inc === res.metrics.GDP_Income && va === 260, `Explainers: national-income: ${tag}: value added ${va} and incomes ${inc} = the lab's GDP (${res.metrics.GDP_VA}, ${res.metrics.GDP_Income})`);
-            const profit = fs.reduce((a, f) => a + f.profit, 0);
+            const profit = fs2.reduce((a, f) => a + f.profit, 0);
             ok(res.stats.some(st => /Implied Total Profit/.test(st.label) && Number(String(st.value).replace(/,/g, '')) === profit), `Explainers: national-income: ${tag}: total profit ${profit} = the lab's implied total profit`);
-            ok(fs[2].output === va, `Explainers: national-income: ${tag}: final spending on bread (${fs[2].output}) = value added`);
-            // every rupee: its bands are inside the nodes it passes through
-            const y = S.layout({ k: 0, more }), h = (id, v) => v * S.S;
-            const size = id => { const f = fs.find(g => g.id === id); if (f) return f.output; const g = fs.find(x => S.VA[x.id] === id); if (g) return g.va; if (id === 'bought') return fs.reduce((a, x) => a + x.ic, 0); if (S.INCOMES.includes(id)) return fs.reduce((a, x) => a + x[id], 0); return va; };
-            const inside = (id, yy) => yy >= y[id] - 1e-9 && yy <= y[id] + h(id, size(id)) + 1e-9;
-            let bad = null, bought = 0;
-            for (let k = 0; k < S.N; k++) {
-                const t = S.track({ k, more });
-                if (t.bought) bought++;
-                const okBand = inside(t.firm, t.y0) && (t.bought ? inside('bought', t.y1) : inside(S.VA[t.firm], t.y1) && inside(t.income, t.y2) && inside('bread', t.y3));
-                if (!okBand && !bad) bad = `rupee ${k + 1}`;
-            }
-            ok(!bad, `Explainers: national-income: ${tag}: every rupee runs inside the bands it passes through${bad ? ' — ' + bad : ''}`);
-            ok(bought === 5, `Explainers: national-income: ${tag}: 5 of the 10 rupees (260 of 520) were bought from other firms (${bought})`);
+            ok(fs2[2].output === va, `Explainers: national-income: ${tag}: final spending on bread (${fs2[2].output}) = value added`);
+            let v = S.fresh(more);
+            for (const ev of ['show the sales', 'take out what was bought', 'pay the incomes', 'buy the bread']) v = S.EFFECT[ev](v);
+            ok(v.step === 4, `Explainers: national-income: ${tag}: the four steps reach the end`);
         });
-        const raised = S.firmsOf({ k: 0, more: true }).find(f => f.id === 'mill'), base = S.firmsOf({ k: 0, more: false }).find(f => f.id === 'mill');
+        const raised = S.firmsOf(true).find(f => f.id === 'mill'), base = S.firmsOf(false).find(f => f.id === 'mill');
         ok(raised.wages - base.wages === S.MORE && base.profit - raised.profit === S.MORE, `Explainers: national-income: a raise of ${S.MORE} for the mill workers comes out of the mill's profit`);
     }
-    console.log(`Explainer sheets: ${n} built page(s) checked (licence notice, offline, current source, economics).`);
+    console.log(`Explainer sheets: ${n} built page(s) checked (credit, offline, current source, economics).`);
 };

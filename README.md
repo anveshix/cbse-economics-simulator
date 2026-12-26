@@ -63,7 +63,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Economic changes must pass the economic 
 
 ## License
 
-No licence has been chosen for this repository yet. Until one is added, the default applies: **all rights reserved** by the author (anveshix). Please ask before reusing or redistributing the code.
+Proprietary, all rights reserved: see [LICENSE](LICENSE). Please ask before reusing or redistributing the code.
 
 Third-party libraries keep their own licences (all MIT). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
