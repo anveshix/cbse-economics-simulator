@@ -15,7 +15,12 @@ is still thinner than that number suggests. Update it when a gap closes.
 
 ## 2. Still open
 
-- **Teacher review.** New quiz questions, explanations and Hindi text are original drafts until a teacher checks them.
+- **BLOCKER, teacher review pending (शिक्षक जाँच बाकी).** `stats-wpi-cpi-iip` is live but not checked by a teacher: its
+  quiz questions, explanations, Concept text and Hindi. The owner chose to review it after release (26 Dec 2026).
+- **BLOCKER, index weights not checked against official tables.** The weights in that lab were read from search results,
+  some from secondary sites, because the government sites could not be opened from the build environment. To close: compare
+  `INDEX_BASKETS` with the official WPI, IIP and CPI tables (`docs/economics/models/xi-unit3-index-numbers.md`).
+- **Other new quiz questions, explanations and Hindi text** are original drafts until a teacher checks them.
 - **Contemporary figures.** `ied-comparison-neighbours` and `india-poverty` ship editable, labelled illustrative figures,
   not a live official feed.
 
