@@ -1547,6 +1547,14 @@ function extractNodePos(html, label) {
     ok(/close to it/.test(lin.interpretation), 'Correlation: Spearman text says "close" only when r and ρ are close');
     const odd = corrSim.calculate([{ x: 1, y: 10 }, { x: 2, y: 20 }, { x: 3, y: 30 }, { x: 4, y: 40 }, { x: 5, y: 50 }, { x: 6, y: 1 }]);
     ok(Math.abs(odd.metrics.pearsonR - odd.metrics.spearmanR) >= 0.1 ? /differs noticeably/.test(odd.interpretation) : /close to it/.test(odd.interpretation), 'Correlation: interpretation matches whether Pearson and Spearman actually agree');
+    const zero = corrSim.calculate([{ x: 1, y: 1 }, { x: 2, y: -1 }, { x: 3, y: -1 }, { x: 4, y: 1 }]);
+    ok(/No linear correlation/.test(zero.interpretation) && !/Positive|Negative/.test(zero.interpretation), 'Correlation: r = 0 is not called positive or negative');
+    ok(/Perfect Positive/.test(lin.interpretation), 'Correlation: r = +1 is called perfect');
+    const stat = (res, l) => res.stats.find(s => s.label === l).value;
+    ok(stat(lin, 'Pearson: Σ(x−x̄)(y−ȳ)') === '10' && stat(lin, 'Pearson: Σ(x−x̄)², Σ(y−ȳ)²') === '5, 20' && stat(lin, 'Spearman: Σd²') === '0', 'Correlation: the working shown is the working used');
+    ok(lin.stats.filter(s => s.label.startsWith('Pair ')).length === 4, 'Correlation: one working line per pair, with ranks');
+    const moved = corrSim.calculate(corrSim.defaultRows.map(r => ({ x: r.x * 2 + 3, y: r.y + 10 })));
+    approx(moved.metrics.pearsonR, corrSim.calculate(corrSim.defaultRows).metrics.pearsonR, 1e-12, 'Correlation: r is unchanged by a change of origin and scale');
     const ct = findSim('stats-central-tendency').dataLab;
     const mk = k => [45, 52, 52, 60, 55, 50, 58, 52].map((v, i) => ({ label: 'S' + i, value: v * k }));
     const ct1 = ct.calculate(mk(1)), ct1000 = ct.calculate(mk(1000));
