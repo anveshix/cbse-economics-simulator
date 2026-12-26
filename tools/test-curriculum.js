@@ -1916,6 +1916,28 @@ function extractNodePos(html, label) {
     approx(r.metrics.mode, 4, 1e-9, 'Central Tendency: mode of [2,4,4,6] is 4');
 })();
 
+(function testUnit2Presentation() {
+    const org = findSim('stats-data-organisation').dataLab;
+    const base = org.calculate(org.defaultRows);
+    const table = base.stats.filter(s => s.label.startsWith('Table '));
+    ok(table.length === 5 && /cf = 20$/.test(table[4].value) && /^\|\|\| → f = 3/.test(table[0].value), 'Organisation: the frequency table with tally is shown');
+    ok(org.calculate([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(value => ({ value }))).stats.find(s => s.label === 'Modal Class').value.split(', ').length === 5, 'Organisation: every tied modal class is named');
+    const same = org.calculate(Array.from({ length: 8 }, () => ({ value: 20 })));
+    ok(same.stats.filter(s => s.label.startsWith('Table ')).every(s => { const [a, b] = s.label.slice(6).split('–').map(Number); return b > a; }), 'Organisation: identical values still give classes with upper above lower');
+    const pr = findSim('stats-data-presentation').dataLab;
+    const p = pr.calculate(pr.defaultRows);
+    const angles = p.stats.filter(s => s.label.startsWith('Table:')).map(s => parseFloat(s.value.split(', ')[1]));
+    approx(angles.reduce((a, b) => a + b, 0), 360, 1e-9, 'Presentation: pie angles add to 360°');
+    ok(pr.calculate([{ category: 'A', value: 0 }, { category: 'B', value: 0 }, { category: 'C', value: 0 }]).traces.length === 0, 'Presentation: all zero draws nothing and names no largest slice');
+    ok(/^A, B /.test(pr.calculate([{ category: 'A', value: 5 }, { category: 'B', value: 5 }, { category: 'C', value: 1 }]).stats[1].value), 'Presentation: tied largest categories are both named');
+    const ts = findSim('stats-time-series').dataLab;
+    const t = ts.calculate(ts.defaultRows);
+    approx(t.metrics.exportGrowth, 70, 1e-9, 'Time series: first-to-last change'); approx(t.metrics.balance, -30, 1e-9, 'Time series: trade balance');
+    approx(ts.calculate(ts.defaultRows.slice().reverse()).metrics.balance, -30, 1e-9, 'Time series: rows are read in year order');
+    approx(ts.calculate(ts.defaultRows.map(r => (r.year === 2025 ? { year: r.year, exports: 220, imports: r.imports } : r))).metrics.balance, 20, 1e-9, 'Time series: practice hint, surplus of 20');
+    ok(ts.calculate([ts.defaultRows[0], ts.defaultRows[0], ts.defaultRows[1]]).traces.length === 0, 'Time series: a repeated year is refused');
+})();
+
 (function testOgiveMedian() {
     const sim = findSim('stats-data-organisation');
     const values = [12, 15, 18, 21, 22, 25, 27, 28, 30, 31, 33, 35, 36, 38, 40, 42, 44, 47, 50, 55];

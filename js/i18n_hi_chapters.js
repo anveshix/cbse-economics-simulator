@@ -85,6 +85,7 @@ const TOPIC_LABELS_HI = {
     'Price Elasticity of Supply': 'पूर्ति की कीमत लोच',
     'Mean, Median, Mode': 'माध्य, माध्यिका, बहुलक',
     'Weighted Mean': 'भारित माध्य',
+    'Arithmetic Line Graph (Time Series)': 'अंकगणितीय रेखा आलेख (काल-श्रेणी)',
     'Mean, Median, Mode: Continuous Series': 'माध्य, माध्यिका, बहुलक: सतत श्रेणी',
     'Organisation & Frequency Diagrams': 'आँकड़ों का संगठन और आवृत्ति आरेख',
     'Tabulation & Geometric (Bar/Pie) Diagrams': 'सारणीयन और ज्यामितीय (दंड/वृत्त) आरेख',
