@@ -119,6 +119,25 @@ function renderTimelineExplorer(sim, panel, overlay) {
     draw();
 }
 
+// Display order of a card's options (indices into c.options). Most decks were
+// written with the answer first, so the order is shuffled — the same way every
+// time, from the prompt. A sorting deck (three or more cards sharing one option
+// set, with different answers) keeps its written order so the categories stay put.
+function cardOptionOrder(cards, idx) {
+    const key = c => c.options.slice().sort().join('|');
+    const group = cards.filter(c => key(c) === key(cards[idx]));
+    const order = cards[idx].options.map((_, i) => i);
+    if (group.length >= 3 && new Set(group.map(c => c.options[c.correctIndex])).size > 1) return order;
+    let h = 2166136261;
+    for (const ch of cards[idx].prompt) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+    for (let i = order.length - 1; i > 0; i--) {
+        h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
+        const j = (h >>> 16) % (i + 1);
+        [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+}
+
 // ── Cards (classification exercises: Positive vs Normative, etc.) ──
 function renderCardsExplorer(sim, panel, overlay) {
     const cards = sim.explorer.cards;
@@ -170,7 +189,7 @@ function renderCardsExplorer(sim, panel, overlay) {
             return `<div class="explorer-card">
                 <div class="explorer-card-prompt">${tc.prompt}</div>
                 <div class="explorer-card-options" data-idx="${idx}">
-                    ${tc.options.map((opt, oi) => `<button type="button" class="explorer-card-opt${ans ? (oi === c.correctIndex ? ' correct' : (oi === ans.chosen ? ' incorrect' : '')) : ''}" data-idx="${idx}" data-opt="${oi}" ${ans ? 'disabled' : ''}>${opt}</button>`).join('')}
+                    ${cardOptionOrder(cards, idx).map(oi => [tc.options[oi], oi]).map(([opt, oi]) => `<button type="button" class="explorer-card-opt${ans ? (oi === c.correctIndex ? ' correct' : (oi === ans.chosen ? ' incorrect' : '')) : ''}" data-idx="${idx}" data-opt="${oi}" ${ans ? 'disabled' : ''}>${opt}</button>`).join('')}
                 </div>
                 ${ans ? `<div class="explorer-card-explain">${ans.correct ? '✅' : '❌'} ${tc.explain}</div>` : ''}
             </div>`;
