@@ -59,11 +59,17 @@ of asserted in prose.
 
 ## Limitation
 
-Ungrouped only — the syllabus also covers Mean/Median/Mode for grouped
-(class-interval) data with different formulas (assumed mid-point, cumulative
-frequency for median, modal-class formula); this sim does not model that
-extension, and does not claim to (its `dataLab.columns` are single raw
-values, not class intervals).
+`stats-central-tendency` is ungrouped only. Continuous series are in `stats-central-tendency-grouped`.
+
+## Continuous series — `stats-central-tendency-grouped`
+
+`groupedStats(rows)`, exclusive classes. Mean: Σfm/N (assumed mean and step deviation give the same value).
+Median: `L + ((N/2 − cf)/f) × h`, in the first class whose cumulative frequency reaches N/2. Mode:
+`L + ((f₁ − f₀)/(2f₁ − f₀ − f₂)) × h`.
+
+Refused, not guessed: gaps or overlaps, N = 0 (nothing computed); unequal widths or a tie for the highest frequency
+(no mode by formula). Unequal widths are drawn as frequency density. Not covered: weighted mean, the grouping
+method, graphical mode. Wages are invented. Teacher review needed.
 
 ## Misconception
 

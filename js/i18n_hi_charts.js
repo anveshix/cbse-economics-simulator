@@ -98,6 +98,7 @@ const CHART_I18N_HI = {
         ['cr', 'करोड़'], ['Where AD would meet AS — beyond full employment, unattainable', 'जहाँ AD, AS से मिलती — पूर्ण रोज़गार से आगे, अप्राप्य']
     ],
     'stats-wpi-cpi-iip': [['Change since base year', 'आधार वर्ष से परिवर्तन'], ['Base year = 100', 'आधार वर्ष = 100'], ['Index (base year = 100)', 'सूचकांक (आधार वर्ष = 100)']],
+    'stats-central-tendency-grouped': [['Workers (adjusted for class width)', 'श्रमिक (वर्ग-चौड़ाई के अनुसार समायोजित)'], ['Daily wage (₹)', 'दैनिक मज़दूरी (₹)'], ['Workers', 'श्रमिक'], ['Median', 'माध्यिका'], ['Mean', 'माध्य'], ['Mode', 'बहुलक']],
     'stats-dispersion': [['Range', 'परिसर'], ['Data Point', 'आँकड़ा बिंदु']],
     'stats-sampling-census': [
         ['Margin of error (left axis)', 'त्रुटि-सीमा (बायाँ अक्ष)'], ['Survey cost (right axis)', 'सर्वेक्षण लागत (दायाँ अक्ष)'], ['Your sample cost', 'आपके नमूने की लागत'], ['Your sample', 'आपका नमूना'],
