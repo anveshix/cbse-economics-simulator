@@ -537,6 +537,7 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['Government spending alone would need', 'केवल सरकारी व्यय से चाहिए'],
             ['Taxes alone would need', 'केवल करों से चाहिए'],
             ['Equilibrium income after policy', 'नीति के बाद संतुलन आय'],
+            ['zero — this policy removes more demand than the economy has', 'शून्य — यह नीति अर्थव्यवस्था की कुल माँग से भी अधिक माँग घटा देती है'],
             ['output stays at Y_F; prices rise', 'उत्पादन Y_F पर रहता है; कीमतें बढ़ती हैं'],
             ['Inflationary ₹', 'स्फीतिक ₹'],
             ['Deflationary ₹', 'अवस्फीतिक ₹'],

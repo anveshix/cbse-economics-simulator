@@ -2356,6 +2356,11 @@ SIMS.filter(s => s.dataLab).forEach(s => s.dataLab.columns.filter(c => c.type ==
     ok(/differ a lot/.test(r({})) && /match too/.test(r({ sB: 10 })) && !/differ a lot/.test(r({ sA: 0, sB: 0 })), 'Stats intro: identical areas are not said to differ');
 })();
 
+(function testGapCorrectionFloor() {
+    const r = findSim('macro-gap-correction').compute({ situation: 'deficient', size: 30, dg: -60, dt: 100, dm: -60 });
+    ok(r.metrics.Ystar === 0 && /removes more demand/.test(r.readings) && !/₹-/.test(r.readings), 'Gap correction: income is never reported as negative');
+})();
+
 (function testStatsIntroUnit1() {
     const w = findSim('stats-intro-simplify');
     const m = o => w.compute(Object.assign({ mA: 500, sA: 10, mB: 500, sB: 100 }, o)).metrics;
