@@ -1567,6 +1567,12 @@ function extractNodePos(html, label) {
     const ixm = ix.calculate([{ commodity: 'A', p0: 10, p1: 12 }, { commodity: 'B', p0: 90, p1: 99 }]);
     approx(ixm.metrics.index, 111, 1e-9, 'Index: (ΣP₁/ΣP₀)×100');
     approx(ixm.metrics.topContribution, 9, 1e-9, 'Index: biggest ΔP item contributes ΔP/ΣP₀×100 index points');
+    const none = ix.calculate([{ commodity: 'A', p0: 0, p1: 5 }, { commodity: 'B', p0: 0, p1: 7 }, { commodity: 'C', p0: 0, p1: 1 }]);
+    ok(none.metrics.index === null && none.stats.slice(2).every(s => s.value === 'not defined') && isFinite(none.metrics.topContribution), 'Index: with ΣP₀ = 0 the readings show no figure, not a fake 100');
+    const paise = ix.calculate([{ commodity: 'A', p0: 10.5, p1: 11 }, { commodity: 'B', p0: 20, p1: 21 }, { commodity: 'C', p0: 30, p1: 31 }]);
+    ok(paise.stats[0].value === '₹60.5', 'Index: paise in the base-year total are not rounded away');
+    const units = ix.calculate(ix.defaultRows.map(r => (/Milk/.test(r.commodity) ? { commodity: r.commodity, p0: 400, p1: 460 } : r)));
+    approx(units.metrics.index, 114.49, 0.005, 'Index: practice hint, a bigger unit changes the simple aggregative index');
     ok(/not defined/.test(ix.calculate([{ commodity: 'A', p0: 0, p1: 5 }, { commodity: 'B', p0: 0, p1: 7 }, { commodity: 'C', p0: 0, p1: 1 }]).interpretation), 'Index: ΣP₀ = 0 says "not defined" instead of silently showing 100');
 
     // 10d. PPF: schedule opportunity cost (2X+1)/C and a tangent whose slope is −MRT.
