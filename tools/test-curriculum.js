@@ -2707,7 +2707,7 @@ require('./test-oracle.js')({ ok, SIMS });
     ok(hero && Number(hero[1]) === SIMS.length, `Home screen: the hero's fallback lab count (${hero ? hero[1] : '?'}) is SIMS.length (${SIMS.length})`);
 })();
 
-// Hand-drawn explainer sheets (explainers/, built with tools/tinycharts/make.js).
+// Picture story pages (explainers/, built with tools/explainers/build.js).
 require('./test-explainers.js')({ ok, SIMS });
 
 // Live (draggable) graphs for the Statistics labs, in a simulated page.

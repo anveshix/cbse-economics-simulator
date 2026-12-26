@@ -364,7 +364,7 @@ const SIMS = [
         syllabusIds: ['XII-A-U1-CIRCULAR-FLOW', 'XII-A-U1-AGGREGATES', 'XII-A-U1-MACRO-MEANING'],
         mode: 'simulator',
         // "Picture story": explainers/circular-flow.html, built from
-        // tools/tinycharts/sheets/circular-flow.* (2-Sector, C 90, S = I 30).
+        // tools/explainers/sheets/circular-flow.js (2-Sector, C 90, S = I 30).
         explainer: 'circular-flow',
         // The 2026–27 taxonomy names only "Two-sector model" and "Circular
         // flow mechanism" under this Unit 1 topic (see
