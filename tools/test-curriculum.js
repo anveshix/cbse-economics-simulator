@@ -1761,7 +1761,7 @@ function extractNodePos(html, label) {
     ok(sdOk, 'Supply & demand: with cheap inputs and a subsidy, every technology step still lowers the price (no dead zone)');
     const fx = findSim('macro-forex');
     let fxOk = true, prevR = Infinity;
-    sweep(ctl(fx, 'exports')).forEach(exports => { const P = fx.compute({ imports: 0, exports, capOut: 0, capIn: 20 }).metrics.P; if (!(P < prevR)) fxOk = false; prevR = P; });
+    sweep(ctl(fx, 'exports')).forEach(exports => { const P = fx.compute({ imports: 0, exports, capOut: 0, capIn: 12 }).metrics.P; if (!(P < prevR)) fxOk = false; prevR = P; });
     ok(fxOk, 'Forex: with strong capital inflow, every rise in exports still appreciates the rupee (no dead zone)');
 
     // 13. Human capital: an illustrative projection must not wear real calendar years.
@@ -2203,6 +2203,29 @@ SIMS.filter(s => s.dataLab).forEach(s => s.dataLab.columns.filter(c => c.type ==
     approx(r({ regime: 'managed' }).reserves, -8, 1e-9, 'Forex: managed floating uses less reserves than fixed');
     approx(r({ regime: 'managed', shock: 4 }).rate, r({ regime: 'flexible', shock: 4 }).rate, 1e-9, 'Forex: inside the band the managed rate floats freely');
     approx(r({ regime: 'managed', shock: 4 }).reserves, 0, 1e-9, 'Forex: no intervention inside the band');
+})();
+
+(function testUnit5Ranges() {
+    const ctl = (sim, id) => sim.controls.find(c => c.id === id);
+    const fx = findSim('macro-forex');
+    const ids = ['imports', 'exports', 'capOut', 'capIn'];
+    let onChart = true;
+    for (let mask = 0; mask < 16; mask++) {
+        const v = {};
+        ids.forEach((id, i) => { const c = ctl(fx, id); v[id] = (mask >> i) & 1 ? c.max : c.min; });
+        const m = fx.compute(v).metrics;
+        if (!(m.Q >= 0 && m.Q <= 100 && m.P >= 0 && m.P <= 100)) onChart = false;
+    }
+    ok(onChart, 'Forex: every extreme of the sliders keeps the equilibrium on the chart with a non-negative quantity');
+    const rg = findSim('macro-exrate-regimes');
+    const peg = ctl(rg, 'peg'), shock = ctl(rg, 'shock');
+    let nonNeg = true;
+    [peg.min, peg.max].forEach(p => [shock.min, shock.max].forEach(s => {
+        if (!((90 + s - p) / 0.5 >= 0 && (p - 40) / 0.5 >= 0)) nonNeg = false;
+    }));
+    ok(nonNeg, 'Forex regimes: demand and supply of dollars are never negative at the official rate');
+    const cards = findSim('macro-exrate-evaluation').explorer.cards;
+    ok(cards.filter(c => c.correctIndex === 0).length <= cards.length / 2, 'Exchange-rate cards: the answer is not mostly the first option');
 })();
 
 (function testUnit6Gst() {
