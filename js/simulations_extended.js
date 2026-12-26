@@ -581,11 +581,12 @@ if (typeof SIMS !== 'undefined') {
             mode: 'simulator',
             concept: '<p>This lab models a <b>flexible (floating) exchange rate</b> system, where the rate (₹ per US$) is set purely by market forces. The Balance of Payments splits into two named accounts, each modeled here as its own factor: the <b>Current Account</b> (Imports raise demand for $; Exports raise supply of $) and the <b>Capital Account</b> (Capital Outflow — Indians investing abroad — raises demand for $; Capital Inflow — FDI/FII into India — raises supply of $). The NCERT chapter also names two alternatives to this floating system: a <b>fixed exchange rate</b>, officially pegged by the central bank rather than market-determined; and <b>managed floating</b> — India\'s actual regime — where the rate mostly floats but the RBI intervenes occasionally to smooth volatility.</p><p><b>Weighing the systems:</b> a flexible rate self-corrects BOP imbalances automatically and needs no reserves to defend, but its unpredictability can discourage trade and investment. A fixed rate gives businesses certainty, but requires the central bank to hold large reserves to defend it and removes an automatic adjustment mechanism. Managed floating tries to combine flexibility with occasional stability — at the cost of needing constant RBI judgement calls about when to intervene.</p>',
             formulas: ['Demand for $ ↑ ⇒ Rupee depreciates (₹/$ rises)', 'Current Account: Imports (demand) vs Exports (supply)', 'Capital Account: Capital Outflow (demand) vs Capital Inflow (supply)', 'Equilibrium: Demand for $ = Supply of $'],
+            // ±12 keeps the equilibrium on the chart: Q = 50 + net shifts stays in [2, 98] (±20 gave a negative quantity).
             controls: [
-                { id: 'imports', label: 'Imports (Current A/c)', min: -20, max: 20, step: 2, value: 0, unit: '' },
-                { id: 'exports', label: 'Exports (Current A/c)', min: -20, max: 20, step: 2, value: 0, unit: '' },
-                { id: 'capOut', label: 'Capital Outflow (Capital A/c)', min: -20, max: 20, step: 2, value: 0, unit: '' },
-                { id: 'capIn', label: 'Capital Inflow (Capital A/c)', min: -20, max: 20, step: 2, value: 0, unit: '' }
+                { id: 'imports', label: 'Imports (Current A/c)', min: -12, max: 12, step: 2, value: 0, unit: '' },
+                { id: 'exports', label: 'Exports (Current A/c)', min: -12, max: 12, step: 2, value: 0, unit: '' },
+                { id: 'capOut', label: 'Capital Outflow (Capital A/c)', min: -12, max: 12, step: 2, value: 0, unit: '' },
+                { id: 'capIn', label: 'Capital Inflow (Capital A/c)', min: -12, max: 12, step: 2, value: 0, unit: '' }
             ],
             compute(v) {
                 const demandShift = v.imports + v.capOut;
