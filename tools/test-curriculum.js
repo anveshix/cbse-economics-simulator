@@ -2247,6 +2247,20 @@ SIMS.filter(s => s.dataLab).forEach(s => s.dataLab.columns.filter(c => c.type ==
     ok(first / total < 0.55, `Cards: the answer is not mostly the first button (${first}/${total})`);
 })();
 
+(function testXiGraphLabRanges() {
+    ['gl-demand-movement-shift', 'gl-supply-movement-shift', 'gl-revenue-producer-eq'].forEach(id => {
+        const g = findSim(id).graphLab;
+        let ok0 = true;
+        for (let mask = 0; mask < Math.pow(2, g.vars.length); mask++) {
+            const v = {};
+            g.vars.forEach((c, i) => { v[c.id] = (mask >> i) & 1 ? c.max : c.min; });
+            const m = g.model(v);
+            if (!m.points.every(p => p.x >= -1e-9 && p.y >= -1e-9 && p.x <= g.x.max + 1e-9 && p.y <= g.y.max + 1e-9)) ok0 = false;
+        }
+        ok(ok0, id + ': no plotted point is negative or off the chart at any slider extreme');
+    });
+})();
+
 (function testUnit6Gst() {
     const g = findSim('ied-gst-cascade');
     const m = o => g.compute(Object.assign({ rate: 18, v1: 100, v2: 20, v3: 30 }, o)).metrics;
