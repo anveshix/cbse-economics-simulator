@@ -17,7 +17,7 @@
 | 2: Collection, Organisation and Presentation of Data | Collection of Data: Primary vs Secondary, Sampling, Census/NSSO | Distinguish primary from secondary data and explain why/when sampling is used instead of a census. | Simulator, Concept Explorer | 🧮 `stats-sampling-census` — enrichment<br>🧭 `stats-data-collection` |
 | 2: Collection, Organisation and Presentation of Data | Organisation of Data: Variables, Frequency Distribution | Convert raw data into a classified frequency distribution. | Data Lab | 📊 `stats-data-organisation` |
 | 2: Collection, Organisation and Presentation of Data | Presentation of Data: Tabulation & Diagrammatic (Bar/Pie/Histogram/Polygon/Ogive/Time-series) | Choose and construct the appropriate diagram for a given dataset, and read it back correctly. | Data Lab | 📊 `stats-data-organisation`<br>📊 `stats-data-presentation` |
-| 3: Statistical Tools and Interpretation | Measures of Central Tendency: Mean, Median, Mode | Calculate mean, median and mode for a dataset and interpret what each reveals (and hides). | Data Lab | 📊 `stats-central-tendency`<br>📊 `stats-central-tendency-grouped` |
+| 3: Statistical Tools and Interpretation | Measures of Central Tendency: Mean, Median, Mode | Calculate mean, median and mode for a dataset and interpret what each reveals (and hides). | Data Lab | 📊 `stats-central-tendency`<br>📊 `stats-central-tendency-grouped`<br>📊 `stats-weighted-mean` |
 | 3: Statistical Tools and Interpretation | Correlation: Scatter Diagram, Karl Pearson's Method, Spearman's Rank Correlation | Measure and interpret the strength/direction of a relationship between two variables, by raw values and by rank. | Data Lab | 📊 `stats-correlation` |
 | 3: Statistical Tools and Interpretation | Index Numbers: WPI/CPI/IIP, Simple Aggregative Method, Inflation | Construct a price index by the Simple Aggregative Method and relate its movement to inflation. | Data Lab, Simulator | 📊 `stats-index-numbers`<br>🧮 `stats-wpi-cpi-iip` |
 
@@ -141,57 +141,58 @@
 | 39 | `stats-intro-simplify` | XI | A | 1 | Simulator | ✨ yes |
 | 40 | `stats-wpi-cpi-iip` | XI | A | 3 | Simulator | — |
 | 41 | `stats-central-tendency-grouped` | XI | A | 3 | Data Lab | — |
-| 42 | `macro-national-income-methods` | XII | A | 1 | Data Lab | — |
-| 43 | `macro-basic-concepts` | XII | A | 1 | Concept Explorer | — |
-| 44 | `macro-propensity` | XII | A | 3 | Data Lab | — |
-| 45 | `macro-meaning` | XII | A | 1 | Concept Explorer | — |
-| 46 | `macro-aggregates` | XII | A | 1 | Simulator | — |
-| 47 | `macro-real-nominal` | XII | A | 1 | Data Lab | — |
-| 48 | `macro-money-functions` | XII | A | 2 | Concept Explorer | — |
-| 49 | `macro-money-supply` | XII | A | 2 | Simulator | — |
-| 50 | `macro-central-bank` | XII | A | 2 | Concept Explorer | — |
-| 51 | `macro-reserve-instruments` | XII | A | 2 | Simulator | — |
-| 52 | `macro-policy-rates` | XII | A | 2 | Simulator | — |
-| 53 | `macro-employment-demand` | XII | A | 3 | Concept Explorer | — |
-| 54 | `macro-equilibrium-si` | XII | A | 3 | Simulator | — |
-| 55 | `macro-gap-correction` | XII | A | 3 | Simulator | — |
-| 56 | `macro-budget-objectives` | XII | A | 4 | Concept Explorer | — |
-| 57 | `macro-receipts-classify` | XII | A | 4 | Concept Explorer | — |
-| 58 | `macro-budget-balance` | XII | A | 4 | Simulator | — |
-| 59 | `macro-bop-classify` | XII | A | 5 | Concept Explorer | — |
-| 60 | `macro-bop-balance` | XII | A | 5 | Simulator | — |
-| 61 | `macro-exrate-regimes` | XII | A | 5 | Simulator | — |
-| 62 | `macro-exrate-evaluation` | XII | A | 5 | Concept Explorer | — |
-| 63 | `ied-five-year-plans` | XII | B | 6 | Concept Explorer | — |
-| 64 | `ied-rural-development` | XII | B | 7 | Concept Explorer | — |
-| 65 | `ied-sustainable-development` | XII | B | 7 | Concept Explorer | — |
-| 66 | `ied-comparison-neighbours` | XII | B | 8 | Data Lab | — |
-| 67 | `ied-colonial-legacy` | XII | B | 6 | Concept Explorer | — |
-| 68 | `ied-system-planning` | XII | B | 6 | Concept Explorer | — |
-| 69 | `ied-agriculture-reforms` | XII | B | 6 | Concept Explorer | — |
-| 70 | `ied-industry-policy` | XII | B | 6 | Concept Explorer | — |
-| 71 | `ied-foreign-trade-policy` | XII | B | 6 | Concept Explorer | — |
-| 72 | `ied-reforms-lpg` | XII | B | 6 | Concept Explorer | — |
-| 73 | `ied-gst-cascade` | XII | B | 6 | Simulator | — |
-| 74 | `ied-human-capital-concepts` | XII | B | 7 | Concept Explorer | — |
-| 75 | `ied-employment-types` | XII | B | 7 | Concept Explorer | — |
-| 76 | `ied-rural-levers` | XII | B | 7 | Concept Explorer | — |
-| 77 | `ied-sustainability-concepts` | XII | B | 7 | Concept Explorer | — |
-| 78 | `ied-wpr-labour` | XII | B | 7 | Simulator | — |
-| 79 | `ied-rural-credit-debt` | XII | B | 7 | Simulator | — |
-| 80 | `ied-resource-sustainability` | XII | B | 7 | Simulator | — |
-| 81 | `ied-neighbours-strategies` | XII | B | 8 | Concept Explorer | — |
-| 82 | `ied-growth-per-capita` | XII | B | 8 | Simulator | — |
-| 83 | `ied-hdi-calculator` | XII | B | 8 | Simulator | ✨ yes |
-| 84 | `ied-sectoral-structure` | XII | B | 8 | Simulator | — |
-| 85 | `gl-demand-movement-shift` | XI | B | 5 | Graph Lab | — |
-| 86 | `gl-supply-movement-shift` | XI | B | 6 | Graph Lab | — |
-| 87 | `gl-market-equilibrium-shifts` | XI | B | 7 | Graph Lab | — |
-| 88 | `gl-consumer-equilibrium-ic` | XI | B | 5 | Graph Lab | — |
-| 89 | `gl-cost-curves` | XI | B | 6 | Graph Lab | — |
-| 90 | `gl-revenue-producer-eq` | XI | B | 6 | Graph Lab | — |
-| 91 | `gl-ppc-drag` | XI | B | 4 | Graph Lab | — |
-| 92 | `gl-ad-as-equilibrium` | XII | A | 3 | Graph Lab | — |
-| 93 | `gl-consumption-saving` | XII | A | 3 | Graph Lab | — |
-| 94 | `gl-forex-determination` | XII | A | 5 | Graph Lab | — |
+| 42 | `stats-weighted-mean` | XI | A | 3 | Data Lab | — |
+| 43 | `macro-national-income-methods` | XII | A | 1 | Data Lab | — |
+| 44 | `macro-basic-concepts` | XII | A | 1 | Concept Explorer | — |
+| 45 | `macro-propensity` | XII | A | 3 | Data Lab | — |
+| 46 | `macro-meaning` | XII | A | 1 | Concept Explorer | — |
+| 47 | `macro-aggregates` | XII | A | 1 | Simulator | — |
+| 48 | `macro-real-nominal` | XII | A | 1 | Data Lab | — |
+| 49 | `macro-money-functions` | XII | A | 2 | Concept Explorer | — |
+| 50 | `macro-money-supply` | XII | A | 2 | Simulator | — |
+| 51 | `macro-central-bank` | XII | A | 2 | Concept Explorer | — |
+| 52 | `macro-reserve-instruments` | XII | A | 2 | Simulator | — |
+| 53 | `macro-policy-rates` | XII | A | 2 | Simulator | — |
+| 54 | `macro-employment-demand` | XII | A | 3 | Concept Explorer | — |
+| 55 | `macro-equilibrium-si` | XII | A | 3 | Simulator | — |
+| 56 | `macro-gap-correction` | XII | A | 3 | Simulator | — |
+| 57 | `macro-budget-objectives` | XII | A | 4 | Concept Explorer | — |
+| 58 | `macro-receipts-classify` | XII | A | 4 | Concept Explorer | — |
+| 59 | `macro-budget-balance` | XII | A | 4 | Simulator | — |
+| 60 | `macro-bop-classify` | XII | A | 5 | Concept Explorer | — |
+| 61 | `macro-bop-balance` | XII | A | 5 | Simulator | — |
+| 62 | `macro-exrate-regimes` | XII | A | 5 | Simulator | — |
+| 63 | `macro-exrate-evaluation` | XII | A | 5 | Concept Explorer | — |
+| 64 | `ied-five-year-plans` | XII | B | 6 | Concept Explorer | — |
+| 65 | `ied-rural-development` | XII | B | 7 | Concept Explorer | — |
+| 66 | `ied-sustainable-development` | XII | B | 7 | Concept Explorer | — |
+| 67 | `ied-comparison-neighbours` | XII | B | 8 | Data Lab | — |
+| 68 | `ied-colonial-legacy` | XII | B | 6 | Concept Explorer | — |
+| 69 | `ied-system-planning` | XII | B | 6 | Concept Explorer | — |
+| 70 | `ied-agriculture-reforms` | XII | B | 6 | Concept Explorer | — |
+| 71 | `ied-industry-policy` | XII | B | 6 | Concept Explorer | — |
+| 72 | `ied-foreign-trade-policy` | XII | B | 6 | Concept Explorer | — |
+| 73 | `ied-reforms-lpg` | XII | B | 6 | Concept Explorer | — |
+| 74 | `ied-gst-cascade` | XII | B | 6 | Simulator | — |
+| 75 | `ied-human-capital-concepts` | XII | B | 7 | Concept Explorer | — |
+| 76 | `ied-employment-types` | XII | B | 7 | Concept Explorer | — |
+| 77 | `ied-rural-levers` | XII | B | 7 | Concept Explorer | — |
+| 78 | `ied-sustainability-concepts` | XII | B | 7 | Concept Explorer | — |
+| 79 | `ied-wpr-labour` | XII | B | 7 | Simulator | — |
+| 80 | `ied-rural-credit-debt` | XII | B | 7 | Simulator | — |
+| 81 | `ied-resource-sustainability` | XII | B | 7 | Simulator | — |
+| 82 | `ied-neighbours-strategies` | XII | B | 8 | Concept Explorer | — |
+| 83 | `ied-growth-per-capita` | XII | B | 8 | Simulator | — |
+| 84 | `ied-hdi-calculator` | XII | B | 8 | Simulator | ✨ yes |
+| 85 | `ied-sectoral-structure` | XII | B | 8 | Simulator | — |
+| 86 | `gl-demand-movement-shift` | XI | B | 5 | Graph Lab | — |
+| 87 | `gl-supply-movement-shift` | XI | B | 6 | Graph Lab | — |
+| 88 | `gl-market-equilibrium-shifts` | XI | B | 7 | Graph Lab | — |
+| 89 | `gl-consumer-equilibrium-ic` | XI | B | 5 | Graph Lab | — |
+| 90 | `gl-cost-curves` | XI | B | 6 | Graph Lab | — |
+| 91 | `gl-revenue-producer-eq` | XI | B | 6 | Graph Lab | — |
+| 92 | `gl-ppc-drag` | XI | B | 4 | Graph Lab | — |
+| 93 | `gl-ad-as-equilibrium` | XII | A | 3 | Graph Lab | — |
+| 94 | `gl-consumption-saving` | XII | A | 3 | Graph Lab | — |
+| 95 | `gl-forex-determination` | XII | A | 5 | Graph Lab | — |
 

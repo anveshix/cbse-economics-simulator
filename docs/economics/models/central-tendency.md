@@ -67,9 +67,14 @@ of asserted in prose.
 Median: `L + ((N/2 − cf)/f) × h`, in the first class whose cumulative frequency reaches N/2. Mode:
 `L + ((f₁ − f₀)/(2f₁ − f₀ − f₂)) × h`.
 
-Refused, not guessed: gaps or overlaps, N = 0 (nothing computed); unequal widths or a tie for the highest frequency
-(no mode by formula). Unequal widths are drawn as frequency density. Not covered: weighted mean, the grouping
-method, graphical mode. Wages are invented. Teacher review needed.
+Refused, not guessed: gaps or overlaps, N = 0 (nothing computed); unequal widths (no mode by formula). A tie for the
+highest frequency is settled by the six-column grouping method (`groupingMarks`). If that also ties, or the chosen
+class is lower than a neighbour, the empirical estimate `3 Median − 2 Mean` is shown and labelled as an estimate.
+Unequal widths are drawn as frequency density. Not covered: graphical mode. Wages are invented.
+
+## Weighted mean — `stats-weighted-mean`
+
+`x̄w = Σwx / Σw`; refused when Σw = 0. Figures are invented. Teacher review needed.
 
 ## Misconception
 

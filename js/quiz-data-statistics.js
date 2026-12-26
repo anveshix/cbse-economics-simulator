@@ -1274,3 +1274,34 @@ if (typeof QUIZ_BANK !== 'undefined') {
         ]
     };
 }
+
+if (typeof QUIZ_BANK !== 'undefined') {
+    QUIZ_BANK['stats-weighted-mean'] = {
+        static: [
+            { level: 'remember', question: { en: 'The weighted mean is calculated as…', hi: 'भारित माध्य निकाला जाता है…' }, options: [{ en: 'Σwx ÷ Σw', hi: 'Σwx ÷ Σw' }, { en: 'Σx ÷ n', hi: 'Σx ÷ n' }, { en: 'Σwx ÷ n', hi: 'Σwx ÷ n' }, { en: 'Σw ÷ Σx', hi: 'Σw ÷ Σx' }], correctIndex: 0, explain: { en: 'Divide by the total weight.', hi: 'कुल भार से भाग दें।' }, syllabusId: 'XI-A-U3-CENTRAL-TENDENCY' },
+            { level: 'remember', question: { en: "A weight in a weighted mean shows the item's…", hi: 'भारित माध्य में भार किसी मद का क्या बताता है?' }, options: [{ en: 'relative importance', hi: 'सापेक्ष महत्त्व' }, { en: 'price', hi: 'कीमत' }, { en: 'rank in the list', hi: 'सूची में क्रम' }, { en: 'unit of measure', hi: 'माप की इकाई' }], correctIndex: 0, explain: { en: 'More important items get larger weights.', hi: 'अधिक महत्त्वपूर्ण मद को अधिक भार मिलता है।' }, syllabusId: 'XI-A-U3-CENTRAL-TENDENCY' },
+            { level: 'understand', question: { en: 'When all weights are equal, the weighted mean is…', hi: 'सभी भार बराबर हों तो भारित माध्य होता है…' }, options: [{ en: 'equal to the simple mean', hi: 'साधारण माध्य के बराबर' }, { en: 'always higher than the simple mean', hi: 'हमेशा साधारण माध्य से अधिक' }, { en: 'zero', hi: 'शून्य' }, { en: 'equal to the largest value', hi: 'सबसे बड़े मान के बराबर' }], correctIndex: 0, explain: { en: 'The common weight cancels.', hi: 'समान भार कट जाता है।' }, syllabusId: 'XI-A-U3-CENTRAL-TENDENCY' },
+            { level: 'understand', question: { en: 'Every weight is doubled. The weighted mean…', hi: 'हर भार दुगना कर दिया गया। भारित माध्य…' }, options: [{ en: 'does not change', hi: 'नहीं बदलता' }, { en: 'doubles', hi: 'दुगना होता है' }, { en: 'halves', hi: 'आधा होता है' }, { en: 'becomes the simple mean', hi: 'साधारण माध्य बन जाता है' }], correctIndex: 0, explain: { en: 'Σwx and Σw both double.', hi: 'Σwx और Σw दोनों दुगने होते हैं।' }, syllabusId: 'XI-A-U3-CENTRAL-TENDENCY' },
+            { level: 'apply', question: { en: 'Values 10 and 20 have weights 3 and 1. The weighted mean is…', hi: 'मान 10 और 20 के भार 3 और 1 हैं। भारित माध्य है…' }, options: [{ en: '12.5', hi: '12.5' }, { en: '15', hi: '15' }, { en: '17.5', hi: '17.5' }, { en: '10', hi: '10' }], correctIndex: 0, explain: { en: '(3×10 + 1×20) ÷ 4 = 12.5.', hi: '(3×10 + 1×20) ÷ 4 = 12.5।' }, syllabusId: 'XI-A-U3-CENTRAL-TENDENCY' },
+            { level: 'apply', question: { en: 'Marks 80 (weight 2) and 50 (weight 1). The weighted mean is…', hi: 'अंक 80 (भार 2) और 50 (भार 1)। भारित माध्य है…' }, options: [{ en: '70', hi: '70' }, { en: '65', hi: '65' }, { en: '60', hi: '60' }, { en: '75', hi: '75' }], correctIndex: 0, explain: { en: '(160 + 50) ÷ 3 = 70.', hi: '(160 + 50) ÷ 3 = 70।' }, syllabusId: 'XI-A-U3-CENTRAL-TENDENCY' },
+            { level: 'analyse', question: { en: 'Food has a large weight and its price rose the most. The weighted mean compared with the simple mean is likely to be…', hi: 'खाद्य का भार बड़ा है और उसकी कीमत सबसे अधिक बढ़ी। साधारण माध्य की तुलना में भारित माध्य संभवतः होगा…' }, options: [{ en: 'higher', hi: 'अधिक' }, { en: 'lower', hi: 'कम' }, { en: 'zero', hi: 'शून्य' }, { en: 'unaffected by the weights', hi: 'भार से अप्रभावित' }], correctIndex: 0, explain: { en: 'A large weight on a large rise pulls the average up.', hi: 'बड़ी वृद्धि पर बड़ा भार औसत को ऊपर खींचता है।' }, syllabusId: 'XI-A-U3-CENTRAL-TENDENCY' },
+            { level: 'analyse', question: { en: 'Why does a price index give weights to items?', hi: 'कीमत सूचकांक मदों को भार क्यों देता है?' }, options: [{ en: 'Households spend different shares on different items', hi: 'परिवार अलग-अलग मदों पर अलग हिस्सा खर्च करते हैं' }, { en: 'All prices change equally', hi: 'सभी कीमतें बराबर बदलती हैं' }, { en: 'To avoid collecting prices', hi: 'कीमतें इकट्ठी करने से बचने के लिए' }, { en: 'To make the index equal to 100', hi: 'सूचकांक को 100 के बराबर करने के लिए' }], correctIndex: 0, explain: { en: 'Weights reflect importance in the budget.', hi: 'भार बजट में महत्त्व दिखाते हैं।' }, syllabusId: 'XI-A-U3-CENTRAL-TENDENCY' }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.weighted !== 'number') return null;
+                    const r = v => String(Math.round(v * 100) / 100), m = metrics.weighted;
+                    return {
+                        question: { en: 'For the table on screen, what is the weighted mean?', hi: 'स्क्रीन की तालिका के लिए भारित माध्य क्या है?' },
+                        options: [r(m), r(m + 1.5), r(m - 1.5), r(m + 3)].map(v => ({ en: v, hi: v })),
+                        correctIndex: 0,
+                        explain: { en: 'Σwx ÷ Σw.', hi: 'Σwx ÷ Σw।' },
+                        syllabusId: 'XI-A-U3-CENTRAL-TENDENCY'
+                    };
+                }
+            }
+        ]
+    };
+}

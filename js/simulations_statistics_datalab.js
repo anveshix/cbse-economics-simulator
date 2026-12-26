@@ -455,6 +455,22 @@ if (typeof SIMS !== 'undefined') {
     );
 }
 
+// Grouping method (समूहन विधि): for each of the six columns (single frequencies, pairs
+// from the 1st and 2nd class, threes from the 1st, 2nd and 3rd), mark the classes in every
+// group with the largest total. Returns how many columns marked each class.
+function groupingMarks(f) {
+    const marks = f.map(() => 0);
+    [[1, 0], [2, 0], [2, 1], [3, 0], [3, 1], [3, 2]].forEach(([size, start]) => {
+        const groups = [];
+        for (let i = start; i + size <= f.length; i += size) groups.push({ i, sum: f.slice(i, i + size).reduce((a, b) => a + b, 0) });
+        const max = Math.max(...groups.map(g => g.sum));
+        const marked = new Set();
+        groups.filter(g => g.sum === max).forEach(g => { for (let j = g.i; j < g.i + size; j++) marked.add(j); });
+        marked.forEach(j => { marks[j]++; });
+    });
+    return marks;
+}
+
 // Mean, Median and Mode of a continuous series (class intervals with frequencies).
 // Exclusive classes: the lower limit is inside a class, the upper limit is not.
 // See docs/economics/models/central-tendency.md.
@@ -480,15 +496,23 @@ function groupedStats(rows) {
     const median = mc.l + ((n / 2 - mc.cfBefore) / mc.f) * mc.h;
     const maxF = Math.max(...classes.map(c => c.f));
     const modal = classes.filter(c => c.f === maxF);
-    let mode = null, modeNote = null, k = null;
+    // One highest class is found by inspection; a tie is settled by the grouping method.
+    let mode = null, modeNote = null, k = null, marks = null;
     if (!equal) modeNote = 'unequal';
-    else if (modal.length > 1) modeNote = 'tie';
     else {
-        k = classes.indexOf(modal[0]);
-        const f1 = maxF, f0 = k > 0 ? classes[k - 1].f : 0, f2 = k < classes.length - 1 ? classes[k + 1].f : 0;
-        mode = modal[0].l + ((f1 - f0) / (2 * f1 - f0 - f2)) * modal[0].h;
+        if (modal.length === 1) k = classes.indexOf(modal[0]);
+        else {
+            marks = groupingMarks(classes.map(c => c.f));
+            const best = Math.max(...marks);
+            if (marks.filter(x => x === best).length === 1) k = marks.indexOf(best);
+        }
+        const f1 = k === null ? 0 : classes[k].f;
+        const f0 = k > 0 ? classes[k - 1].f : 0, f2 = k !== null && k < classes.length - 1 ? classes[k + 1].f : 0;
+        // The formula holds only when neither neighbour is higher than the modal class.
+        if (k !== null && f1 >= f0 && f1 >= f2 && 2 * f1 - f0 - f2 > 0) mode = classes[k].l + ((f1 - f0) / (2 * f1 - f0 - f2)) * classes[k].h;
+        else { mode = 3 * median - 2 * mean; modeNote = 'empirical'; }
     }
-    return { problem, classes, n, sumFm, mean, equal, A, step, sumFd, sumFdStep, mi, median, mode, modeNote, modalIndex: k };
+    return { problem, classes, n, sumFm, mean, equal, A, step, sumFd, sumFdStep, mi, median, mode, modeNote, marks, modalIndex: k };
 }
 
 if (typeof SIMS !== 'undefined') {
@@ -500,7 +524,7 @@ if (typeof SIMS !== 'undefined') {
         class: 'XI', part: 'A', unit: 3, unitTitle: 'Statistical Tools and Interpretation', topicLabel: 'Mean, Median, Mode: Continuous Series',
         syllabusIds: ['XI-A-U3-CENTRAL-TENDENCY'],
         mode: 'datalab',
-        concept: '<p>In a <b>continuous series</b> we know how many values fall in each class, not the values themselves. For the <b>Mean</b>, every class is represented by its <b>mid-value</b>. The <b>direct</b>, <b>assumed mean</b> and <b>step deviation</b> methods are three routes to the same answer. The <b>Median</b> is found in the class where the cumulative frequency first reaches N/2. The <b>Mode</b> is found inside the class with the highest frequency. Because values are assumed to be spread inside each class, these results are estimates.</p>',
+        concept: '<p>In a <b>continuous series</b> we know how many values fall in each class, not the values themselves. For the <b>Mean</b>, every class is represented by its <b>mid-value</b>. The <b>direct</b>, <b>assumed mean</b> and <b>step deviation</b> methods are three routes to the same answer. The <b>Median</b> is found in the class where the cumulative frequency first reaches N/2. The <b>Mode</b> is found inside the class with the highest frequency; if two classes tie, the <b>grouping method</b> picks the modal class, and if that fails too the empirical estimate 3 Median − 2 Mean is shown. Because values are assumed to be spread inside each class, these results are estimates.</p>',
         formulas: ['Mean: direct x̄ = Σfm / N; assumed mean x̄ = A + Σfd / N; step deviation x̄ = A + (Σfd′ / N) × h', 'Median = L + ((N/2 − cf) / f) × h', 'Mode = L + ((f₁ − f₀) / (2f₁ − f₀ − f₂)) × h (equal class widths)'],
         dataLab: {
             columns: [
@@ -543,8 +567,8 @@ if (typeof SIMS !== 'undefined') {
                     { label: 'Mean, step deviation method', value: g.equal ? `${r2(g.A + (g.sumFdStep / g.n) * g.step)} (Σfd′ = ${r2(g.sumFdStep)}, h = ${r2(g.step)})` : 'needs equal class widths' },
                     { label: 'Median class', value: `${r2(mc.l)}–${r2(mc.u)} (cf = ${mc.cfBefore}, f = ${mc.f})` },
                     { label: 'Median', value: r2(g.median) },
-                    { label: 'Mode', value: g.mode !== null ? r2(g.mode) : g.modeNote === 'unequal' ? 'needs equal class widths' : 'two or more classes share the highest frequency: use the grouping method' }
-                ].concat(g.classes.map(c => ({ label: `Working ${r2(c.l)}–${r2(c.u)}`, value: `m = ${r2(c.m)}, fm = ${r2(c.f * c.m)}, cf = ${c.cf}` })));
+                    { label: 'Mode', value: g.mode === null ? 'needs equal class widths' : g.modeNote === 'empirical' ? `${r2(g.mode)} (estimate: 3 × Median − 2 × Mean)` : r2(g.mode) }
+                ].concat(g.marks ? [{ label: 'Grouping method: marks for each class', value: g.marks.join(', ') }] : [], g.classes.map(c => ({ label: `Working ${r2(c.l)}–${r2(c.u)}`, value: `m = ${r2(c.m)}, fm = ${r2(c.f * c.m)}, cf = ${c.cf}` })));
                 const gap = g.mean - g.median, tol = 0.01 * (g.classes[g.classes.length - 1].u - g.classes[0].l);
                 const skew = gap > tol ? 'The mean is above the median: a few high wages pull the average up (positive skew).'
                     : gap < -tol ? 'The mean is below the median: a few low wages pull the average down (negative skew).'
@@ -561,11 +585,74 @@ if (typeof SIMS !== 'undefined') {
         practice: [
             { prompt: 'Change the frequency of the highest class from 6 to 26. Which moves more, the mean or the median?', hint: 'The mean rises from 470 to about 521; the median rises from 480 to 543.75. Here the extra workers move the middle position into a higher class, so the median moves more.' },
             { prompt: 'Move the upper limit of the last class from 700 to 1100. What happens to the mean, median and mode?', hint: 'The mean rises from 470 to 494. The median stays 480 and the mode stays about 509.09 while the widths they use are unchanged. The classes are now unequal, so the mode formula is not used.' },
-            { prompt: 'Make two classes share the highest frequency. Why does the lab not give one mode?', hint: 'The formula needs one modal class. With a tie, find the modal class by the grouping method first.' }
+            { prompt: 'Set the workers to 5, 16, 15, 16, 6. Two classes tie. Which one does the grouping method choose?', hint: 'The class 400–500. Its neighbours are both large, so it gets the most marks across the six columns. That class is lower than its neighbours, so the mode formula cannot be used and the lab shows 3 × Median − 2 × Mean.' }
         ],
         challenge: {
             prompt: 'Change the frequencies so the mean wage is at least ₹15 above the median.',
             check(state, metrics) { return !!metrics && metrics.mean - metrics.median >= 15; }
+        }
+    });
+}
+
+// Simple and weighted mean. A zero total weight has no weighted mean.
+if (typeof SIMS !== 'undefined') {
+    SIMS.push({
+        id: 'stats-weighted-mean',
+        module: 'stats',
+        title: 'Weighted Mean: When Items Matter Unequally',
+        desc: 'Give each price rise the share of spending it carries, and compare the weighted mean with the simple mean.',
+        class: 'XI', part: 'A', unit: 3, unitTitle: 'Statistical Tools and Interpretation', topicLabel: 'Weighted Mean',
+        syllabusIds: ['XI-A-U3-CENTRAL-TENDENCY'],
+        mode: 'datalab',
+        concept: '<p>The <b>simple mean</b> counts every item equally. A family does not spend equally on everything, so a price rise in a large item hurts more. The <b>weighted mean</b> multiplies each value by its <b>weight</b> (its importance), adds, and divides by the total weight. If all weights are equal, the two means are the same. Price indices such as the CPI use the same idea. Figures here are invented.</p>',
+        formulas: ['Simple mean x̄ = Σx / n', 'Weighted mean x̄w = Σwx / Σw'],
+        dataLab: {
+            columns: [
+                { id: 'item', label: 'Item', type: 'text', default: 'Item' },
+                { id: 'x', label: 'Price rise (%)', type: 'number', step: 1, min: -100, max: 1000, default: 0 },
+                { id: 'w', label: 'Weight (share of spending)', type: 'number', step: 1, min: 0, max: 1000, default: 10 }
+            ],
+            minRows: 2,
+            maxRows: 10,
+            addRowDefault: { item: 'New item', x: 5, w: 10 },
+            defaultRows: [{ item: 'Food', x: 10, w: 40 }, { item: 'Fuel', x: 20, w: 10 }, { item: 'Clothing', x: 5, w: 15 }, { item: 'Rent', x: 6, w: 35 }],
+            calculate(rows) {
+                const n = rows.length;
+                const sumW = rows.reduce((s, r) => s + r.w, 0);
+                const simple = rows.reduce((s, r) => s + r.x, 0) / n;
+                if (!(sumW > 0)) return { traces: [], layout: {}, stats: [], metrics: { simple }, interpretation: 'Give at least one item a weight above zero.' };
+                const sumWx = rows.reduce((s, r) => s + r.w * r.x, 0);
+                const weighted = sumWx / sumW;
+                const r2 = v => String(+v.toFixed(2));
+                const names = rows.map(r => r.item);
+                const gap = weighted - simple;
+                return {
+                    traces: [
+                        { x: names, y: rows.map(r => r.x), type: 'bar', name: 'Price rise', marker: { color: '#2563eb' } },
+                        { x: names, y: rows.map(() => simple), mode: 'lines', name: 'Simple mean', line: { color: '#f59e0b', width: 2, dash: 'dot' } },
+                        { x: names, y: rows.map(() => weighted), mode: 'lines', name: 'Weighted mean', line: { color: '#10b981', width: 2, dash: 'dash' } }
+                    ],
+                    layout: { xaxis: { title: 'Item' }, yaxis: { title: 'Price rise (%)' } },
+                    stats: [
+                        { label: 'Total weight (Σw)', value: r2(sumW) },
+                        { label: 'Sum of weight × value (Σwx)', value: r2(sumWx) },
+                        { label: 'Simple mean', value: r2(simple) },
+                        { label: 'Weighted mean', value: r2(weighted) }
+                    ],
+                    metrics: { simple, weighted },
+                    interpretation: Math.abs(gap) < 0.005 ? 'Both means are equal here.'
+                        : gap > 0 ? 'The weighted mean is higher: the items with larger weights had the larger price rises.'
+                            : 'The weighted mean is lower: the items with larger weights had the smaller price rises.'
+                };
+            }
+        },
+        practice: [
+            { prompt: 'Set every weight to 25. What happens to the two means?', hint: 'Both become 10.25. With equal weights the weighted mean is the simple mean.' },
+            { prompt: 'Change the weight of Fuel from 10 to 50. Which way does the weighted mean move?', hint: 'It rises from 8.85 to about 12.04, because fuel had the largest price rise. The simple mean stays 10.25.' }
+        ],
+        challenge: {
+            prompt: 'Change only the weights so that the weighted mean is at least 2 above the simple mean.',
+            check(state, metrics) { return !!metrics && metrics.weighted - metrics.simple >= 2; }
         }
     });
 }
