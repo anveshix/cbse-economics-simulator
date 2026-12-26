@@ -67,7 +67,7 @@ if (typeof SIMS !== 'undefined') {
                             { label: 'Mode', value: modeLabel }
                         ],
                         metrics: { mean, median, mode: modeValue, n },
-                        interpretation: `${skew}. ${maxFreq <= 1 ? 'With every value unique here, the mode doesn\'t summarise this dataset well — mean or median are more useful.' : `${maxFreq} students share the modal value of ${modeLabel} — the single most common score.`}${skewed ? ' In economics, for skewed data such as incomes, prices or wages, the median is usually the better "typical" value because the mean is pulled toward the extreme values.' : ''}`
+                        interpretation: `${skew}. ${maxFreq <= 1 ? 'With every value unique here, the mode doesn\'t summarise this dataset well — mean or median are more useful.' : modes.length > 1 ? `The data has more than one mode: ${modeLabel} each occur ${maxFreq} times.` : `${maxFreq} students share the modal value of ${modeLabel} — the single most common score.`}${skewed ? ' In economics, for skewed data such as incomes, prices or wages, the median is usually the better "typical" value because the mean is pulled toward the extreme values.' : ''}`
                     };
                 }
             },

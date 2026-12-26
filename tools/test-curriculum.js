@@ -2323,6 +2323,12 @@ SIMS.filter(s => s.dataLab).forEach(s => s.dataLab.columns.filter(c => c.type ==
     ok(/still below the economy average/.test(sr({ ae: 30 })) && /close to or above/.test(sr({ ae: 17 })) && /under half/.test(sr({})), 'Sectors: the insight follows the farm output-per-worker ratio');
 })();
 
+(function testStatsUnit3Edges() {
+    const ct = findSim('stats-central-tendency').dataLab;
+    const two = ct.calculate([5, 5, 7, 7, 9].map((value, i) => ({ name: 'S' + i, value })));
+    ok(/more than one mode/.test(two.interpretation) && !/single most common/.test(two.interpretation), 'Central tendency: two modes are not called the single most common score');
+})();
+
 (function testStatsIntroUnit1() {
     const w = findSim('stats-intro-simplify');
     const m = o => w.compute(Object.assign({ mA: 500, sA: 10, mB: 500, sB: 100 }, o)).metrics;
