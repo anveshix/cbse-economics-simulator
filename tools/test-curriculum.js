@@ -2312,6 +2312,17 @@ SIMS.filter(s => s.dataLab).forEach(s => s.dataLab.columns.filter(c => c.type ==
     ok(sm({ ae: 22 }).pAg > sm({}).pAg * 1.9, 'Sectors: fewer farm workers raise farm output per worker');
 })();
 
+(function testUnit78Insights() {
+    const loan = findSim('ied-rural-credit-debt');
+    const lr = o => loan.compute(Object.assign({ loan: 50, mrate: 36, frate: 7, pay: 18 }, o)).readings;
+    ok(/only equals/.test(lr({})) && /debt trap/.test(lr({ pay: 17 })) && /can be repaid/.test(lr({ pay: 19 })), 'Rural credit: paying exactly the interest is not called repayable');
+    const g = findSim('ied-growth-per-capita');
+    ok(/as fast as GDP/.test(g.compute({ g: 7, n: 0 }).readings) && /more slowly than GDP/.test(g.compute({ g: 7, n: 1 }).readings), 'Growth: with no population growth, per-person income is not called slower than GDP');
+    const sec = findSim('ied-sectoral-structure');
+    const sr = o => sec.compute(Object.assign({ ag: 17, ig: 28, ae: 44, ie: 25 }, o)).readings;
+    ok(/still below the economy average/.test(sr({ ae: 30 })) && /close to or above/.test(sr({ ae: 17 })) && /under half/.test(sr({})), 'Sectors: the insight follows the farm output-per-worker ratio');
+})();
+
 (function testStatsIntroUnit1() {
     const w = findSim('stats-intro-simplify');
     const m = o => w.compute(Object.assign({ mA: 500, sA: 10, mB: 500, sB: 100 }, o)).metrics;

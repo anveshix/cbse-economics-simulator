@@ -677,7 +677,7 @@ if (typeof SIMS !== 'undefined') {
                                <div class="reading-row"><span>Institutional loan</span><b>${show(f)}</b></div>
                                <div class="reading-row"><span>Debt to moneylender after 10 years</span><b>₹${fmt(m.b[10], 0)} thousand</b></div>
                                <div class="reading-row"><span>Debt to institutional lender after 10 years</span><b>₹${fmt(f.b[10], 0)} thousand</b></div>
-                               <div class="reading-row insight-row">💡 ${v.pay < interestM ? 'The yearly repayment is smaller than the moneylender\'s interest, so that debt keeps growing — a debt trap.' : 'The repayment covers the moneylender\'s interest, so that loan can be repaid.'}</div>`
+                               <div class="reading-row insight-row">💡 ${v.pay < interestM - 1e-9 ? 'The yearly repayment is smaller than the moneylender\'s interest, so that debt keeps growing — a debt trap.' : v.pay <= interestM + 1e-9 ? 'The repayment only equals the moneylender\'s interest, so that debt never falls.' : 'The repayment covers the moneylender\'s interest, so that loan can be repaid.'}</div>`
                 };
             },
             practice: [
@@ -809,7 +809,7 @@ if (typeof SIMS !== 'undefined') {
                                <div class="reading-row"><span>Years for GDP to double</span><b>${fmt(dblGdp, 1)}</b></div>
                                <div class="reading-row"><span>Years for income per person to double</span><b>${pcg > 0 ? fmt(dblPc, 1) : 'Never'}</b></div>
                                <div class="reading-row"><span>Income per person after 30 years (start = 100)</span><b>${fmt(pc30, 0)}</b></div>
-                               <div class="reading-row insight-row">💡 ${pcg <= 0 ? 'The population grows at least as fast as GDP, so income per person does not rise: growth is used up in sharing the output among more people.' : 'Income per person grows more slowly than GDP. The faster the population grows, the bigger the gap between the blue and green lines.'}</div>`
+                               <div class="reading-row insight-row">💡 ${pcg <= 0 ? 'The population grows at least as fast as GDP, so income per person does not rise: growth is used up in sharing the output among more people.' : v.n === 0 ? 'The population is not growing, so income per person grows as fast as GDP.' : 'Income per person grows more slowly than GDP. The faster the population grows, the bigger the gap between the blue and green lines.'}</div>`
                 };
             },
             practice: [
@@ -905,7 +905,7 @@ if (typeof SIMS !== 'undefined') {
                                <div class="reading-row"><span>Industry output per worker (average = 1)</span><b>${fmt(pInd, 2)}</b></div>
                                <div class="reading-row"><span>Services output per worker (average = 1)</span><b>${fmt(pServ, 2)}</b></div>
                                <div class="reading-row"><span>Services share of GDP / employment</span><b>${fmt(sg, 0)}% / ${fmt(se, 0)}%</b></div>
-                               <div class="reading-row insight-row">💡 ${pAg < 0.5 ? 'Agriculture employs far more workers than its share of GDP justifies: output per worker there is under half the average, so moving workers to more productive work would raise output per worker for the whole economy.' : 'Output per worker in agriculture is not far below the average, so the farm workforce is not holding the economy back as much.'}</div>`
+                               <div class="reading-row insight-row">💡 ${pAg < 0.5 ? 'Agriculture employs far more workers than its share of GDP justifies: output per worker there is under half the average, so moving workers to more productive work would raise output per worker for the whole economy.' : pAg < 0.9 ? 'Output per worker in agriculture is still below the economy average, so moving some workers to more productive work would raise output.' : 'Output per worker in agriculture is close to or above the average, so the farm workforce is not holding the economy back as much.'}</div>`
                 };
             },
             practice: [
