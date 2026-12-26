@@ -1305,3 +1305,34 @@ if (typeof QUIZ_BANK !== 'undefined') {
         ]
     };
 }
+
+if (typeof QUIZ_BANK !== 'undefined') {
+    QUIZ_BANK['stats-time-series'] = {
+        static: [
+            { level: 'remember', question: { en: 'In a time-series graph, time is shown on the…', hi: 'काल-श्रेणी आलेख में समय किस पर दिखाते हैं?' }, options: [{ en: 'X-axis', hi: 'X-अक्ष' }, { en: 'Y-axis', hi: 'Y-अक्ष' }, { en: 'legend', hi: 'संकेत-सूची' }, { en: 'title only', hi: 'केवल शीर्षक' }], correctIndex: 0, explain: { en: 'Time goes on the X-axis.', hi: 'समय X-अक्ष पर होता है।' }, syllabusId: 'XI-A-U2-PRESENT' },
+            { level: 'remember', question: { en: 'Another name for a time-series graph is…', hi: 'काल-श्रेणी आलेख का दूसरा नाम है…' }, options: [{ en: 'arithmetic line graph', hi: 'अंकगणितीय रेखा आलेख' }, { en: 'histogram', hi: 'आयतचित्र' }, { en: 'pie diagram', hi: 'वृत्त आरेख' }, { en: 'ogive', hi: 'तोरण' }], correctIndex: 0, explain: { en: 'It joins values plotted against time.', hi: 'यह समय के सापेक्ष मानों को जोड़ता है।' }, syllabusId: 'XI-A-U2-PRESENT' },
+            { level: 'understand', question: { en: 'A time-series graph is most useful for showing…', hi: 'काल-श्रेणी आलेख सबसे अधिक क्या दिखाने में उपयोगी है?' }, options: [{ en: 'the trend over time', hi: 'समय के साथ प्रवृत्ति' }, { en: 'shares of a total at one date', hi: 'एक तारीख पर कुल के हिस्से' }, { en: 'class frequencies', hi: 'वर्ग आवृत्तियाँ' }, { en: 'the method of sampling', hi: 'प्रतिचयन विधि' }], correctIndex: 0, explain: { en: 'The line shows how the value moves.', hi: 'रेखा दिखाती है कि मान कैसे बदलता है।' }, syllabusId: 'XI-A-U2-PRESENT' },
+            { level: 'understand', question: { en: 'The import line lies above the export line. The gap between them is a…', hi: 'आयात रेखा निर्यात रेखा से ऊपर है। उनके बीच का अंतर है…' }, options: [{ en: 'trade deficit', hi: 'व्यापार घाटा' }, { en: 'trade surplus', hi: 'व्यापार अधिशेष' }, { en: 'budget surplus', hi: 'बजट अधिशेष' }, { en: 'price index', hi: 'कीमत सूचकांक' }], correctIndex: 0, explain: { en: 'Imports exceed exports.', hi: 'आयात निर्यात से अधिक है।' }, syllabusId: 'XI-A-U2-PRESENT' },
+            { level: 'apply', question: { en: 'Exports rise from 100 to 125. The percentage change is…', hi: 'निर्यात 100 से 125 हुआ। प्रतिशत परिवर्तन है…' }, options: [{ en: '25%', hi: '25%' }, { en: '20%', hi: '20%' }, { en: '125%', hi: '125%' }, { en: '15%', hi: '15%' }], correctIndex: 0, explain: { en: '(125 − 100) ÷ 100 × 100 = 25%.', hi: '(125 − 100) ÷ 100 × 100 = 25%।' }, syllabusId: 'XI-A-U2-PRESENT' },
+            { level: 'apply', question: { en: 'Exports 150 and imports 195. The trade balance is…', hi: 'निर्यात 150, आयात 195। व्यापार शेष है…' }, options: [{ en: '−45', hi: '−45' }, { en: '45', hi: '45' }, { en: '345', hi: '345' }, { en: '0', hi: '0' }], correctIndex: 0, explain: { en: 'Exports − Imports = 150 − 195 = −45.', hi: 'निर्यात − आयात = 150 − 195 = −45।' }, syllabusId: 'XI-A-U2-PRESENT' },
+            { level: 'analyse', question: { en: 'Both lines rise but the gap widens. This means…', hi: 'दोनों रेखाएँ ऊपर जाती हैं पर अंतर बढ़ता है। इसका अर्थ है…' }, options: [{ en: 'the deficit or surplus is growing', hi: 'घाटा या अधिशेष बढ़ रहा है' }, { en: 'trade is falling', hi: 'व्यापार घट रहा है' }, { en: 'exports are zero', hi: 'निर्यात शून्य है' }, { en: 'the balance is unchanged', hi: 'शेष अपरिवर्तित है' }], correctIndex: 0, explain: { en: 'The gap is the trade balance.', hi: 'अंतर ही व्यापार शेष है।' }, syllabusId: 'XI-A-U2-PRESENT' },
+            { level: 'analyse', question: { en: 'Which data should not be drawn as a time-series graph?', hi: 'किन आँकड़ों का काल-श्रेणी आलेख नहीं बनाना चाहिए?' }, options: [{ en: 'Spending of one family on five items this month', hi: 'इस महीने एक परिवार का पाँच मदों पर खर्च' }, { en: 'Yearly exports for ten years', hi: 'दस वर्षों का वार्षिक निर्यात' }, { en: 'Monthly price of rice', hi: 'चावल का मासिक भाव' }, { en: 'Population in each Census', hi: 'हर जनगणना की जनसंख्या' }], correctIndex: 0, explain: { en: 'There is no time order; use a bar or pie diagram.', hi: 'इसमें समय-क्रम नहीं; दंड या वृत्त आरेख लें।' }, syllabusId: 'XI-A-U2-PRESENT' }
+        ],
+        applyTemplates: [
+            {
+                level: 'apply',
+                build(state, metrics) {
+                    if (!metrics || typeof metrics.balance !== 'number') return null;
+                    const r = v => String(Math.round(v * 100) / 100), b = metrics.balance;
+                    return {
+                        question: { en: 'For the table on screen, what is the trade balance in the last year?', hi: 'स्क्रीन की तालिका में अंतिम वर्ष का व्यापार शेष क्या है?' },
+                        options: [r(b), r(b + 25), r(b - 25), r(b + 60)].map(v => ({ en: v, hi: v })),
+                        correctIndex: 0,
+                        explain: { en: 'Exports − Imports.', hi: 'निर्यात − आयात।' },
+                        syllabusId: 'XI-A-U2-PRESENT'
+                    };
+                }
+            }
+        ]
+    };
+}

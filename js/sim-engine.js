@@ -1325,6 +1325,9 @@ function getExamBridgeTraps(sim, isHi) {
         'stats-central-tendency-grouped': isHi
             ? '⚠️ परीक्षक चेतावनी: माध्यिका में cf माध्यिका वर्ग से पहले वाले वर्ग की संचयी आवृत्ति है, माध्यिका वर्ग की नहीं।'
             : '⚠️ Examiner Trap: In the median formula, cf is the cumulative frequency of the class before the median class.',
+        'stats-time-series': isHi
+            ? '⚠️ परीक्षक चेतावनी: आलेख का शीर्षक, दोनों अक्षों के नाम और इकाई लिखें; समय हमेशा X-अक्ष पर होता है।'
+            : '⚠️ Examiner Trap: Give the graph a title and label both axes with units; time always goes on the X-axis.',
         'stats-weighted-mean': isHi
             ? '⚠️ परीक्षक चेतावनी: Σwx को भारों के योग Σw से भाग दें, मदों की संख्या n से नहीं।'
             : '⚠️ Examiner Trap: Divide Σwx by the total weight Σw, not by the number of items n.',

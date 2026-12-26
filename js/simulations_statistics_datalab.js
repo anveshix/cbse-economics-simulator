@@ -139,7 +139,7 @@ if (typeof SIMS !== 'undefined') {
 
                     const classes = range(numClasses).map(i => {
                         const lower = min + i * classWidth;
-                        const upper = i === numClasses - 1 ? max : lower + classWidth;
+                        const upper = i === numClasses - 1 && max > min ? max : lower + classWidth;
                         return { lower, upper, midpoint: (lower + upper) / 2 };
                     });
                     const freq = classes.map((c, i) => values.filter(v => (i === numClasses - 1) ? (v >= c.lower && v <= c.upper) : (v >= c.lower && v < c.upper)).length);
@@ -147,6 +147,10 @@ if (typeof SIMS !== 'undefined') {
                     const cumFreq = freq.map(f => { running += f; return running; });
                     const maxFreq = Math.max(...freq);
                     const modalClassIndex = freq.indexOf(maxFreq);
+                    const span = c => `${fmt(c.lower, 1)}–${fmt(c.upper, 1)}`;
+                    const modalSpans = classes.filter((c, i) => freq[i] === maxFreq).map(span).join(', ');
+                    // Tally bars in fives, as on paper.
+                    const tally = f => ('||||/ '.repeat(Math.floor(f / 5)) + '|'.repeat(f % 5)).trim() || '—';
 
                     const polygonX = [classes[0].midpoint - classWidth, ...classes.map(c => c.midpoint), classes[numClasses - 1].midpoint + classWidth];
                     const polygonY = [0, ...freq, 0];
@@ -182,9 +186,9 @@ if (typeof SIMS !== 'undefined') {
                             { label: 'n (observations)', value: n },
                             { label: 'Range', value: fmt(max - min, 1) },
                             { label: 'Class Width', value: fmt(classWidth, 1) },
-                            { label: 'Modal Class', value: `${fmt(classes[modalClassIndex].lower, 1)}–${fmt(classes[modalClassIndex].upper, 1)}` },
+                            { label: 'Modal Class', value: modalSpans },
                             { label: 'Median (graphically, from Ogive)', value: fmt(median, 1) }
-                        ],
+                        ].concat(classes.map((c, i) => ({ label: `Table ${span(c)}`, value: `${tally(freq[i])} → f = ${freq[i]}, cf = ${cumFreq[i]}` }))),
                         metrics: { modalClassIndex, numClasses, n, median },
                         interpretation: `Most observations (${maxFreq} of ${n}) fall in the ${fmt(classes[modalClassIndex].lower, 1)}–${fmt(classes[modalClassIndex].upper, 1)} class — the modal class. The Ogive's steepest section lines up with this same class, since that's where cumulative frequency climbs fastest. The purple guide lines show the classic graphical method for reading the Median off an Ogive: draw across at N/2 = ${fmt(medianPos, 1)}, drop down to the X-axis at ≈${fmt(median, 1)}.`
                     };
@@ -208,7 +212,7 @@ if (typeof SIMS !== 'undefined') {
             class: 'XI', part: 'A', unit: 2, unitTitle: 'Collection, Organisation and Presentation of Data', topicLabel: 'Tabulation & Geometric (Bar/Pie) Diagrams',
             syllabusIds: ['XI-A-U2-PRESENT'],
             mode: 'datalab',
-            concept: '<p>The same tabulated data can be presented several ways. <b>Bar diagrams</b> make categories easy to compare by height; <b>Pie diagrams</b> make each category\'s <i>share of the total</i> easy to see at a glance. Both come from exactly the same table — edit any category or value below and both diagrams update together, so you can see they are two views of one dataset, not two different datasets. (An <b>arithmetic line/time-series graph</b> — the third named presentation form — is simply this same idea plotted with Year on the X-axis instead of a category; see the Index Numbers Data Lab for a worked time-series line chart.)</p>',
+            concept: '<p>The same tabulated data can be presented several ways. <b>Bar diagrams</b> make categories easy to compare by height; <b>Pie diagrams</b> make each category\'s <i>share of the total</i> easy to see at a glance. Both come from exactly the same table — edit any category or value below and both diagrams update together, so you can see they are two views of one dataset, not two different datasets. (An <b>arithmetic line/time-series graph</b> — the third named presentation form — plots time on the X-axis instead of a category; see the Time-Series Graph lab.)</p>',
             formulas: ['Category Share (%) = (Category Value / Total) × 100'],
             dataLab: {
                 columns: [
@@ -227,6 +231,10 @@ if (typeof SIMS !== 'undefined') {
                     const withShare = rows.map(r => ({ ...r, share: total > 0 ? (r.value / total) * 100 : 0 }));
                     const largest = withShare.reduce((m, r) => r.value > m.value ? r : m, withShare[0]);
                     const smallest = withShare.reduce((m, r) => r.value < m.value ? r : m, withShare[0]);
+                    const num = v => String(+v.toFixed(2));
+                    if (!(total > 0)) return { traces: [], layout: {}, stats: [{ label: 'Total', value: '0' }], metrics: { total, largestShare: 0 }, interpretation: 'Every value is 0, so there are no shares to draw. Enter at least one value above 0.' };
+                    // Every category that ties for the top or the bottom is named.
+                    const named = v => withShare.filter(r => r.value === v).map(r => r.category).join(', ');
 
                     return {
                         traces: [
@@ -235,12 +243,12 @@ if (typeof SIMS !== 'undefined') {
                         ],
                         layout: { xaxis: { title: 'Category', domain: [0, 0.42] }, yaxis: { title: 'Value' }, showlegend: false, margin: { t: 20, r: 10, b: 55, l: 60 } },
                         stats: [
-                            { label: 'Total', value: fmt(total, 0) },
-                            { label: 'Largest Category', value: `${largest.category} (${fmt(largest.share, 1)}%)` },
-                            { label: 'Smallest Category', value: `${smallest.category} (${fmt(smallest.share, 1)}%)` }
-                        ],
+                            { label: 'Total', value: num(total) },
+                            { label: 'Largest Category', value: `${named(largest.value)} (${fmt(largest.share, 1)}%)` },
+                            { label: 'Smallest Category', value: `${named(smallest.value)} (${fmt(smallest.share, 1)}%)` }
+                        ].concat(withShare.map(r => ({ label: `Table: ${r.category}`, value: `${num(r.value)} → ${fmt(r.share, 1)}%, ${fmt(r.share * 3.6, 1)}°` }))),
                         metrics: { total, largestShare: largest.share },
-                        interpretation: `${largest.category} is the biggest slice at ${fmt(largest.share, 1)}% of the total — the bar diagram makes its absolute size easy to compare against the others, while the pie diagram makes its <i>share</i> of the whole immediately visible.`
+                        interpretation: `${named(largest.value)} is the biggest slice at ${fmt(largest.share, 1)}% of the total — the bar diagram makes its absolute size easy to compare against the others, while the pie diagram makes its <i>share</i> of the whole immediately visible.`
                     };
                 }
             },
@@ -653,6 +661,72 @@ if (typeof SIMS !== 'undefined') {
         challenge: {
             prompt: 'Change only the weights so that the weighted mean is at least 2 above the simple mean.',
             check(state, metrics) { return !!metrics && metrics.weighted - metrics.simple >= 2; }
+        }
+    });
+}
+
+// Arithmetic line graph of a time series (काल-श्रेणी आलेख).
+if (typeof SIMS !== 'undefined') {
+    SIMS.push({
+        id: 'stats-time-series',
+        module: 'stats',
+        title: 'Time-Series Graph: Reading a Trend',
+        desc: 'Enter exports and imports year by year; read the trend, the yearly changes and the gap between the two lines.',
+        class: 'XI', part: 'A', unit: 2, unitTitle: 'Collection, Organisation and Presentation of Data', topicLabel: 'Arithmetic Line Graph (Time Series)',
+        syllabusIds: ['XI-A-U2-PRESENT'],
+        mode: 'datalab',
+        concept: '<p>An <b>arithmetic line graph</b>, or <b>time-series graph</b>, puts time on the X-axis and the value of a variable on the Y-axis, and joins the points in time order. It shows the <b>trend</b>, the sharp rises and falls, and, with two lines, the <b>gap</b> between them. Here the gap between imports and exports is the trade deficit. Figures are invented.</p>',
+        formulas: ['% change = (this year − last year) / last year × 100', 'Trade balance = Exports − Imports'],
+        dataLab: {
+            columns: [
+                { id: 'year', label: 'Year', type: 'number', step: 1, min: 1950, max: 2100, default: 2025 },
+                { id: 'exports', label: 'Exports (₹ thousand crore)', type: 'number', step: 5, min: 0, max: 100000, default: 100 },
+                { id: 'imports', label: 'Imports (₹ thousand crore)', type: 'number', step: 5, min: 0, max: 100000, default: 120 }
+            ],
+            minRows: 3,
+            maxRows: 12,
+            addRowDefault: { year: 2026, exports: 180, imports: 210 },
+            defaultRows: [
+                { year: 2020, exports: 100, imports: 130 }, { year: 2021, exports: 90, imports: 110 }, { year: 2022, exports: 125, imports: 165 },
+                { year: 2023, exports: 140, imports: 190 }, { year: 2024, exports: 150, imports: 195 }, { year: 2025, exports: 170, imports: 200 }
+            ],
+            calculate(rows) {
+                // A time series is read in time order, whatever order the rows were typed in.
+                const s = [...rows].sort((a, b) => a.year - b.year);
+                const years = s.map(r => String(Math.round(r.year)));
+                const num = v => String(+v.toFixed(2));
+                if (new Set(years).size < years.length) return { traces: [], layout: {}, stats: [], metrics: {}, interpretation: 'Each year must appear only once.' };
+                const first = s[0], last = s[s.length - 1];
+                const balance = r => r.exports - r.imports;
+                const growth = (a, b) => (a > 0 ? (b - a) / a * 100 : null);
+                const pct = v => (v === null ? 'not defined' : `${v >= 0 ? '+' : ''}${fmt(v, 1)}%`);
+                const change = growth(first.exports, last.exports);
+                const gap = balance(last);
+                return {
+                    traces: [
+                        { x: years, y: s.map(r => r.exports), mode: 'lines+markers', name: 'Exports', line: { color: '#2563eb', width: 3 } },
+                        { x: years, y: s.map(r => r.imports), mode: 'lines+markers', name: 'Imports', line: { color: '#dc2626', width: 3, dash: 'dash' } }
+                    ],
+                    layout: { xaxis: { title: 'Year', type: 'category' }, yaxis: { title: '₹ thousand crore', rangemode: 'tozero' } },
+                    stats: [
+                        { label: 'Exports, first to last year', value: pct(change) },
+                        { label: 'Imports, first to last year', value: pct(growth(first.imports, last.imports)) },
+                        { label: 'Trade balance, last year', value: num(gap) }
+                    ].concat(s.slice(1).map((r, i) => ({ label: `Change ${years[i]}→${years[i + 1]}`, value: `X ${pct(growth(s[i].exports, r.exports))}, M ${pct(growth(s[i].imports, r.imports))}, X−M = ${num(balance(r))}` }))),
+                    metrics: { exportGrowth: change, balance: gap },
+                    interpretation: gap < 0 ? 'In the last year imports are above exports: a trade deficit, the vertical gap between the two lines.'
+                        : gap > 0 ? 'In the last year exports are above imports: a trade surplus.'
+                            : 'In the last year exports equal imports: trade is balanced.'
+                };
+            }
+        },
+        practice: [
+            { prompt: 'In which year did both lines fall? What does the graph show that a table hides?', hint: '2021: both exports and imports fell. The dip is seen at a glance.' },
+            { prompt: 'Raise exports in 2025 from 170 to 220. What happens to the gap?', hint: 'Exports rise above imports (220 against 200), so the deficit of 30 becomes a surplus of 20.' }
+        ],
+        challenge: {
+            prompt: 'Turn the trade deficit of the last year into a surplus.',
+            check(state, metrics) { return !!metrics && metrics.balance > 0; }
         }
     });
 }
