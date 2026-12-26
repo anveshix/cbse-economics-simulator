@@ -12,4 +12,6 @@ One lab (`macro-money-creation`) carried five syllabus ids but taught only the 1
 - `macro-central-bank` (explorer): issue / government's bank / banker's bank / controller of credit.
 - `macro-reserve-instruments`: lendable = D(1 − CRR − SLR) + OMO; multiplier ≈ 1/(CRR + SLR) (simplified: both ratios apply to new deposits); loan = collateral × (1 − margin).
 - `macro-policy-rates`: reverse repo = repo − gap; bank rate = repo + premium; lending rate = repo + spread (spreads are illustrative settings); interest = principal × rate.
+Money creation also shows rounds 1–3 (deposit → reserve + loan), total reserves = initial deposit, and states its
+assumptions. Policy-rate figures are illustrative, not current RBI rates.
 Tests: `testUnit2MoneyBanking`. All wording original; teacher review needed.
