@@ -2329,6 +2329,19 @@ SIMS.filter(s => s.dataLab).forEach(s => s.dataLab.columns.filter(c => c.type ==
     ok(/more than one mode/.test(two.interpretation) && !/single most common/.test(two.interpretation), 'Central tendency: two modes are not called the single most common score');
 })();
 
+(function testAcMinimumWording() {
+    const c = findSim('micro-producer-costs');
+    const at = c.compute({ view: 'costs', q: 20, fc: 120 }).readings;
+    ok(/At its minimum/.test(at) && /equals AC/.test(at), 'Costs: at the minimum-AC output the reading says minimum, not rising');
+    ok(/Falling/.test(c.compute({ view: 'costs', q: 10, fc: 120 }).readings) && /Rising/.test(c.compute({ view: 'costs', q: 25, fc: 120 }).readings), 'Costs: AC falls below Q* and rises above it');
+})();
+
+(function testIntroEqualSpreadWording() {
+    const w = findSim('stats-intro-simplify');
+    const r = o => w.compute(Object.assign({ mA: 500, sA: 10, mB: 500, sB: 100 }, o)).readings;
+    ok(/differ a lot/.test(r({})) && /match too/.test(r({ sB: 10 })) && !/differ a lot/.test(r({ sA: 0, sB: 0 })), 'Stats intro: identical areas are not said to differ');
+})();
+
 (function testStatsIntroUnit1() {
     const w = findSim('stats-intro-simplify');
     const m = o => w.compute(Object.assign({ mA: 500, sA: 10, mB: 500, sB: 100 }, o)).metrics;

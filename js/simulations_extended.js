@@ -256,8 +256,8 @@ if (typeof SIMS !== 'undefined') {
                     readings: `<div class="reading-row"><span>Average Cost at Q</span><b>₹${fmt(AC)}</b></div>
                                <div class="reading-row"><span>Marginal Cost at Q</span><b>₹${fmt(MC)}</b></div>
                                <div class="reading-row"><span>Minimum-AC Output (Q*)</span><b>${fmt(qStar, 1)} units (AC = ₹${fmt(acStar)})</b></div>
-                               <div class="reading-row"><span>AC is currently</span><b>${MC < AC ? 'Falling' : 'Rising'}</b></div>
-                               <div class="reading-row insight-row">💡 ${MC < AC ? 'MC is below AC, so it is still pulling the average down — the firm hasn\'t reached its most efficient output yet.' : 'MC is above AC, so it is pulling the average up — output has moved past the most efficient scale.'} The green star marks exactly where MC crosses AC — always at AC's minimum.</div>`
+                               <div class="reading-row"><span>AC is currently</span><b>${Math.abs(MC - AC) < 1e-9 ? 'At its minimum' : MC < AC ? 'Falling' : 'Rising'}</b></div>
+                               <div class="reading-row insight-row">💡 ${Math.abs(MC - AC) < 1e-9 ? 'MC equals AC here, so the average is at its lowest point — this is the most efficient output.' : MC < AC ? 'MC is below AC, so it is still pulling the average down — the firm hasn\'t reached its most efficient output yet.' : 'MC is above AC, so it is pulling the average up — output has moved past the most efficient scale.'} The green star marks exactly where MC crosses AC — always at AC's minimum.</div>`
                 };
             },
             practice: [
