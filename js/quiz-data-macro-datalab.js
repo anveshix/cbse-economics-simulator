@@ -21,13 +21,13 @@ if (typeof QUIZ_BANK !== 'undefined') {
                 level: 'understand',
                 question: { en: 'Why does the Income Method total ALWAYS exactly equal the Value Added Method total in this lab?', hi: 'इस लैब में आय विधि का कुल हमेशा मूल्य वर्धित विधि के कुल के बराबर क्यों होता है?' },
                 options: [
-                    { en: 'Because Profit is defined as the residual left after paying Wages, Rent and Interest out of Value Added', hi: 'क्योंकि लाभ को मूल्य वर्धित में से मज़दूरी, किराया और ब्याज चुकाने के बाद बचे शेष के रूप में परिभाषित किया गया है' },
+                    { en: 'Because Profit is defined as the residual of Value Added after all other payments', hi: 'क्योंकि लाभ को मूल्य वर्धित में से बाकी सभी भुगतानों चुकाने के बाद बचे शेष के रूप में परिभाषित किया गया है' },
                     { en: 'It is a coincidence with no reason', hi: 'यह बिना किसी कारण के एक संयोग है' },
                     { en: 'Because taxes are ignored entirely', hi: 'क्योंकि करों को पूरी तरह से नज़रअंदाज़ किया जाता है' },
                     { en: 'They are never actually equal', hi: 'वे वास्तव में कभी बराबर नहीं होते' }
                 ],
                 correctIndex: 0,
-                explain: { en: 'Profit = Value Added − Wages − Rent − Interest by construction, so Wages+Rent+Interest+Profit automatically sums back to Value Added.', hi: 'लाभ = मूल्य वर्धित − मज़दूरी − किराया − ब्याज संरचना के अनुसार, इसलिए मज़दूरी+किराया+ब्याज+लाभ स्वतः वापस मूल्य वर्धित के बराबर हो जाता है।' },
+                explain: { en: 'Profit = Value Added − Depreciation − NIT − Wages − Rent − Interest, so adding everything back gives Value Added.', hi: 'लाभ = मूल्य वर्धित − मूल्यह्रास − NIT − मज़दूरी − किराया − ब्याज, इसलिए सब वापस जोड़ने पर मूल्य वर्धित मिलता है।' },
                 syllabusId: 'XII-A-U1-METHODS'
             },
             {

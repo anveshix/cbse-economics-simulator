@@ -1988,6 +1988,10 @@ function extractNodePos(html, label) {
     const r = sim.dataLab.calculate(rows);
     approx(r.metrics.GDP_VA, 250, 1e-9, 'National Income: Value Added Method = Σ(output − IC) = 250');
     approx(r.metrics.diff, 0, 1e-9, 'National Income: Value Added and Income methods match exactly (profit is a residual)');
+    const d = sim.dataLab.calculate(rows.map(x => Object.assign({ dep: 10, nit: 5 }, x)));
+    approx(d.metrics.GDP_VA, 250, 1e-9, 'National Income: depreciation and NIT are inside value added');
+    approx(d.metrics.NDP_FC, 220, 1e-9, 'National Income: factor incomes give NDP at factor cost = GDP_MP − depreciation − NIT');
+    approx(d.metrics.GDP_Income, 250, 1e-9, 'National Income: NDP at factor cost + depreciation + NIT = GDP at market price');
 })();
 
 (function testUnit1Aggregates() {
