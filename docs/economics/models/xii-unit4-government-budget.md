@@ -10,4 +10,5 @@ One lab (`macro-govt-budget`) carried four ids but covered only revenue/fiscal/p
 - `macro-receipts-classify` (explorer, 15 cards): the liability/asset test for revenue vs capital receipts and expenditure (grants to states = revenue expenditure; loans given = capital expenditure; principal repayment = capital expenditure), direct vs indirect tax.
 - `macro-budget-balance`: FD = (non-interest exp − receipts) + r·D; PD = FD − interest; D(t+1) = D(t) + FD(t); constant primary position every year (no GDP growth) — stated simplification.
 - `macro-govt-budget`: tags narrowed to DEFICITS.
-Tests: `testUnit4Budget`. Original wording; teacher review needed.
+Debt is floored at zero (a surplus cannot repay more than is owed), so interest never turns negative.
+Tests: `testUnit4Budget`, `testUnit4DebtFloor`. Original wording; teacher review needed.

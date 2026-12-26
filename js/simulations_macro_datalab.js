@@ -740,7 +740,7 @@ if (typeof SIMS !== 'undefined') {
             mode: 'simulator',
             metricLabels: { fd1: 'Fiscal deficit (year 1)', pd1: 'Primary deficit (year 1)', interest1: 'Interest payments (year 1)', debt10: 'Public debt after 10 years' },
             concept: '<p>A budget is in <b>surplus</b>, <b>balanced</b> or in <b>deficit</b> according to whether receipts (excluding borrowing) exceed, equal or fall short of total expenditure. The <b>fiscal deficit</b> is exactly what the government must borrow that year; borrowing adds to <b>public debt</b>.</p><p>Debt carries <b>interest</b>, which becomes part of next year\'s expenditure. So even with a primary deficit of zero, debt keeps rising by the interest bill: to stop debt from growing, the government needs a <b>primary surplus</b> at least equal to its interest payments (ignoring growth of the economy). This lab keeps spending (other than interest) and receipts the same every year to show the pure arithmetic.</p>',
-            formulas: ['Fiscal deficit = Non-interest expenditure + Interest − Receipts', 'Primary deficit = Fiscal deficit − Interest = Non-interest expenditure − Receipts', 'Interest = Interest rate × Debt', 'Debt next year = Debt + Fiscal deficit'],
+            formulas: ['Fiscal deficit = Non-interest expenditure + Interest − Receipts', 'Primary deficit = Fiscal deficit − Interest = Non-interest expenditure − Receipts', 'Interest = Interest rate × Debt', 'Debt next year = Debt + Fiscal deficit (once fully repaid, it stays at zero)'],
             controls: [
                 { id: 'rec', label: 'Receipts excluding borrowing (₹ thousand crore)', min: 100, max: 400, step: 10, value: 200, unit: '' },
                 { id: 'exp', label: 'Expenditure other than interest (₹ thousand crore)', min: 100, max: 400, step: 10, value: 190, unit: '' },
@@ -755,7 +755,8 @@ if (typeof SIMS !== 'undefined') {
                 const totalExp1 = v.exp + interest1;
                 const type = Math.abs(fd1) < 0.5 ? 'Balanced budget' : fd1 > 0 ? 'Deficit budget' : 'Surplus budget';
                 const years = range(11), debt = [v.debt0];
-                for (let t = 1; t <= 10; t++) debt.push(debt[t - 1] + pd1 + r * debt[t - 1]);
+                // A surplus can only repay what is owed: debt stops at zero, so interest never turns negative.
+                for (let t = 1; t <= 10; t++) debt.push(Math.max(0, debt[t - 1] + pd1 + r * debt[t - 1]));
                 const debt10 = debt[10];
                 return {
                     traces: [
@@ -772,7 +773,7 @@ if (typeof SIMS !== 'undefined') {
                                <div class="reading-row"><span>Primary deficit</span><b>${pd1 > 0.05 ? '₹' + fmt(pd1, 1) : pd1 < -0.05 ? 'Surplus ₹' + fmt(-pd1, 1) : '₹0'}</b></div>
                                <div class="reading-row"><span>Interest payments (year 1)</span><b>₹${fmt(interest1, 1)}</b></div>
                                <div class="reading-row"><span>Public debt after 10 years</span><b>₹${fmt(debt10, 0)}</b></div>
-                               <div class="reading-row insight-row">💡 ${pd1 <= 0 && -pd1 >= interest1 ? 'The primary surplus covers the interest bill, so debt does not grow.' : pd1 <= 0 ? 'There is a primary surplus, but it is smaller than the interest bill, so debt still grows — slower than with a primary deficit.' : 'A primary deficit plus interest on the growing debt makes the debt rise faster every year.'}</div>`
+                               <div class="reading-row insight-row">💡 ${pd1 <= 0 && -pd1 >= interest1 ? (debt10 === 0 ? 'The surplus repays the whole debt within ten years, so debt and interest fall to zero.' : 'The primary surplus covers the interest bill, so debt does not grow.') : pd1 <= 0 ? 'There is a primary surplus, but it is smaller than the interest bill, so debt still grows — slower than with a primary deficit.' : 'A primary deficit plus interest on the growing debt makes the debt rise faster every year.'}</div>`
                 };
             },
             practice: [
