@@ -907,8 +907,21 @@ const SIMS = [
                 const spearmanR = n > 1 ? Math.max(-1, Math.min(1, 1 - (6 * (d2sum + cf)) / (n * (n * n - 1)))) : 0;
                 const hasTies = new Set(xs).size < n || new Set(ys).size < n;
 
-                const strength = r => Math.abs(r) > 0.7 ? 'Strong' : Math.abs(r) > 0.3 ? 'Moderate' : 'Weak';
-                const direction = r => r >= 0 ? 'Positive' : 'Negative';
+                // r that rounds to 0.00 has no direction, and ±1.00 is "perfect".
+                const verdict = r => Math.abs(r) < 0.005 ? 'No linear'
+                    : `${Math.abs(r) > 0.995 ? 'Perfect' : Math.abs(r) > 0.7 ? 'Strong' : Math.abs(r) > 0.3 ? 'Moderate' : 'Weak'} ${r > 0 ? 'Positive' : 'Negative'}`;
+                // The working an exam answer shows, one line per pair.
+                const r2 = v => String(+v.toFixed(2));
+                const working = [
+                    { label: 'Means (x̄, ȳ)', value: `${r2(xbar)}, ${r2(ybar)}` },
+                    { label: 'Pearson: Σ(x−x̄)(y−ȳ)', value: r2(num) },
+                    { label: 'Pearson: Σ(x−x̄)², Σ(y−ȳ)²', value: `${r2(dx2)}, ${r2(dy2)}` },
+                    { label: 'Spearman: Σd²', value: r2(d2sum) },
+                    { label: 'Spearman: correction for repeated ranks', value: r2(cf) }
+                ].concat(xs.map((x, i) => ({
+                    label: `Pair ${i + 1}: (${x}, ${ys[i]})`,
+                    value: `x−x̄ = ${r2(x - xbar)}, y−ȳ = ${r2(ys[i] - ybar)}, Rx = ${r2(rx[i])}, Ry = ${r2(ry[i])}, d² = ${r2((rx[i] - ry[i]) ** 2)}`
+                })));
 
                 // A scatter plot alone leaves "strong/moderate/weak" and
                 // "positive/negative" as claims the student has to take on
@@ -930,17 +943,18 @@ const SIMS = [
                         { label: 'n (data points)', value: n },
                         { label: "Karl Pearson's r", value: rDefined ? fmt(pearsonR) : 'not defined' },
                         { label: "Spearman's Rank r", value: rDefined ? fmt(spearmanR) + (hasTies ? ' (ties averaged)' : '') : 'not defined' }
-                    ],
+                    ].concat(working),
                     metrics: { pearsonR, spearmanR, n, slope, intercept, rDefined },
                     interpretation: !rDefined
                         ? 'Correlation is not defined here: one of the two columns has the same value in every row, so there is no variation to measure. Change at least one value.'
-                        : `${strength(pearsonR)} ${direction(pearsonR)} correlation (Pearson r = ${fmt(pearsonR)}). Spearman's rank r (${fmt(spearmanR)}${Math.abs(pearsonR - spearmanR) < 0.1 ? ') is close to it — the rank order and the raw values tell the same story. ' : ') differs noticeably from it — an outlier or a non-linear pattern is affecting one measure more than the other. '}Correlation never proves that one variable causes the other.`
+                        : `${verdict(pearsonR)} correlation (Pearson r = ${fmt(pearsonR)}). Spearman's rank r (${fmt(spearmanR)}${Math.abs(pearsonR - spearmanR) < 0.1 ? ') is close to it — the rank order and the raw values tell the same story. ' : ') differs noticeably from it — an outlier or a non-linear pattern is affecting one measure more than the other. '}Correlation never proves that one variable causes the other.`
                 };
             }
         },
         practice: [
             { prompt: 'Change one Test Score to an outlier (e.g. row 1 → 95) while keeping Study Hours low. What happens to Pearson\'s r vs Spearman\'s r?', hint: "Pearson's r is sensitive to the outlier's exact distance; Spearman's r only cares about its rank, so it often moves less." },
             { prompt: 'Make two rows share the exact same Study Hours value. Watch how Spearman handles the tie.', hint: 'The tied values share the average rank (e.g. two values in 3rd and 4th place both get 3.5), and NCERT adds a correction (m³ − m)/12 to Σd² for each group of m equal values — here (2³ − 2)/12 = 0.5.' },
+            { prompt: 'Property of r: add 10 to every Test Score. Does Pearson\'s r change?', hint: 'No. r does not depend on the origin or the scale of measurement: adding the same number to every value, or multiplying by a positive number, leaves it unchanged. The deviations x−x̄ and y−ȳ show why.' },
             { prompt: 'Check the app in Google Sheets or Excel: press ⬇ Download CSV and open the file (Study Hours in column A, Test Score in column B). Which formula gives Karl Pearson\'s r?', hint: '=CORREL(A:A, B:B) — it should match Pearson\'s r in Live Readings. For Spearman\'s rank r, put the ranks in C and D (=RANK.AVG(A2, A:A, 1) and =RANK.AVG(B2, B:B, 1)), d² in E (=(C2-D2)^2), fill down, then =1-6*SUM(E:E)/(COUNT(A:A)^3-COUNT(A:A)). If some values repeat, add (m³ − m)/12 for each group of m equal values to SUM(E:E), as the app does.' }
         ],
         challenge: {
