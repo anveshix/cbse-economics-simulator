@@ -2052,6 +2052,8 @@ function extractNodePos(html, label) {
     ok(q({}).reverse < 6.5 && q({ gap: 0.25 }).reverse < 6.5, 'Policy rates: reverse repo stays below repo');
     const mc = findSim('macro-money-creation').compute({ rr: 20, deposit: 5000 }).metrics;
     approx(mc.creditCreated, 20000, 1e-9, 'Money creation: credit created = D0/LRR − D0 = 20,000');
+    ok(findSim('macro-money-creation').compute({ rr: 20, deposit: 5000 }).readings.includes('₹4000 → ₹800 + ₹3200'), 'Money creation: round 2 splits ₹4,000 into ₹800 reserve and ₹3,200 loan');
+    ok(!/unchanged/.test(pr.compute({ repo: 6.5, gap: 0.65, premium: 0.25, spread: 5 }).readings), 'Policy rates: a changed spread at baseline repo is not called unchanged');
 })();
 
 (function testUnit3EquilibriumAndGaps() {
