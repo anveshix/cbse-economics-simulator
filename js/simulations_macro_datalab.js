@@ -144,7 +144,10 @@ if (typeof SIMS !== 'undefined') {
                     const lastY = ys[ys.length - 1], lastC = cs[cs.length - 1];
                     const APC = lastY > 0 ? lastC / lastY : 0;
                     const APS = 1 - APC;
-                    const breakEven = (1 - MPC) !== 0 ? a / (1 - MPC) : NaN;
+                    // A single "dissave below, save above" point exists only when 0 ≤ MPC < 1 and it is not negative.
+                    const b0 = 1 - MPC > 1e-9 ? a / (1 - MPC) : NaN;
+                    const breakEven = b0 >= -1e-9 ? Math.max(b0, 0) : NaN;
+                    const steps = rows.slice(1).map((r, i) => r.y !== rows[i].y ? fmt((r.c - rows[i].c) / (r.y - rows[i].y)) : '—').join(', ');
 
                     const yMax = Math.max(...ys) * 1.3;
                     const lineXs = range(21).map(i => (i / 20) * yMax);
@@ -163,7 +166,7 @@ if (typeof SIMS !== 'undefined') {
                             { label: 'Break-even Income', value: isFinite(breakEven) ? fmt(breakEven, 0) : '—' }
                         ],
                         metrics: { MPC, MPS, APC, APS, breakEven },
-                        interpretation: `MPC + MPS = ${fmt(MPC + MPS)} (always 1, by definition). ${APC > 1 ? 'APC exceeds 1 in the latest period — the household is dissaving (spending more than its income).' : `At the break-even income of ${isFinite(breakEven) ? fmt(breakEven, 0) : '—'}, saving is exactly zero — below it households dissave, above it they save.`}`
+                        interpretation: `MPC + MPS = ${fmt(MPC + MPS)} (always 1, by definition). ${APC > 1 ? 'APC exceeds 1 in the latest period — the household is dissaving (spending more than its income).' : isFinite(breakEven) ? `At the break-even income of ${fmt(breakEven, 0)}, saving is exactly zero — below it households dissave, above it they save.` : 'This data gives no break-even income: that needs MPC below 1 and a consumption line starting at or above zero.'} Period by period, ΔC/ΔY: ${steps}.`
                     };
                 }
             },
@@ -573,17 +576,20 @@ if (typeof SIMS !== 'undefined') {
                 const S = y => -v.cbar + (1 - b) * y;
                 const saving = S(v.y), adAtY = v.cbar + b * v.y + v.inv;
                 const invChange = v.y - adAtY;
-                const ys = [0, 700];
+                // Axes grow with the values so the equilibrium and the chosen output never fall off the graph.
+                const xMax = Math.max(700, Math.ceil(Math.max(Ystar, v.y) * 1.1 / 100) * 100);
+                const yTop = Math.max(250, Math.ceil(Math.max(saving, v.inv) * 1.15 / 50) * 50);
+                const ys = [0, xMax];
                 const state = Math.abs(invChange) < 0.5 ? 'at equilibrium' : invChange > 0 ? 'output too high: unsold stock builds up' : 'output too low: stock runs down';
                 return {
                     traces: [
                         { x: ys, y: ys.map(S), mode: 'lines', name: 'Saving (S)', line: { color: '#2563eb', width: 3 } },
                         { x: ys, y: [v.inv, v.inv], mode: 'lines', name: 'Planned investment (I)', line: { color: '#f59e0b', width: 3 } },
                         { x: [Ystar], y: [v.inv], mode: 'markers', name: 'Equilibrium (S = I)', marker: { color: '#10b981', size: 12 } },
-                        { x: [v.y, v.y], y: [-120, 250], mode: 'lines', name: 'Output chosen', line: { color: '#94a3b8', dash: 'dot', width: 2 } },
+                        { x: [v.y, v.y], y: [-120, yTop], mode: 'lines', name: 'Output chosen', line: { color: '#94a3b8', dash: 'dot', width: 2 } },
                         { x: [v.y, v.y], y: [saving, v.inv], mode: 'lines+markers', name: 'Gap = unplanned inventory change', line: { color: '#7c3aed', width: 6 }, marker: { size: 8, color: '#7c3aed' } }
                     ],
-                    layout: { xaxis: { title: 'Output / Income (Y, ₹ crore)', range: [0, 700] }, yaxis: { title: 'Saving / Investment (₹ crore)', range: [-120, 250] } },
+                    layout: { xaxis: { title: 'Output / Income (Y, ₹ crore)', range: [0, xMax] }, yaxis: { title: 'Saving / Investment (₹ crore)', range: [-120, yTop] } },
                     metrics: { Ystar, adAtY, saving, inv: v.inv, invChange },
                     readings: `<div class="reading-row"><span>Equilibrium output (S = I)</span><b>₹${fmt(Ystar, 0)} cr</b></div>
                                <div class="reading-row"><span>AD at the chosen output</span><b>₹${fmt(adAtY, 0)} cr</b></div>

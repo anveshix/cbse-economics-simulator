@@ -617,6 +617,8 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['Break-even Income', 'ब्रेक-ईवन आय'],
             [' (always 1, by definition). ', ' (परिभाषा से हमेशा 1)। '],
             ['APC exceeds 1 in the latest period — the household is dissaving (spending more than its income).', 'नवीनतम अवधि में APC 1 से अधिक है — परिवार बचत-अपकर्षण कर रहा है (अपनी आय से अधिक खर्च)।'],
+            ['This data gives no break-even income: that needs MPC below 1 and a consumption line starting at or above zero.', 'इन आँकड़ों से कोई ब्रेक-ईवन आय नहीं मिलती: इसके लिए MPC 1 से कम और उपभोग रेखा का आरंभ शून्य या उससे ऊपर होना चाहिए।'],
+            ['Period by period, ΔC/ΔY: ', 'अवधि-दर-अवधि ΔC/ΔY: '],
             ['At the break-even income of ', 'ब्रेक-ईवन आय '],
             [', saving is exactly zero — below it households dissave, above it they save.', ' पर, बचत ठीक शून्य है — इससे नीचे परिवार बचत-अपकर्षण करते हैं, इससे ऊपर वे बचत करते हैं।']
         ]
