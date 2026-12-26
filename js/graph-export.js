@@ -122,7 +122,9 @@ function downloadCurrentGraph(format) {
     if (kind === 'plotly') {
         if (typeof Plotly === 'undefined' || typeof Plotly.downloadImage !== 'function') { fail(); return; }
         const gd = overlay.classList.contains('js-plotly-plot') ? overlay : overlay.querySelector('.js-plotly-plot');
-        Plotly.downloadImage(gd, {
+        // On a small phone the key is drawn outside Plotly; put it back into the saved file.
+        const figure = gd._chartKey ? { data: gd.data, layout: Object.assign({}, gd.layout, { showlegend: true }) } : gd;
+        Plotly.downloadImage(figure, {
             format,
             filename: fileName.replace(/\.(png|svg)$/, ''),
             width: Math.max(640, Math.round(gd.clientWidth || 900)),

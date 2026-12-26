@@ -103,62 +103,53 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
     const cardCount = await page.locator('.sim-card').count();
     ok(cardCount === simIds.length * 2 || cardCount === simIds.length, `home page rendered simulation cards (${cardCount} cards for ${simIds.length} sims — app.js renders each sim into its module grid; a *2 count only happens on system_test.html's combined grid, so on index.html this should equal simIds.length)`);
 
-    // ── Collapsible panels: home screen (module blocks) ──────────
-    // Checked before the main sweep below, while every panel is still
-    // at its pristine, never-clicked default state.
-    const statsBlock = page.locator('#module-stats');
-    ok(!(await statsBlock.evaluate(el => el.classList.contains('collapsed'))), 'home: module blocks start expanded by default');
-    await page.locator('#module-stats .module-header').click();
-    ok(await statsBlock.evaluate(el => el.classList.contains('collapsed')), 'home: clicking a module header collapses it');
-    ok(!(await page.locator('#grid-stats').isVisible()), 'home: collapsing a module hides its simulation-card grid');
-    await page.locator('#module-stats .module-header').click();
-    ok(!(await statsBlock.evaluate(el => el.classList.contains('collapsed'))), 'home: clicking the same header again re-expands it');
-    ok(await page.locator('#grid-stats').isVisible(), 'home: re-expanding shows the grid again');
+    // ── One screen, no scrolling: home tabs, unit chips, pages, dock ──
+    const noScroll = () => page.evaluate(() => document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth <= innerWidth);
+    ok(await page.locator('#life-hub').isVisible() && !(await page.locator('#module-stats').isVisible()), 'home: opens on one tab, the other books are hidden');
+    for (const tab of ['stats', 'micro', 'macro', 'india', 'badges']) {
+        await page.locator(`#tab-${tab}`).click();
+        ok(await page.locator(`[data-home-panel="${tab}"]`).isVisible() && await page.locator('.home-panel--on').count() === 1, `home: the ${tab} tab shows only its own panel`);
+        ok(await noScroll(), `home: the ${tab} tab fits the window without scrolling`);
+    }
+    // Every lab card is reachable: walk the pages of each book.
+    for (const mod of ['stats', 'micro', 'macro', 'india']) {
+        await page.locator(`#tab-${mod}`).click();
+        await page.waitForTimeout(120);
+        const walk = await page.evaluate(async m => {
+            const grid = document.getElementById('grid-' + m), cards = [...grid.querySelectorAll('.sim-card')], seen = new Set();
+            for (let k = 0; k < 40; k++) {
+                const g = grid.getBoundingClientRect(), bar = grid.querySelector('.fit-bar'), floor = bar ? bar.getBoundingClientRect().top : g.bottom;
+                cards.forEach(c => { const r = c.getBoundingClientRect(); if (r.height > 60 && r.top >= g.top - 1 && r.bottom <= floor + 1) seen.add(c); });
+                const next = grid.querySelector('.fit-next');
+                if (!next || next.getAttribute('aria-disabled') === 'true') break;
+                next.click();
+            }
+            return [seen.size, cards.length];
+        }, mod);
+        ok(walk[0] === walk[1], `home: turning the pages of ${mod} shows every lab card whole (${walk.join(' of ')})`);
+    }
+    await page.locator('#tab-micro').click();
+    await page.locator('#units-micro [data-unit="7"]').click();
+    const unitCards = await page.evaluate(() => [...document.querySelectorAll('#grid-micro .sim-card')].map(c => [c.classList.contains('hidden'), c.dataset.units.split(' ').includes('7')]));
+    ok(unitCards.some(c => c[1]) && unitCards.every(c => c[0] !== c[1]), 'home: a unit chip shows exactly the labs of that unit');
+    await page.locator('#units-micro [data-unit="all"]').click();
+    ok(await page.locator('#grid-micro .sim-card.hidden').count() === 0, 'home: "All units" shows every lab again');
+    await page.locator('#tab-micro').focus();
+    await page.keyboard.press('ArrowDown');
+    ok(await page.locator('#tab-macro').getAttribute('aria-selected') === 'true', 'home: arrow keys move between the tabs');
 
-    await page.locator('#home-collapse-toggle').click();
-    const allHomeCollapsedAfterClick1 = await page.locator('.module-block').evaluateAll(els => els.every(el => el.classList.contains('collapsed')));
-    ok(allHomeCollapsedAfterClick1, 'home: "Collapse All" master switch collapses every module block at once');
-    await page.locator('#home-collapse-toggle').click();
-    const allHomeExpandedAfterClick2 = await page.locator('.module-block').evaluateAll(els => els.every(el => !el.classList.contains('collapsed')));
-    ok(allHomeExpandedAfterClick2, 'home: clicking the master switch again expands every module block back');
-
-    // ── Collapsible panels: sim screen (info cards) ──────────────
     await page.evaluate(() => window.openSim('micro-ppf'));
-    await page.waitForTimeout(80);
-    ok(await page.locator('#concept-card').evaluate(el => el.classList.contains('collapsed')), 'sim screen: Concept card starts collapsed by default (secondary content)');
-    ok(!(await page.locator('#readings-card').evaluate(el => el.classList.contains('collapsed'))), 'sim screen: Live Readings starts expanded by default (core content)');
-    await page.locator('#concept-card .info-card-header').click();
-    ok(!(await page.locator('#concept-card').evaluate(el => el.classList.contains('collapsed'))), 'sim screen: clicking the Concept header expands it');
-    ok(await page.locator('#concept-body').isVisible(), 'sim screen: expanded Concept card shows its body text');
-    // Clicking Reset inside the (dynamically rebuilt) controls panel
-    // header must NOT also toggle that panel's collapse state.
-    const controlsBeforeReset = await page.locator('#controls-panel').evaluate(el => el.classList.contains('collapsed'));
+    await page.waitForTimeout(120);
+    ok(await page.locator('#readings-card').isVisible() && !(await page.locator('#concept-card').isVisible()), 'lab: the dock opens on Live Readings, one card at a time');
+    await page.locator('#dock-concept').click();
+    ok(await page.locator('#concept-body').isVisible() && !(await page.locator('#readings-card').isVisible()), 'lab: the Concept tab shows the concept in the same place');
+    ok(await page.locator('#controls-panel').isVisible() && await page.locator('#canvas-shell').isVisible(), 'lab: graph and controls stay on screen beside the dock');
     await page.locator('#controls-panel .reset-btn').click();
-    const controlsAfterReset = await page.locator('#controls-panel').evaluate(el => el.classList.contains('collapsed'));
-    ok(controlsBeforeReset === controlsAfterReset, 'sim screen: clicking Reset inside the controls-panel header does not also toggle its collapse state');
-    // ...but the controls panel IS itself collapsible — clicking the rest
-    // of its header (not the Reset button) must still toggle it, and the
-    // toggle must survive that header being rebuilt from scratch (every
-    // sim-controls change rebuilds it; here just re-verify after Reset).
+    ok(!(await page.locator('#controls-panel').evaluate(el => el.classList.contains('collapsed'))), 'lab: Reset in the controls header does not collapse the panel');
     await page.locator('#controls-panel .controls-panel-header span').first().click();
-    ok(await page.locator('#controls-panel').evaluate(el => el.classList.contains('collapsed')), 'sim screen: clicking the controls-panel header (away from Reset) collapses it');
+    ok(await page.locator('#controls-panel').evaluate(el => el.classList.contains('collapsed')), 'lab: the controls header collapses the panel (more room for the graph)');
     await page.locator('#controls-panel .controls-panel-header span').first().click();
-    ok(!(await page.locator('#controls-panel').evaluate(el => el.classList.contains('collapsed'))), 'sim screen: clicking it again re-expands the controls panel');
-
-    // Persistence: a panel's collapsed/expanded choice is a per-panel
-    // preference (localStorage), not per-sim state — switching sims (or
-    // reloading) must not silently reset it.
-    await page.evaluate(() => window.openSim('macro-gdp'));
-    await page.waitForTimeout(80);
-    ok(!(await page.locator('#concept-card').evaluate(el => el.classList.contains('collapsed'))), 'sim screen: Concept stays expanded after switching to a different sim (preference, not per-sim state)');
-    await page.reload({ waitUntil: 'load' });
-    await page.waitForSelector('#screen-home.active');
-    await page.evaluate(() => window.openSim('macro-gdp'));
-    await page.waitForTimeout(80);
-    ok(!(await page.locator('#concept-card').evaluate(el => el.classList.contains('collapsed'))), 'sim screen: Concept stays expanded even after a full page reload (localStorage persistence)');
-    // Reset back to the default for the rest of this run, so later
-    // assertions in the main sweep below see the documented defaults.
-    await page.locator('#concept-card .info-card-header').click();
+    ok(!(await page.locator('#controls-panel').evaluate(el => el.classList.contains('collapsed'))), 'lab: and expands it again');
 
     console.log(`Sweeping ${simIds.length} simulations...`);
     for (const id of simIds) {
@@ -166,10 +157,15 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
         await page.evaluate((simId) => { window.openSim(simId); }, id);
         await page.waitForTimeout(80);
 
-        // Concept starts collapsed by default (see below), so its content
+        // Concept is a dock tab that starts closed, so its content
         // is present in the DOM but not rendered — .textContent() (not
         // .innerText(), which reflects layout and reads empty on hidden
         // elements) is what correctly checks it regardless of collapse state.
+        ok(await noScroll(), `${id}: the whole lab fits the window without scrolling`);
+        // An open cutaway scene covers the lab; put it away to reach the controls.
+        const hideScene = page.locator('.cw-card:has(.cw-inner:not([hidden])) .cw-hide');
+        if (await hideScene.count()) { await hideScene.click(); await page.waitForTimeout(60); }
+
         const hasChapterTag = await page.locator('#concept-body .chapter-tag').count();
         ok(hasChapterTag > 0, `${id}: renders a Class/Part/Unit chapter tag`);
         const tagText = hasChapterTag ? (await page.locator('#concept-body .chapter-tag').textContent()) || '' : '';
@@ -209,7 +205,7 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
         const glHandle = page.locator('#sim-dom-overlay .gl-handle').first();
         if (await glHandle.count()) {
             ok(await page.locator('#sim-dom-overlay .gl-verdict').count() > 0, `${id}: graph lab renders a verdict banner naming what changed`);
-            ok(await page.locator('#sim-dom-overlay .gl-chip').count() > 0, `${id}: graph lab renders its variable strip below the diagram`);
+            ok(await page.locator('#controls-panel .gl-chip').count() > 0, `${id}: graph lab puts its sliders in the dock beside the diagram`);
             ok(await page.locator('#sim-dom-overlay .gl-svg .gl-axis').count() >= 2, `${id}: graph lab draws both labelled axes`);
             // The diagram is the lesson: it must never be squeezed to a sliver by the
             // verdict/variable strip on a short window (regression: it was ~14px high).
@@ -250,7 +246,7 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
             }
 
             // Scrubbing a chip must drive the same state the handle does.
-            const track = page.locator('#sim-dom-overlay .gl-chip-track').first();
+            const track = page.locator('#controls-panel .gl-chip-track').first();
             await track.evaluate(el => el.scrollIntoView({ block: 'center' }));
             await page.waitForTimeout(40);
             const tb = await track.boundingBox();
@@ -270,6 +266,8 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
             if (await glScenario.count()) { await glScenario.click(); await page.waitForTimeout(60); }
         }
 
+        const controlsTab = page.locator('#dock-controls');
+        if (await controlsTab.count()) await controlsTab.click();
         const resetBtn = page.locator('.reset-btn, .gl-reset-btn').first();
         if (await resetBtn.count()) { await resetBtn.click(); await page.waitForTimeout(40); }
 
@@ -326,12 +324,90 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
                 const fr = f.getBoundingClientRect();
                 return [...document.querySelectorAll('#screen-sim button, #screen-sim input, #screen-sim select, #screen-sim a')]
                     .filter(e => e.getClientRects().length && !f.contains(e))
+                    // on another page of its panel: not on screen
+                    .filter(e => { const p = e.closest('.fit-paged'); if (!p) return true; const bar = p.querySelector('.fit-bar'), r = e.getBoundingClientRect(); return !!e.closest('.fit-bar') || r.top < (bar ? bar.getBoundingClientRect().top : p.getBoundingClientRect().bottom); })
                     .filter(e => { const r = e.getBoundingClientRect(); return r.left < fr.right && r.right > fr.left && r.top < fr.bottom && r.bottom > fr.top; })
                     .map(e => e.id || e.textContent.trim().slice(0, 30));
             });
             ok(covered.length === 0, `${id} (phone): Mima's button covers no control at the bottom of the page${covered.length ? ' — covers ' + covered.join(', ') : ''}`);
         }
         await phone.close();
+    }
+
+    // ── No scrolling on any screen, at the sizes students use ─────
+    for (const [w, h] of [[1280, 633], [1024, 768], [390, 844], [360, 640], [844, 390]]) {
+        const p = await browser.newPage({ viewport: { width: w, height: h } });
+        const thrown = [];
+        p.on('pageerror', e => thrown.push(e.message));
+        await p.emulateMedia({ reducedMotion: 'reduce' });
+        await p.goto(`http://localhost:${PORT}/index.html`, { waitUntil: 'load' });
+        await p.waitForTimeout(300);
+        const res = await p.evaluate(async () => {
+            const wait = ms => new Promise(r => setTimeout(r, ms));
+            const fits = () => document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth <= innerWidth;
+            const bad = [], small = [];
+            const check = name => { if (!fits()) bad.push(name); };
+            for (const t of HOME_TABS) { homeShowTab(t); await wait(20); check('home ' + t); }
+            for (const s of ['book', 'profile']) { showScreen(s); await wait(40); check(s); }
+            for (const world of LIFE_WORLDS) { showScreen('home'); lifeOpen(world.id); await wait(40); check('life ' + world.id); const go = document.querySelector('#life-panel button'); if (go) { go.click(); await wait(40); check('life ' + world.id + ' playing'); } }
+            for (const s of SIMS) {
+                openSim(s.id); await wait(30); check(s.id);
+                const stage = document.getElementById('canvas-shell'), scene = document.querySelector('.cw-inner:not([hidden])');
+                if (!scene && stage.clientHeight < 170) small.push(s.id + ' ' + stage.clientHeight);
+                // The plot itself, not only its box: a long key or tilted names must not eat it.
+                const plot = stage.querySelector('.nsewdrag');
+                if (plot && plot.getClientRects().length && plot.getBoundingClientRect().height < 80) small.push(s.id + ' plot ' + Math.round(plot.getBoundingClientRect().height));
+                document.querySelectorAll('.datalab-table-wrap, .cw-table-wrap').forEach(t => { if (t.clientWidth && t.scrollWidth > t.clientWidth + 3) small.push(s.id + ' table wider than the screen'); });
+                const head = document.querySelector('#controls-panel > .controls-panel-header');
+                if (head && head.querySelector('.reset-btn') && head.getClientRects().length && head.offsetHeight < 20) small.push(s.id + ' controls heading squeezed');
+            }
+            return { bad, small };
+        });
+        ok(res.bad.length === 0, `${w}x${h}: home, book, profile, every life and every lab fit without scrolling${res.bad.length ? ' — not: ' + res.bad.join(', ') : ''}`);
+        ok(res.small.length === 0, `${w}x${h}: every lab keeps a usable graph and tables that fit${res.small.length ? ' — not: ' + res.small.join(', ') : ''}`);
+        ok(thrown.length === 0, `${w}x${h}: no page errors${thrown.length ? ' — ' + thrown.slice(0, 3).join('; ') : ''}`);
+        await p.close();
+    }
+
+    // ── Progress: XP is earned once, survives a reload, can be cleared ──
+    {
+        const cx = await browser.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' });
+        const p = await cx.newPage();
+        const boot = async () => { await p.goto(`http://localhost:${PORT}/index.html`, { waitUntil: 'load' }); await p.waitForTimeout(300); };
+        const xp = () => p.locator('#nav-xp').textContent();
+        const quiz = right => p.evaluate(r => { // answer the whole quiz right / wrong
+            openQuiz(SIMS.find(s => s.id === 'micro-ppf'));
+            for (let k = 0; k < 40 && quizMachine.state !== 'results'; k++) {
+                const q = quizView(quizMachine.context.items[quizMachine.context.index]);
+                document.querySelectorAll('#quiz-options button')[r ? q.correctIndex : (q.correctIndex + 1) % q.options.length].click();
+                document.getElementById('quiz-next-btn').click();
+            }
+            const st = quizMachine.state; quizMachine.send('CLOSE'); return st;
+        }, right);
+        await boot();
+        ok(await xp() === '0 XP', 'progress: a new student starts at 0 XP');
+        await p.evaluate(() => openSim('micro-ppf'));
+        await p.waitForTimeout(150);
+        ok(await xp() === '0 XP', 'progress: just opening a lab earns nothing');
+        await p.locator('#controls-panel input[type="range"]').first().focus();
+        await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight');
+        ok(await xp() === '20 XP', `progress: the first hands-on change earns 20 XP, once (got ${await xp()})`);
+        ok(await quiz(false) === 'results' && await xp() === '20 XP', `progress: a quiz with no right answer earns nothing (got ${await xp()})`);
+        ok(await quiz(true) === 'results' && await xp() === '100 XP', `progress: a perfect quiz completes the lab's 100 XP (got ${await xp()})`);
+        await quiz(true); await quiz(false);
+        ok(await xp() === '100 XP', 'progress: re-taking the quiz never pays twice, nor lowers the best score');
+        await p.evaluate(() => { toggleLanguage(); toggleLanguage(); });
+        await boot();
+        ok(await xp() === '100 XP', 'progress: XP survives a language switch and a reload');
+        await p.locator('#tab-micro').click();
+        ok(/✓ 100%/.test(await p.locator('[data-sim-id="micro-ppf"] .sim-card-status').textContent()), 'progress: the lab card shows it is passed');
+        await p.locator('#profile-nav-btn').click();
+        ok(await p.locator('#all-badges-grid .badge-tile.earned').count() === 3, 'progress: First Experiment, First Pass and Perfect Score are earned');
+        await p.locator('#progress-reset').click();
+        ok(await xp() === '100 XP', 'progress: one press on "Clear my progress" only asks');
+        await p.locator('#progress-reset').click();
+        ok(await xp() === '0 XP', 'progress: the second press clears it');
+        await cx.close();
     }
 
     // ── Invalid input cannot crash the app ───────────────────────
@@ -445,8 +521,8 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
     const readingsHi = (await page.locator('#readings-body').innerText()) || '';
     ok(/[ऀ-ॿ]/.test(readingsHi), 'i18n: live-computed readings panel translates (dynamic labels/insight)');
     ok(!/\bNaN\b/.test(readingsHi), 'i18n: translated readings still contain no literal NaN');
-    const chevronStillThere = await page.locator('#concept-card .panel-chevron').count();
-    ok(chevronStillThere > 0, 'i18n: translating an info-card header label does not remove its sibling collapse chevron');
+    const dockHi = await page.locator('.dock-tab').allTextContents();
+    ok(dockHi.length >= 4 && dockHi.every(t => /[ऀ-ॿ]/.test(t)), `i18n: the lab's dock tabs translate (got "${dockHi.join(' ')}")`);
 
     // Quiz still works correctly with Hindi active (own quizLocalize()
     // path, distinct from translateReadings()/data-i18n).
@@ -568,6 +644,18 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
     await page.evaluate(() => { localStorage.removeItem('econsim-cf3d'); window.showScreen('home'); });
     ok(errors.length === before3D, `3D: no console/page errors${errors.length > before3D ? ' — ' + errors.slice(before3D).join('; ') : ''}`);
 
+    // Turns the panel to the page the control is on, as a student does, then clicks.
+    const press = async loc => {
+        await loc.evaluate(async el => {
+            const p = el.closest('.fit-paged');
+            if (!p) return;
+            // Let entry animations end first: the pages are measured again after them.
+            await Promise.all(p.getAnimations({ subtree: true }).filter(a => a.effect.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => {})));
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            fitPagerShow(p, el);
+        });
+        await loc.click();
+    };
     // ── The Living Economy (js/life-engine.js) ────────────────────
     // Every world is played start to finish through the real UI.
     const beforeLife = errors.length;
@@ -577,36 +665,37 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
     const lifeIds = await page.evaluate(() => LIFE_WORLDS.map(w => ({ id: w.id, rounds: w.rounds })));
     ok(lifeIds.length >= 10 && await page.locator('.life-card').count() === lifeIds.length, `life: the home hub shows a card for each of the ${lifeIds.length} worlds`);
     const lifeState = () => page.evaluate(() => ({ app: document.body.dataset.screen, life: document.body.dataset.life, snap: econsim.state().machines.life }));
-    const gutCall = async () => { const g = page.locator('[data-life-predict]'); if (await g.count()) await g.first().click(); };
+    const gutCall = async () => { const g = page.locator('[data-life-predict]'); if (await g.count()) await press(g.first()); };
     // Sets a range input the way a person does (a real input event), on its step.
     const setRange = async (loc, frac) => {
         const [mn, mx, st] = await loc.evaluate(el => [Number(el.min), Number(el.max), Number(el.step) || 1]);
         await loc.fill(String(mn + Math.round((mx - mn) * frac / st) * st));
     };
     for (const { id, rounds } of lifeIds) {
+        await page.evaluate(() => homeShowTab('life'));
         await page.locator(`.life-card[data-life-id="${id}"]`).click();
         await page.waitForTimeout(80);
         let st = await lifeState();
         ok(st.app === 'life' && st.life === 'brief' && (await page.locator('.life-brief-body').innerText()).length > 80, `life ${id}: its card opens the role brief`);
-        await page.locator('#life-start').click();
+        await press(page.locator('#life-start'));
         let played = 0, sawPredict = false, sawNaN = false, ledgerGrew = true, sceneChanged = true;
         while (played < rounds + 2 && await page.locator('#life-go').count()) {
             const predict = page.locator('[data-life-predict]');
             if (await predict.count()) {
                 if (!sawPredict) ok(await page.locator('#life-go').isDisabled(), `life ${id}: a gut call must be made before the decision can be confirmed`);
                 sawPredict = true;
-                await predict.nth(played % await predict.count()).click();
+                await press(predict.nth(played % await predict.count()));
             }
             const ranges = page.locator('[data-life-range]');
             for (let i = 0; i < await ranges.count(); i++) await setRange(page.locator('[data-life-range]').nth(i), ((played * 37 + i * 29) % 100) / 100);
             const groups = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-life-choice]')].map(b => b.dataset.lifeChoice))]);
-            for (const g of groups) { const opts = page.locator(`[data-life-choice="${g}"]`); await opts.nth(played % await opts.count()).click(); }
+            for (const g of groups) { const opts = page.locator(`[data-life-choice="${g}"]`); await press(opts.nth(played % await opts.count())); }
             if (await page.locator('#life-go').isDisabled()) { // e.g. a tray that costs more than the pocket money
                 ok(await page.locator('#life-live.bad').count() === 1, `life ${id}: a decision that is not allowed says why and cannot be confirmed`);
                 for (let i = 0; i < await page.locator('[data-life-range]').count(); i++) await setRange(page.locator('[data-life-range]').nth(i), 0);
             }
             const sceneBefore = await page.locator('#life-stage').innerHTML();
-            await page.locator('#life-go').click();
+            await press(page.locator('#life-go'));
             await page.waitForTimeout(60);
             played++;
             const text = await page.locator('#life-panel').innerText();
@@ -617,7 +706,7 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
                 ok((await page.locator('#life-narration').innerText()).length > 40 && await page.locator('.life-stat').count() >= 3, `life ${id}: confirming a decision shows its consequence in words and figures`);
                 ok(await page.locator('#life-chart .js-plotly-plot, #life-chart.js-plotly-plot').count() >= 1, `life ${id}: the first decision puts the first point on "your own data"`);
             }
-            await page.locator('#life-next').click();
+            await press(page.locator('#life-next'));
             await page.waitForTimeout(40);
         }
         st = await lifeState();
@@ -627,7 +716,7 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
         ok(insightCount >= 3 && await page.locator('.life-insight.lived').count() + await page.locator('.life-insight.pending').count() === insightCount, `life ${id}: the debrief names its ideas, each marked lived or not yet (${insightCount})`);
         ok(await page.locator('#life-reveal-chart.js-plotly-plot, #life-reveal-chart .js-plotly-plot').count() >= 1 && /^\d+%$/.test((await page.locator('.life-score-ring b').innerText()).trim()), `life ${id}: the reveal chart and a 0–100% score are drawn`);
         ok(await page.locator('.life-lab').count() >= 1, `life ${id}: the debrief links on to at least one lab`);
-        await page.locator('#life-home').click();
+        await press(page.locator('#life-home'));
         await page.waitForTimeout(60);
         st = await lifeState();
         ok(st.app === 'home' && st.life === 'closed', `life ${id}: leaving returns Home and closes the run`);
@@ -636,8 +725,8 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
 
     // A language toggle mid-run keeps the same life: same round, same history.
     await page.evaluate(() => window.lifeOpen('chai-stall', 11));
-    await page.locator('#life-start').click();
-    for (let d = 0; d < 3; d++) { await page.locator('#life-in-price').fill(String(10 + 2 * d)); await page.locator('#life-go').click(); if (d < 2) await page.locator('#life-next').click(); }
+    await press(page.locator('#life-start'));
+    for (let d = 0; d < 3; d++) { await page.locator('#life-in-price').fill(String(10 + 2 * d)); await press(page.locator('#life-go')); if (d < 2) await press(page.locator('#life-next')); }
     const enNarration = await page.locator('#life-narration').innerText();
     const beforeToggle = await page.evaluate(() => JSON.stringify(econsim.state().machines.life) + document.querySelector('.life-ledger-table tbody').innerText);
     await page.locator('#lang-toggle').click();
@@ -664,10 +753,10 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
 
     // "Take it to the lab" hands over to a real sim and closes the life.
     await page.evaluate(() => window.lifeOpen('pocket-money', 3));
-    await page.locator('#life-start').click();
-    for (let d = 0; d < 6; d++) { await gutCall(); await page.locator('#life-go').click(); await page.locator('#life-next').click(); }
+    await press(page.locator('#life-start'));
+    for (let d = 0; d < 6; d++) { await gutCall(); await press(page.locator('#life-go')); await press(page.locator('#life-next')); }
     const labId = await page.locator('.life-lab').first().getAttribute('data-life-lab');
-    await page.locator('.life-lab').first().click();
+    await press(page.locator('.life-lab').first());
     await page.waitForTimeout(120);
     ls = await lifeState();
     const openSimId = await page.evaluate(() => econsim.state().machines.app.simId);
@@ -692,11 +781,11 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
     // The Living Economy at phone width: hub, a round in play, and the debrief.
     await page.evaluate(() => window.showScreen('home'));
     await page.evaluate(() => window.lifeOpen('finance-minister', 5));
-    await page.locator('#life-start').click();
+    await press(page.locator('#life-start'));
     await page.waitForTimeout(80);
     overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(overflow <= 4, `life (deciding) has no horizontal overflow at 390px width (overflow=${overflow}px)`);
-    for (let y = 0; y < 5; y++) { await gutCall(); await page.locator('#life-go').click(); if (y === 0) { overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); ok(overflow <= 4, `life (outcome) has no horizontal overflow at 390px width (overflow=${overflow}px)`); } await page.locator('#life-next').click(); }
+    for (let y = 0; y < 5; y++) { await gutCall(); await press(page.locator('#life-go')); if (y === 0) { overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); ok(overflow <= 4, `life (outcome) has no horizontal overflow at 390px width (overflow=${overflow}px)`); } await press(page.locator('#life-next')); }
     await page.waitForTimeout(150);
     overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(overflow <= 4, `life (debrief) has no horizontal overflow at 390px width (overflow=${overflow}px)`);
@@ -722,9 +811,15 @@ const CURRICULUM_NODES_COUNT = require('../js/curriculum-data.js').CURRICULUM_NO
     await page.locator('#book-nav-btn').click();
     ok(await page.locator('#screen-book').isVisible(), 'book: nav button opens the book screen');
     ok(await page.locator('.book-toc-topic').count() === CURRICULUM_NODES_COUNT, `book: contents list every syllabus node (${CURRICULUM_NODES_COUNT})`);
-    await page.locator('.book-toc-topic[data-node="XI-B-U5-IC"]').click();
+    // This page is phone-sized by now: the contents open from their own button.
+    await page.locator('#book-toc-btn').click();
+    await press(page.locator('.book-toc-topic[data-node="XI-B-U5-IC"]'));
+    ok(!(await page.locator('.book-toc').isVisible()), 'book: choosing a topic on a phone closes the contents');
+    await page.locator('#book-toc-btn').click();
+    ok(await page.locator('.book-toc-topic.active').evaluate(e => { const r = e.getBoundingClientRect(), p = e.closest('.fit-paged').getBoundingClientRect(); return r.top >= p.top - 1 && r.bottom <= p.bottom + 1; }), 'book: the contents reopen at the page with the current topic');
+    await page.locator('#book-toc-btn').click();
     ok(await page.locator('.book-lab').count() >= 1, 'book: a topic page shows its lab(s)');
-    await page.locator('.book-open').first().click();
+    await press(page.locator('.book-open').first());
     ok(await page.locator('#screen-sim').isVisible(), 'book: "Open this lab" opens the simulation screen');
 
     await browser.close();

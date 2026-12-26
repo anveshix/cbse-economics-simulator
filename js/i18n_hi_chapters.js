@@ -65,6 +65,7 @@ const TOPIC_LABELS_HI = {
     'Excess & Deficient Demand': 'अधिमाँग और अभावी माँग',
     'Measures of Dispersion (extension)': 'परिक्षेपण के माप (विस्तार)',
     'Collection of Data — Sampling vs Census': 'आँकड़ों का संग्रह — प्रतिचयन बनाम जनगणना',
+    'WPI, CPI, IIP and Inflation': 'WPI, CPI, IIP और महँगाई',
     'Index Numbers — Simple Aggregative Method': 'सूचकांक — सरल समूही विधि',
     'Human Capital Formation': 'मानव पूँजी निर्माण',
     'Employment: Workforce Participation & Formal/Informal Sector': 'रोज़गार: कार्यबल सहभागिता और औपचारिक/अनौपचारिक क्षेत्र',

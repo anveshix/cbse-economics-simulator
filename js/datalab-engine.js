@@ -271,7 +271,7 @@ function renderDataLabTable(sim, container) {
         </div>
         <p class="controls-panel-hint">${tEngine('engine.dataLabHint', 'Type your own numbers directly into the table below — the calculation, chart and interpretation update instantly. Add or remove rows to try a dataset of your own, not just the sample.')}</p>
         ${typeof liveGraphSwitchHTML === 'function' ? liveGraphSwitchHTML(sim) : ''}
-        <div class="datalab-table-wrap"><table class="datalab-table"><thead><tr>`;
+        <div class="datalab-table-wrap${cols.length > 4 ? ' many-cols' : ''}"><table class="datalab-table"><thead><tr>`;
     cols.forEach((c, idx) => { html += `<th>${colLabels[idx]}${c.unit ? ` (${typeof localUnit === 'function' ? localUnit(c.unit) : c.unit})` : ''}</th>`; });
     html += `<th class="datalab-row-action-col"></th></tr></thead><tbody>`;
     for (let i = 0; i < dataLabRows.length; i++) {
@@ -282,10 +282,12 @@ function renderDataLabTable(sim, container) {
             const c = cols[j];
             const val = row[c.id] === undefined ? '' : row[c.id];
             const label = colLabels[j];
+            // On a phone a wide table becomes one card per row; each cell then names itself.
+            const td = `<td data-label="${label}${c.unit ? ` (${typeof localUnit === 'function' ? localUnit(c.unit) : c.unit})` : ''}">`;
             if (c.type === 'text') {
-                html += `<td><input type="text" class="datalab-cell" data-row="${i}" data-col="${c.id}" value="${String(val).replace(/"/g, '&quot;')}" aria-label="${label}, ${rowLabel} ${rowNum}"></td>`;
+                html += `${td}<input type="text" class="datalab-cell" data-row="${i}" data-col="${c.id}" value="${String(val).replace(/"/g, '&quot;')}" aria-label="${label}, ${rowLabel} ${rowNum}"></td>`;
             } else {
-                html += `<td><input type="number" class="datalab-cell" data-row="${i}" data-col="${c.id}" value="${val}" step="${c.step || 1}"${typeof c.min === 'number' ? ` min="${c.min}"` : ''}${typeof c.max === 'number' ? ` max="${c.max}"` : ''} aria-label="${label}, ${rowLabel} ${rowNum}"></td>`;
+                html += `${td}<input type="number" class="datalab-cell" data-row="${i}" data-col="${c.id}" value="${val}" step="${c.step || 1}"${typeof c.min === 'number' ? ` min="${c.min}"` : ''}${typeof c.max === 'number' ? ` max="${c.max}"` : ''} aria-label="${label}, ${rowLabel} ${rowNum}"></td>`;
             }
         }
         html += `<td>${canRemove ? `<button type="button" class="datalab-row-remove" data-row="${i}" title="${removeRowLabel}" aria-label="${removeRowLabel} ${rowNum}">✕</button>` : ''}</td>`;
@@ -385,6 +387,7 @@ function recomputeDataLab(sim, rebuildTable) {
         const shown = typeof localizeChart === 'function' ? localizeChart(sim, result.traces || [], layout) : { traces: result.traces || [], layout };
         if (typeof fitPlotlyLayout === 'function') fitPlotlyLayout(shown.layout, shown.traces, overlay);
         Plotly.react(overlay, shown.traces, shown.layout, { displayModeBar: false, responsive: true }).catch(() => {});
+        if (typeof drawChartKey === 'function') drawChartKey(overlay);
     }
     const dragging = typeof lgDragging !== 'undefined' && lgDragging;
     if (!dragging) {

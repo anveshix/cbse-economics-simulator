@@ -186,14 +186,18 @@ function plotlyDefaultLayout() {
 //   - a long y-axis title wraps instead of being clipped by the chart height,
 //   - the legend sits at the very bottom, in a margin sized for its real
 //     number of rows, so it never overprints the x-axis labels or title.
-function fitPlotlyLayout(layout, traces, host) {
+function fitPlotlyLayout(layout, traces, host, tight) {
     if (!layout) return layout;
     const W = (host && host.clientWidth) || 600;
     const H = (host && host.clientHeight) || 380;
     const isProjector = typeof document !== 'undefined' && document.body && document.body.classList.contains('projector-mode');
     const narrow = W < 520;
-    const tickSize = isProjector ? 15 : (narrow ? 11 : 12.5);
-    const legendSize = isProjector ? 15 : (narrow ? 11.5 : 12.5);
+    // A small phone, or a laptop with a short window: smaller type and tighter
+    // margins, so the plot itself keeps most of the height.
+    const short = (tight || H < 260) && !isProjector;
+    const tickSize = isProjector ? 15 : (short ? 10 : narrow ? 11 : 12.5);
+    const legendSize = isProjector ? 15 : (short ? 10 : narrow ? 11.5 : 12.5);
+    const titleSize = short ? 11 : 14;
     const chars = (t) => String(t).replace(/<[^>]*>/g, '').length;
     const wrap = (text, width) => {
         const lines = []; let line = '';
@@ -210,6 +214,9 @@ function fitPlotlyLayout(layout, traces, host) {
         layout.yaxis2 = styledAxisTitle(Object.assign({ tickfont: y1.tickfont, automargin: true, showline: true, linewidth: 2, linecolor: y1.linecolor, showgrid: false, zeroline: false }, layout.yaxis2));
     }
 
+    // A value written above a bar stays whole even where it leaves the plot area.
+    (traces || []).forEach(t => { if (t && t.type === 'bar' && t.text) t.cliponaxis = false; });
+
     // Category x-axis: wrap long names so neighbours never collide.
     let tickLines = 1;
     const cats = [];
@@ -219,7 +226,9 @@ function fitPlotlyLayout(layout, traces, host) {
     let rotatedExtra = 0;
     let stackedPie = false;
     if (layout.xaxis && cats.length && !layout.xaxis.ticktext && !layout.xaxis.tickvals) {
-        const plotW = Math.max(120, W - 110);
+        const plotW = Math.max(120, W - (narrow ? 75 : 110));
+        // The axis title of a list of names ("Measure") says nothing the names do not.
+        if (short && narrow && layout.xaxis.title) layout.xaxis.title = { text: '' };
         const perSlot = Math.max(4, Math.floor((plotW / cats.length) / (tickSize * 0.58)));
         const longestWord = Math.max.apply(null, cats.map(c => Math.max.apply(null, String(c).split(' ').map(chars))));
         if (cats.some(c => chars(c) > perSlot)) {
@@ -233,9 +242,11 @@ function fitPlotlyLayout(layout, traces, host) {
             } else {
                 // Words are wider than a slot: one tilted line each (never wrapped
                 // AND tilted — the lines of neighbouring labels then collide).
-                const longest = Math.max.apply(null, cats.map(chars));
+                // On a phone the tilted name is shortened; the readings give it in full.
+                const names = narrow ? cats.map(c => { const n = String(c).replace(/ *\([^)]*\)$/, ''); return chars(n) > 20 ? n.slice(0, 19) + '…' : n; }) : cats.slice();
+                const longest = Math.max.apply(null, names.map(chars));
                 layout.xaxis.tickvals = cats;
-                layout.xaxis.ticktext = cats.slice();
+                layout.xaxis.ticktext = names;
                 layout.xaxis.tickangle = -45;
                 rotatedExtra = Math.round(longest * tickSize * 0.58 * 0.71) - tickSize;
             }
@@ -262,6 +273,7 @@ function fitPlotlyLayout(layout, traces, host) {
     // Legend: anchored to the bottom of the whole chart, margin sized to fit.
     const margin = Object.assign({}, layout.margin);
     let legendH = 0;
+    if (host) host._chartKey = null;
     if (layout.showlegend !== false) {
         const legendTraces = (traces || []).filter(t => t && t.showlegend !== false && t.name);
         if (legendTraces.length) {
@@ -277,16 +289,32 @@ function fitPlotlyLayout(layout, traces, host) {
                 used += w; lineRows = Math.max(lineRows, lines.length);
             });
             rows += lineRows;
-            legendH = rows * (legendSize + 9) + 8;
+            legendH = rows * (legendSize + (short ? 6 : 9)) + (short ? 2 : 8);
             layout.legend = Object.assign({}, layout.legend, {
                 orientation: 'h', yref: 'container', y: 0, yanchor: 'bottom', x: 0.5, xanchor: 'center',
                 font: { size: legendSize, color: '#0f172a' }
             });
+            // Plotly gives every entry the width of the longest one, so on a small
+            // phone the key would take half the chart. drawChartKey() packs it instead.
+            if (short && narrow && host) { host._chartKey = legendTraces; layout.showlegend = false; }
         } else {
             layout.showlegend = false;
         }
     }
-    margin.b = stackedPie ? 28 : legendH + (isProjector ? 70 : 62) + (tickLines - 1) * Math.round(tickSize * 1.15) + rotatedExtra;
+    margin.b = stackedPie ? 28 : legendH + (isProjector ? 70 : short ? 40 : 62) + (tickLines - 1) * Math.round(tickSize * 1.15) + rotatedExtra;
+    if (short) {
+        margin.t = Math.min(margin.t || 24, 14);
+        ['xaxis', 'yaxis', 'yaxis2'].forEach(k => {
+            const t = layout[k] && layout[k].title;
+            if (t && typeof t === 'object') layout[k].title = Object.assign({}, t, { font: Object.assign({}, t.font, { size: titleSize }), standoff: 5 });
+        });
+    }
+    // Many legend rows on a phone: start again with the small type, so the
+    // graph itself stays tall enough to read.
+    if (!short && !isProjector && H - (margin.t || 24) - margin.b < 150) return fitPlotlyLayout(layout, traces, host, true);
+    // However many legend rows there are, some plot must be left to draw in:
+    // Plotly throws when the margins are taller than the chart.
+    margin.b = Math.max(20, Math.min(margin.b, H - (margin.t || 24) - 60));
     layout.margin = margin;
 
     // y-axis titles: wrap to what the plot height can actually hold.
@@ -299,6 +327,27 @@ function fitPlotlyLayout(layout, traces, host) {
         }
     });
     return layout;
+}
+
+// The key (legend) of a chart on a small phone: small entries, packed side by side.
+function drawChartKey(host) {
+    if (!host || !host.querySelectorAll) return;
+    host.querySelectorAll('.chart-key').forEach(k => k.remove());
+    if (!host._chartKey) return;
+    const first = v => (Array.isArray(v) ? v[0] : v);
+    const key = document.createElement('div');
+    key.className = 'chart-key';
+    host._chartKey.forEach(t => {
+        const line = t.type !== 'bar' && t.mode !== 'markers';
+        const color = first((line ? t.line && t.line.color : t.marker && t.marker.color) || (t.marker && t.marker.color) || (t.line && t.line.color) || t.fillcolor || '#64748b');
+        const item = document.createElement('span'), mark = document.createElement('i');
+        mark.className = line ? 'line' : t.mode === 'markers' ? 'dot' : 'box';
+        if (line) mark.style.borderTop = `3px ${t.line && t.line.dash && t.line.dash !== 'solid' ? (/dot/.test(t.line.dash) ? 'dotted' : 'dashed') : 'solid'} ${color}`;
+        else mark.style.background = color;
+        item.append(mark, String(t.name).replace(/<[^>]*>/g, ' '));
+        key.appendChild(item);
+    });
+    host.appendChild(key);
 }
 
 function styledAxisTitle(axis) {
@@ -923,11 +972,14 @@ function buildControls(sim) {
     });
 
     // Textbook pages (js/flipbook.js), only for a lab that has a book: they
-    // sit above the sliders and open on the page the student last read.
+    // have their own dock tab (above the sliders on a page without the dock)
+    // and open on the page the student last read.
     if (typeof flipbookAvailable === 'function' && flipbookAvailable(sim)) {
         const book = renderFlipbook(sim);
         const first = panel.querySelector('.predict-card, .control-row');
-        panel.insertBefore(book, first || null);
+        const card = document.getElementById('flip-card');
+        if (card) { document.getElementById('flip-body').replaceChildren(book); card.classList.remove('hidden'); }
+        else panel.insertBefore(book, first || null);
         flipbookRestore(sim);
     }
 
@@ -1100,6 +1152,7 @@ function renderSimChart(sim) {
             const shown = localizeChart(sim, ghosts.concat(result.traces || []), layout);
             fitPlotlyLayout(shown.layout, shown.traces, overlay);
             Plotly.react(overlay, shown.traces, shown.layout, { displayModeBar: false, responsive: true }).catch(() => {});
+            drawChartKey(overlay);
         }
         if (sim.predict) checkPredictReveal(sim, result);
     } else {
@@ -1267,8 +1320,11 @@ function getExamBridgeTraps(sim, isHi) {
             ? '⚠️ परीक्षक चेतावनी: कार्ल पियर्सन सहसंबंध गुणांक (r) हमेशा −1 से +1 के बीच रहता है और यह इकाइयों से स्वतंत्र (unit-free) होता है।'
             : '⚠️ Examiner Trap: Karl Pearson’s r always lies between −1 and +1 and is completely independent of units of measurement.',
         'stats-index-numbers': isHi
-            ? '⚠️ परीक्षक चेतावनी: लास्पेयर सूचकांक में आधार वर्ष की मात्रा (q₀) भार होती है, जबकि पाशे में चालू वर्ष की मात्रा (q₁) भार होती है।'
-            : '⚠️ Examiner Trap: Laspeyres uses base-year quantities (q₀) as weights; Paasche uses current-year quantities (q₁) as weights.',
+            ? '⚠️ परीक्षक चेतावनी: सरल समूही विधि में सूत्र (ΣP₁ ÷ ΣP₀) × 100 है; ऊपर चालू वर्ष लिखें। सूचकांक 118 का अर्थ है आधार वर्ष से 18% वृद्धि, 118% नहीं।'
+            : '⚠️ Examiner Trap: In the Simple Aggregative Method the current year goes on top: (ΣP₁ ÷ ΣP₀) × 100. An index of 118 means an 18% rise since the base year, not 118%.',
+        'stats-wpi-cpi-iip': isHi
+            ? '⚠️ परीक्षक चेतावनी: IIP कीमत नहीं, उत्पादन की मात्रा मापता है। WPI में सेवाएँ नहीं होतीं, CPI में होती हैं।'
+            : '⚠️ Examiner Trap: IIP measures the quantity of output, not prices. WPI has no services; CPI includes them.',
         'ied-five-year-plans': isHi
             ? '⚠️ परीक्षक चेतावनी: 1950–1990 की योजनाओं के चार दीर्घकालिक लक्ष्य लिखें: संवृद्धि, आधुनिकीकरण, आत्मनिर्भरता और समता (Growth, Modernisation, Self-reliance, Equity)।'
             : '⚠️ Examiner Trap: State all four long-term goals of Five-Year Plans (1950–1990): Growth, Modernisation, Self-reliance, and Equity.',
@@ -1409,6 +1465,9 @@ function renderSim(sim) {
     // so this class scopes the compact multi-column control grid (see
     // css/styles.css) to exactly the layout it was designed for.
     if (simScreen) simScreen.classList.toggle('screen-sim-compact-controls', !sim.mode || sim.mode === 'simulator');
+
+    const flipCard = document.getElementById('flip-card');
+    if (flipCard) { flipCard.classList.add('hidden'); document.getElementById('flip-body').textContent = ''; }
 
     simEngineState = {};
     prevSimEngineState = {};

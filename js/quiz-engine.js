@@ -270,7 +270,11 @@ const quizMachine = createMachine({
         answered: {
             on: {
                 NEXT: { target: 'asking', guard: ctx => ctx.index < ctx.items.length - 1, action: ctx => { ctx.index++; ctx.chosen = null; } },
-                FINISH: { target: 'results', guard: ctx => ctx.index >= ctx.items.length - 1 },
+                FINISH: {
+                    target: 'results', guard: ctx => ctx.index >= ctx.items.length - 1,
+                    // Recorded on the transition, so a redraw (language toggle) never counts twice.
+                    action: ctx => { if (typeof progressQuizDone === 'function' && ctx.sim) progressQuizDone(ctx.sim.id, ctx.score, ctx.items.length); }
+                },
                 CLOSE: 'closed'
             }
         },

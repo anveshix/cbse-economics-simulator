@@ -1,0 +1,416 @@
+/* ══════════════════════════════════════════════════════════════
+   One screen, no scrolling (एक स्क्रीन, बिना स्क्रॉल).
+   Loaded last. The page is locked to the window height on every device;
+   each screen divides that height, and a panel that still holds more than
+   fits is turned page by page (js/fit-pager.js), never scrolled.
+   Which panel shows is decided in js/one-screen.js.
+   ══════════════════════════════════════════════════════════════ */
+html { height: 100%; overflow: hidden; }
+body { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+#main-nav { flex: 0 0 auto; position: relative; padding: 8px 20px; }
+.screen.active { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.sim-topbar { position: relative; flex: 0 0 auto; padding: 6px 16px; min-height: 48px; }
+.unit-chip, .dock-tab, .home-tab { font-family: inherit; cursor: pointer; }
+
+/* ── The page-turner ────────────────────────────────────────── */
+
+/* ── Home ───────────────────────────────────────────────────── */
+#screen-home .hero { flex: 0 0 auto; padding: 8px 20px; }
+.home-shell { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 262px minmax(0, 1fr); gap: 14px; padding: 12px 16px; width: 100%; max-width: 1500px; margin: 0 auto; }
+.home-tabs { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.home-tabs-class { margin: 6px 4px 0; font-size: 12px; font-weight: 800; color: #475569; }
+.home-tab {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 6px 10px; text-align: left;
+  border: 1.5px solid var(--border1); border-radius: 12px; background: #fff; color: var(--text1);
+}
+.home-tab:hover { border-color: #a5b4fc; }
+.home-tab[aria-selected="true"] { border-color: #4f46e5; background: #eef2ff; box-shadow: inset 4px 0 0 #4f46e5; }
+.home-tab-icon { flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 15px; font-weight: 700; }
+.life-badge { background: #312e81; } .badges-badge { background: #fef3c7; }
+.home-tab-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.home-tab-name { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+.home-tab-sub { font-size: 11.5px; color: #475569; }
+.home-tab-pct { font: 700 11.5px/1 'JetBrains Mono', monospace; color: #475569; }
+.home-tabs-foot { margin: auto 4px 0; font-size: 11px; color: #64748b; }
+.home-main { min-height: 0; min-width: 0; display: flex; }
+.home-panel { display: none; }
+.home-panel.home-panel--on { flex: 1 1 0; min-width: 0; min-height: 0; max-width: none; margin: 0; display: flex; flex-direction: column; }
+.home-main .module-header { flex: 0 0 auto; margin: 0 0 8px; padding: 8px 14px; animation: none; border-radius: 12px; }
+.home-main .module-header:hover { transform: none; }
+.home-main .module-icon-badge { width: 38px; height: 38px; font-size: 18px; box-shadow: none; }
+.home-main .module-title { font-size: 18px; margin: 0; }
+.unit-chips { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.unit-chip { min-height: 32px; max-width: 100%; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border1); background: #fff; color: #334155; font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.unit-chip[aria-pressed="true"] { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+.home-main .sims-grid, .home-main .life-grid, .home-main .badges-row {
+  flex: 1 1 0; min-height: 0; display: grid; align-content: start; gap: 12px; padding: 4px;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); grid-auto-rows: max-content; --fit-bg: #fafbfd;
+}
+.home-main .sim-card { display: flex; flex-direction: column; min-width: 0; padding: 14px 16px 10px; border-radius: 12px; animation: none; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); backdrop-filter: none; background: #fff; }
+.home-main .sim-card.hidden { display: none; }
+.home-main .sim-card:hover, .home-main .sim-card:focus-visible { transform: none; box-shadow: 0 4px 14px rgba(49, 46, 129, .18); }
+.home-main .sim-card:focus-visible { outline: 3px solid #4f46e5; outline-offset: 1px; border-radius: 12px; }
+.home-main .sim-card h3 { font-size: 15px; line-height: 1.3; margin: 0 16px 4px 0; }
+.home-main .sim-card p { font-size: 12.5px; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.sim-card-meta { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 600; color: #475569; }
+.sim-card-status[data-status="passed"] { color: #166534; font-weight: 800; }
+.sim-card-status[data-status="used"] { color: #92400e; }
+.life-hub.home-panel { padding: 14px 16px; border-radius: 16px; box-shadow: none; background: #312e81; }
+.life-hub .life-hub-sub { margin-bottom: 8px; font-size: 13px; }
+.home-main .life-grid { overflow: hidden; --fit-bg: #312e81; }
+.life-hub .life-card { flex: none; padding: 10px 14px; border-radius: 12px; }
+.life-hub .life-card-icon { font-size: 24px; }
+.life-hub .life-card-title { font-size: 15.5px; }
+.life-hub .fit-count { color: #fff; }
+.achievements-section.home-panel { padding: 0; }
+.badge-tile { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 12px; border: 1px dashed #cbd5e1; background: #f8fafc; color: #475569; font-size: 13px; }
+.badge-tile.earned { border: 1px solid #fcd34d; background: #fffbeb; color: #1e293b; }
+.badge-tile-icon { font-size: 24px; line-height: 1.2; }
+.badge-tile-how { font-size: 12px; line-height: 1.4; }
+
+/* ── Lab: stage + dock ──────────────────────────────────────────
+   .sim-left/.sim-right keep their DOM (engines insert into them) but stop
+   being boxes, so stage, controls, tabs and cards share one grid.          */
+#screen-sim.active { height: auto; }
+#screen-sim .sim-body {
+  flex: 1 1 0; min-height: 0; width: 100%; max-width: 1700px; margin: 0 auto; padding: 8px 14px 10px; overflow: hidden;
+  display: grid; gap: 8px 12px;
+  grid-template-columns: minmax(0, 1.85fr) minmax(340px, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) fit-content(38%) 44px;
+}
+#screen-sim .sim-left, #screen-sim .sim-right { display: contents; }
+#screen-sim #canvas-shell { grid-column: 1; grid-row: 1 / 3; min-height: 0; min-width: 0; margin: 0; padding: 6px; border-radius: 12px; }
+#screen-sim #controls-panel { grid-column: 1; grid-row: 3 / 5; min-height: 0; max-height: none; margin: 0; padding: 8px 14px; border-radius: 12px; }
+#screen-sim .dock-tabs { grid-column: 2; grid-row: 1; }
+#screen-sim .info-card, #screen-sim.dock-controls #controls-panel { grid-column: 2; grid-row: 2 / 4; min-height: 0; margin: 0; border-radius: 12px; }
+#screen-sim .info-card { display: none; background: #fff; backdrop-filter: none; }
+#screen-sim .info-card.dock-on { display: block; }
+#screen-sim .info-card-header { display: none; }
+#screen-sim .ai-tutor-card .info-card-header { display: flex; justify-content: space-between; align-items: center; }
+#screen-sim .info-card-body, #screen-sim .readings-body { max-height: none; overflow: visible; font-size: 14px; }
+#screen-sim .formula-body { font-size: 13px; }
+#screen-sim .quiz-launch-btn { grid-column: 2; grid-row: 4; margin: 0 62px 0 0; width: auto; padding: 0 12px; min-height: 44px; box-shadow: none; }
+#screen-sim .quiz-launch-btn:hover { transform: none; }
+
+#screen-sim.dock-controls #canvas-shell { grid-row: 1 / 5; }
+#screen-sim.dock-controls #controls-panel:not(.dock-on) { display: none; }
+#screen-sim.dock-controls #controls-panel { flex: none; }
+#screen-sim.dock-controls #controls-panel .panel-chevron { display: none; }
+#screen-sim.dock-controls #controls-panel { grid-template-columns: minmax(0, 1fr); }
+#screen-sim.dock-controls #controls-panel.dock-on:not(:has(.control-row)) { display: block; }
+#screen-sim .control-row, #screen-sim .control-row + .control-row { margin-top: 0; }
+#screen-sim .controls-panel-header { margin-bottom: 4px; }
+#screen-sim #controls-panel { grid-auto-rows: max-content; }
+#screen-sim .control-row { min-width: 0; }
+#screen-sim .segmented-btn { white-space: normal; min-width: 0; }
+#screen-sim .datalab-table th { white-space: normal; padding: 5px 7px; line-height: 1.25; }
+#screen-sim .datalab-cell { field-sizing: content; min-width: 100%; max-width: 190px; }
+#screen-sim .control-label-row { margin-bottom: 2px; font-size: 12.5px; line-height: 1.25; }
+#screen-sim #controls-panel .explorer-timeline-nav { max-height: none; overflow: visible; }
+
+.dock-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.dock-tab {
+  display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 34px; min-width: 0; padding: 2px 4px;
+  border: 1px solid var(--border1); border-radius: 9px; background: #fff; color: #334155; font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.dock-tab > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.dock-tab:hover { border-color: #a5b4fc; }
+.dock-tab[aria-selected="true"] { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+
+.sim-more-btn, .phone-only { display: none; }
+#assign-banner { flex: 0 0 auto; }
+
+/* Explorers fill the stage. */
+.explorer-cards-stage .explorer-score-ring { margin-bottom: 4px; padding: 2px 4px; }
+.explorer-cards-list { gap: 10px; --fit-bg: #fcfcfe; }
+.explorer-card { padding: 12px 16px; box-shadow: none; background: #fff; }
+
+/* Graph Labs: the diagram takes every pixel the verdict and the variable
+   chips do not need; the HUD strip only repeated the Readings tab. */
+#screen-sim .gl-shell { overflow: hidden; gap: 6px; padding: 8px; }
+#screen-sim .gl-shell:not(:fullscreen) .gl-holo-hud { display: none; }
+#screen-sim .gl-canvas-wrap { flex: 1 1 0; min-height: 0; max-height: none; }
+#screen-sim .gl-svg { width: 100%; height: 100%; max-height: none; min-width: 0; }
+#screen-sim .gl-verdict { padding: 6px 12px; }
+#screen-sim .gl-verdict-detail { margin-top: 3px; line-height: 1.45; }
+#screen-sim .gl-strip-foot, #screen-sim .gl-verdict-host { flex: 0 0 auto; }
+#screen-sim .gl-shell.story-on:not(:fullscreen) .gl-verdict-host { display: none; }
+#controls-panel > .gl-var-strip { margin-bottom: 10px; }
+#controls-panel .gl-var-chips { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px 16px; }
+#controls-panel .gl-chip-track { margin: 5px 7px 8px; }
+#controls-panel .gl-chip-knob { width: 18px; height: 18px; margin-left: -9px; }
+#controls-panel .gl-chip-label { white-space: normal; }
+#controls-panel:has(> .story-card) > :not(.story-card):not(.fit-bar) { display: none; }
+#controls-panel > .story-card { box-shadow: none; padding: 10px 12px; }
+
+/* Cutaway scene: the drawing at full height, its controls and notes beside
+   it. While it is open it IS the stage; "Hide the scene" shows the lab. */
+#screen-sim .cw-card { grid-column: 1; grid-row: 1 / 5; min-height: 0; margin: 0; padding: 8px 12px; display: flex; flex-direction: column; overflow: hidden; z-index: 2; }
+#screen-sim .cw-top { flex: 0 0 auto; }
+#screen-sim .cw-hide { min-height: 36px; border: 1px solid #0b6e8a; border-radius: 9px; }
+#screen-sim .cw-inner { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); column-gap: 14px; padding-top: 6px; }
+#screen-sim .cw-inner[hidden] { display: none; }
+#screen-sim .cw-layout { display: contents; }
+#screen-sim .cw-scene { grid-column: 1; grid-row: 1 / 5; min-height: 0; justify-self: start; display: flex; }
+#screen-sim .cw-scene svg { height: 100%; width: auto; max-width: 100%; }
+#screen-sim .cw-h, #screen-sim .cw-sub, #screen-sim .cw-stories, #screen-sim .cw-side { grid-column: 2; min-width: 0; }
+#screen-sim .cw-h { font-size: 17px; }
+#screen-sim .cw-sub { font-size: 13px; margin-bottom: 6px; }
+#screen-sim .cw-stories { flex-wrap: wrap; overflow: visible; padding-bottom: 8px; gap: 6px; }
+#screen-sim .cw-chip { padding: 4px 10px; font-size: 13px; }
+#screen-sim .cw-side { grid-row: 4; --fit-bg: #f3f6f7; }
+#screen-sim .sim-body:has(.cw-inner:not([hidden])) #canvas-shell,
+#screen-sim:not(.dock-controls) .sim-body:has(.cw-inner:not([hidden])) #controls-panel { display: none; }
+#screen-sim .sim-body:has(.cw-inner[hidden]) .cw-card { grid-row: 1; align-self: start; border-top-width: 3px; padding: 4px 12px; }
+#screen-sim .sim-body:has(.cw-inner[hidden]) #canvas-shell { grid-row: 2; }
+
+/* ── Book ───────────────────────────────────────────────────── */
+#screen-book .book-wrap { flex: 1 1 0; min-height: 0; height: auto; width: 100%; max-width: 1500px; margin: 0 auto; padding: 10px 16px; }
+.book-toc { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 12px; }
+.book-toc-list { flex: 1 1 0; min-height: 0; }
+.book-toc-btn { visibility: hidden; }
+.book-page.fit-paged { padding: 18px 28px 0; }
+
+/* ── Profile ────────────────────────────────────────────────── */
+#screen-profile .profile-wrap { flex: 1 1 0; min-height: 0; width: 100%; max-width: 1180px; padding: 12px 16px; --fit-bg: #fafbfd; }
+#screen-profile .profile-hero-card { padding: 14px; margin-bottom: 12px; }
+#screen-profile .p-avatar { width: 56px; height: 56px; font-size: 30px; margin-bottom: 6px; box-shadow: none; }
+#screen-profile .p-level { margin-bottom: 8px; }
+#screen-profile .profile-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+#screen-profile .pstat { padding: 10px; }
+#screen-profile .pstat-n { font-size: 22px; }
+.profile-actions { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+#screen-profile .all-badges-section { padding: 14px; }
+#screen-profile .all-badges-section .section-title { margin: 0 0 10px; font-size: 17px; }
+#screen-profile .all-badges-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+
+/* ── Living World ───────────────────────────────────────────── */
+#screen-life.active { width: 100%; max-width: 1360px; padding: 0 16px 10px; }
+.life-topbar { flex: 0 0 auto; padding: 8px 0 6px; }
+.life-side-btn { display: none; }
+.life-progress-track { flex: 0 0 auto; margin-bottom: 8px; }
+#screen-life .life-layout { flex: 1 1 0; min-height: 0; align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+#screen-life .life-main { min-height: 0; gap: 10px; }
+#screen-life .life-stage { flex: 1 1 0; min-height: 0; padding: 10px; }
+#screen-life .life-panel { flex: 0 1 auto; max-height: 56%; padding: 12px 14px; }
+#screen-life .life-scene { height: 100%; }
+#screen-life .life-scene > .life-svg { height: 100%; }
+#screen-life[data-life-state="brief"] .life-panel { max-height: none; }
+#screen-life[data-life-state="debrief"] .life-main { flex-direction: row; }
+#screen-life[data-life-state="debrief"] .life-stage, #screen-life[data-life-state="debrief"] .life-panel { flex: 1 1 0; max-height: none; }
+#screen-life .life-side { min-height: 0; gap: 10px; }
+#screen-life .life-side-card { padding: 12px; }
+#screen-life .life-ledger-scroll { max-height: none; overflow: visible; }
+.life-reveal-chart { height: 300px; }
+
+/* ── Quiz + Mima ────────────────────────────────────────────── */
+.quiz-modal { width: min(94vw, 620px); max-height: calc(100dvh - 20px); display: flex; flex-direction: column; padding: 16px 20px; background: #fff; }
+.quiz-modal > * { flex: 0 0 auto; }
+#quiz-question-area { flex: 0 1 auto; }
+.quiz-question { margin-bottom: 10px; }
+.quiz-options { gap: 8px; }
+body { padding-bottom: 0; }
+.mima-bubble { right: 14px; bottom: 8px; width: 46px; height: 46px; font-size: 20px; }
+.xp-popup { background: #fffbeb; }
+.achievement-popup { bottom: 66px; background: #fffbeb; }
+
+/* ── Laptops with little height ─────────────────────────────── */
+@media (max-height: 720px) and (min-width: 961px) {
+  #screen-home .hero { display: none; }
+  #main-nav { padding: 5px 16px; }
+  .home-tab { min-height: 44px; padding: 4px 10px; }
+  #screen-sim .controls-panel-hint { display: none; }
+  #screen-life .life-chart { height: 175px; }
+  #screen-life .life-side-card { padding: 8px 12px; }
+  .home-tabs-class { margin-top: 2px; }
+}
+
+@media (min-width: 961px) and (max-width: 1240px) { #screen-sim .dock-tab > span:first-child { display: none; } }
+@media (min-width: 1200px) {
+  #screen-sim.screen-sim-compact-controls:not(.dock-controls) #controls-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px 14px 8px; }
+}
+
+/* ── Tablets and phones: stage on top, dock below ───────────── */
+@media (max-width: 960px) {
+  #screen-home .hero { display: none; }
+  .home-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: 8px 12px; }
+  .home-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .home-tabs-class, .home-tabs-foot, .home-tab-pct { display: none; }
+  .home-tab { min-height: 48px; padding: 4px 6px; gap: 6px; }
+  .home-tab[aria-selected="true"] { box-shadow: inset 0 -3px 0 #4f46e5; }
+  .home-tab-icon { flex-basis: 26px; height: 26px; font-size: 12px; }
+  .home-tab-name { font-size: 11.5px; }
+  .home-tab-sub, .home-tab-hi { display: none; }
+  .life-hub .life-hub-sub { display: none; }
+  .home-main .module-header { padding: 6px 10px; gap: 10px; margin-bottom: 6px; }
+  .home-main .module-title { font-size: 15px; }
+  .unit-chip { min-height: 36px; padding: 4px 11px; }
+  .unit-chip-title { display: none; }
+  .home-main .sim-card { padding: 10px 14px 8px; }
+  .home-main .sim-card p { -webkit-line-clamp: 2; }
+
+  .sim-topbar { flex-wrap: nowrap; gap: 8px; padding: 4px 10px; min-height: 50px; }
+  .sim-topbar .back-btn { white-space: nowrap; flex: 0 0 auto; padding: 6px 10px; }
+  .sim-topbar-mid { min-width: 0; flex: 1 1 auto; justify-content: flex-start; }
+  .sim-module-tag { display: none; }
+  .sim-title-nav { font-size: 14.5px; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .sim-more-btn { display: flex; flex: 0 0 44px; font-weight: 800; font-size: 20px; }
+  #screen-sim .sim-topbar-actions { display: none; }
+  #screen-sim .sim-topbar-actions.open {
+    display: flex; flex-direction: column; align-items: stretch; gap: 8px; position: absolute; right: 10px; top: 100%; z-index: 60;
+    padding: 10px; border-radius: 12px; border: 1px solid var(--border1); background: #fff; box-shadow: 0 12px 30px rgba(15, 23, 42, .25);
+  }
+  #screen-sim .sim-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 56fr) auto minmax(0, 44fr) 44px; gap: 6px; padding: 6px 10px 8px; }
+  #screen-sim #canvas-shell, #screen-sim.dock-controls #canvas-shell { grid-column: 1; grid-row: 1; min-height: 0; }
+  #screen-sim .dock-tabs { grid-column: 1; grid-row: 2; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  #screen-sim .dock-tab { flex-direction: column; gap: 0; min-height: 42px; font-size: 10.5px; line-height: 1.25; }
+  #screen-sim .info-card, #screen-sim.dock-controls #controls-panel { grid-column: 1; grid-row: 3; }
+  #screen-sim .quiz-launch-btn { grid-column: 1; grid-row: 4; }
+  #screen-sim .explorer-card { padding: 9px 12px; }
+  #screen-sim.screen-sim-flow .flow-diagram { min-width: 0; }
+
+  /* Diagram text must stay readable, so a phone shows the diagram at the
+     height it has and pans it sideways with a finger. */
+  #screen-sim .gl-verdict-detail, #screen-sim .gl-strip-hint { display: none; }
+  #screen-sim .gl-shell { padding: 5px; gap: 5px; }
+  #screen-sim .gl-svg text { font-size: 18px; }
+  #screen-sim .gl-layers { display: none; }
+
+  .book-toc-btn { visibility: visible; }
+  #screen-book .book-wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); padding: 8px 10px; }
+  #screen-book .book-toc { display: none; max-height: none; }
+  #screen-book.toc-open .book-toc { display: flex; }
+  #screen-book.toc-open .book-page { display: none; }
+  .book-page.fit-paged { padding: 14px 16px 0; }
+  .book-h { font-size: 20px; }
+
+  #screen-life.active { padding: 0 10px 8px; }
+  .life-side-btn { display: block; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border1); background: #fff; color: #3730a3; font-weight: 700; font-size: 12.5px; }
+  .life-side-btn[aria-expanded="true"] { background: #4f46e5; color: #fff; }
+  #screen-life .life-topbar { flex-wrap: nowrap; gap: 8px; padding: 4px 0; }
+  #screen-life .life-topbar > :not(.life-title) { flex: 0 0 auto; white-space: nowrap; }
+  #screen-life #life-back { padding: 6px 9px; font-size: 12px; }
+  #screen-life .life-round { padding: 5px 9px; font-size: 12px; }
+  #screen-life .life-title { font-size: 15.5px; }
+  #screen-life .life-layout { grid-template-columns: minmax(0, 1fr); }
+  #screen-life .life-side { display: none; }
+  #screen-life.side-open .life-side { display: flex; }
+  #screen-life.side-open .life-main { display: none; }
+  #screen-life .life-panel { max-height: 72%; }
+  #screen-life[data-life-state="debrief"] .life-main { flex-direction: column; }
+  #screen-profile .profile-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* In a lab a phone gives the app bar's height to the graph: Back is in the
+   lab's own bar, the language switch in its ⋯ menu. */
+@media (max-width: 640px) {
+  body:has(#screen-sim.active) #main-nav { display: none; }
+  #screen-sim .phone-only { display: inline-flex; }
+}
+/* Tables fit the width of the phone, held upright or sideways. */
+@media (max-width: 640px), (max-width: 960px) and (max-height: 520px) {
+  #screen-sim .datalab-table th { padding: 4px; font-size: 11.5px; overflow-wrap: anywhere; }
+  #screen-sim .datalab-table td { padding: 4px 3px; }
+  #screen-sim .datalab-cell { min-width: 0; padding: 6px 4px; }
+  #screen-sim .cw-table { font-size: 10.5px; }
+  #screen-sim .cw-table th, #screen-sim .cw-table td { padding: 3px 2px; }
+  #screen-sim .cw-table th { white-space: normal; }
+  /* Five columns or more: one card per row, each figure under its own name. */
+  #screen-sim .many-cols .datalab-table, #screen-sim .many-cols tbody { display: block; }
+  #screen-sim .many-cols thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #screen-sim .many-cols tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 6px; padding: 7px 8px; position: relative; break-inside: avoid; }
+  #screen-sim .many-cols tr + tr { border-top: 2px solid var(--border1); }
+  #screen-sim .many-cols td { display: flex; flex-direction: column; justify-content: flex-end; padding: 0; border: 0; min-width: 0; }
+  #screen-sim .many-cols td::before { content: attr(data-label); font-size: 10.5px; line-height: 1.2; font-weight: 700; color: var(--text2); }
+  #screen-sim .many-cols td:first-child { grid-column: 1 / -1; padding-right: 34px; }
+  #screen-sim .many-cols td:last-child { position: absolute; right: 8px; top: 16px; }
+}
+@media (max-width: 380px), (min-width: 961px) and (max-width: 1240px) {
+  #screen-sim .cw-table { font-size: 10px; }
+  #screen-sim .cw-table th, #screen-sim .cw-table td { padding: 3px 1px; }
+  #screen-sim .cw-table th { white-space: normal; }
+}
+/* A short phone: one row of tabs (icons, the open one named) and a taller graph. */
+@media (max-width: 640px) and (max-height: 740px) and (orientation: portrait) {
+  #screen-sim .dock-tabs { display: flex; }
+  #screen-sim .dock-tab { flex: 1 1 0; min-width: 0; min-height: 40px; flex-direction: row; gap: 4px; padding: 0 4px; font-size: 11.5px; }
+  #screen-sim .dock-tab > span:first-child { font-size: 16px; }
+  #screen-sim .dock-tab[aria-selected="false"] > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #screen-sim .dock-tab[aria-selected="true"] { flex: 0 0 auto; padding: 0 10px; }
+  #screen-sim .sim-body { grid-template-rows: minmax(0, 58fr) auto minmax(0, 42fr) 44px; }
+  #screen-sim #controls-panel .controls-panel-header { min-height: 34px; margin: 0 0 2px; padding-block: 0; }
+  #screen-sim #controls-panel .reset-btn { min-height: 34px; padding: 4px 10px; }
+  #screen-sim .cw-stories { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding-bottom: 5px; }
+  #screen-sim .cw-stories > * { padding: 4px 8px; font-size: 12px; min-width: 0; }
+}
+.chart-key { position: absolute; left: 8px; right: 8px; bottom: 4px; display: flex; flex-wrap: wrap; justify-content: center; gap: 1px 10px; font: 500 10.5px/1.4 Inter, 'Noto Sans Devanagari', sans-serif; color: #0f172a; pointer-events: none; }
+.chart-key span { display: inline-flex; align-items: center; gap: 4px; }
+.chart-key i { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 2px; }
+.chart-key i.line { width: 18px; height: 0; border-radius: 0; }
+.chart-key i.dot { border-radius: 50%; }
+
+/* Upright phones and tablets: a card quiz or an open cutaway scene needs more height. */
+@media (max-width: 960px) and (orientation: portrait), (max-width: 960px) and (min-height: 521px) {
+  #screen-sim .sim-body:has(.explorer-cards-stage) { grid-template-rows: minmax(0, 62fr) auto minmax(0, 38fr) 44px; }
+  #screen-sim .cw-card { grid-column: 1; grid-row: 1 / 4; }
+  #screen-sim .sim-body:has(.cw-inner:not([hidden])) #canvas-shell,
+  #screen-sim .sim-body:has(.cw-inner:not([hidden])) .dock-tabs,
+  #screen-sim .sim-body:has(.cw-inner:not([hidden])) .info-card,
+  #screen-sim .sim-body:has(.cw-inner:not([hidden])) #controls-panel { display: none; }
+  #screen-sim .cw-inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 58fr) minmax(0, 42fr); }
+  #screen-sim .cw-h, #screen-sim .cw-sub { display: none; }
+  #screen-sim .cw-stories { grid-column: 1; grid-row: 1; }
+  #screen-sim .cw-scene { grid-row: 3; justify-self: center; }
+  #screen-sim .cw-side { grid-column: 1; grid-row: 4; margin-top: 6px; }
+  #screen-sim .sim-body:has(.cw-inner[hidden]) { grid-template-rows: auto minmax(0, 56fr) auto minmax(0, 44fr) 44px; }
+  #screen-sim .sim-body:has(.cw-inner[hidden]) .dock-tabs { grid-row: 3; }
+  #screen-sim .sim-body:has(.cw-inner[hidden]) .info-card, #screen-sim .sim-body:has(.cw-inner[hidden]) #controls-panel { grid-row: 4; }
+  #screen-sim .sim-body:has(.cw-inner[hidden]) .quiz-launch-btn { grid-row: 5; }
+}
+
+/* A phone held sideways: stage left, dock right. */
+@media (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  #main-nav { display: none; }
+  .home-shell { grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .home-tabs { grid-template-columns: 1fr; align-content: start; gap: 4px; }
+  .home-main .module-header { display: none; }
+  #screen-sim .sim-body, #screen-sim.screen-sim-graphlab .sim-body { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) 44px; }
+  #screen-sim #canvas-shell, #screen-sim.dock-controls #canvas-shell { grid-column: 1; grid-row: 1 / 4; }
+  #screen-sim .dock-tabs { grid-column: 2; grid-row: 1; }
+  #screen-sim .dock-tab { min-height: 32px; }
+  #screen-sim .dock-tab > span:first-child { display: none; }
+  #screen-sim .info-card, #screen-sim.dock-controls #controls-panel { grid-column: 2; grid-row: 2; }
+  #screen-sim .quiz-launch-btn { grid-column: 2; grid-row: 3; }
+  #screen-sim .sim-body:has(.cw-inner:not([hidden])) .cw-card { grid-column: 1 / -1; grid-row: 1 / -1; }
+  #screen-sim .sim-body:has(.cw-inner:not([hidden])) :is(.dock-tabs, .info-card, .quiz-launch-btn, #controls-panel) { display: none; }
+  #screen-sim .cw-h, #screen-sim .cw-sub { display: none; }
+  #screen-sim .cw-inner { grid-template-rows: auto minmax(0, 1fr); padding-top: 2px; }
+  #screen-sim .cw-scene { grid-row: 1 / 3; }
+  #screen-sim .cw-side { grid-row: 2; }
+  #screen-sim .sim-body:has(.cw-inner[hidden]) #canvas-shell { grid-row: 2 / 4; }
+  .gl-strip-foot { flex-wrap: nowrap; }
+  #screen-sim .gl-ghost-btn, #screen-sim .explorer-score-ring { display: none; }
+  #screen-life .life-main, #screen-life[data-life-state="debrief"] .life-main { flex-direction: row; }
+  #screen-life .life-stage, #screen-life .life-panel { flex: 1 1 0; max-height: none; }
+}
+
+@media (max-width: 960px) {
+  #main-nav .logo-sub { display: none; }
+  #screen-sim .controls-panel-hint { display: none; }
+}
+@media (max-width: 480px) {
+  .logo-accent { display: none; }
+  .home-tab { flex-direction: column; justify-content: center; gap: 2px; text-align: center; }
+  .home-tab-icon { flex: 0 0 24px; width: 24px; height: 24px; }
+  .home-tab-text { flex: 0 0 auto; }
+  #screen-sim .control-input-group { flex-direction: row; align-items: center; }
+  #screen-sim .control-number { width: 76px; flex: 0 0 76px; }
+}
+@media (max-width: 960px) { #screen-life .life-panel { padding-bottom: 60px; } #screen-life.side-open .life-side { padding-bottom: 56px; } }
+
+/* On paper there is no page-turner: print everything. */
+@media print {
+  html, body, .screen.active, .home-shell, .home-main, .book-wrap { height: auto !important; overflow: visible !important; display: block !important; }
+  .fit-paged { overflow: visible !important; height: auto !important; max-height: none !important; }
+  .fit-bar, .mima-bubble, #main-nav { display: none !important; }
+}

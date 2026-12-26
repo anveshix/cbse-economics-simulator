@@ -99,18 +99,17 @@ function bookRender() {
     const root = document.getElementById('book-root');
     if (!root) return;
     if (!bookSelId || !findNode(bookSelId)) bookSelId = bookNodes()[0].id;
-    const oldToc = root.querySelector('.book-toc');
-    const tocTop = oldToc ? oldToc.scrollTop : 0;
     root.innerHTML = `<nav class="book-toc" aria-label="Contents (विषय-सूची)">
             <div class="book-filter" role="group" aria-label="Class">
                 ${[['all', 'All'], ['XI', 'XI'], ['XII', 'XII']].map(([v, l]) => `<button type="button" class="book-filter-btn${bookClassFilter === v ? ' active' : ''}" data-class="${v}" aria-pressed="${bookClassFilter === v}">${l}</button>`).join('')}
-            </div>${bookTocHTML()}</nav>
+            </div><div class="book-toc-list">${bookTocHTML()}</div></nav>
         <article class="book-page" tabindex="-1">${bookPageHTML()}</article>`;
-    const toc = root.querySelector('.book-toc');
-    if (toc) {
-        toc.scrollTop = tocTop;
-        const act = toc.querySelector('.book-toc-topic.active');
-        if (act && (act.offsetTop < toc.scrollTop || act.offsetTop > toc.scrollTop + toc.clientHeight - 48)) act.scrollIntoView({ block: 'center' });
+    // Pages are turned, not scrolled (js/fit-pager.js); the contents open at
+    // the page that lists the current topic.
+    if (typeof fitPager === 'function') {
+        const toc = root.querySelector('.book-toc-list');
+        fitPager(toc); fitPager(root.querySelector('.book-page'));
+        fitPagerShow(toc, toc.querySelector('.book-toc-topic.active'));
     }
 }
 
@@ -124,7 +123,7 @@ function bookRender() {
         if (t.dataset.node) {
             bookSelId = t.dataset.node; bookRender();
             const page = root.querySelector('.book-page');
-            if (page) { page.scrollTop = 0; page.focus({ preventScroll: true }); }
+            if (page) page.focus({ preventScroll: true });
             return;
         }
         if (t.dataset.sim) openSim(t.dataset.sim);

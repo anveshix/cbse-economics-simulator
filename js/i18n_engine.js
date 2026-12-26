@@ -37,7 +37,7 @@ if (typeof globalThis.I18N_HI === 'undefined') {
         'class.xii.parts': 'भाग A: प्रारंभिक स्थूलअर्थशास्त्र · भाग B: भारतीय आर्थिक विकास',
 
         'module.stats.title': 'अर्थशास्त्र के लिए सांख्यिकी',
-        'module.stats.sub': 'कक्षा XI · भाग A · इकाई 1–3 · 10 लैब्स',
+        'module.stats.sub': 'कक्षा XI · भाग A · इकाई 1–3 · 11 लैब्स',
         'module.micro.title': 'प्रारंभिक सूक्ष्मअर्थशास्त्र',
         'module.micro.sub': 'कक्षा XI · भाग B · इकाई 4–7 · 27 लैब्स',
         'module.macro.title': 'प्रारंभिक स्थूलअर्थशास्त्र',
@@ -45,7 +45,22 @@ if (typeof globalThis.I18N_HI === 'undefined') {
         'module.india.title': 'भारतीय आर्थिक विकास',
         'module.india.sub': 'कक्षा XII · भाग B · इकाई 6–8 · 25 लैब्स',
 
-        'achievements.title': '🏆 हाल की उपलब्धियाँ',
+        'tab.life': 'अर्थव्यवस्था को जीएँ',
+        'tab.classXI': 'कक्षा XI',
+        'tab.classXII': 'कक्षा XII',
+        'tab.stats': 'सांख्यिकी',
+        'tab.statsSub': 'भाग A · इकाई 1–3',
+        'tab.micro': 'व्यष्टि अर्थशास्त्र',
+        'tab.microSub': 'भाग B · इकाई 4–7',
+        'tab.macro': 'समष्टि अर्थशास्त्र',
+        'tab.macroSub': 'भाग A · इकाई 1–5',
+        'tab.india': 'भारतीय अर्थव्यवस्था',
+        'tab.indiaSub': 'भाग B · इकाई 6–8',
+        'tab.badges': 'उपलब्धियाँ',
+        'life.record': '📒 मेरा रिकॉर्ड',
+        'profile.reset': 'मेरी प्रगति मिटाएँ',
+
+        'achievements.title': '🏆 उपलब्धियाँ',
         'achievements.emptyHint': 'बैज अर्जित करने के लिए अपना पहला सिमुलेशन पूरा करें!',
 
         'common.back': '← वापस',
@@ -87,12 +102,6 @@ if (typeof globalThis.I18N_HI === 'undefined') {
         'profile.badges': 'बैज',
         'profile.allAchievements': 'सभी उपलब्धियाँ',
 
-        // Referenced directly by js/panel-collapse.js's wireCollapseAllToggle()
-        // (that button's label is state-dependent, computed at click-time, so
-        // it can't be a one-shot data-i18n swap — kept here anyway so every
-        // Hindi string in the app lives in one dictionary).
-        'toolbar.collapseAll': '🗂️ सभी छोटा करें',
-        'toolbar.expandAll': '🗂️ सभी बड़ा करें',
 
         // Fixed strings hand-built by js/sim-engine.js, js/datalab-engine.js
         // and js/explorer-engine.js — read via those files' tEngine() helper.
@@ -115,7 +124,7 @@ if (typeof globalThis.I18N_HI === 'undefined') {
         'engine.graphLabBadge': '📈 ग्राफ़ लैब',
         'gl.ownPrice': 'स्वयं की कीमत → वक्र पर संचलन (movement)',
         'gl.nonPrice': 'अन्य निर्धारक → वक्र का खिसकना (shift)',
-        'gl.dragHint': '✋ आरेख पर ● हैंडल खींचें, या नीचे किसी चिप को खिसकाएँ — दोनों एक ही चर को बदलते हैं।',
+        'gl.dragHint': '✋ आरेख पर ● हैंडल खींचें, या स्लाइडर चलाएँ — दोनों एक ही चर को बदलते हैं।',
         'gl.layers': 'आरेख की परतें',
         'gl.layerPoints': 'बिंदु',
         'gl.layerArrows': 'खिसकाव',
@@ -166,7 +175,7 @@ if (typeof globalThis.I18N_HI === 'undefined') {
         'engine.movedTo': 'यहाँ पहुँचे',
         'engine.timelineDefaultInsight': 'काल कार्ड पढ़ें और नोट करें कि इसने उत्पादन के क्या/कैसे/किसके लिए वाले प्रश्न के उत्तर को कैसे बदला, या इसने भारत को उसके विकास पथ पर कैसे आगे बढ़ाया।',
         'engine.classifyEach': '🧭 प्रत्येक कथन को वर्गीकृत करें',
-        'engine.cardsHint': "दाईं ओर हर कार्ड के लिए एक उत्तर चुनें — आपको तुरंत सही वर्गीकरण और एक संक्षिप्त व्याख्या दिखेगी।",
+        'engine.cardsHint': "बाईं ओर हर कार्ड के लिए एक उत्तर चुनें — आपको तुरंत सही वर्गीकरण और एक संक्षिप्त व्याख्या दिखेगी।",
         'engine.answered': 'उत्तर दिए गए',
         'engine.correct': 'सही',
         'engine.cardsInsightStartClaims': 'हर कथन को वर्गीकृत करें — कोई एक "सही भावना" नहीं है, केवल यह कि क्या यह एक परीक्षण योग्य दावा (सकारात्मक) करता है या एक मूल्य निर्णय (आदर्शात्मक)।',

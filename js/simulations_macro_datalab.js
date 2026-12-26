@@ -112,7 +112,7 @@ if (typeof SIMS !== 'undefined') {
                 columns: [
                     { id: 'period', label: 'Period', type: 'text', default: 'Year' },
                     { id: 'y', label: 'Income (Y)', type: 'number', step: 10, min: 0, default: 100 },
-                    { id: 'c', label: 'Consumption (C)', type: 'number', step: 10, min: 0, default: 100 }
+                    { id: 'c', label: 'Consumption (C)', type: 'number', step: 5, min: 0, default: 100 }
                 ],
                 minRows: 3,
                 maxRows: 10,
@@ -267,8 +267,8 @@ if (typeof SIMS !== 'undefined') {
             dataLab: {
                 columns: [
                     { id: 'year', label: 'Year (first row = base year)', type: 'text', default: 'Year' },
-                    { id: 'nominal', label: 'Nominal GDP (₹ thousand crore)', type: 'number', step: 10, min: 1, default: 1000 },
-                    { id: 'real', label: 'Real GDP at base-year prices (₹ thousand crore)', type: 'number', step: 10, min: 1, default: 1000 },
+                    { id: 'nominal', label: 'Nominal GDP (₹ thousand crore)', type: 'number', step: 10, min: 10, default: 1000 },
+                    { id: 'real', label: 'Real GDP at base-year prices (₹ thousand crore)', type: 'number', step: 10, min: 10, default: 1000 },
                     { id: 'pop', label: 'Population (crore)', type: 'number', step: 1, min: 1, default: 130 }
                 ],
                 minRows: 2,

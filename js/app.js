@@ -120,19 +120,11 @@ function applyLanguage(lang) {
         window.i18nApply(lang);
     }
 
-    // The two "Collapse All" master-switch buttons compute their own
-    // label from current state (see js/panel-collapse.js's
-    // wireCollapseAllToggle) rather than static markup, so translateStaticUI()
-    // above can't reach them — re-derive their label directly here instead
-    // of waiting for the next click inside their panel group.
-    document.querySelectorAll('.panel-toolbar-btn').forEach(btn => {
-        if (typeof btn._refreshCollapseLabel === 'function') btn._refreshCollapseLabel();
-    });
-
     // Re-render whatever's currently on screen so labels switch live,
     // with no reload and no lost slider/table/quiz state beyond what a
     // normal re-render already resets.
     if (typeof rebuildHomeGrids === 'function') rebuildHomeGrids();
+    if (appMachine.state === 'book' && typeof bookRender === 'function') bookRender();
     // A Living World re-draws from its own run: same round, same history.
     if (appMachine.state === 'life' && typeof lifeRender === 'function') lifeRender();
     // Only a sim that is ON SCREEN is re-rendered — never one left behind.
@@ -174,9 +166,12 @@ function openSim(simId) {
             explainerEl.href = sim.explainer ? `explainers/${sim.explainer}.html` : '#';
         }
 
+        // Before drawing, so the chart measures the stage at its final size.
+        if (typeof dockRefresh === 'function') dockRefresh();
         if (typeof renderSim === 'function') {
             renderSim(sim);
         }
+        if (typeof dockRefresh === 'function') dockRefresh();
     }
 }
 
@@ -188,6 +183,11 @@ function openSim(simId) {
 function createSimCard(sim) {
     const card = document.createElement('div');
     card.className = `sim-card sim-card--${sim.module}`;
+    card.dataset.simId = sim.id;
+    const units = typeof simUnits === 'function' ? simUnits(sim) : [];
+    card.dataset.units = units.join(' ');
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
 
     if (sim.enrichment) {
         const badge = document.createElement('span');
@@ -208,7 +208,21 @@ function createSimCard(sim) {
     p.textContent = simField(sim, 'desc');
     card.appendChild(p);
 
+    // Which chapter, what kind of lab, and how far this student has got.
+    const meta = document.createElement('div');
+    meta.className = 'sim-card-meta';
+    const kind = document.createElement('span');
+    const hiNow = currentLang === 'hi';
+    const kinds = { graphlab: ['Graph Lab', 'ग्राफ़ लैब'], datalab: ['Data Lab', 'डेटा लैब'], explorer: ['Explorer', 'एक्सप्लोरर'] };
+    const k = kinds[sim.mode] || ['Simulator', 'सिमुलेटर'];
+    kind.textContent = `${hiNow ? 'इकाई' : 'Unit'} ${units.join(', ')} · ${k[hiNow ? 1 : 0]}`;
+    const status = document.createElement('span');
+    status.className = 'sim-card-status';
+    meta.append(kind, status);
+    card.appendChild(meta);
+
     card.onclick = () => openSim(sim.id);
+    card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSim(sim.id); } };
 
     return card;
 }
@@ -239,6 +253,8 @@ function rebuildHomeGrids() {
             }
         });
     }
+    if (typeof homeUnitsRefresh === 'function') homeUnitsRefresh();
+    if (typeof progressRender === 'function') progressRender();
 }
 
 // Wires the Quiz modal: launching it for the currently open sim,
@@ -304,35 +320,8 @@ function initApp() {
     wireQuizModal();
     animateHeroStats();
 
-    // Every module block (home) and info card (sim screen) is
-    // collapsible — wire up the click/keyboard toggles and the two
-    // "Collapse All" master switches once, here, since these headers
-    // are static markup present from page load (see js/panel-collapse.js).
-    if (typeof initStaticPanelCollapse === 'function') initStaticPanelCollapse();
-    if (typeof wireCollapseAllToggle === 'function') {
-        wireCollapseAllToggle(document.getElementById('home-collapse-toggle'), '.module-block');
-        wireCollapseAllToggle(document.getElementById('sim-collapse-toggle'), '.sim-right .info-card:not(.hidden)');
-    }
-
-    const classFilterBar = document.getElementById('class-filter-bar');
-    if (classFilterBar) {
-        classFilterBar.addEventListener('click', e => {
-            const btn = e.target && e.target.closest('.class-filter-btn');
-            if (!btn) return;
-            const filter = btn.dataset.classFilter || 'all';
-            classFilterBar.querySelectorAll('.class-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
-            const show11 = filter === 'all' || filter === '11';
-            const show12 = filter === 'all' || filter === '12';
-            const modStats = document.getElementById('module-stats');
-            const modMicro = document.getElementById('module-micro');
-            const modMacro = document.getElementById('module-macro');
-            const modIndia = document.getElementById('module-india');
-            if (modStats) modStats.classList.toggle('hidden', !show11);
-            if (modMicro) modMicro.classList.toggle('hidden', !show11);
-            if (modMacro) modMacro.classList.toggle('hidden', !show12);
-            if (modIndia) modIndia.classList.toggle('hidden', !show12);
-        });
-    }
+    // Tabs, dock and paging: every screen fits the window (js/one-screen.js).
+    if (typeof oneScreenInit === 'function') oneScreenInit();
 
     // Attach back button behaviors
     const backBtnIndex = document.getElementById('sim-back');

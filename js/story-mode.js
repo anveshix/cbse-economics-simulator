@@ -173,7 +173,7 @@ function storyRenderLauncher(sim, panel) {
 function storyCard() {
     const shell = document.querySelector('#sim-dom-overlay .gl-shell');
     if (!shell) return null;
-    let card = shell.querySelector('#story-card');
+    let card = document.getElementById('story-card');
     if (!card) {
         card = document.createElement('div');
         card.id = 'story-card';
@@ -183,6 +183,7 @@ function storyCard() {
         shell.insertBefore(card, shell.firstChild);
     }
     shell.classList.add('story-on');
+    if (typeof osGraphDock === 'function') osGraphDock(true);
     return card;
 }
 
@@ -219,7 +220,6 @@ function storyStart(sim, story) {
     });
     card.querySelector('.story-body').innerHTML = `<p class="story-say">${storyText(story.intro)}</p>`;
     storyRefreshNav();
-    card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 function storyExit() {

@@ -1,0 +1,19 @@
+/* Panels turned page by page instead of scrolled (js/fit-pager.js).
+   Shared by index.html and teacher.html. */
+.fit-paged { overflow: hidden !important; position: relative; min-height: 0; }
+.fit-paged.fit-on { padding-bottom: 0 !important; overscroll-behavior: contain; }
+.fit-end { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.fit-bar {
+  position: absolute; left: 0; right: 0; z-index: 6; height: 40px; margin: 0 !important; padding: 2px 0;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--fit-bg, #fff);
+}
+/* Hides the line that would have been cut; it opens the next page instead. */
+.fit-bar::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--fit-mask, 0); background: inherit; }
+.fit-btn {
+  min-height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid #c7d2fe; background: #eef2ff; color: #3730a3;
+  font: 700 12.5px/1 Inter, 'Noto Sans Devanagari', system-ui, sans-serif; white-space: nowrap;
+}
+.fit-btn:hover { background: #e0e7ff; }
+.fit-btn[aria-disabled="true"] { opacity: .4; cursor: default; }
+.fit-count { min-width: 44px; text-align: center; font: 700 12.5px/1 'JetBrains Mono', monospace; color: #475569; }

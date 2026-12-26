@@ -46,7 +46,7 @@ const appGlobals = {
     flipbookAvailable: 'readonly', renderFlipbook: 'readonly', flipbookRestore: 'readonly', flipbookOnUpdate: 'readonly',
     cutawayMount: 'readonly', cutawayAvailable: 'readonly',
     // js/graph-lab-engine.js (mode: 'graphlab') + the Graph Lab sim files.
-    renderGraphLab: 'readonly', fitPlotlyLayout: 'readonly', bookRender: 'readonly', glShowGhost: 'writable', glState: 'writable',
+    renderGraphLab: 'readonly', fitPlotlyLayout: 'readonly', drawChartKey: 'readonly', bookRender: 'readonly', glShowGhost: 'writable', glState: 'writable',
     glSetVar: 'readonly', glVar: 'readonly', glRender: 'readonly',
     glLineSeg: 'readonly', GL_TERMS: 'readonly', glMoveShiftVerdict: 'readonly',
     glEsc: 'readonly', glSim: 'writable',
@@ -57,7 +57,12 @@ const appGlobals = {
     storyRenderLauncher: 'readonly', storyContexts: 'readonly',
     GL_DEMAND_STORY_OPTIONS: 'readonly', glDemandStoryAnswer: 'readonly',
     GL_MARKET_STORY_OPTIONS: 'readonly', glMarketStoryAnswer: 'readonly',
-    initPanelCollapse: 'readonly', initStaticPanelCollapse: 'readonly', wireCollapseAllToggle: 'readonly',
+    initPanelCollapse: 'readonly',
+    // js/fit-pager.js, js/one-screen.js, js/progress.js.
+    NodeFilter: 'readonly', ResizeObserver: 'readonly', lifeMachine: 'readonly',
+    fitPager: 'readonly', fitPagerReset: 'readonly', fitPagerShow: 'readonly', fitPagerRefreshAll: 'readonly',
+    homeUnitsRefresh: 'readonly', simUnits: 'readonly', dockRefresh: 'readonly', dockShow: 'readonly', osGraphDock: 'readonly', osNarrow: 'readonly', oneScreenInit: 'readonly',
+    progressQuizDone: 'readonly', progressLifeDone: 'readonly', progressRender: 'readonly', progressLabStatus: 'readonly',
     loadPanelCollapsed: 'readonly', savePanelCollapsed: 'readonly', setPanelCollapsed: 'readonly',
     SIMS: 'writable',
     showScreen: 'readonly', openSim: 'readonly', applyLanguage: 'readonly',
