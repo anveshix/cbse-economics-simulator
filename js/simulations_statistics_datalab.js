@@ -67,7 +67,7 @@ if (typeof SIMS !== 'undefined') {
                             { label: 'Mode', value: modeLabel }
                         ],
                         metrics: { mean, median, mode: modeValue, n },
-                        interpretation: `${skew}. ${maxFreq <= 1 ? 'With every value unique here, the mode doesn\'t summarise this dataset well — mean or median are more useful.' : `${maxFreq} students share the modal value of ${modeLabel} — the single most common score.`}${skewed ? ' In economics, for skewed data such as incomes, prices or wages, the median is usually the better "typical" value because the mean is pulled toward the extreme values.' : ''}`
+                        interpretation: `${skew}. ${maxFreq <= 1 ? 'With every value unique here, the mode doesn\'t summarise this dataset well — mean or median are more useful.' : modes.length > 1 ? `The data has more than one mode: ${modeLabel} each occur ${maxFreq} times.` : `${maxFreq} students share the modal value of ${modeLabel} — the single most common score.`}${skewed ? ' In economics, for skewed data such as incomes, prices or wages, the median is usually the better "typical" value because the mean is pulled toward the extreme values.' : ''}`
                     };
                 }
             },
@@ -364,7 +364,7 @@ if (typeof SIMS !== 'undefined') {
                                <div class="reading-row"><span>Average, Area B</span><b>₹${fmt(meanB, 0)}</b></div>
                                <div class="reading-row"><span>Lowest and highest, Area A</span><b>₹${fmt(lowA, 0)} – ₹${fmt(highA, 0)}</b></div>
                                <div class="reading-row"><span>Lowest and highest, Area B</span><b>₹${fmt(lowB, 0)} – ₹${fmt(highB, 0)}</b></div>
-                               <div class="reading-row insight-row">💡 ${same ? 'The two averages are equal, yet the children at the top and bottom differ a lot. The average simplifies and compares, but it cannot show everything.' : (meanA > meanB ? 'Area A has the higher average: the comparison is simple because each area is summarised by one number.' : 'Area B has the higher average: the comparison is simple because each area is summarised by one number.')}</div>`
+                               <div class="reading-row insight-row">💡 ${same && Math.abs(v.sA - v.sB) < 1e-9 ? 'The two areas have the same average and the same spread, so their lowest and highest values match too.' : same ? 'The two averages are equal, yet the children at the top and bottom differ a lot. The average simplifies and compares, but it cannot show everything.' : (meanA > meanB ? 'Area A has the higher average: the comparison is simple because each area is summarised by one number.' : 'Area B has the higher average: the comparison is simple because each area is summarised by one number.')}</div>`
                 };
             },
             practice: [

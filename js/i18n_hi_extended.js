@@ -297,6 +297,8 @@ if (typeof READINGS_I18N_HI !== 'undefined') {
             ['Marginal Cost at Q', 'Q पर सीमांत लागत'],
             ['Minimum-AC Output (Q*)', 'न्यूनतम-AC उत्पादन (Q*)'],
             ['AC is currently', 'AC वर्तमान में'],
+            ['At its minimum', 'अपने न्यूनतम पर'],
+            ['MC equals AC here, so the average is at its lowest point — this is the most efficient output.', 'यहाँ MC, AC के बराबर है, इसलिए औसत लागत न्यूनतम है — यही सबसे कुशल उत्पादन है।'],
             ['Falling', 'घट रहा है'],
             ['Rising', 'बढ़ रहा है'],
             ["MC is below AC, so it is still pulling the average down — the firm hasn't reached its most efficient output yet.", 'MC, AC से नीचे है, इसलिए यह अभी भी औसत को नीचे खींच रहा है — फर्म अभी अपने सबसे कुशल उत्पादन तक नहीं पहुँची है।'],

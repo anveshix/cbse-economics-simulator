@@ -183,6 +183,7 @@ SIMS.push({
         'Own price ↑ ⇒ MOVEMENT up along DD ⇒ Contraction of Demand',
         'Non-price determinant ↑ ⇒ DD shifts RIGHT to D₁D₁ ⇒ Increase in Demand',
         'Non-price determinant ↓ ⇒ DD shifts LEFT to D₁D₁ ⇒ Decrease in Demand',
+        'Net shift is limited to ±25 units in this lab, so that quantity stays on the chart',
         'Net shift = ΔIncome + ΔP(substitute) − ΔP(complement) + ΔTastes + ΔBuyers + ΔExpected future price',
         'Income: normal good ⇒ income ↑ shifts DD right · inferior good ⇒ income ↑ shifts DD LEFT (enter it as a negative income effect)'
     ],
@@ -197,7 +198,7 @@ SIMS.push({
         x: { label: 'Quantity Demanded (units) →', min: 0, max: 100 },
         y: { label: 'Price (₹ per unit) →', min: 0, max: 100 },
         vars: [
-            { id: 'price', label: 'Own Price of the Good', min: 5, max: 95, step: 1, value: 50, unit: '₹', group: 'price', hint: 'Changing this moves you ALONG the curve' },
+            { id: 'price', label: 'Own Price of the Good', min: 30, max: 70, step: 1, value: 50, unit: '₹', group: 'price', hint: 'Changing this moves you ALONG the curve' },
             { id: 'income', label: 'Consumer Income', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Normal good: income ↑ shifts DD right. Inferior good: income ↑ shifts it LEFT' },
             { id: 'pSub', label: 'Price of Substitute', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Substitute dearer ⇒ more demand for this good' },
             { id: 'pComp', label: 'Price of Complement', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Complement dearer ⇒ less demand for this good' },
@@ -277,7 +278,9 @@ SIMS.push({
         }],
         model(v) {
             const b = 0.8, a0 = 90;
-            const shift = v.income + v.pSub - v.pComp + v.tastes + v.buyers + v.expect;
+            // Net shift is limited to ±25 units so quantity stays between 0 and 100 (on the chart, never negative).
+            const rawShift = v.income + v.pSub - v.pComp + v.tastes + v.buyers + v.expect;
+            const shift = Math.max(-25, Math.min(25, rawShift));
             const a1 = a0 + shift * b;   // measured so `shift` reads in QUANTITY units
             const qOf = (p, a) => (a - p) / b;
 
@@ -339,14 +342,14 @@ SIMS.push({
                 // Grab the curve itself and drag it sideways — a pure SHIFT.
                 // It writes to `tastes` because a shift must be caused by SOME
                 // named non-price determinant, never by nothing.
-                { id: 'h-shift', x: qOf(78, a1), y: 78, bind: 'tastes', axis: 'x', k: 1, color: '#dc2626',
+                { id: 'h-shift', x: qOf(65, a1), y: 65, bind: 'tastes', axis: 'x', k: 1, color: '#dc2626',
                   hint: 'Drag left/right to shift the whole curve (tastes)' }
             ];
 
             const readings = [
                 { label: 'Own Price (P)', value: `₹${fmt(v.price, 0)}` },
                 { label: 'Quantity Demanded (Q)', value: `${fmt(qNow, 1)} units` },
-                { label: 'Net non-price shift', value: `${shift > 0 ? '+' : ''}${fmt(shift, 0)} units at every price` },
+                { label: 'Net non-price shift', value: `${shift > 0 ? '+' : ''}${fmt(shift, 0)} units at every price${rawShift !== shift ? ' (chart limit ±25)' : ''}` },
                 { label: 'Movement effect (price alone)', value: `${fmt(qNewPriceOld - q0, 1)} units` },
                 { label: 'Shift effect (determinants alone)', value: `${fmt(qSamePriceNew - q0, 1)} units` },
                 { label: 'Law of Demand holds?', value: (qNow - q0) * priceD <= 0 || shifted ? '✔ P and Q move opposite ways along a curve' : '—' }
@@ -427,7 +430,7 @@ SIMS.push({
         x: { label: 'Quantity Supplied (units) →', min: 0, max: 100 },
         y: { label: 'Price (₹ per unit) →', min: 0, max: 100 },
         vars: [
-            { id: 'price', label: 'Own Price of the Good', min: 5, max: 95, step: 1, value: 50, unit: '₹', group: 'price', hint: 'Changing this moves you ALONG the curve' },
+            { id: 'price', label: 'Own Price of the Good', min: 30, max: 70, step: 1, value: 50, unit: '₹', group: 'price', hint: 'Changing this moves you ALONG the curve' },
             { id: 'inputCost', label: 'Input / Factor Cost', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Costlier inputs shift SS left' },
             { id: 'tech', label: 'Technology (improvement)', min: -20, max: 20, step: 1, value: 0, signed: true, hint: 'Better technology shifts SS right' },
             { id: 'tax', label: 'Tax (+) / Subsidy (−)', min: -20, max: 20, step: 1, value: 0, signed: true },
@@ -503,7 +506,9 @@ SIMS.push({
         }],
         model(v) {
             const d = 0.8, c0 = 10;
-            const shift = -v.inputCost + v.tech - v.tax + v.firms - v.otherGood - v.expect;
+            // Net shift is limited to ±25 units, as in the demand lab.
+            const rawShift = -v.inputCost + v.tech - v.tax + v.firms - v.otherGood - v.expect;
+            const shift = Math.max(-25, Math.min(25, rawShift));
             const c1 = c0 - shift * d;
             const qOf = (p, c) => (p - c) / d;
 
@@ -538,12 +543,12 @@ SIMS.push({
                 curves, points, arrows,
                 handles: [
                     { id: 'h-along', x: qNow, y: v.price, bind: 'price', axis: 'y', k: 1, color: '#16a34a', hint: 'Drag up/down to change own price — moves you ALONG SS' },
-                    { id: 'h-shift', x: qOf(82, c1), y: 82, bind: 'tech', axis: 'x', k: 1, color: '#dc2626', hint: 'Drag left/right to shift the whole curve (technology)' }
+                    { id: 'h-shift', x: qOf(40, c1), y: 40, bind: 'tech', axis: 'x', k: 1, color: '#dc2626', hint: 'Drag left/right to shift the whole curve (technology)' }
                 ],
                 readings: [
                     { label: 'Own Price (P)', value: `₹${fmt(v.price, 0)}` },
                     { label: 'Quantity Supplied (Q)', value: `${fmt(qNow, 1)} units` },
-                    { label: 'Net non-price shift', value: `${shift > 0 ? '+' : ''}${fmt(shift, 0)} units at every price` },
+                    { label: 'Net non-price shift', value: `${shift > 0 ? '+' : ''}${fmt(shift, 0)} units at every price${rawShift !== shift ? ' (chart limit ±25)' : ''}` },
                     { label: 'Movement effect (price alone)', value: `${fmt(qNewPriceOld - q0, 1)} units` },
                     { label: 'Shift effect (determinants alone)', value: `${fmt(qSamePriceNew - q0, 1)} units` }
                 ],
@@ -1360,8 +1365,9 @@ SIMS.push({
         }],
         model(v) {
             const slope = v.market * 0.22;
-            const ar = q => v.price - slope * q;
-            const mr = q => v.price - 2 * slope * q;
+            // A price cannot be negative: past the output where AR reaches zero, AR, TR and MR stay at zero.
+            const ar = q => Math.max(0, v.price - slope * q);
+            const mr = q => v.price - slope * q > 0 ? v.price - 2 * slope * q : 0;
             const tr = q => ar(q) * q;
             const k = 1 + v.cost * 0.06;
             const mc = q => k * (26 - 3.6 * q + 0.24 * q * q);

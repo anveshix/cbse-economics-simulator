@@ -2247,6 +2247,20 @@ SIMS.filter(s => s.dataLab).forEach(s => s.dataLab.columns.filter(c => c.type ==
     ok(first / total < 0.55, `Cards: the answer is not mostly the first button (${first}/${total})`);
 })();
 
+(function testXiGraphLabRanges() {
+    ['gl-demand-movement-shift', 'gl-supply-movement-shift', 'gl-revenue-producer-eq'].forEach(id => {
+        const g = findSim(id).graphLab;
+        let ok0 = true;
+        for (let mask = 0; mask < Math.pow(2, g.vars.length); mask++) {
+            const v = {};
+            g.vars.forEach((c, i) => { v[c.id] = (mask >> i) & 1 ? c.max : c.min; });
+            const m = g.model(v);
+            if (!m.points.every(p => p.x >= -1e-9 && p.y >= -1e-9 && p.x <= g.x.max + 1e-9 && p.y <= g.y.max + 1e-9)) ok0 = false;
+        }
+        ok(ok0, id + ': no plotted point is negative or off the chart at any slider extreme');
+    });
+})();
+
 (function testUnit6Gst() {
     const g = findSim('ied-gst-cascade');
     const m = o => g.compute(Object.assign({ rate: 18, v1: 100, v2: 20, v3: 30 }, o)).metrics;
@@ -2310,6 +2324,41 @@ SIMS.filter(s => s.dataLab).forEach(s => s.dataLab.columns.filter(c => c.type ==
     approx(0.44 * sm({}).pAg + 0.25 * sm({}).pInd + 0.31 * sm({}).pServ, 1, 1e-9, 'Sectors: employment-weighted average relative output per worker is 1');
     approx(sm({ ag: 20, ae: 20 }).pAg, 1, 1e-12, 'Sectors: equal GDP and employment shares mean average productivity');
     ok(sm({ ae: 22 }).pAg > sm({}).pAg * 1.9, 'Sectors: fewer farm workers raise farm output per worker');
+})();
+
+(function testUnit78Insights() {
+    const loan = findSim('ied-rural-credit-debt');
+    const lr = o => loan.compute(Object.assign({ loan: 50, mrate: 36, frate: 7, pay: 18 }, o)).readings;
+    ok(/only equals/.test(lr({})) && /debt trap/.test(lr({ pay: 17 })) && /can be repaid/.test(lr({ pay: 19 })), 'Rural credit: paying exactly the interest is not called repayable');
+    const g = findSim('ied-growth-per-capita');
+    ok(/as fast as GDP/.test(g.compute({ g: 7, n: 0 }).readings) && /more slowly than GDP/.test(g.compute({ g: 7, n: 1 }).readings), 'Growth: with no population growth, per-person income is not called slower than GDP');
+    const sec = findSim('ied-sectoral-structure');
+    const sr = o => sec.compute(Object.assign({ ag: 17, ig: 28, ae: 44, ie: 25 }, o)).readings;
+    ok(/still below the economy average/.test(sr({ ae: 30 })) && /close to or above/.test(sr({ ae: 17 })) && /under half/.test(sr({})), 'Sectors: the insight follows the farm output-per-worker ratio');
+})();
+
+(function testStatsUnit3Edges() {
+    const ct = findSim('stats-central-tendency').dataLab;
+    const two = ct.calculate([5, 5, 7, 7, 9].map((value, i) => ({ name: 'S' + i, value })));
+    ok(/more than one mode/.test(two.interpretation) && !/single most common/.test(two.interpretation), 'Central tendency: two modes are not called the single most common score');
+})();
+
+(function testAcMinimumWording() {
+    const c = findSim('micro-producer-costs');
+    const at = c.compute({ view: 'costs', q: 20, fc: 120 }).readings;
+    ok(/At its minimum/.test(at) && /equals AC/.test(at), 'Costs: at the minimum-AC output the reading says minimum, not rising');
+    ok(/Falling/.test(c.compute({ view: 'costs', q: 10, fc: 120 }).readings) && /Rising/.test(c.compute({ view: 'costs', q: 25, fc: 120 }).readings), 'Costs: AC falls below Q* and rises above it');
+})();
+
+(function testIntroEqualSpreadWording() {
+    const w = findSim('stats-intro-simplify');
+    const r = o => w.compute(Object.assign({ mA: 500, sA: 10, mB: 500, sB: 100 }, o)).readings;
+    ok(/differ a lot/.test(r({})) && /match too/.test(r({ sB: 10 })) && !/differ a lot/.test(r({ sA: 0, sB: 0 })), 'Stats intro: identical areas are not said to differ');
+})();
+
+(function testGapCorrectionFloor() {
+    const r = findSim('macro-gap-correction').compute({ situation: 'deficient', size: 30, dg: -60, dt: 100, dm: -60 });
+    ok(r.metrics.Ystar === 0 && /removes more demand/.test(r.readings) && !/₹-/.test(r.readings), 'Gap correction: income is never reported as negative');
 })();
 
 (function testStatsIntroUnit1() {

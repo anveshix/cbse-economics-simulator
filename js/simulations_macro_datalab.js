@@ -653,13 +653,14 @@ if (typeof SIMS !== 'undefined') {
                         ...(ka !== 'none' ? [{ x: [Yf, Yf], y: [Yf, adAtYf], mode: 'lines+markers', name: ka === 'inflationary' ? 'Remaining inflationary gap' : 'Remaining deflationary gap', line: { color: '#7c3aed', width: 7 }, marker: { color: '#7c3aed', size: 8 } }] : [])
                     ],
                     layout: { xaxis: { title: 'Income / Output (Y, ₹ crore)', range: [0, 300] }, yaxis: { title: 'Aggregate Demand (₹ crore)', range: [0, 300] } },
-                    metrics: { gapBefore, gapAfter, needG, needT, Ystar: Math.min(Ystar, Yf) },
+                    // Income cannot be negative: a policy that removes more demand than exists stops at zero.
+                    metrics: { gapBefore, gapAfter, needG, needT, Ystar: Math.max(0, Math.min(Ystar, Yf)) },
                     readings: `<div class="reading-row"><span>Gap before policy (at Y_F)</span><b>${kb === 'none' ? 'none' : (kb === 'inflationary' ? 'Inflationary' : 'Deflationary') + ' ₹' + fmt(Math.abs(gapBefore), 0) + ' cr'}</b></div>
                                <div class="reading-row"><span>Net effect of your policy on AD</span><b>${policy >= 0 ? '+' : '−'}₹${fmt(Math.abs(policy), 1)} cr</b></div>
                                <div class="reading-row"><span>Gap after policy</span><b>${ka === 'none' ? 'closed' : (ka === 'inflationary' ? 'Inflationary' : 'Deflationary') + ' ₹' + fmt(Math.abs(gapAfter), 1) + ' cr'}</b></div>
                                <div class="reading-row"><span>Government spending alone would need</span><b>${needG >= 0 ? '+' : '−'}₹${fmt(Math.abs(needG), 0)} cr</b></div>
                                <div class="reading-row"><span>Taxes alone would need</span><b>${needT >= 0 ? '+' : '−'}₹${fmt(Math.abs(needT), 1)} cr</b></div>
-                               <div class="reading-row"><span>Equilibrium income after policy</span><b>${ka === 'inflationary' ? 'output stays at Y_F; prices rise' : '₹' + fmt(Ystar, 0) + ' cr'}</b></div>
+                               <div class="reading-row"><span>Equilibrium income after policy</span><b>${ka === 'inflationary' ? 'output stays at Y_F; prices rise' : Ystar < 0 ? 'zero — this policy removes more demand than the economy has' : '₹' + fmt(Ystar, 0) + ' cr'}</b></div>
                                <div class="reading-row insight-row">💡 ${ka === 'none' ? 'The policy exactly offsets the gap: AD at full employment equals full-employment output.' : ka === 'inflationary' ? 'Excess demand remains. Cut government spending, raise taxes or tighten money further.' : 'Deficient demand remains. Raise government spending, cut taxes or ease money further.'} A tax change needs to be larger than a spending change because only the MPC share of it reaches consumption.</div>`
                 };
             },
