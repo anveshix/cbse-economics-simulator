@@ -2056,6 +2056,15 @@ function extractNodePos(html, label) {
     ok(!/unchanged/.test(pr.compute({ repo: 6.5, gap: 0.65, premium: 0.25, spread: 5 }).readings), 'Policy rates: a changed spread at baseline repo is not called unchanged');
 })();
 
+(function testUnit3AxesAndBreakEven() {
+    const big = findSim('macro-equilibrium-si').compute({ cbar: 120, mpc: 0.9, inv: 120, y: 350 });
+    ok(big.layout.xaxis.range[1] >= 2400, 'Equilibrium S=I: the x-axis reaches an equilibrium of 2400');
+    const calc = findSim('macro-propensity').dataLab.calculate;
+    const one = calc([{ y: 100, c: 80 }, { y: 200, c: 180 }, { y: 300, c: 280 }]);
+    ok(!isFinite(one.metrics.breakEven) && /no break-even income/.test(one.interpretation), 'Propensity: MPC = 1 has no break-even income');
+    ok(/ΔC\/ΔY: 1\.00, 1\.00\./.test(one.interpretation), 'Propensity: period-by-period ΔC/ΔY is shown');
+})();
+
 (function testUnit3EquilibriumAndGaps() {
     const eq = findSim('macro-equilibrium-si');
     const e = o => eq.compute(Object.assign({ cbar: 60, mpc: 0.6, inv: 40, y: 350 }, o)).metrics;
