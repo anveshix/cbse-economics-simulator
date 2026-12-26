@@ -817,10 +817,13 @@ if (typeof SIMS !== 'undefined') {
                 calculate(rows) {
                     const sumP0 = rows.reduce((s, r) => s + r.p0, 0);
                     const sumP1 = rows.reduce((s, r) => s + r.p1, 0);
-                    // ΣP₀ = 0 has no index. 100 ("no change") is shown only so the chart still
-                    // draws; the interpretation below says the index is not defined.
-                    const index = sumP0 > 0 ? (sumP1 / sumP0) * 100 : 100;
-                    const inflation = index - 100;
+                    // ΣP₀ = 0 has no index: no figure and no index bar, never a fake 100.
+                    const defined = sumP0 > 0;
+                    const index = defined ? (sumP1 / sumP0) * 100 : null;
+                    const inflation = defined ? index - 100 : null;
+                    // A change that rounds to 0.00% is "no change".
+                    const flat = defined && Math.abs(inflation) < 0.005;
+                    const money = v => '₹' + String(+v.toFixed(2)); // paise are kept, so the working adds up
                     // The item whose price rise adds most to ΣP₁ − ΣP₀ (largest ΔP).
                     const top = rows.length ? rows.reduce((a, r) => ((r.p1 - r.p0) > (a.p1 - a.p0) ? r : a), rows[0]) : null;
                     const categories = [...rows.map(r => r.commodity), 'Price Index'];
@@ -840,31 +843,32 @@ if (typeof SIMS !== 'undefined') {
                             // can never end up hidden behind the index bar it's meant
                             // to be compared against.
                             { x: [categories[0], categories[categories.length - 1]], y: [100, 100], name: 'Base Year (= 100)', mode: 'lines', line: { color: '#6b7280', dash: 'dash', width: 2 }, yaxis: 'y2' },
-                            { x: ['Price Index'], y: [index], name: `Current Index (${fmt(index)})`, type: 'bar', marker: { color: inflation >= 0 ? '#dc2626' : '#16a34a' }, yaxis: 'y2' }
+                            { x: ['Price Index'], y: [index], name: defined ? `Current Index (${fmt(index)})` : 'Current Index', type: 'bar', marker: { color: inflation >= 0 ? '#dc2626' : '#16a34a' }, yaxis: 'y2' }
                         ],
                         layout: {
                             xaxis: { title: 'Commodity' }, yaxis: { title: 'Price (₹)' }, barmode: 'group',
-                            yaxis2: { title: 'Price Index (Base = 100)', overlaying: 'y', side: 'right', range: [0, Math.max(200, index * 1.2)] }
+                            yaxis2: { title: 'Price Index (Base = 100)', overlaying: 'y', side: 'right', range: [0, Math.max(200, (index || 0) * 1.2)] }
                         },
                         stats: [
-                            { label: 'ΣP₀ (Base Year Total)', value: '₹' + fmt(sumP0, 0) },
-                            { label: 'ΣP₁ (Current Year Total)', value: '₹' + fmt(sumP1, 0) },
-                            { label: 'Price Index (Base = 100)', value: fmt(index) },
-                            { label: 'Inflation Rate', value: (inflation >= 0 ? '+' : '') + fmt(inflation) + '%' }
+                            { label: 'ΣP₀ (Base Year Total)', value: money(sumP0) },
+                            { label: 'ΣP₁ (Current Year Total)', value: money(sumP1) },
+                            { label: 'Price Index (Base = 100)', value: defined ? fmt(index) : 'not defined' },
+                            { label: 'Inflation Rate', value: defined ? (inflation >= 0 || flat ? '+' : '') + fmt(flat ? 0 : inflation) + '%' : 'not defined' }
                         ],
-                        metrics: { index, inflation, sumP0, sumP1, topContribution: top ? (top.p1 - top.p0) / sumP0 * 100 : 0 },
-                        interpretation: sumP0 <= 0
+                        metrics: { index, inflation, sumP0, sumP1, topContribution: top && defined ? (top.p1 - top.p0) / sumP0 * 100 : 0 },
+                        interpretation: !defined
                             ? 'The base-year total is 0, so the index is not defined. Enter base-year prices above 0.'
+                            : flat
+                            ? 'The index is exactly 100 — this basket costs the same as in the base year.'
                             : inflation > 0
-                            ? `The basket costs ${fmt(inflation)}% more than in the base year — the same commodities that cost ₹${fmt(sumP0, 0)} now cost ₹${fmt(sumP1, 0)}. That rise in the index since the base year is the (cumulative) inflation — not a rate per year.${top && top.p1 > top.p0 ? ` ${top.commodity} adds the most to the rise (+${fmt((top.p1 - top.p0) / sumP0 * 100)} index points of ${fmt(inflation)}) — a higher-priced item moves this unweighted index more; that is a limitation of the Simple Aggregative Method.` : ''}`
-                            : inflation < 0
-                                ? `The basket costs ${fmt(Math.abs(inflation))}% LESS than in the base year — a falling price index (deflation) for this basket.`
-                                : 'The index is exactly 100 — this basket costs the same as in the base year.'
+                            ? `The basket costs ${fmt(inflation)}% more than in the base year — the same commodities that cost ${money(sumP0)} now cost ${money(sumP1)}. That rise in the index since the base year is the (cumulative) inflation — not a rate per year.${top && top.p1 > top.p0 ? ` ${top.commodity} adds the most to the rise (+${fmt((top.p1 - top.p0) / sumP0 * 100)} index points of ${fmt(inflation)}) — a higher-priced item moves this unweighted index more; that is a limitation of the Simple Aggregative Method.` : ''}`
+                            : `The basket costs ${fmt(Math.abs(inflation))}% LESS than in the base year — a falling price index (deflation) for this basket.`
                     };
                 }
             },
             practice: [
                 { prompt: 'Double the Current Year Price of one commodity only. How much does the overall Index move?', hint: 'A single commodity moves the index by (that commodity\'s ΔP)/(ΣP₀) × 100 — a bigger-priced item swings the index more.' },
+                { prompt: 'Quote Milk per 10 litres instead of per litre (400 and 460). Why does the Index change although no price really changed?', hint: 'The Simple Aggregative Method adds prices in different units, so a bigger unit gives that item more influence. The index rises from 113.59 to about 114.49. This is its main limitation.' },
                 { prompt: 'Set every Current Year Price equal to its Base Year Price. What is the Index?', hint: 'Exactly 100 — ΣP₁ = ΣP₀, so the ratio is 1 and the index is unchanged from the base year.' },
                 { prompt: 'Check the app in Google Sheets or Excel: press ⬇ Download CSV and open the file (Commodity in A, Base Year Price in B, Current Year Price in C). Which formula gives the Simple Aggregative Price Index?', hint: '=SUM(C:C)/SUM(B:B)*100 — that is (ΣP₁ / ΣP₀) × 100. Subtract 100 for the Inflation Rate. Both should match Live Readings.' }
             ],
