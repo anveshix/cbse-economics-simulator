@@ -316,7 +316,7 @@ if (typeof SIMS !== 'undefined') {
                             { label: 'Real GDP per person, latest year (₹ thousand)', value: fmt(perCapita, 2) }
                         ],
                         metrics: { deflator: defl[last], nominalGrowth, realGrowth, inflation, perCapita, perCapitaGrowth },
-                        interpretation: `In the latest year nominal GDP grew ${fmt(nominalGrowth, 1)}%, but real GDP grew only ${fmt(realGrowth, 1)}% — the difference is the rise in prices (deflator up ${fmt(inflation, 1)}%). ${realGrowth < nominalGrowth ? 'Nominal growth overstates the true rise in output.' : 'Here real growth is at least as fast as nominal growth: prices fell or were flat.'} Real GDP per person changed by ${fmt(perCapitaGrowth, 1)}%. Even so, an average cannot show how income is shared or what is left out of GDP, so it is only a partial guide to welfare.`
+                        interpretation: `In the latest year nominal GDP changed by ${fmt(nominalGrowth, 1)}% and real GDP by ${fmt(realGrowth, 1)}%. The GDP deflator changed by ${fmt(inflation, 1)}%. ${inflation > 0.05 ? 'Prices rose, so nominal GDP overstates the change in output.' : inflation < -0.05 ? 'Prices fell, so nominal GDP understates the change in output.' : 'Prices were flat, so nominal and real GDP changed equally.'} Real GDP per person changed by ${fmt(perCapitaGrowth, 1)}%. Even so, an average cannot show how income is shared or what is left out of GDP, so it is only a partial guide to welfare.${Math.abs(defl[0] - 100) > 0.05 ? ' Check the first row: in the base year nominal and real GDP must be equal (deflator 100).' : ''}`
                     };
                 }
             },
