@@ -711,7 +711,8 @@ function renderQuickCheck(sim, qc, host) {
 
     const optsDiv = document.createElement('div');
     optsDiv.className = 'tlm-qc-options';
-    options.forEach((o, i) => {
+    cardOptionOrder([{ prompt: qc.question, options: qc.options, correctIndex: qc.correctIndex }], 0).forEach(i => {
+        const o = options[i];
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tlm-qc-btn';
@@ -733,7 +734,8 @@ function renderQuickCheck(sim, qc, host) {
             answered = true;
             const i = Number(btn.dataset.i);
             const correct = i === qc.correctIndex;
-            optsDiv.querySelectorAll('.tlm-qc-btn').forEach((b, bi) => {
+            optsDiv.querySelectorAll('.tlm-qc-btn').forEach(b => {
+                const bi = Number(b.dataset.i);
                 b.disabled = true;
                 if (bi === qc.correctIndex) b.classList.add('tlm-qc-btn--correct');
                 else if (bi === i) b.classList.add('tlm-qc-btn--wrong');

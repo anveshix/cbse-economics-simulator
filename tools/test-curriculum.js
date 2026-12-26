@@ -2228,6 +2228,25 @@ SIMS.filter(s => s.dataLab).forEach(s => s.dataLab.columns.filter(c => c.type ==
     ok(cards.filter(c => c.correctIndex === 0).length <= cards.length / 2, 'Exchange-rate cards: the answer is not mostly the first option');
 })();
 
+(function testExplorerCardOrder() {
+    const src = require('fs').readFileSync(require('path').join(__dirname, '../js/explorer-engine.js'), 'utf8');
+    const start = src.indexOf('function cardOptionOrder');
+    const order = new Function(src.slice(start, src.indexOf('\n}\n', start) + 3) + 'return cardOptionOrder;')();
+    let total = 0, first = 0, valid = true;
+    SIMS.forEach(s => {
+        const cards = s.explorer && s.explorer.cards;
+        if (!cards) return;
+        cards.forEach((c, i) => {
+            const o = order(cards, i);
+            if (o.slice().sort().join() !== c.options.map((_, k) => k).join()) valid = false;
+            total++;
+            if (o[0] === c.correctIndex) first++;
+        });
+    });
+    ok(valid, 'Cards: the display order is a permutation of the options');
+    ok(first / total < 0.55, `Cards: the answer is not mostly the first button (${first}/${total})`);
+})();
+
 (function testUnit6Gst() {
     const g = findSim('ied-gst-cascade');
     const m = o => g.compute(Object.assign({ rate: 18, v1: 100, v2: 20, v3: 30 }, o)).metrics;
