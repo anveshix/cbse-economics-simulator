@@ -1325,6 +1325,9 @@ function getExamBridgeTraps(sim, isHi) {
         'stats-central-tendency-grouped': isHi
             ? '⚠️ परीक्षक चेतावनी: माध्यिका में cf माध्यिका वर्ग से पहले वाले वर्ग की संचयी आवृत्ति है, माध्यिका वर्ग की नहीं।'
             : '⚠️ Examiner Trap: In the median formula, cf is the cumulative frequency of the class before the median class.',
+        'stats-weighted-mean': isHi
+            ? '⚠️ परीक्षक चेतावनी: Σwx को भारों के योग Σw से भाग दें, मदों की संख्या n से नहीं।'
+            : '⚠️ Examiner Trap: Divide Σwx by the total weight Σw, not by the number of items n.',
         'stats-wpi-cpi-iip': isHi
             ? '⚠️ परीक्षक चेतावनी: IIP कीमत नहीं, उत्पादन की मात्रा मापता है। WPI में सेवाएँ नहीं होतीं, CPI में होती हैं।'
             : '⚠️ Examiner Trap: IIP measures the quantity of output, not prices. WPI has no services; CPI includes them.',

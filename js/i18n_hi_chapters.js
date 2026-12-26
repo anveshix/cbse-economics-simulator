@@ -84,6 +84,7 @@ const TOPIC_LABELS_HI = {
     'Revenue (TR/AR/MR) & Producer Equilibrium (MR=MC)': 'आगम (TR/AR/MR) और उत्पादक संतुलन (MR=MC)',
     'Price Elasticity of Supply': 'पूर्ति की कीमत लोच',
     'Mean, Median, Mode': 'माध्य, माध्यिका, बहुलक',
+    'Weighted Mean': 'भारित माध्य',
     'Mean, Median, Mode: Continuous Series': 'माध्य, माध्यिका, बहुलक: सतत श्रेणी',
     'Organisation & Frequency Diagrams': 'आँकड़ों का संगठन और आवृत्ति आरेख',
     'Tabulation & Geometric (Bar/Pie) Diagrams': 'सारणीयन और ज्यामितीय (दंड/वृत्त) आरेख',

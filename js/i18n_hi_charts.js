@@ -99,6 +99,7 @@ const CHART_I18N_HI = {
     ],
     'stats-wpi-cpi-iip': [['Change since base year', 'आधार वर्ष से परिवर्तन'], ['Base year = 100', 'आधार वर्ष = 100'], ['Index (base year = 100)', 'सूचकांक (आधार वर्ष = 100)']],
     'stats-central-tendency-grouped': [['Workers (adjusted for class width)', 'श्रमिक (वर्ग-चौड़ाई के अनुसार समायोजित)'], ['Daily wage (₹)', 'दैनिक मज़दूरी (₹)'], ['Workers', 'श्रमिक'], ['Median', 'माध्यिका'], ['Mean', 'माध्य'], ['Mode', 'बहुलक']],
+    'stats-weighted-mean': [['Price rise (%)', 'कीमत-वृद्धि (%)'], ['Price rise', 'कीमत-वृद्धि'], ['Simple mean', 'साधारण माध्य'], ['Weighted mean', 'भारित माध्य'], ['Item', 'मद']],
     'stats-dispersion': [['Range', 'परिसर'], ['Data Point', 'आँकड़ा बिंदु']],
     'stats-sampling-census': [
         ['Margin of error (left axis)', 'त्रुटि-सीमा (बायाँ अक्ष)'], ['Survey cost (right axis)', 'सर्वेक्षण लागत (दायाँ अक्ष)'], ['Your sample cost', 'आपके नमूने की लागत'], ['Your sample', 'आपका नमूना'],
@@ -247,6 +248,7 @@ const CHART_I18N_HI = {
 };
 
 const DATALAB_ROWS_HI = {
+    'stats-weighted-mean': { Food: 'खाद्य', Fuel: 'ईंधन', Clothing: 'वस्त्र', Rent: 'किराया' },
     'stats-index-numbers': {
         'Rice (per kg)': 'चावल (प्रति kg)', 'Wheat (per kg)': 'गेहूँ (प्रति kg)', 'Milk (per litre)': 'दूध (प्रति लीटर)',
         'Petrol (per litre)': 'पेट्रोल (प्रति लीटर)', 'Sugar (per kg)': 'चीनी (प्रति kg)'
