@@ -13,4 +13,7 @@ Taxonomy §14: A macroeconomics meaning; B basic concepts; C circular flow (two-
 - `macro-real-nominal` (datalab): deflator = nominal ÷ real × 100; inflation = % change in deflator; (1+real)(1+inflation) = 1+nominal; real GDP per person as a partial welfare indicator.
 - Existing: `macro-gdp` (circular flow, enrichment for 3/4 sectors), `macro-national-income-methods` (value added = income), `macro-basic-concepts`.
 
+Income method: W + R + I + P = NDP at factor cost; GDP at market price = that + depreciation + NIT. Profit is the
+residual, so the two methods agree by construction. (The lab earlier called the factor-income sum GDP.)
+
 All new wording is original; teacher review needed.

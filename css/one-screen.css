@@ -414,3 +414,13 @@ body { padding-bottom: 0; }
   .fit-paged { overflow: visible !important; height: auto !important; max-height: none !important; }
   .fit-bar, .mima-bubble, #main-nav { display: none !important; }
 }
+
+/* A wide Data Lab table on a tablet or small laptop: let the cells shrink and the headings wrap. */
+@media (min-width: 641px) and (max-width: 1240px) {
+  #screen-sim .many-cols .datalab-table { table-layout: fixed; font-size: 11px; }
+  #screen-sim .many-cols .datalab-table th { white-space: normal; padding: 4px 2px; font-size: 9.5px; letter-spacing: 0; hyphens: auto; overflow-wrap: break-word; }
+  #screen-sim .many-cols .datalab-table th:first-child { width: 14%; }
+  #screen-sim .many-cols .datalab-table td { padding: 3px 2px; }
+  #screen-sim .many-cols .datalab-table td input { width: 100%; min-width: 0; padding-left: 3px; padding-right: 3px; }
+  #screen-sim .many-cols .datalab-table th:last-child { width: 30px; }
+}

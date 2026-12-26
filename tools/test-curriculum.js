@@ -1988,6 +1988,10 @@ function extractNodePos(html, label) {
     const r = sim.dataLab.calculate(rows);
     approx(r.metrics.GDP_VA, 250, 1e-9, 'National Income: Value Added Method = Σ(output − IC) = 250');
     approx(r.metrics.diff, 0, 1e-9, 'National Income: Value Added and Income methods match exactly (profit is a residual)');
+    const d = sim.dataLab.calculate(rows.map(x => Object.assign({ dep: 10, nit: 5 }, x)));
+    approx(d.metrics.GDP_VA, 250, 1e-9, 'National Income: depreciation and NIT are inside value added');
+    approx(d.metrics.NDP_FC, 220, 1e-9, 'National Income: factor incomes give NDP at factor cost = GDP_MP − depreciation − NIT');
+    approx(d.metrics.GDP_Income, 250, 1e-9, 'National Income: NDP at factor cost + depreciation + NIT = GDP at market price');
 })();
 
 (function testUnit1Aggregates() {
@@ -2015,6 +2019,9 @@ function extractNodePos(html, label) {
     approx(r.inflation, 20, 1e-9, 'Real/Nominal: inflation = % change in deflator = 20%');
     approx(r.perCapita, 10, 1e-9, 'Real/Nominal: real GDP per person = 1100 ÷ 110 = 10');
     approx((1 + r.realGrowth / 100) * (1 + r.inflation / 100) - 1, r.nominalGrowth / 100, 1e-9, 'Real/Nominal: (1 + real growth)(1 + inflation) = 1 + nominal growth');
+    const fall = rn.dataLab.calculate([{ year: 'B', nominal: 1000, real: 1000, pop: 100 }, { year: 'N', nominal: 990, real: 1100, pop: 100 }]).interpretation;
+    ok(/Prices fell/.test(fall) && !/Prices rose|Check the first row/.test(fall), 'Real/Nominal: falling deflator is described as falling prices');
+    ok(/Check the first row/.test(rn.dataLab.calculate([{ year: 'B', nominal: 1200, real: 1000, pop: 100 }, rows[1]]).interpretation), 'Real/Nominal: a base year with deflator ≠ 100 is flagged');
     const d0 = rn.dataLab.calculate([{ year: 'a', nominal: 100, real: 100, pop: 10 }, { year: 'b', nominal: 100, real: 100, pop: 10 }]).metrics;
     ok(d0.deflator === 100 && d0.inflation === 0, 'Real/Nominal: base-year-style row gives deflator 100');
 })();
