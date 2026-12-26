@@ -2159,6 +2159,12 @@ SIMS.filter(s => s.dataLab).forEach(s => s.dataLab.columns.filter(c => c.type ==
     approx(hint.mean, 36500 / 70, 1e-9, 'Grouped: practice hint mean'); approx(hint.median, 543.75, 1e-9, 'Grouped: practice hint median');
     approx(m(lab.defaultRows.map((r, i) => (i === 4 ? { lower: 600, upper: 1100, f: 6 } : r))).mean, 494, 1e-9, 'Grouped: practice hint, long top class');
 })();
+(function testUnit4DebtFloor() {
+    const rich = findSim('macro-budget-balance').compute({ rec: 400, exp: 100, debt0: 500, rate: 7 });
+    ok(rich.metrics.debt10 === 0 && rich.traces[0].y.every(d => d >= 0) && rich.traces[1].y.every(i => i >= 0), 'Budget debt path: a large surplus repays the debt and never turns it negative');
+    ok(/fall to zero/.test(rich.readings), 'Budget debt path: the reading says the debt is repaid');
+})();
+
 (function testUnit4Budget() {
     const bb = findSim('macro-budget-balance');
     const b = o => bb.compute(Object.assign({ rec: 200, exp: 190, debt0: 500, rate: 7 }, o)).metrics;
